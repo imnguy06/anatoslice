@@ -11,18 +11,20 @@ import {Button,Brand,Modal} from './components/ui'
 import InfoPanel from './components/InfoPanel'
 import StructureTree from './components/StructureTree'
 import Panes,{Divider} from './components/Panes'
+import LocalFiles from './components/LocalFiles'
 function Workbench({v}:{v:Volume}){
   const left=useStudy(s=>s.left),right=useStudy(s=>s.right)
+  const local=useStudy(s=>s.isLocal)
   const [l,setL]=useState(0),[r,setR]=useState(0),t=useText()
   return <main style={{'--left':l?l+'px':undefined,'--right':r?r+'px':undefined} as CSSProperties}>
-    {left&&<StructureTree/>}
-    {left&&<Divider panel="left" label={t('Chiều rộng danh sách','List width')} value={l||248} set={setL} min={205} max={365}/>}
+    {left&&!local&&<StructureTree/>}
+    {left&&!local&&<Divider panel="left" label={t('Chiều rộng danh sách','List width')} value={l||248} set={setL} min={205} max={365}/>}
     <div className="workspace">
       <Panes v={v}/>
       <Transport v={v}/>
     </div>
-    {right&&<Divider panel="right" label={t('Chiều rộng thông tin','Information width')} value={r||270} set={setR} min={230} max={395}/>}
-    {right&&<InfoPanel/>}
+    {right&&!local&&<Divider panel="right" label={t('Chiều rộng thông tin','Information width')} value={r||270} set={setR} min={230} max={395}/>}
+    {right&&!local&&<InfoPanel/>}
   </main>
 }
 function QuickGuide(){
@@ -90,5 +92,6 @@ export default function App(){
       </div>
     </footer>
     {modal==='guide'&&<QuickGuide/>}
+    <LocalFiles/>
   </div>
 }

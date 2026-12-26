@@ -3,6 +3,7 @@ import type {Dataset,Lang,Structure,Text} from '../lib/catalog'
 import {primary,structuresFor,defaultAlpha,preset} from '../lib/catalog'
 import {labelAt} from '../lib/volume'
 import type {Volume} from '../lib/volume'
+import type {Mark} from '../lib/marks'
 import {plane,limit,voxelToWorld,slicePoint,clamp} from '../lib/space'
 import type {Angles,Axis,V} from '../lib/space'
 
@@ -20,6 +21,8 @@ type Display={
   ww:number;wl:number;presetId:string;invert:boolean;quarter:number;flip:boolean;zoom:number;pan:[number,number]
 }
 export type Study=View & Display & {
+  marks:Mark[]
+  localDefaults?:{ww:number;wl:number;axis:Axis;invert:boolean}
   dataset:Dataset;volume?:Volume;items:Structure[];isLocal:boolean;ready:boolean
   frameTime:number;firstMs:number;fullMs:number;sourceId:string;answered:boolean
   update:(delta:Partial<Study>)=>void
@@ -48,7 +51,7 @@ export const useText=()=>useStudy(s=>s.lang==='vi'?vi:en)
 export const useStudy=create<Study>((set,get)=>({
   dataset:primary,items:structuresFor(primary.id),ready:false,isLocal:false,
   ...initial(primary),focusTick:0,resetTick:0,layout:'pair',mode:'explore',modal:'none',lang:'vi',
-  labels:true,low:false,debug:false,left:true,right:true,max:'',order:[],
+  labels:true,low:false,debug:false,left:true,right:true,max:'',order:[],marks:[],
   frameTime:0,firstMs:0,fullMs:0,sourceId:'',answered:false,
   update:delta=>set(delta),
   setAxis:axis=>set({axis,tilt:[0,0],flip:false,quarter:0,pan:[0,0],zoom:1}),
@@ -78,14 +81,14 @@ export const useStudy=create<Study>((set,get)=>({
   reset:()=>{
     const s=get()
     const state=initial(s.dataset,s.volume)
-    set({...state,max:'',resetTick:s.resetTick+1,selected:s.mode==='quiz'?s.selected:state.selected})
+    set({...state,...(s.isLocal?s.localDefaults:{}),max:'',resetTick:s.resetTick+1,selected:s.mode==='quiz'?s.selected:state.selected})
     if(s.mode==='quiz')get().focus(s.selected)
   },
   setPreset:id=>{
     const p=preset(id)
     set({ww:p.width,wl:p.level,presetId:p.id})
   },
-  chooseDataset:d=>set({dataset:d,volume:undefined,items:structuresFor(d.id),ready:false,
+  chooseDataset:d=>set({dataset:d,volume:undefined,items:structuresFor(d.id),ready:false,marks:[],left:true,right:true,
     ...initial(d),mode:'explore',isLocal:false,layout:'pair',order:[],max:'',resetTick:get().resetTick+1}),
 }))
 export const change=(delta:Partial<Study>)=>get().update(delta)

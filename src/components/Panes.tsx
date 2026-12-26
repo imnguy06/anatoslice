@@ -49,21 +49,21 @@ export default function Panes({v}:{v:Volume}){
   const t=useText(),layout=useStudy(s=>s.layout),axis=useStudy(s=>s.axis)
   const order=useStudy(s=>s.order),max=useStudy(s=>s.max)
   const mpr=layout==='mpr'
-  const normal: string[]=mpr?['3d',...axes]:['3d','slice']
+  const normal: string[]=v.model?(mpr?['3d',...axes]:['3d','slice']):mpr?[...axes]:['slice']
   const keys=order.length===normal.length&&normal.every(x=>order.includes(x))?order:normal
   const [x,setX]=useState(50),[y,setY]=useState(50)
   const swap=(a:string,b:string)=>{
     if(!a||a===b||!keys.includes(a))return
     change({order:keys.map(k=>k===a?b:k===b?a:k)})
   }
-  return <div className={'panes '+(max?'max':layout)} style={{'--x':x+'%','--y':y+'%'} as CSSProperties}>
+  return <div className={'panes '+(max||normal.length===1?'max':layout)+(v.model?'':' local')} style={{'--x':x+'%','--y':y+'%'} as CSSProperties}>
     {keys.map(k=><div key={k} className={'slot '+(max&&max!==k?'minimized':'')}
       onDragOver={e=>{if(e.dataTransfer.types.includes('application/x-pane'))e.preventDefault()}}
       onDrop={e=>{const other=e.dataTransfer.getData('application/x-pane');if(other){e.preventDefault();swap(other,k)}}}>
       <SafeViewer>{k==='3d'?<Suspense fallback={<div className="skeleton"/>}><Viewer3D v={v}/></Suspense>:
         <SliceViewer v={v} name={k} axis={mpr?k as Axis:axis}/>}</SafeViewer>
     </div>)}
-    {!max&&<Divider label={t('Độ rộng khung','Pane width')} min={25} max={75} value={x} set={setX}/>}
+    {!max&&normal.length>1&&<Divider label={t('Độ rộng khung','Pane width')} min={25} max={75} value={x} set={setX}/>}
     {!max&&mpr&&<Divider row label={t('Độ cao khung','Pane height')} min={27} max={73} value={y} set={setY}/>}
   </div>
 }

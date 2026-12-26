@@ -1,6 +1,9 @@
 import {useEffect,useState} from 'react'
 import {Compass,ChevronLeft,ChevronRight,Tags,Tag,PanelLeft,PanelRight,RotateCcw,ChevronsUpDown,Columns2,LayoutGrid,CircleHelp,Layers} from 'lucide-react'
 import {setLayout} from './Panes'
+import {FolderOpen,ArrowLeft} from 'lucide-react'
+import PACS from './PACS'
+import {primary} from '../lib/catalog'
 import {get,change,step,useStudy,useText} from '../stores/study'
 import {axNames,datasets} from '../lib/catalog'
 import {plane,axes} from '../lib/space'
@@ -23,18 +26,22 @@ export function Toolbar(){
   const t=useText(),left=useStudy(s=>s.left),right=useStudy(s=>s.right),labels=useStudy(s=>s.labels)
   const d=useStudy(s=>s.dataset),lang=useStudy(s=>s.lang)
   const layout=useStudy(s=>s.layout)
+  const local=useStudy(s=>s.isLocal)
   return <div className="tools">
-    {!left&&<Button label={t('Mở cấu trúc','Open structures')} icon={PanelLeft} onClick={()=>change({left:true})}/>}
+    {!left&&!local&&<Button label={t('Mở cấu trúc','Open structures')} icon={PanelLeft} onClick={()=>change({left:true})}/>}
+    {local&&<Button icon={ArrowLeft} label={t('Đóng tệp và về atlas','Close file and return to atlas')} onClick={()=>get().chooseDataset(primary)}>Atlas</Button>}
     <Pop label={t('Bộ dữ liệu','Dataset')} text={d.name[lang]} icon={Layers}>
       {datasets.map(ds=><Button key={ds.id} active={d.id===ds.id} label={ds.name[lang]} onClick={()=>{if(ds!==d)get().chooseDataset(ds)}}>{ds.modality} · {ds.name[lang]}</Button>)}
     </Pop>
+    <Button icon={FolderOpen} id="files" label={t('Mở NIfTI hoặc DICOM','Open NIfTI or DICOM')} onClick={()=>change({modal:'files'})}/>
     <Split/>
-    <Button id="pair" label={t('Hai khung liên kết','Linked views')} active={layout==='pair'} icon={Columns2} onClick={()=>setLayout('pair')}>3D + CT</Button>
+    <Button id="pair" label={t('Khung liên kết','Linked view')} active={layout==='pair'} icon={Columns2} onClick={()=>setLayout('pair')}>{local?d.modality:'3D + '+d.modality}</Button>
     <Button id="mpr" label="MPR" active={layout==='mpr'} icon={LayoutGrid} onClick={()=>setLayout('mpr')}>MPR</Button>
+    <PACS/>
     <div className="ml-auto flex items-center gap-1">
-      <Button label={t('Nhãn','Labels')+' (L)'} icon={labels?Tags:Tag} active={labels} onClick={()=>change({labels:!labels})}>{t('Nhãn','Labels')}</Button>
+      {!local&&<Button label={t('Nhãn','Labels')+' (L)'} icon={labels?Tags:Tag} active={labels} onClick={()=>change({labels:!labels})}>{t('Nhãn','Labels')}</Button>}
       <Button label={t('Đặt lại','Reset')+' (R)'} icon={RotateCcw} onClick={()=>get().reset()}/>
-      {!right&&<Button label={t('Mở thông tin','Open information')} icon={PanelRight} onClick={()=>change({right:true})}/>}
+      {!right&&!local&&<Button label={t('Mở thông tin','Open information')} icon={PanelRight} onClick={()=>change({right:true})}/>}
     </div>
   </div>
 }
@@ -57,7 +64,7 @@ export function Transport({v}:{v:Volume}){
     <Split/>
     <Button icon={ChevronLeft} label={t('Lát trước','Previous slice')+' (↓)'} disabled={b.index===0} onClick={()=>step(-1)}/>
     <input id="slice" aria-label={t('Lát cắt','Slice')} type="range" min="1" max={b.count} value={b.index+1} onChange={e=>get().setSlice(+e.target.value-1)}
-      style={{backgroundSize:b.index/(b.count-1)*100+'% 100%'}}/>
+      style={{backgroundSize:b.index/Math.max(1,b.count-1)*100+'% 100%'}}/>
     <Button icon={ChevronRight} label={t('Lát sau','Next slice')+' (↑)'} disabled={b.index===b.count-1} onClick={()=>step(1)}/>
     <output className="num" htmlFor="slice"><b>{b.index+1}</b> / {b.count}</output>
   </div>

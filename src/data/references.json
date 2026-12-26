@@ -124,7 +124,7 @@
     "pages": "1421–1432",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12278964/",
     "location": "Methods · Image reconstruction · W/L: lung 1500/−600; mediastinum 400/40",
-    "apa": "Jin, J. & Wu, L. (2025). Clinical value of low-dose spiral CT combined with serum CEA in the differential diagnosis of early lung cancer. Cancer Management and Research, 17, 1421–1432. https://doi.org/10.2147/CMAR.S516235",
+    "apa": "Jin, J., & Wu, L. (2025). Clinical value of low-dose spiral CT combined with serum CEA in the differential diagnosis of early lung cancer. Cancer Management and Research, 17, 1421–1432. https://doi.org/10.2147/CMAR.S516235",
     "accessed": "2026-12-27",
     "status": "verified"
   },
@@ -142,7 +142,7 @@
     "pages": "2776",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13564819/table/diagnostics-16-02776-t001/",
     "location": "Table 1 · WW/WC: brain 80/40; bone 2800/600; soft tissue 350–400/20–60",
-    "apa": "Peña Gutiérrez, J. R. & Bustacara Medina, C. J. (2026). A resource-efficient hybrid deep learning framework with external validation for intracranial hemorrhage detection in CT scans. Diagnostics, 16(17), Article 2776. https://doi.org/10.3390/diagnostics16172776",
+    "apa": "Peña Gutiérrez, J. R., & Bustacara Medina, C. J. (2026). A resource-efficient hybrid deep learning framework with external validation for intracranial hemorrhage detection in CT scans. Diagnostics, 16(17), Article 2776. https://doi.org/10.3390/diagnostics16172776",
     "accessed": "2026-12-27",
     "status": "verified"
   },
@@ -161,6 +161,38 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11614272/",
     "location": "Preprocessing · ② Windowing · WW 100, WL 70",
     "apa": "Liao, J., Wang, H., Gu, H., & Cai, Y. (2024). Liver tumor segmentation method combining multi-axis attention and conditional generative adversarial networks. PLOS ONE, 19(12), Article e0312105. https://doi.org/10.1371/journal.pone.0312105",
+    "accessed": "2026-12-27",
+    "status": "verified"
+  },
+  {
+    "id": "dcm-plane",
+    "type": "standard",
+    "author": "National Electrical Manufacturers Association",
+    "year": 2026,
+    "publisher": "DICOM",
+    "title": "C.7.6.2 Image Plane Module",
+    "apa": "National Electrical Manufacturers Association. (2026). C.7.6.2 Image Plane Module. In DICOM PS3.3: Information object definitions (2026e). https://dicom.nema.org/MEDICAL/DICOM/current/output/chtml/part03/sect_C.7.6.2.html",
+    "doi": null,
+    "pmid": null,
+    "url": "https://dicom.nema.org/MEDICAL/DICOM/current/output/chtml/part03/sect_C.7.6.2.html",
+    "location": "C.7.6.2.1.1 · Image Position (Patient) / Image Orientation (Patient)",
+    "probe": "Image Plane Module",
+    "accessed": "2026-12-27",
+    "status": "verified"
+  },
+  {
+    "id": "dcm-hu",
+    "type": "standard",
+    "author": "National Electrical Manufacturers Association",
+    "year": 2026,
+    "publisher": "DICOM",
+    "title": "C.8.2 CT Modules",
+    "apa": "National Electrical Manufacturers Association. (2026). C.8.2 CT Modules. In DICOM PS3.3: Information object definitions (2026e). https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.8.2.html",
+    "doi": null,
+    "pmid": null,
+    "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.8.2.html",
+    "location": "C.8.2.1 · (0028,1052), (0028,1053), (0028,1054)",
+    "probe": "Rescale Intercept",
     "accessed": "2026-12-27",
     "status": "verified"
   }

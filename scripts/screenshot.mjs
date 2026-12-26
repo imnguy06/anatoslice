@@ -13,7 +13,16 @@ try {
   else {
     await page.waitForSelector('[data-ready="yes"]',{timeout:45000})
     if(stage==='c') await page.locator('#mpr').click()
-    if(stage==='d') await page.locator('#measure').click()
+    if(stage==='d'){
+      await page.locator('#measure').click()
+      const r=await page.locator('.image-area').boundingBox()
+      await page.mouse.move(r.x+r.width*.19,r.y+r.height*.46)
+      await page.mouse.down()
+      await page.mouse.move(r.x+r.width*.37,r.y+r.height*.49)
+      await page.mouse.up()
+      await page.waitForSelector('[data-marks="1"]')
+      await page.mouse.move(20,20)
+    }
     if(stage==='e') await page.locator('#quiz').click()
     if(stage==='f') await page.locator('#compare').click()
   }

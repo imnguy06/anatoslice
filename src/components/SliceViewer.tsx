@@ -4,6 +4,7 @@ import {useShallow} from 'zustand/react/shallow'
 import {ScanLine,Crosshair} from 'lucide-react'
 import {axNames} from '../lib/catalog'
 import {step,change,get,shownames,useStudy,useText} from '../stores/study'
+import type {Tool} from '../stores/study'
 import {identityTilt,linearIndex,clamp} from '../lib/space'
 import type {Axis} from '../lib/space'
 import {labelAt} from '../lib/volume'
@@ -11,6 +12,9 @@ import type {Volume} from '../lib/volume'
 import {createRenderer,frame,toWorld} from '../lib/reslice'
 import type {XY} from '../lib/reslice'
 import {drawOverlay} from '../lib/overlay'
+import {markKey,paintMarks} from '../lib/marks'
+import type {Mark} from '../lib/marks'
+import type {Frame} from '../lib/reslice'
 import {Button,PaneTitle,Tooltip} from './ui'
 
 export type SliceProps={v:Volume;axis:Axis;name:string}
@@ -20,10 +24,13 @@ export default function SliceViewer({v,axis,name}:SliceProps){
   const overlay=useRef<HTMLCanvasElement>(null),canvas=useRef<HTMLCanvasElement>(null)
   const renderer=useRef<ReturnType<typeof createRenderer>|null>(null)
   const [error,fail]=useState(false),[hint,setHint]=useState<{name:string;pos:XY}|null>(null)
+  const marks=useStudy(s=>s.marks)
+  const [draft,setDraft]=useState<Mark|null>(null)
   const d=useStudy(useShallow(s=>({
     point:s.point,tilt:s.axis===axis?s.tilt:identityTilt,quarter:s.quarter,flip:s.flip,
     zoom:s.zoom,pan:s.pan,ww:s.ww,wl:s.wl,invert:s.invert,
-    selected:s.hidden.includes(s.selected)?0:s.selected,hovered:s.hidden.includes(s.hovered)?0:s.hovered,showCross:s.showCross,
+    selected:s.hidden.includes(s.selected)||s.alpha[s.items.find(i=>i.id===s.selected)?.group??'']===0?0:s.selected,
+    hovered:s.hidden.includes(s.hovered)?0:s.hovered,showCross:s.showCross,
   })))
   const current=useStudy(s=>s.axis===axis),tool=useStudy(s=>s.tool),low=useStudy(s=>s.low)
   const mpr=useStudy(s=>s.layout==='mpr')
@@ -40,14 +47,21 @@ export default function SliceViewer({v,axis,name}:SliceProps){
   useLayoutEffect(()=>{
     if(!f.w||!f.h||!renderer.current)return
     renderer.current.render(f,dpr)
-    drawOverlay(overlay.current!,dpr,f)
   },[dpr,f])
+  useLayoutEffect(()=>{
+    if(!f.w||!f.h)return
+    drawOverlay(overlay.current!,dpr,f)
+    paintMarks(overlay.current!,dpr,f,draft?[...marks,draft]:marks)
+  },[dpr,f,marks,draft])
   useEffect(()=>{
     const container=h.current!
     const scroll=(e:WheelEvent)=>{
       e.preventDefault()
       if(e.ctrlKey||e.metaKey){change({zoom:clamp(get().zoom*Math.exp(-e.deltaY/420),.25,8)});return}
-      if(e.deltaY)step(Math.sign(e.deltaY),axis)
+      if(e.deltaY){
+        if(get().layout==='mpr'&&get().axis!==axis)get().setAxis(axis)
+        step(Math.sign(e.deltaY),axis)
+      }
     }
     container.addEventListener('wheel',scroll,{passive:false})
     return ()=>container.removeEventListener('wheel',scroll)
@@ -56,7 +70,7 @@ export default function SliceViewer({v,axis,name}:SliceProps){
     const r=e.currentTarget.getBoundingClientRect()
     return [e.clientX-r.left,e.clientY-r.top]
   }
-  const down=useRef<XY|null>(null)
+  const down=useRef<{xy:XY;tool:Tool;f:Frame;draft?:Mark}|null>(null)
   const pick=(e:PointerEvent<HTMLDivElement>)=>{
     const p=toWorld(pos(e),f)
     if(linearIndex(p,v)<0)return
@@ -64,29 +78,58 @@ export default function SliceViewer({v,axis,name}:SliceProps){
     get().move(p,true)
   }
   const onDown=(e:PointerEvent<HTMLDivElement>)=>{
-    if(e.button!==0)return
+    if(e.button>2||!e.isPrimary)return
     e.currentTarget.setPointerCapture(e.pointerId)
-    down.current=pos(e)
-    setHint(null)
-    pick(e)
+    const mode=e.button===2?'window':e.button===1||e.shiftKey?'pan':tool
+    const xy=pos(e)
+    down.current={xy,tool:mode,f}
+    setHint(null);change({hovered:0})
+    if(mode==='select')pick(e)
+    else if(mode==='hu'||mode==='measure'||mode==='arrow'||mode==='note'){
+      const a=toWorld(xy,f)
+      if(linearIndex(a,v)<0)return
+      const draw:Mark={a,b:a,kind:mode,key:markKey(f)}
+      down.current.draft=draw
+      setDraft(draw)
+    }
   }
   const onMove=(e:PointerEvent<HTMLDivElement>)=>{
-    if(down.current){pick(e);return}
+    if(!e.isPrimary)return
+    if(down.current){
+      const start=down.current,[x,y]=pos(e),dx=x-start.xy[0],dy=y-start.xy[1],g=start.f
+      if(start.tool==='select')pick(e)
+      if(start.tool==='window')change({ww:clamp(g.ww+dx*Math.max(1,g.ww/150),.01,160000),wl:clamp(g.wl-dy*Math.max(.5,g.ww/240),-80000,80000),presetId:''})
+      if(start.tool==='pan')change({pan:[g.pan[0]+dx,g.pan[1]+dy]})
+      if(start.tool==='zoom')change({zoom:clamp(g.zoom*Math.exp(-dy/140),.25,8)})
+      if(start.draft){
+        const b=toWorld([x,y],g)
+        if(linearIndex(b,v)>=0){
+          start.draft={...start.draft,b}
+          setDraft(start.draft)
+        }
+      }
+      return
+    }
     const [x,y]=pos(e),s=get()
     const id=labelAt(v,toWorld([x,y],f))
-    const item=s.items.find(it=>it.id===id&&!s.hidden.includes(id))
+    const item=s.items.find(it=>it.id===id&&!s.hidden.includes(id)&&s.alpha[it.group]!==0)
     if(s.hovered!==(item?.id||0))change({hovered:item?.id||0})
     if(item&&shownames(s))setHint({name:item[lang],pos:[clamp(x+10,4,f.w-166),Math.min(y+14,f.h-42)]})
     else if(hint)setHint(null)
+  }
+  const end=(commit:boolean)=>{
+    const draw=down.current?.draft
+    if(commit&&draw)change({marks:get().marks.concat(draw).slice(-250)})
+    down.current=null;setDraft(null)
   }
   return <section className={'pane slice '+(mpr&&current?'current':'')} data-pane={name}>
     <PaneTitle icon={ScanLine} title={<span>{v.modality} · {axNames[axis][lang]}{d.tilt.some(Boolean)?t(' nghiêng',' oblique'):''}</span>} name={name}>
       <Button label={t('Đường tham chiếu','Crosshair')} icon={Crosshair} size={15} active={d.showCross} onClick={()=>change({showCross:!d.showCross})}/>
     </PaneTitle>
     <div className={'image-area '+tool} ref={h} onContextMenu={e=>e.preventDefault()} onPointerDown={onDown} onPointerMove={onMove}
-      onLostPointerCapture={()=>{down.current=null}} onPointerLeave={()=>{setHint(null);if(get().hovered)change({hovered:0})}}>
+      onPointerUp={()=>end(true)} onLostPointerCapture={()=>end(false)} onPointerLeave={()=>{setHint(null);if(get().hovered)change({hovered:0})}}>
       <canvas className="scan" ref={canvas} aria-label={v.modality+' '+axNames[axis][lang]+' '+(f.b.index+1)} data-index={f.b.index}/>
-      <canvas className="overlay" ref={overlay} aria-hidden/>
+      <canvas className="overlay" ref={overlay} aria-hidden data-marks={marks.filter(m=>m.key===markKey(f)).length}/>
       {hint&&<Tooltip name={hint.name} x={hint.pos[0]} y={hint.pos[1]}/>}
       {error&&<p role="alert" className="failure">{t('Không đủ bộ nhớ đồ họa hoặc WebGL 2 không khả dụng. Thử tải lại.','GPU memory or WebGL 2 unavailable. Try reloading.')}</p>}
     </div>

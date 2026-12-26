@@ -31,7 +31,7 @@ function CameraRig({v,onFrame}:{v:Volume;onFrame:(p:Projection)=>void}){
   const flying=useRef<{from:T.Vector3;to:T.Vector3;zoom:number;t0:number}|null>(null)
   const mid=useMemo(()=>vec(midpoint(v)),[v])
   const last=useRef('')
-  const fit=Math.min(size.width/(bounds(v)[0]*1.09),size.height/(bounds(v)[2]*1.28))
+  const fit=Math.min(size.width/(bounds(v)[0]*1.215),size.height/(bounds(v)[2]*1.28))
   useLayoutEffect(()=>{
     cam.up.set(0,0,1)
     cam.position.copy(mid).add(new T.Vector3(194,820,305))
@@ -158,7 +158,8 @@ function Overlay({proj,b}:{proj:Projection;b:Plane}){
   const t=useText(),point=useStudy(s=>s.point),showPoint=useStudy(s=>s.showMarker)
   const items=useStudy(s=>s.items),visible=useStudy(s=>s.planeVisible),lang=useStudy(s=>s.lang)
   const names=useStudy(shownames),selected=useStudy(s=>s.selected)
-  const name=names?items.find(s=>s.id===selected)?.[lang]:''
+  const onLabel=useStudy(s=>s.volume&&labelAt(s.volume,s.point)===s.selected&&!s.hidden.includes(s.selected))
+  const name=names&&onLabel?items.find(s=>s.id===selected)?.[lang]:''
   const xy=(x:number,y:number)=>project3(unproject(x*b.width/2,y*b.height/2,b),proj)
   const pts=[xy(-1,-1),xy(1,-1),xy(1,1),xy(-1,1)]
   const [x,y]=project3(point,proj)

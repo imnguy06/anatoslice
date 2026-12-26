@@ -1,0 +1,20 @@
+[
+  {
+    "id": "dcm-plane",
+    "url": "https://dicom.nema.org/MEDICAL/DICOM/current/output/chtml/part03/sect_C.7.6.2.html",
+    "sha256": "e4a1abf4a7635a9aea3cc976c1b055132f97cf2f7c7d48345a483f6687965bb1",
+    "bytes": 8390,
+    "probe": "Image Plane Module",
+    "checked": "2026-12-26T17:24:39.826Z",
+    "method": "fetch_url · text UTF-8"
+  },
+  {
+    "id": "dcm-hu",
+    "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.8.2.html",
+    "sha256": "49fdd2efd0ff06677647763653147e5c76f3b30b6c081ce659ecda853a1fee35",
+    "bytes": 21269,
+    "probe": "Rescale Intercept",
+    "checked": "2026-12-26T17:24:39.766Z",
+    "method": "fetch_url · text UTF-8"
+  }
+]

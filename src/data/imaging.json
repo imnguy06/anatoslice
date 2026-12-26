@@ -1,0 +1,4 @@
+[
+  {"id":"dicom","referenceId":["dcm-plane","dcm-hu"]},
+  {"id":"atlas-sample","referenceId":["ts2","dcm-hu"]}
+]

@@ -5,7 +5,7 @@ import { setTimeout as delay } from 'node:timers/promises'
 
 const dir = 'src/data/'
 const json = name => JSON.parse(readFileSync(dir+name+'.json','utf8'))
-const entries = ['structures','cases','quiz','checklist','presets']
+const entries = ['structures','cases','quiz','checklist','presets','imaging']
 const records = json('references')
 const datasets = readdirSync(dir+'datasets').filter(x=>x.endsWith('.json')).map(x=>json('datasets/'+x.slice(0,-5)))
 const checking = process.argv.includes('--online')
@@ -88,7 +88,15 @@ for(const r of records) {
       const pm = readUrl(url).json.result[pmid]
       receipt.pubmed = {url,pmid:pm.uid,title:pm.title,doi:pm.articleids.find(a=>a.idtype==='doi')?.value}
     }
-    if(!doi&&!pmid) {
+    if(r.type==='standard') {
+      // Standards are versioned HTML, not journal identifiers. Preserve the
+      // independently fetched receipt; the CLI network can block NEMA.
+      const web=JSON.parse(readFileSync('scripts/standard-evidence.json','utf8')).find(x=>x.id===id)
+      if(!web||web.probe!==r.probe||web.url!==r.url||!web.sha256)throw Error('Recheck NEMA standard '+id)
+      receipt.web=web
+      receipt.checked=web.checked
+      console.log('Using document receipt (not a live DOI lookup):',id,web.checked)
+    }else if(!doi&&!pmid) {
       const res=execFileSync('curl',['--fail','--silent','--show-error','--location','--max-time','35','--retry','2',r.url],{maxBuffer:8*1024*1024})
       verify(res.length>500 && res.toString().toLowerCase().includes(r.probe?.toLowerCase()||r.title.toLowerCase()),id+' missing title marker')
       receipt.web={bytes:res.length,sha256:createHash('sha256').update(res).digest('hex')}
