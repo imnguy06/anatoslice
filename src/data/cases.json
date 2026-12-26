@@ -1,1 +1,80 @@
-[]
+[
+  {
+    "id": "pleural",
+    "dataset": "thorax",
+    "group": "resp",
+    "manifest": "volumes/pleural/manifest.json",
+    "study": "2zHKMjiC9JcwK4Fc",
+    "lesion": 2,
+    "initialPoint": [
+      124,
+      104,
+      135
+    ],
+    "name": {
+      "vi": "Khó thở khi gắng sức",
+      "en": "Exertional dyspnea"
+    },
+    "history": {
+      "vi": "Nam 77 tuổi, có bệnh phổi tắc nghẽn mạn tính và tăng huyết áp. Khó thở khi gắng sức tăng dần trong ba tháng.",
+      "en": "A 77-year-old man with COPD and hypertension had three months of progressive breathlessness on exertion."
+    },
+    "task": {
+      "vi": "Khảo sát hai đáy phổi. Chọn một điểm trong vùng dịch bất thường giữa phổi và thành ngực.",
+      "en": "Inspect both lung bases. Mark a point within abnormal fluid between lung and chest wall."
+    },
+    "label": {
+      "vi": "Tràn dịch màng phổi",
+      "en": "Pleural effusion"
+    },
+    "explanation": {
+      "vi": "Trên CT, dịch làm rộng khoang màng phổi và có thể có đậm độ khác nhau. Theo viền nhãn từ đáy phổi lên trên, đối chiếu với bờ phổi trên phim tham chiếu.",
+      "en": "On CT, effusion widens the pleural space and can vary in attenuation. Follow the outlined region upward from the bases and compare with the reference lung margins."
+    },
+    "referenceId": [
+      "effusions",
+      "fleischner",
+      "amini",
+      "ts2"
+    ]
+  },
+  {
+    "id": "pericardial",
+    "dataset": "thorax",
+    "group": "cardiac",
+    "manifest": "volumes/pericardial/manifest.json",
+    "study": "4aNzm3bJxzZGwh1O",
+    "lesion": 2,
+    "initialPoint": [
+      123,
+      109,
+      107
+    ],
+    "name": {
+      "vi": "Khó thở tái diễn",
+      "en": "Recurrent dyspnea"
+    },
+    "history": {
+      "vi": "Nam 59 tuổi đang chạy thận nhân tạo. Khó thở tăng dần và xuất hiện ho khan sau lần nhập viện trước đó một tuần.",
+      "en": "A 59-year-old man on hemodialysis returned with progressive dyspnea and a new dry cough one week after a previous admission."
+    },
+    "task": {
+      "vi": "Lần theo bờ tim ở cửa sổ trung thất. Chọn một điểm trong lớp dịch bao quanh tim.",
+      "en": "Trace the heart contour on the mediastinal window. Mark a point in fluid around the heart."
+    },
+    "label": {
+      "vi": "Tràn dịch màng ngoài tim",
+      "en": "Pericardial effusion"
+    },
+    "explanation": {
+      "vi": "Nhãn cho thấy dịch trong khoang màng ngoài tim. So bờ tim qua nhiều lát; không suy ra chèn ép tim chỉ từ kích thước vùng dịch trên CT. Siêu âm tim là phương tiện đánh giá chính.",
+      "en": "The label shows fluid in the pericardial space. Compare consecutive slices. CT fluid size alone cannot establish tamponade; echocardiography is the main assessment tool."
+    },
+    "referenceId": [
+      "effusions",
+      "pericardium",
+      "sundberg",
+      "ts2"
+    ]
+  }
+]

@@ -1,1 +1,130 @@
-[]
+[
+  {
+    "id": "airway",
+    "dataset": "thorax",
+    "title": {
+      "vi": "Đường thở trung tâm",
+      "en": "Central airways"
+    },
+    "instruction": {
+      "vi": "Theo khí quản tới chỗ chia đôi. Xem cả lòng và thành phế quản trên các lát tiếp theo.",
+      "en": "Trace the trachea to the bifurcation. Check both bronchial walls and lumina on adjacent slices."
+    },
+    "anchor": 6,
+    "preset": "lung",
+    "axis": "coronal",
+    "section": "Airway (trachea and bronchus)",
+    "referenceId": [
+      "blind",
+      "ts2",
+      "wl-chest"
+    ]
+  },
+  {
+    "id": "lungs",
+    "dataset": "thorax",
+    "title": {
+      "vi": "Nhu mô phổi",
+      "en": "Lung parenchyma"
+    },
+    "instruction": {
+      "vi": "So sánh hai phổi từ đỉnh tới đáy. Xem lại vùng quanh rốn phổi và nhu mô sát trung thất.",
+      "en": "Compare both lungs from apex to base. Revisit the perihilar and paramediastinal regions."
+    },
+    "anchor": 1,
+    "preset": "lung",
+    "axis": "axial",
+    "section": "Lung",
+    "referenceId": [
+      "blind",
+      "ts2",
+      "wl-chest"
+    ]
+  },
+  {
+    "id": "pleura",
+    "dataset": "thorax",
+    "title": {
+      "vi": "Màng phổi",
+      "en": "Pleura"
+    },
+    "instruction": {
+      "vi": "Rà soát bề mặt màng phổi, kể cả phần sát cơ hoành. Dùng thêm mặt phẳng trán để định vị.",
+      "en": "Review pleural surfaces including the diaphragmatic pleura. Use coronal views for localization."
+    },
+    "anchor": 5,
+    "preset": "lung",
+    "axis": "coronal",
+    "section": "Pleura",
+    "referenceId": [
+      "blind",
+      "ts2",
+      "wl-chest",
+      "fleischner"
+    ]
+  },
+  {
+    "id": "heart",
+    "dataset": "thorax",
+    "title": {
+      "vi": "Tim và màng ngoài tim",
+      "en": "Heart and pericardium"
+    },
+    "instruction": {
+      "vi": "Kiểm tra đường bờ tim và khoang màng ngoài tim qua các lát liên tiếp.",
+      "en": "Review the cardiac contour and pericardial space on consecutive slices."
+    },
+    "anchor": 7,
+    "preset": "mediastinum",
+    "axis": "axial",
+    "section": "Heart",
+    "referenceId": [
+      "blind",
+      "ts2",
+      "wl-chest",
+      "pericardium"
+    ]
+  },
+  {
+    "id": "vessels",
+    "dataset": "thorax",
+    "title": {
+      "vi": "Mạch lớn",
+      "en": "Great vessels"
+    },
+    "instruction": {
+      "vi": "Lần theo động mạch chủ ngực, kiểm tra thành và lòng mạch. Xem lại các nhánh động mạch phổi.",
+      "en": "Follow the thoracic aorta, reviewing its lumen and wall. Revisit pulmonary arterial branches."
+    },
+    "anchor": 8,
+    "preset": "mediastinum",
+    "axis": "axial",
+    "section": "Vascular structure",
+    "referenceId": [
+      "blind",
+      "ts2",
+      "wl-chest"
+    ]
+  },
+  {
+    "id": "bones",
+    "dataset": "thorax",
+    "title": {
+      "vi": "Khung xương",
+      "en": "Skeleton"
+    },
+    "instruction": {
+      "vi": "Đánh giá trục và chiều cao thân đốt sống trên lát dọc. Đối chiếu xương sườn, xương ức, xương đòn và xương vai ở cả ba mặt phẳng.",
+      "en": "Check alignment and vertebral body height on sagittal views. Compare ribs, sternum, clavicles and scapulae in all three planes."
+    },
+    "anchor": 22,
+    "preset": "bone",
+    "axis": "sagittal",
+    "section": "Osseous structures",
+    "referenceId": [
+      "blind",
+      "ts2",
+      "wl-other"
+    ]
+  }
+]

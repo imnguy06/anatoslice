@@ -12,6 +12,7 @@ import InfoPanel from './components/InfoPanel'
 import StructureTree from './components/StructureTree'
 import Panes,{Divider} from './components/Panes'
 import LocalFiles from './components/LocalFiles'
+import {Library,Credits} from './components/SourcesPanel'
 function Workbench({v}:{v:Volume}){
   const left=useStudy(s=>s.left),right=useStudy(s=>s.right)
   const local=useStudy(s=>s.isLocal)
@@ -24,7 +25,7 @@ function Workbench({v}:{v:Volume}){
       <Transport v={v}/>
     </div>
     {right&&!local&&<Divider panel="right" label={t('Chiều rộng thông tin','Information width')} value={r||270} set={setR} min={230} max={395}/>}
-    {right&&!local&&<InfoPanel/>}
+    {!local&&<InfoPanel/>}
   </main>
 }
 function QuickGuide(){
@@ -59,6 +60,7 @@ export default function App(){
         change({volume:preview,point:voxelToWorld(d.initialPoint,preview),firstMs:performance.now()-start})
         setProgress(100)
         const max=await upgrade(preview,signal,setFull)
+        if(!signal.aborted&&get().referenceVolume===preview)change({referenceVolume:max,fullMs:performance.now()-start})
         if(!signal.aborted&&get().volume===preview){
           change({volume:max,fullMs:performance.now()-start})
           setFull(100)
@@ -92,6 +94,8 @@ export default function App(){
       </div>
     </footer>
     {modal==='guide'&&<QuickGuide/>}
+    {modal==='sources'&&<Library/>}
+    {modal==='credits'&&<Credits/>}
     <LocalFiles/>
   </div>
 }

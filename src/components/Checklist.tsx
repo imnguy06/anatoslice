@@ -1,0 +1,38 @@
+import {useState} from 'react'
+import {LocateFixed,RotateCcw} from 'lucide-react'
+import {useStudy,useText,get} from '../stores/study'
+import {checklist,saveStored,loadStored} from '../lib/learning'
+import {Button} from './ui'
+import {Notes,Sources} from './SourcesPanel'
+import type {Axis} from '../lib/space'
+
+export default function Checklist(){
+  const lang=useStudy(s=>s.lang),ds=useStudy(s=>s.dataset.id),t=useText()
+  const items=checklist.filter(s=>s.dataset===ds)
+  const [done,set]=useState<string[]>(()=>loadStored('steps-'+ds,[]))
+  const update=(next:string[])=>{set(next);saveStored('steps-'+ds,next)}
+  const [active,select]=useState(0)
+  const jump=(n:number)=>{
+    const s=items[n]
+    select(n)
+    get().setAxis(s.axis as Axis);get().setPreset(s.preset);get().focus(s.anchor)
+  }
+  return <div className="article checklist">
+    <div className="row-between">{t('Các vùng dễ bỏ sót','Blind spots')}<span className="num">{done.length}/{items.length}</span></div>
+    <progress value={done.length} max={items.length}/>
+    <p>{t('Bài tập rà soát CT ngực, không phải quy trình chẩn đoán.','A chest CT review exercise, not a diagnostic protocol.')}<Notes ids={['blind']}/></p>
+    {items.map((step,i)=><section key={step.id} className={'step'+(active===i?' current':'')}>
+      <header>
+        <input type="checkbox" checked={done.includes(step.id)} aria-label={step.title[lang]} onChange={e=>update(e.target.checked?done.concat(step.id):done.filter(x=>x!==step.id))}/>
+        <button onClick={()=>jump(i)} aria-expanded={active===i}>{i+1}. {step.title[lang]}</button>
+      </header>
+      {active===i&&<>
+        <p>{step.instruction[lang]}<Notes ids={step.referenceId}/></p>
+        <span className="section-ref">Zhang et al. · {step.section}</span>
+        <Button icon={LocateFixed} label={t('Đến mốc','Locate landmark')} onClick={()=>jump(i)}>{t('Đến mốc','Locate landmark')}</Button>
+        <Sources ids={step.referenceId}/>
+      </>}
+    </section>)}
+    <Button label={t('Làm lại','Start again')} onClick={()=>update([])} icon={RotateCcw}>{t('Làm lại','Start again')}</Button>
+  </div>
+}

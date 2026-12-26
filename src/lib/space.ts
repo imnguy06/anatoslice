@@ -20,6 +20,10 @@ export const voxelToWorld=(voxel:V,g:Grid)=>mul(voxel,g.spacing)
 export const worldToVoxel=(mm:V,g:Grid)=>div(mm,g.spacing)
 export const bounds=(g:Grid)=>mul(sub(g.dims,[1,1,1]),g.spacing)
 export const midpoint=(g:Grid)=>scale(bounds(g),.5)
+export function relative(point:V,from:Grid,to:Grid):V{
+  const a=bounds(from),b=bounds(to)
+  return point.map((x,i)=>a[i]?x*b[i]/a[i]:b[i]/2) as V
+}
 export const limit=(p:V,g:Grid):V=>{ const b=bounds(g); return p.map((x,i)=>clamp(x,0,b[i])) as V }
 export function linearIndex(p:V,g:Grid) {
   const [x,y,z]=worldToVoxel(p,g).map(Math.round)

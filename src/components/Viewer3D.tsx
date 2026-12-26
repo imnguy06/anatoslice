@@ -98,6 +98,7 @@ function Parts({parts,b}:{parts:Part[];b:Plane}){
       const opacity=alpha[item.group]??1, active=id===selected,hot=hovered===id
       if(!opacity)return null
       const a=active||hot?Math.max(.85,opacity):opacity
+      const emission=hot?'#237668':active?(item.dataset==='thorax'?'#7b3d25':'#0c4b41'):'#000000'
       return <group key={id} onClick={(e:ThreeEvent<MouseEvent>)=>{
         if(e.delta>4||e.button!==0||!visible(vec3(e.point)))return
         e.stopPropagation()
@@ -111,12 +112,12 @@ function Parts({parts,b}:{parts:Part[];b:Plane}){
           <meshPhongMaterial color={item.color} side={T.DoubleSide} forceSinglePass
             clippingPlanes={clip==='solid'?null:c[0]} shininess={20} specular="#25282b"
             transparent={a<1} depthWrite={a===1} opacity={a}
-            emissive={hot?'#2aa694':active?'#974e33':'#000000'} emissiveIntensity={hot?.7:1}/>
+            emissive={emission} emissiveIntensity={hot?.7:1}/>
         </mesh>
         {clip==='context'&&<mesh geometry={geometry} renderOrder={active?6:a<1?5:4}>
           <meshPhongMaterial color={item.color} side={T.FrontSide} shininess={22} specular="#29272a"
             clippingPlanes={c[1]} transparent depthWrite={false} opacity={a*(active||hot?.94:.64)}
-            emissive={hot?'#237668':active?'#974e33':'#000000'}/>
+            emissive={emission}/>
         </mesh>}
       </group>
     })}

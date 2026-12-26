@@ -162,5 +162,72 @@
       "checked": "2026-12-26T17:24:39.766Z",
       "method": "fetch_url · text UTF-8"
     }
+  },
+  "effusions": {
+    "checked": "2026-12-26T17:28:20.018Z",
+    "fingerprint": "03ee8cb91723e55361531fb8cb32150985428898135658d9418d236c7a6b3389",
+    "url": "https://zenodo.org/records/20272295",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.5281/zenodo.20272295",
+      "status": 404
+    },
+    "datacite": {
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.20272295",
+      "status": 200,
+      "license": "https://creativecommons.org/licenses/by/4.0/legalcode"
+    },
+    "doi": "10.5281/zenodo.20272295",
+    "title": "Training dataset for TotalSegmentator task \"pleural_pericard_effusion\""
+  },
+  "pericardium": {
+    "checked": "2026-12-26T17:28:22.249Z",
+    "fingerprint": "c73ee8b257a2cd57fed7128a10bdda3a53569d5bacaa80c5c74de5ac84e4340d",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12515519/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.7759/cureus.92177",
+      "status": 200
+    },
+    "doi": "10.7759/cureus.92177",
+    "title": "Pericardial Effusion: Overview of Aetiology, Pathophysiology, Diagnosis, and Management",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=41084698&retmode=json",
+      "pmid": "41084698",
+      "title": "Pericardial Effusion: Overview of Aetiology, Pathophysiology, Diagnosis, and Management.",
+      "doi": "10.7759/cureus.92177"
+    }
+  },
+  "amini": {
+    "checked": "2026-12-26T17:28:25.543Z",
+    "fingerprint": "2db47f67c541a3cc2bbedd46a5a9c131b55101539f6de3179a23e1d6bdaa98c9",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12585927/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.1002/rcr2.70397",
+      "status": 200
+    },
+    "doi": "10.1002/rcr2.70397",
+    "title": "Isolated Unilateral Pleural Effusion Associated With Hypothyroidism: A Case Report and Review of the Literature",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=41195303&retmode=json",
+      "pmid": "41195303",
+      "title": "Isolated Unilateral Pleural Effusion Associated With Hypothyroidism: A Case Report and Review of the Literature.",
+      "doi": "10.1002/rcr2.70397"
+    }
+  },
+  "sundberg": {
+    "checked": "2026-12-26T17:28:26.793Z",
+    "fingerprint": "a9b5c7bf19077f9eb11d70c59341db6216be3ed1b54c0ae151dff4fe2c79c7d9",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9979900/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.24908/pocus.v7i1.15162",
+      "status": 200
+    },
+    "doi": "10.24908/pocus.v7i1.15162",
+    "title": "A Brisk and Life-Saving Diagnosis of Pericardial Effusion as the Cause for Recurrent Dyspnea",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=36896275&retmode=json",
+      "pmid": "36896275",
+      "title": "A Brisk and Life-Saving Diagnosis of Pericardial Effusion as the Cause for Recurrent Dyspnea.",
+      "doi": "10.24908/pocus.v7i1.15162"
+    }
   }
 }

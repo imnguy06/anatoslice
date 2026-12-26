@@ -1,0 +1,52 @@
+import {change,get} from './study'
+import type {Mode} from './study'
+import {cases} from '../lib/learning'
+import {structuresFor,defaultAlpha} from '../lib/catalog'
+import type {Dataset,Structure} from '../lib/catalog'
+import {openAtlas,upgrade} from '../lib/volume'
+import {voxelToWorld} from '../lib/space'
+import type {V} from '../lib/space'
+let request:AbortController|undefined
+export function switchMode(mode:Mode){
+  const s=get()
+  if(s.isLocal||!s.volume)return
+  if(mode===s.mode){change({right:true});return}
+  request?.abort()
+  if(s.mode==='cases'){
+    change({volume:s.referenceVolume??s.volume,referenceVolume:undefined,caseId:'',items:structuresFor(s.dataset.id),alpha:defaultAlpha(s.dataset),
+      marks:[],layout:'pair',order:[],max:'',mode:'explore',caseReady:false,ready:!s.caseReady})
+    get().reset()
+  }
+  const mobile=matchMedia('(max-width: 960px)').matches
+  change({mode,answered:false,labels:true,right:mode!=='explore'||!mobile,
+    left:mode==='explore'&&!matchMedia('(max-width: 1150px)').matches,hovered:0,tool:'select',max:''})
+  if(mode==='cases')void startCase(cases.find(c=>c.dataset===s.dataset.id)!.id)
+  else if(mode==='quiz'||mode==='check')get().reset()
+}
+export async function startCase(id:string){
+  const c=cases.find(x=>x.id===id)
+  const s=get()
+  if(!c||!s.volume||s.mode!=='cases')return
+  request?.abort()
+  request=new AbortController()
+  const signal=request.signal
+  const valid=()=>!signal.aborted&&get().mode==='cases'&&get().caseId===id
+  const referenceVolume=s.referenceVolume??s.volume
+  const d:Dataset={id,manifest:c.manifest,name:c.name,referenceId:c.referenceId,modality:'CT',defaultPreset:'mediastinum',initialLabel:0,initialPoint:c.initialPoint as V}
+  change({caseId:id,caseProgress:0,caseReady:false,answered:false,referenceVolume,max:'',order:[],layout:'pair',tool:'select',caseAttempt:'none'})
+  const items:Structure[]=[
+    {id:1,group:'resp',vi:'Phổi',en:'Lung',color:'#ce9a95'},
+    {id:c.lesion,group:c.group,vi:c.label.vi,en:c.label.en,color:'#48c9b1'},
+  ].map(r=>({...r,dataset:id,latin:'',description:c.task,clinical:c.explanation,referenceId:c.referenceId}))
+  try{
+    const v=await openAtlas(d,signal,p=>{if(valid())change({caseProgress:Math.floor(p*.45)})})
+    if(!valid())return
+    const full=await upgrade(v,signal,p=>{if(valid())change({caseProgress:45+Math.floor(p*.55)})})
+    if(!valid())return
+    change({caseProgress:100,caseReady:true,items,volume:full,axis:'axial',tilt:[0,0],quarter:0,invert:false,flip:false,
+      selected:0,hidden:[c.lesion],hovered:0,point:voxelToWorld(d.initialPoint,v),
+      marks:[],alpha:defaultAlpha(s.dataset),layout:'pair',order:[],max:'',clip:'context',
+      showMarker:true,showCross:true,planeVisible:true,pan:[0,0],zoom:1,ready:false,resetTick:s.resetTick+1})
+    get().setPreset('mediastinum')
+  }catch{if(valid())change({caseProgress:-1})}
+}

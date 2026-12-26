@@ -9,16 +9,21 @@ const entries = ['structures','cases','quiz','checklist','presets','imaging']
 const records = json('references')
 const datasets = readdirSync(dir+'datasets').filter(x=>x.endsWith('.json')).map(x=>json('datasets/'+x.slice(0,-5)))
 const checking = process.argv.includes('--online')
+const incremental = process.argv.includes('--new')
 const seen = new Set(), used = new Set(), failures = []
 const verify = (ok,msg) => { if (!ok) failures.push(msg) }
 const norm = s => String(s).normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'')
 const hash = x => createHash('sha256').update(JSON.stringify(x)).digest('hex')
 const readUrl = url => {
-  const response = execFileSync('curl',['--silent','--show-error','--retry','2','--max-time','35','--location','-w','\n%{http_code}',url],{maxBuffer:8*1024*1024,encoding:'utf8'})
-  const at = response.lastIndexOf('\n'), status = Number(response.slice(at+1))
-  if(status===404) return {status}
-  if(status!==200) throw Error(url+' HTTP '+status)
-  return {status, json:JSON.parse(response.slice(0,at))}
+  for(let attempt=0;attempt<4;attempt++){
+    const response = execFileSync('curl',['--silent','--show-error','--max-time','35','--location','-w','\n%{http_code}',url],{maxBuffer:8*1024*1024,encoding:'utf8'})
+    const at = response.lastIndexOf('\n'), status = Number(response.slice(at+1))
+    if(status===404) return {status}
+    if(status===200) return {status, json:JSON.parse(response.slice(0,at))}
+    if(attempt>=3||!(status===429||status>=500))throw Error(url+' HTTP '+status)
+    // A new curl process prevents concatenating error bodies with JSON.
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,1600*2**attempt)
+  }
 }
 const receiptFile = dir+'verification.json'
 const receipts = existsSync(receiptFile)?json('verification'):{}
@@ -34,10 +39,32 @@ const checkItem = (item,where)=>{
   }
   if(item.steps) for(const step of item.steps) checkItem(step,where+' step '+step.id)
 }
-for(const d of datasets) checkItem(d,'dataset '+d.id)
+const allStructures=json('structures').concat(datasets.flatMap(d=>d.items??[]))
+const lookup=(id,ds)=>allStructures.find(s=>s.id===id&&s.dataset===ds)
+const structuralIds=new Set()
+const bilingual=x=>x?.vi?.trim()&&x?.en?.trim()
+const manifestOf=d=>JSON.parse(readFileSync('public/'+d.manifest,'utf8'))
+verify(datasets.length>0&&new Set(datasets.map(d=>d.id)).size===datasets.length,'missing or duplicate dataset')
+for(const d of datasets) {
+  checkItem(d,'dataset '+d.id)
+  const manifest=manifestOf(d)
+  verify(manifest.id===d.id&&manifest.convention==='RAS',d.id+' invalid manifest')
+  verify(manifest.objects.length===allStructures.filter(x=>x.dataset===d.id).length,d.id+' manifest label count')
+  verify(manifest.objects.some(s=>s.id===d.initialLabel),d.id+' initial label')
+  for(const x of d.items??[])checkItem(x,d.id+' '+x.id)
+  for(const m of manifest.objects){
+    const s=lookup(m.id,d.id),where=d.id+':'+m.id
+    verify(s&&bilingual(s)&&s.latin&&bilingual(s.description)&&bilingual(s.clinical),where+' missing terms or explanation')
+    verify(s?.referenceId?.length>0,where+' no source for label')
+    verify(!structuralIds.has(where),'duplicate label '+where)
+    structuralIds.add(where)
+  }
+}
 let count=0
 for(const file of entries) {
   const list = json(file), ids = new Set()
+  verify(Array.isArray(list)&&list.length>0,file+' cannot be empty')
+  verify(!JSON.stringify(list).includes('[CẦN NGUỒN]'),file+' unresolved source')
   count += list.length
   for(const x of list) {
     const key = (x.dataset||'')+':'+x.id
@@ -45,7 +72,18 @@ for(const file of entries) {
     ids.add(key)
     checkItem(x,file+' '+key)
     if(x.dataset) verify(datasets.some(d=>d.id===x.dataset),key+' orphan dataset')
-    if(file==='quiz') verify(json('structures').some(s=>s.id===x.answer && s.dataset===x.dataset),key+' invalid answer')
+    if(file==='quiz'){
+      const answer=lookup(x.answer,x.dataset)
+      verify(answer&&x.choices?.includes(x.answer)&&x.choices.every(n=>lookup(n,x.dataset))&&new Set(x.choices).size===4,key+' invalid answers')
+      verify(answer?.referenceId?.every(id=>x.referenceId?.includes(id)),key+' missing answer references')
+    }
+    if(file==='cases'){
+      const m=manifestOf(x)
+      verify(x.study===m.study&&m.id===x.id&&m.objects.some(o=>o.id===x.lesion),key+' case/lesion mismatch')
+      verify([x.name,x.label,x.history,x.task,x.explanation].every(bilingual),key+' incomplete case')
+      verify(x.referenceId?.length>=4&&x.referenceId.some(id=>records.some(r=>r.id===id&&r.level==='case')),key+' missing clinical vignette citation')
+    }
+    if(file==='checklist')verify(lookup(x.anchor,x.dataset)&&bilingual(x.instruction)&&bilingual(x.title)&&x.section&&json('presets').some(p=>p.id===x.preset),key+' invalid step')
   }
 }
 for(const r of records) {
@@ -61,7 +99,7 @@ for(const r of records) {
   if(r.type==='article') verify(doi||pmid,id+' article has no DOI/PMID')
   if(doi) verify(/^10\.\d{4,9}\/[-._;()/:A-Z0-9]+$/i.test(doi)&&r.apa.includes(doi),id+' bad DOI')
   if(pmid) verify(/^[1-9]\d{0,8}$/.test(pmid),id+' bad PMID')
-  if(checking) {
+  if(checking && !(incremental&&receipts[id]?.fingerprint===hash(r))) {
     const receipt = {checked:new Date().toISOString(), fingerprint:hash(r), url:r.url}
     if(doi) {
       const crossref = 'https://api.crossref.org/works/'+doi
@@ -83,7 +121,7 @@ for(const r of records) {
       receipt.title = title
     }
     if(pmid) {
-      await delay(400)
+      await delay(1050)
       const url='https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id='+pmid+'&retmode=json'
       const pm = readUrl(url).json.result[pmid]
       receipt.pubmed = {url,pmid:pm.uid,title:pm.title,doi:pm.articleids.find(a=>a.idtype==='doi')?.value}
@@ -105,7 +143,8 @@ for(const r of records) {
     console.log('Looked up',id, receipt.title||receipt.pubmed?.title||r.url)
   }
   const p=receipts[id]
-  verify(p && p.fingerprint===hash(r) && p.url===r.url,id+' missing or stale evidence; run npm run verify:refs')
+  verify(p && p.fingerprint===hash(r) && p.url===r.url && Date.parse(p.checked)>0,id+' missing or stale evidence; run npm run verify:refs')
+  if(r.type==='standard')verify(p?.web?.url===r.url&&p?.web?.probe===r.probe&&p?.web?.sha256?.length===64,id+' no standard receipt')
   if(doi) verify(p?.doi?.toLowerCase()===doi.toLowerCase() && norm(p.title)===norm(r.title) && (p.crossref?.status===200 || (r.type==='dataset'&&p.datacite?.status===200)),id+' DOI/title mismatch')
   if(pmid) verify(p?.pubmed?.pmid===pmid && norm(p.pubmed.title)===norm(r.title) && (!doi||p.pubmed.doi?.toLowerCase()===doi.toLowerCase()),id+' PMID/title/DOI mismatch')
   if(!doi&&!pmid) verify(p?.web?.bytes>500,id+' no web receipt')

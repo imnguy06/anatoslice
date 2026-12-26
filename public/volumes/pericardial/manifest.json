@@ -1,0 +1,120 @@
+{
+  "id": "pericardial",
+  "study": "4aNzm3bJxzZGwh1O",
+  "convention": "RAS",
+  "sourceShape": [
+    319,
+    319,
+    219
+  ],
+  "crop": [
+    [
+      40,
+      287
+    ],
+    [
+      56,
+      275
+    ],
+    [
+      30,
+      207
+    ]
+  ],
+  "dims": [
+    247,
+    219,
+    177
+  ],
+  "spacing": [
+    1.5,
+    1.5,
+    1.5
+  ],
+  "objects": [
+    {
+      "id": 1,
+      "point": [
+        180,
+        128,
+        65
+      ],
+      "bbox": [
+        [
+          42,
+          210
+        ],
+        [
+          54,
+          169
+        ],
+        [
+          8,
+          170
+        ]
+      ],
+      "voxels": 1103909,
+      "faces": 25944,
+      "rawFaces": 277026,
+      "sources": [
+        "lung"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 2,
+      "point": [
+        96,
+        147,
+        31
+      ],
+      "bbox": [
+        [
+          65,
+          142
+        ],
+        [
+          102,
+          163
+        ],
+        [
+          22,
+          123
+        ]
+      ],
+      "voxels": 54141,
+      "faces": 11454,
+      "rawFaces": 52064,
+      "sources": [
+        "3"
+      ],
+      "overlap": 0
+    }
+  ],
+  "ct": {
+    "url": "volumes/pericardial/ct.d829eed1af.nii.gz",
+    "sha256": "d829eed1afc72f607f39ab1c94dd842fcd57782a8319a15e7ffad9b6a1345b33",
+    "bytes": 11712913,
+    "rawBytes": 19149274,
+    "rawSha256": "16726af886aac43935aff1855aadf7f7d317c327c8ca8521e7f2bd1116b03271"
+  },
+  "preview": {
+    "url": "volumes/pericardial/preview.3ed73cd8a8.nii.gz",
+    "sha256": "3ed73cd8a8850ac3c79436918ddb16a442ba5b0fe6ac3ec0a257a8ccb97fa939",
+    "bytes": 1566222,
+    "rawBytes": 2428272,
+    "rawSha256": "a48e596dd48c19538323a368ae98e9b7445b514b7733f956afef6b07b420e9e3"
+  },
+  "labels": {
+    "url": "volumes/pericardial/labels.3976f303b6.nii.gz",
+    "sha256": "3976f303b6a29f7ad415f1fe064d2e0913e7e467a6f60a596faa8033abfdf80f",
+    "bytes": 196529,
+    "rawBytes": 9574813,
+    "rawSha256": "f45cd162ab2c82b87b0d30699dface45734bdd2834f1b4d7faada5be8bf4b875"
+  },
+  "model": {
+    "url": "models/pericardial/mesh.3832058e3c.glb",
+    "sha256": "3832058e3cf1e24362c8dfb576b0c80650aa34b3b7b0485c0b4dd0f0479832a9",
+    "bytes": 248912
+  }
+}

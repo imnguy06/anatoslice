@@ -7,7 +7,7 @@ export type Both={vi:string;en:string}
 export type Text=(vi:string,en:string)=>string
 export type Citation={referenceId:string[]}
 export type Structure=Both & Citation & {
-  dataset:string; id:number; latin:string; ta:number; part:number; page:number
+  dataset:string; id:number; latin:string; ta?:number; part?:number; page?:number
   group:string; color:string; description:Both; clinical:Both
 }
 export type FileInfo={url:string;sha256:string;bytes:number;rawBytes?:number;rawSha256?:string}

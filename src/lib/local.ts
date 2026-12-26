@@ -41,7 +41,7 @@ export function loadLocal(data:Awaited<ReturnType<typeof readLocal>>){
     ww=Math.max(.001,hi-lo);wl=(hi+lo)/2
   }
   const axis=axes.find((_,i)=>dims[2-i]===1)??'axial'
-  const base:Partial<Study>={isLocal:true,dataset:ds,items:[],volume:v,modal:'none',point:start,axis,
+  const base:Partial<Study>={isLocal:true,dataset:ds,items:[],volume:v,referenceVolume:undefined,caseReady:false,modal:'none',point:start,axis,
     left:false,right:false,hidden:[],hovered:0,selected:0,showMarker:true,showCross:true,marks:[],
     tilt:[0,0],quarter:0,flip:false,zoom:1,pan:[0,0],tool:'select',mode:'explore',order:[],max:'',
     ready:true,ww,wl,presetId:ds.defaultPreset,invert:mono1,layout:'pair'}

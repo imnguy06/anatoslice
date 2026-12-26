@@ -3,6 +3,9 @@ import {change,useText,useStudy,activeItem,shownames,get} from '../stores/study'
 import {getGroups} from '../lib/catalog'
 import {Button} from './ui'
 import {Notes,Sources} from './SourcesPanel'
+import Quiz from './Quiz'
+import Checklist from './Checklist'
+import CaseMode from './CaseMode'
 
 export function Anatomy(){
   const t=useText(),item=useStudy(activeItem),names=useStudy(shownames),lang=useStudy(s=>s.lang),dataset=useStudy(s=>s.dataset)
@@ -19,7 +22,7 @@ export function Anatomy(){
     <p>{item.description[lang]}<Notes ids={item.referenceId.slice(0,2)}/></p>
     <h3><ScanSearch size={15}/>{t('Khi đọc phim','On imaging')}</h3>
     <p>{item.clinical[lang]}<Notes ids={item.referenceId.length>3?item.referenceId.slice(3):item.referenceId.slice(0,1)}/></p>
-    <Sources ids={item.referenceId}/>
+    <Sources ids={item.referenceId} item={item}/>
   </div>
 }
 function Coordinates(){
@@ -27,11 +30,14 @@ function Coordinates(){
   return <div className="position num" title="RAS (mm)"><Crosshair size={14}/>{p.map((k,i)=><span key={i}><b>{'XYZ'[i]}</b> {k.toFixed(1)}</span>)}<span>mm</span></div>
 }
 export default function InfoPanel(){
-  const t=useText()
-  return <aside className="rail info">
-    <header className="rail-h"><h2>{t('Thông tin','Information')}</h2>
+  const t=useText(),mode=useStudy(s=>s.mode),right=useStudy(s=>s.right)
+  const titles={explore:t('Thông tin','Information'),quiz:t('Trắc nghiệm','Quiz'),cases:t('Ca lâm sàng','Cases'),check:t('Đọc phim hệ thống','Systematic review')}
+  return <aside className={'rail info info-'+mode} style={right?{}:{display:'none'}}>
+    <header className="rail-h"><h2>{titles[mode]}</h2>
       <Button className="ml-auto" label={t('Thu gọn thông tin','Collapse information')} icon={PanelRightClose} size={16} onClick={()=>change({right:false})}/></header>
-    <section className="info-scroll"><Anatomy/></section>
+    <section className="info-scroll" key={mode}>
+      {mode==='quiz'?<Quiz/>:mode==='check'?<Checklist/>:mode==='cases'?<CaseMode/>:<Anatomy/>}
+    </section>
     <Coordinates/>
   </aside>
 }

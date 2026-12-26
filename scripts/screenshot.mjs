@@ -24,6 +24,12 @@ try {
       await page.mouse.move(20,20)
     }
     if(stage==='e') await page.locator('#quiz').click()
+    if(stage==='cases') {
+      await page.locator('#cases').click()
+      await page.locator('#reveal-case').click()
+      await page.waitForSelector('.triplet [data-handle=slide]')
+    }
+    if(stage==='refs') await page.locator('#library').click()
     if(stage==='f') await page.locator('#compare').click()
   }
   await page.evaluate(()=>document.fonts.ready)

@@ -1,0 +1,120 @@
+{
+  "id": "pleural",
+  "study": "2zHKMjiC9JcwK4Fc",
+  "convention": "RAS",
+  "sourceShape": [
+    280,
+    280,
+    183
+  ],
+  "crop": [
+    [
+      16,
+      265
+    ],
+    [
+      22,
+      231
+    ],
+    [
+      0,
+      181
+    ]
+  ],
+  "dims": [
+    249,
+    209,
+    181
+  ],
+  "spacing": [
+    1.5,
+    1.5,
+    1.5
+  ],
+  "objects": [
+    {
+      "id": 1,
+      "point": [
+        185,
+        113,
+        76
+      ],
+      "bbox": [
+        [
+          28,
+          220
+        ],
+        [
+          42,
+          168
+        ],
+        [
+          24,
+          169
+        ]
+      ],
+      "voxels": 883530,
+      "faces": 27390,
+      "rawFaces": 278716,
+      "sources": [
+        "lung"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 2,
+      "point": [
+        90,
+        42,
+        49
+      ],
+      "bbox": [
+        [
+          24,
+          220
+        ],
+        [
+          21,
+          114
+        ],
+        [
+          0,
+          171
+        ]
+      ],
+      "voxels": 495871,
+      "faces": 22706,
+      "rawFaces": 247022,
+      "sources": [
+        "2"
+      ],
+      "overlap": 0
+    }
+  ],
+  "ct": {
+    "url": "volumes/pleural/ct.78ca786b69.nii.gz",
+    "sha256": "78ca786b691eeae07eb2cc816eef8d1f31a1e9f3bed0cc37863166bb86550174",
+    "bytes": 12117437,
+    "rawBytes": 18839194,
+    "rawSha256": "18744f9a674c1bcf3a7a7255d3b0a94064e32054caa8f0646a61a6dc8aea7e79"
+  },
+  "preview": {
+    "url": "volumes/pleural/preview.fa95e5dfe2.nii.gz",
+    "sha256": "fa95e5dfe236b3f4589f7a4ec3c390a3248a9874ec6aeea19ed374b5720d9b06",
+    "bytes": 1602222,
+    "rawBytes": 2389102,
+    "rawSha256": "71476b9f64f56b26c45e1e626374a3c5864d90d951c623347ba07fddeb02ca4b"
+  },
+  "labels": {
+    "url": "volumes/pleural/labels.c82a4a2f3d.nii.gz",
+    "sha256": "c82a4a2f3dcd1bfdb5404c6133d0e79f94fa7a304328cef60305f96f34d6e526",
+    "bytes": 240771,
+    "rawBytes": 9419773,
+    "rawSha256": "bc17587fc478b3b3e0361f24e5f65bf0c651cdd33ec13394c6ea901f48302fdf"
+  },
+  "model": {
+    "url": "models/pleural/mesh.838a1b9bd7.glb",
+    "sha256": "838a1b9bd7b3f6749226d24dcd26360a26f5bc208245b81d6561412f122d81bf",
+    "bytes": 332256
+  }
+}

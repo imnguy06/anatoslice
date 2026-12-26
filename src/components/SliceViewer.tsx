@@ -5,7 +5,7 @@ import {ScanLine,Crosshair} from 'lucide-react'
 import {axNames} from '../lib/catalog'
 import {step,change,get,shownames,useStudy,useText} from '../stores/study'
 import type {Tool} from '../stores/study'
-import {identityTilt,linearIndex,clamp} from '../lib/space'
+import {identityTilt,linearIndex,clamp,relative} from '../lib/space'
 import type {Axis} from '../lib/space'
 import {labelAt} from '../lib/volume'
 import type {Volume} from '../lib/volume'
@@ -34,7 +34,11 @@ export default function SliceViewer({v,axis,name}:SliceProps){
   })))
   const current=useStudy(s=>s.axis===axis),tool=useStudy(s=>s.tool),low=useStudy(s=>s.low)
   const mpr=useStudy(s=>s.layout==='mpr')
-  const f=useMemo(()=>frame(v,axis,w[0],w[1],d),[v,axis,w,d])
+  const isCase=useStudy(s=>s.mode==='cases'&&s.caseReady)
+  const main=useStudy(s=>s.volume)
+  const ref=name==='reference'
+  const f=useMemo(()=>frame(v,axis,w[0],w[1],ref&&main?
+    {...d,point:relative(d.point,main,v),selected:0,hovered:0}:d),[v,axis,w,d,ref,main])
   const dpr=low?1:Math.min(devicePixelRatio,1.65)
   useLayoutEffect(()=>{
     const el=canvas.current!
@@ -75,7 +79,8 @@ export default function SliceViewer({v,axis,name}:SliceProps){
     const p=toWorld(pos(e),f)
     if(linearIndex(p,v)<0)return
     if(!current&&mpr)change({axis,tilt:[0,0]})
-    get().move(p,true)
+    if(ref&&main)get().move(relative(p,v,main))
+    else get().move(p,true)
   }
   const onDown=(e:PointerEvent<HTMLDivElement>)=>{
     if(e.button>2||!e.isPrimary)return
@@ -111,7 +116,7 @@ export default function SliceViewer({v,axis,name}:SliceProps){
       return
     }
     const [x,y]=pos(e),s=get()
-    const id=labelAt(v,toWorld([x,y],f))
+    const id=ref?0:labelAt(v,toWorld([x,y],f))
     const item=s.items.find(it=>it.id===id&&!s.hidden.includes(id)&&s.alpha[it.group]!==0)
     if(s.hovered!==(item?.id||0))change({hovered:item?.id||0})
     if(item&&shownames(s))setHint({name:item[lang],pos:[clamp(x+10,4,f.w-166),Math.min(y+14,f.h-42)]})
@@ -123,7 +128,7 @@ export default function SliceViewer({v,axis,name}:SliceProps){
     down.current=null;setDraft(null)
   }
   return <section className={'pane slice '+(mpr&&current?'current':'')} data-pane={name}>
-    <PaneTitle icon={ScanLine} title={<span>{v.modality} · {axNames[axis][lang]}{d.tilt.some(Boolean)?t(' nghiêng',' oblique'):''}</span>} name={name}>
+    <PaneTitle icon={ScanLine} title={<span>{ref?t('Tham chiếu','Reference'):isCase?t('CT ca','Case CT'):v.modality} · {axNames[axis][lang]}{d.tilt.some(Boolean)?t(' nghiêng',' oblique'):''}</span>} name={name}>
       <Button label={t('Đường tham chiếu','Crosshair')} icon={Crosshair} size={15} active={d.showCross} onClick={()=>change({showCross:!d.showCross})}/>
     </PaneTitle>
     <div className={'image-area '+tool} ref={h} onContextMenu={e=>e.preventDefault()} onPointerDown={onDown} onPointerMove={onMove}

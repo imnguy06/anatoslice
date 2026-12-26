@@ -1,7 +1,10 @@
 import {useEffect,useState} from 'react'
 import {Compass,ChevronLeft,ChevronRight,Tags,Tag,PanelLeft,PanelRight,RotateCcw,ChevronsUpDown,Columns2,LayoutGrid,CircleHelp,Layers} from 'lucide-react'
 import {setLayout} from './Panes'
-import {FolderOpen,ArrowLeft} from 'lucide-react'
+import {FolderOpen,ArrowLeft,Layers3,ClipboardList,Stethoscope,BookOpen,Info} from 'lucide-react'
+import {switchMode} from '../stores/modes'
+import type {Mode} from '../stores/study'
+import {questions,cases,checklist} from '../lib/learning'
 import PACS from './PACS'
 import {primary} from '../lib/catalog'
 import {get,change,step,useStudy,useText} from '../stores/study'
@@ -11,12 +14,22 @@ import type {Volume} from '../lib/volume'
 import {Brand,Button,Pop,Split} from './ui'
 export function Head(){
   const lang=useStudy(s=>s.lang),t=useText()
+  const mode=useStudy(s=>s.mode),local=useStudy(s=>s.isLocal),ds=useStudy(s=>s.dataset.id)
+  const loaded=useStudy(s=>s.ready)
+  const nav:[Mode,typeof Compass,string,boolean][]=[
+    ['explore',Compass,t('Khám phá','Explore'),true],
+    ['quiz',Layers3,t('Trắc nghiệm','Quiz'),questions.some(q=>q.dataset===ds)],
+    ['cases',Stethoscope,t('Ca lâm sàng','Cases'),cases.some(q=>q.dataset===ds)],
+    ['check',ClipboardList,t('Đọc phim','Checklist'),checklist.some(q=>q.dataset===ds)],
+  ]
   return <header className="top">
     <Brand/>
-    <nav>
-      <Button icon={Compass} label={t('Khám phá','Explore')} active onClick={()=>change({mode:'explore'})}>{t('Khám phá','Explore')}</Button>
-    </nav>
+    {!local?<nav>{nav.filter(row=>row[3]).map(([id,icon,label])=>
+      <Button key={id} id={id} icon={icon} label={label} active={mode===id} disabled={!loaded} onClick={()=>switchMode(id)}><span>{label}</span></Button>)}</nav>:
+      <span className="local-name">{t('Tệp tại máy · Không tải lên','Local file · No upload')}</span>}
     <div className="end-tools">
+      <Button id="library" label={t('Tài liệu tham khảo','References')} icon={BookOpen} onClick={()=>change({modal:'sources',sourceId:''})}><span>{t('Tài liệu','References')}</span></Button>
+      <Button id="credits" label={t('Dữ liệu và giấy phép','Credits and licenses')} icon={Info} onClick={()=>change({modal:'credits'})}/>
       <Button label={t('Hướng dẫn nhanh','Quick guide')} icon={CircleHelp} onClick={()=>change({modal:'guide'})}/>
       <Split/><Button label={t('English','Tiếng Việt')} className="lang" onClick={()=>change({lang:lang==='vi'?'en':'vi'})}>{lang==='vi'?'VI':'EN'}</Button>
     </div>
@@ -27,8 +40,9 @@ export function Toolbar(){
   const d=useStudy(s=>s.dataset),lang=useStudy(s=>s.lang)
   const layout=useStudy(s=>s.layout)
   const local=useStudy(s=>s.isLocal)
+  const study=useStudy(s=>s.mode==='cases'||s.mode==='quiz')
   return <div className="tools">
-    {!left&&!local&&<Button label={t('Mở cấu trúc','Open structures')} icon={PanelLeft} onClick={()=>change({left:true})}/>}
+    {!left&&!local&&!study&&<Button label={t('Mở cấu trúc','Open structures')} icon={PanelLeft} onClick={()=>change({left:true})}/>}
     {local&&<Button icon={ArrowLeft} label={t('Đóng tệp và về atlas','Close file and return to atlas')} onClick={()=>get().chooseDataset(primary)}>Atlas</Button>}
     <Pop label={t('Bộ dữ liệu','Dataset')} text={d.name[lang]} icon={Layers}>
       {datasets.map(ds=><Button key={ds.id} active={d.id===ds.id} label={ds.name[lang]} onClick={()=>{if(ds!==d)get().chooseDataset(ds)}}>{ds.modality} · {ds.name[lang]}</Button>)}
@@ -39,7 +53,7 @@ export function Toolbar(){
     <Button id="mpr" label="MPR" active={layout==='mpr'} icon={LayoutGrid} onClick={()=>setLayout('mpr')}>MPR</Button>
     <PACS/>
     <div className="ml-auto flex items-center gap-1">
-      {!local&&<Button label={t('Nhãn','Labels')+' (L)'} icon={labels?Tags:Tag} active={labels} onClick={()=>change({labels:!labels})}>{t('Nhãn','Labels')}</Button>}
+      {!study&&!local&&<Button label={t('Nhãn','Labels')+' (L)'} icon={labels?Tags:Tag} active={labels} onClick={()=>change({labels:!labels})}><span>{t('Nhãn','Labels')}</span></Button>}
       <Button label={t('Đặt lại','Reset')+' (R)'} icon={RotateCcw} onClick={()=>get().reset()}/>
       {!right&&!local&&<Button label={t('Mở thông tin','Open information')} icon={PanelRight} onClick={()=>change({right:true})}/>}
     </div>
@@ -76,7 +90,7 @@ export function useKeys(){
     const handle=(e:KeyboardEvent)=>{
       const s=get(),key=e.key.toLowerCase()
       if(s.modal!=='none')return
-      if((e.ctrlKey||e.metaKey)&&key==='k'){e.preventDefault();change({left:true});set(x=>x+1);return}
+      if((e.ctrlKey||e.metaKey)&&key==='k'){e.preventDefault();if(!s.isLocal&&s.mode!=='cases'&&s.mode!=='quiz'){change({left:true,labels:true});set(x=>x+1)}return}
       if(e.ctrlKey||e.altKey||e.metaKey||(e.target as Element)?.matches('input,textarea,select,[contenteditable]'))return
       if(key==='escape'){change({max:'',tool:'select'});return}
       if(key==='r')s.reset()
