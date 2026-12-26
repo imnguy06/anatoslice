@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8"><link rel="icon" href="data:,"><title>AnatoSlice | Kiểm tra tọa độ RAS</title>
+<style>
+  *{box-sizing:border-box}body{font:16px/1.6 Arial,sans-serif;background:#0e1114;color:#dfe7eb;margin:0;padding:40px}
+  strong{color:#54d3be;font-weight:500} header,main,footer,section{display:flex;align-items:center;justify-content:space-between}
+  header{border-bottom:1px solid #343b40;padding-bottom:20px}h1{font-size:28px;font-weight:500;margin:28px 0 0}
+  p,footer{margin:4px 0 28px;color:#adb9bf}main{gap:12px}article{flex:1;background:#050708;border:1px solid #30363b}
+  section{padding:12px 16px;font-family:monospace;background:#151a1f}img{display:block;width:100%;height:404px;object-fit:contain}
+  footer{border-top:1px solid #30363b;margin-top:24px;padding-top:16px} b{font-weight:500;font-size:20px}
+</style>
+<header><b>AnatoSlice &nbsp; / &nbsp; Kiểm tra dữ liệu</b><span id="study"></span></header>
+<h1>Đối chiếu bề mặt 3D với CT ngực</h1>
+<p>Đường <strong>xanh ngọc</strong> là giao tuyến của tam giác GLB sau giải nén với từng mặt phẳng cắt trên CT.</p>
+<main>
+<article><section>Axial <strong>R &nbsp; · &nbsp; L</strong></section><img alt="Cắt ngang" src="qa2.png"></article>
+<article><section>Coronal <strong>R &nbsp; · &nbsp; L</strong></section><img alt="Cắt trán" src="qa1.png"></article>
+<article><section>Sagittal <strong>A &nbsp; · &nbsp; P</strong></section><img alt="Cắt dọc" src="qa0.png"></article>
+</main>
+<footer id="dist"></footer>
+<p>Ước tính khoảng cách tới biên nhãn nội suy tại các đỉnh và tâm tam giác, không đo độ chính xác lâm sàng.<br>
+Wasserthal (2023) · TotalSegmentator v2.0.1 · https://doi.org/10.5281/zenodo.10047292 · CC BY 4.0</p>
+<script type="module">
+const m = import.meta.env.BASE_URL+'volumes/thorax/manifest.json'
+import report from './thorax.json'
+const data=await (await fetch(m)).json()
+document.querySelector('#study').textContent=[data.study,'RAS+',data.dims.join(' × '),'1,5 mm'].join('   /   ')
+document.querySelector('#dist').innerHTML='<b>'+report.structures.length+' cấu trúc</b><span>'+report.samples.toLocaleString('vi')+' điểm kiểm tra</span><strong>P95: '+report.p95mm.toLocaleString('vi',{maximumFractionDigits:4})+' mm</strong><strong>Tối đa: '+report.maxMm.toLocaleString('vi',{maximumFractionDigits:4})+' mm</strong>'
+</script>
+</html>

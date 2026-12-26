@@ -1,0 +1,35 @@
+{
+  "ts2": {
+    "checked": "2026-12-26T17:08:26.956Z",
+    "fingerprint": "0d0b8d852a79e35a593247daa25f006005b6bd2e32277f8c4276bf349e8e75d5",
+    "url": "https://zenodo.org/records/10047292",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.5281/zenodo.10047292",
+      "status": 404
+    },
+    "datacite": {
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.10047292",
+      "status": 200,
+      "license": "https://creativecommons.org/licenses/by/4.0/legalcode"
+    },
+    "doi": "10.5281/zenodo.10047292",
+    "title": "Dataset with segmentations of 117 important anatomical structures in 1228 CT images"
+  },
+  "ts-paper": {
+    "checked": "2026-12-26T17:08:27.552Z",
+    "fingerprint": "b3777087e405908540bfaaf8d87f37dc10a507cbca82813b7bde95f2836a70b7",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10546353/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.1148/ryai.230024",
+      "status": 200
+    },
+    "doi": "10.1148/ryai.230024",
+    "title": "TotalSegmentator: Robust Segmentation of 104 Anatomic Structures in CT Images",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=37795137&retmode=json",
+      "pmid": "37795137",
+      "title": "TotalSegmentator: Robust Segmentation of 104 Anatomic Structures in CT Images.",
+      "doi": "10.1148/ryai.230024"
+    }
+  }
+}

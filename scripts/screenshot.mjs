@@ -1,0 +1,27 @@
+import {chromium} from 'playwright'
+import fs from 'node:fs/promises'
+const [stage='g', root='http://127.0.0.1:5173/anatoslice/', w='1440', h='900'] = process.argv.slice(2)
+const browser=await chromium.launch({args:['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader']})
+const page=await browser.newPage({viewport:{width:+w,height:+h},deviceScaleFactor:1})
+page.on('pageerror',err=>console.error(err.message))
+page.on('console',msg=>{if(['warning','error'].includes(msg.type()))console.log(msg.type(),msg.text().slice(0,220))})
+page.on('response',response=>{if(response.status()>=400) console.error('HTTP',response.status(),response.url())})
+await fs.mkdir('docs/milestones',{recursive:true})
+try {
+  await page.goto(root+(stage==='a'?'docs/qa/':''),{waitUntil:'domcontentloaded'})
+  if(stage==='a') await page.waitForSelector('#dist strong')
+  else {
+    await page.waitForSelector('[data-ready="yes"]',{timeout:45000})
+    if(stage==='c') await page.locator('#mpr').click()
+    if(stage==='d') await page.locator('#measure').click()
+    if(stage==='e') await page.locator('#quiz').click()
+    if(stage==='f') await page.locator('#compare').click()
+  }
+  await page.evaluate(()=>document.fonts.ready)
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))))
+  await page.screenshot({path:'docs/milestones/'+stage+'.png',animations:'disabled'})
+  console.log(await page.title(),stage, await page.evaluate(()=>[document.body.scrollWidth,document.body.scrollHeight]))
+} catch(e) {
+  console.log((await page.locator('body').innerText()).slice(0,800))
+  throw e
+} finally {await browser.close()}

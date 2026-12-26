@@ -1,0 +1,33 @@
+[
+  {
+    "id": "ts2",
+    "type": "dataset",
+    "title": "Dataset with segmentations of 117 important anatomical structures in 1228 CT images",
+    "author": "Wasserthal, J.",
+    "year": 2023,
+    "publisher": "Zenodo",
+    "apa": "Wasserthal, J. (2023). Dataset with segmentations of 117 important anatomical structures in 1228 CT images (Version 2.0.1) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.10047292",
+    "doi": "10.5281/zenodo.10047292",
+    "pmid": null,
+    "url": "https://zenodo.org/records/10047292",
+    "accessed": "2026-12-27",
+    "status": "verified",
+    "location": "v2.0.1 · s0372/ct.nii.gz · s0372/segmentations/ · meta.csv",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id":"ts-paper",
+    "type":"article",
+    "title":"TotalSegmentator: Robust Segmentation of 104 Anatomic Structures in CT Images",
+    "author":"Wasserthal, J.; Breit, H.-C.; Meyer, M. T.; Pradella, M.; Hinck, D.; Sauter, A. W.; Heye, T.; Boll, D. T.; Cyriac, J.; Yang, S.; Bach, M.; Segeroth, M.",
+    "year":2023,
+    "publisher":"Radiology: Artificial Intelligence",
+    "volume":"5","issue":"5","pages":"e230024",
+    "apa":"Wasserthal, J., Breit, H.-C., Meyer, M. T., Pradella, M., Hinck, D., Sauter, A. W., Heye, T., Boll, D. T., Cyriac, J., Yang, S., Bach, M., & Segeroth, M. (2023). TotalSegmentator: Robust segmentation of 104 anatomic structures in CT images. Radiology: Artificial Intelligence, 5(5), Article e230024. https://doi.org/10.1148/ryai.230024",
+    "doi":"10.1148/ryai.230024","pmid":"37795137",
+    "url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10546353/",
+    "location":"Materials and Methods · v1",
+    "accessed":"2026-12-27","status":"verified"
+  }
+]

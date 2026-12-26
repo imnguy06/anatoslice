@@ -1,0 +1,6 @@
+{
+  "id":"thorax", "name":{"vi":"Lồng ngực","en":"Thorax"},
+  "modality":"CT", "manifest":"volumes/thorax/manifest.json",
+  "initialPoint":[115,112,114], "initialLabel":8, "defaultPreset":"lung",
+  "referenceId":["ts2","ts-paper"]
+}
