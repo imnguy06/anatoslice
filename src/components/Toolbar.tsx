@@ -1,5 +1,6 @@
 import {useEffect,useState} from 'react'
-import {Compass,ChevronLeft,ChevronRight,Tags,Tag,PanelLeft,PanelRight,RotateCcw,ChevronsUpDown,Box,CircleHelp,Layers} from 'lucide-react'
+import {Compass,ChevronLeft,ChevronRight,Tags,Tag,PanelLeft,PanelRight,RotateCcw,ChevronsUpDown,Columns2,LayoutGrid,CircleHelp,Layers} from 'lucide-react'
+import {setLayout} from './Panes'
 import {get,change,step,useStudy,useText} from '../stores/study'
 import {axNames,datasets} from '../lib/catalog'
 import {plane,axes} from '../lib/space'
@@ -21,12 +22,15 @@ export function Head(){
 export function Toolbar(){
   const t=useText(),left=useStudy(s=>s.left),right=useStudy(s=>s.right),labels=useStudy(s=>s.labels)
   const d=useStudy(s=>s.dataset),lang=useStudy(s=>s.lang)
+  const layout=useStudy(s=>s.layout)
   return <div className="tools">
     {!left&&<Button label={t('Mở cấu trúc','Open structures')} icon={PanelLeft} onClick={()=>change({left:true})}/>}
     <Pop label={t('Bộ dữ liệu','Dataset')} text={d.name[lang]} icon={Layers}>
       {datasets.map(ds=><Button key={ds.id} active={d.id===ds.id} label={ds.name[lang]} onClick={()=>{if(ds!==d)get().chooseDataset(ds)}}>{ds.modality} · {ds.name[lang]}</Button>)}
     </Pop>
-    <Split/><Box size={17}/>3D
+    <Split/>
+    <Button id="pair" label={t('Hai khung liên kết','Linked views')} active={layout==='pair'} icon={Columns2} onClick={()=>setLayout('pair')}>3D + CT</Button>
+    <Button id="mpr" label="MPR" active={layout==='mpr'} icon={LayoutGrid} onClick={()=>setLayout('mpr')}>MPR</Button>
     <div className="ml-auto flex items-center gap-1">
       <Button label={t('Nhãn','Labels')+' (L)'} icon={labels?Tags:Tag} active={labels} onClick={()=>change({labels:!labels})}>{t('Nhãn','Labels')}</Button>
       <Button label={t('Đặt lại','Reset')+' (R)'} icon={RotateCcw} onClick={()=>get().reset()}/>

@@ -1,5 +1,5 @@
-import {lazy,Suspense,useEffect,useState, Component} from 'react'
-import type {ReactNode} from 'react'
+import {useEffect,useState} from 'react'
+import type {CSSProperties} from 'react'
 import {ShieldCheck, RefreshCcw} from 'lucide-react'
 import {change, get, useStudy, useText} from './stores/study'
 import {updated,disclaimer} from './lib/catalog'
@@ -10,26 +10,18 @@ import {Head,Toolbar,Transport,useKeys} from './components/Toolbar'
 import {Button,Brand,Modal} from './components/ui'
 import InfoPanel from './components/InfoPanel'
 import StructureTree from './components/StructureTree'
-const Viewer3D=lazy(()=>import('./components/Viewer3D'))
-
-class SafeViewer extends Component<{children:ReactNode},{error:boolean}> {
-  state={error:false}
-  static getDerivedStateFromError(){return {error:true}}
-  render(){
-    return this.state.error?<div role="alert" className="empty">WebGL 2: Không mở được khung xem. / Unable to render.
-      <button onClick={()=>location.reload()}>Tải lại / Reload</button></div>:this.props.children
-  }
-}
+import Panes,{Divider} from './components/Panes'
 function Workbench({v}:{v:Volume}){
   const left=useStudy(s=>s.left),right=useStudy(s=>s.right)
-  return <main>
+  const [l,setL]=useState(0),[r,setR]=useState(0),t=useText()
+  return <main style={{'--left':l?l+'px':undefined,'--right':r?r+'px':undefined} as CSSProperties}>
     {left&&<StructureTree/>}
+    {left&&<Divider panel="left" label={t('Chiều rộng danh sách','List width')} value={l||248} set={setL} min={205} max={365}/>}
     <div className="workspace">
-      <div className="panes">
-        <SafeViewer><Suspense fallback={<div className="skeleton"/>}><Viewer3D v={v}/></Suspense></SafeViewer>
-      </div>
+      <Panes v={v}/>
       <Transport v={v}/>
     </div>
+    {right&&<Divider panel="right" label={t('Chiều rộng thông tin','Information width')} value={r||270} set={setR} min={230} max={395}/>}
     {right&&<InfoPanel/>}
   </main>
 }

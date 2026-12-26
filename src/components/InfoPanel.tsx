@@ -18,7 +18,7 @@ export function Anatomy(){
     <h3>{t('Giải phẫu','Anatomy')}</h3>
     <p>{item.description[lang]}<Notes ids={item.referenceId.slice(0,2)}/></p>
     <h3><ScanSearch size={15}/>{t('Khi đọc phim','On imaging')}</h3>
-    <p>{item.clinical[lang]}<Notes ids={item.referenceId.slice(3)}/></p>
+    <p>{item.clinical[lang]}<Notes ids={item.referenceId.length>3?item.referenceId.slice(3):item.referenceId.slice(0,1)}/></p>
     <Sources ids={item.referenceId}/>
   </div>
 }
