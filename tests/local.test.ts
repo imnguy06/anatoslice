@@ -42,20 +42,22 @@ it('refuses gaps, gantry tilt, duplicates and mixing different series', () => {
   expect(() => assemble([image(1), image(1)])).toThrow()
   expect(() => assemble([image(0), { ...image(2), uid: 'other' }])).toThrow()
 })
-it('rejects oblique and missing direction information rather than guessing sides', () => {
+it('reformats an oriented oblique plane but refuses missing direction information', () => {
   const s = image(0)
   s.iop = [
     [0.8, 0.6, 0],
     [-0.6, 0.8, 0],
   ]
-  expect(() => assemble([s])).toThrow('oblique')
+  const m = assemble([s])
+  expect(m.resampled).toBe(true)
+  expect(m.values.some(Number.isFinite)).toBe(true)
   s.iop[0][2] = NaN
   expect(() => assemble([s])).toThrow()
 })
 it('measures patient mm, including through-plane components', () => {
   expect(distance([4, 5, 3], [7, 9, 15])).toBe(13)
 })
-it('reads an explicit VR little-endian DICOM and rescales signed 12-bit data', () => {
+it('reads an explicit VR little-endian DICOM and rescales signed 12-bit data', async () => {
   const us = (x: number) => [x & 255, (x >> 8) & 255]
   const ul = (x: number) => [...us(x), ...us(x >>> 16)]
   function field(tag: number, vr: string, value: string | number | number[]) {
@@ -101,7 +103,7 @@ it('reads an explicit VR little-endian DICOM and rescales signed 12-bit data', (
     ...field(0x00281054, 'CS', 'HU'),
     ...field(0x7fe00010, 'OW', [...us(0), ...us(4095), ...us(3), ...us(1024)]),
   ])
-  const d = readDicom(data)
+  const [d] = await readDicom(data)
   expect(d.hu).toBe(true)
   expect([...d.pixels]).toEqual([-900, -902, -894, 1148])
   expect(assemble([d]).spacing).toEqual([1.2, 0.7, 1])

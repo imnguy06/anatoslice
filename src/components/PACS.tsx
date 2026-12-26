@@ -34,14 +34,20 @@ export default function PACS() {
   const vol = useStudy((s) => activeVolume(s))
   const hu = vol?.hu ?? false,
     local = useStudy((s) => s.isLocal)
-  const note = imaging.find((i) => i.id === (local ? 'dicom' : hu ? 'atlas-sample' : 'mri'))!
+  const note = imaging.find(
+    (i) => i.id === (local ? (vol?.format === 'nifti' ? 'nifti' : 'dicom') : hu ? 'atlas-sample' : 'mri'),
+  )!
   const choices: [Tool, typeof Ruler, string][] = [
     ['select', MousePointer2, t('Chọn điểm', 'Pick point')],
     ['pan', Hand, t('Di chuyển ảnh', 'Pan')],
     ['zoom', ZoomIn, t('Phóng to / thu nhỏ', 'Zoom')],
     ['window', SunMedium, t('Kéo để đổi W/L · Chuột phải', 'Adjust W/L · Right drag')],
     ['measure', Ruler, t('Đo chiều dài', 'Measure distance')],
-    ['hu', Pipette, hu ? t('Đo HU', 'Probe HU') : t('Đo giá trị voxel', 'Sample intensity')],
+    [
+      'hu',
+      Pipette,
+      hu && !get().volume?.partner ? t('Đo HU', 'Probe HU') : t('Đo giá trị voxel', 'Sample intensity'),
+    ],
     ['arrow', ArrowUpRight, t('Vẽ mũi tên', 'Draw arrow')],
     ['note', MessageSquarePlus, t('Đặt ghi chú', 'Add note')],
   ]

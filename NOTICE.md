@@ -13,6 +13,10 @@ Mã nguồn riêng của AnatoSlice phát hành theo [MIT](https://opensource.or
 
 ## Tài liệu và phần mềm
 
+This software is based in part on the work of the Independent JPEG Group. This product includes software developed by the OpenJPEG Project.
+
+Bộ đọc riêng chạy trong Web Worker. Mã [Cornerstone Codecs](https://github.com/cornerstonejs/codecs/tree/33215b09d1f5e916ee78065448b1711e542979b0), [CharLS](https://github.com/cornerstonejs/charls/blob/9930a2a2fa75f516c4a08708180c9907fa501a97/LICENSE.md), [OpenJPEG](https://github.com/cornerstonejs/openjpeg/blob/6c4a29b00211eb0430fa0e5e890f1ce5c80f409f/LICENSE), [libjpeg-turbo](https://github.com/cornerstonejs/libjpeg-turbo/blob/c85e6b905bf237038faa936dab160ebfc5da0344/LICENSE.md) và [IJG](https://github.com/cornerstonejs/libjpeg-turbo/blob/c85e6b905bf237038faa936dab160ebfc5da0344/README.ijg) có các điều khoản riêng, lưu ở thư mục licenses. Bản dựng đính kèm toàn văn tại third-party.txt, cùng giấy phép của dicom-parser, NIfTI-Reader-JS, JPEG Lossless Decoder JS và lớp bọc CharLS. Tệp trong tests/phantoms là mảng số nhân tạo do scripts/prepare-data/fixtures.py sinh, không phải hồ sơ người bệnh.
+
 Các bài báo, giáo trình, thuật ngữ và tiêu chuẩn vẫn thuộc tác giả hoặc tổ chức tương ứng. Phần trình bày là diễn giải cho học tập, không sao chép các hình minh họa của bài báo. Thông tin trích dẫn đầy đủ kèm liên kết gốc ở [danh mục nguồn](https://github.com/imnguy06/anatoslice/blob/main/src/data/references.json). Không có quan hệ bảo trợ hay xác nhận lâm sàng của tác giả dữ liệu.
 
 - **Phông chữ**: [Inter](https://github.com/rsms/inter) của The Inter Project Authors và [IBM Plex Mono](https://github.com/IBM/plex) của IBM. SIL Open Font License 1.1, lưu văn bản trong licenses/Inter.txt và licenses/IBM-Plex-Mono.txt.

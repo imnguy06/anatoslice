@@ -1,33 +1,66 @@
-import { nifti } from './volume'
-import type { Volume } from './volume'
+import type { Volume, Windowing } from './volume'
+import type { LocalImage } from './spatial'
+import type { ImportRequest, ImportMessage, LocalStudy } from './importStudy'
 import { midpoint, worldToVoxel, axes } from './space'
 import type { Dataset } from './catalog'
-import type { Study } from '../stores/study'
-import { change, get } from '../stores/study'
 import { preset } from './catalog'
-export async function readLocal(files: File[], ct: boolean, progress: (n: number) => void) {
-  if (files.length > 2048 || files.reduce((n, f) => n + f.size, 0) > 320e6) throw Error('size')
-  if (files.length === 1 && /\.nii(\.gz)?$/i.test(files[0].name)) {
-    progress(25)
-    const im = await nifti(await files[0].arrayBuffer(), true)
-    progress(95)
-    return { ...im, hu: ct, modality: ct ? 'CT' : 'NIfTI', mono1: false }
-  }
-  const { readDicom, assemble } = await import('./dicom')
-  const slices = []
-  let total = 0
-  for (const file of files) {
-    const s = readDicom(new Uint8Array(await file.arrayBuffer()))
-    total += s.pixels.length
-    if (total > 110e6) throw Error('size')
-    slices.push(s)
-    progress(Math.round((slices.length * 90) / files.length))
-  }
-  return assemble(slices)
+import { change, get, otherWindow } from '../stores/study'
+
+export function readLocal(request: ImportRequest, signal: AbortSignal, progress: (n: number) => void) {
+  return new Promise<LocalStudy>((resolve, reject) => {
+    signal.throwIfAborted()
+    const worker = new Worker(new URL('./local.worker.ts', import.meta.url), { type: 'module' })
+    const stop = () => {
+      worker.terminate()
+      signal.removeEventListener('abort', abort)
+    }
+    const abort = () => {
+      stop()
+      reject(Error('cancelled'))
+    }
+    signal.addEventListener('abort', abort, { once: true })
+    worker.onmessage = ({ data }: { data: ImportMessage }) => {
+      if ('progress' in data) {
+        progress(data.progress)
+        return
+      }
+      stop()
+      if ('error' in data) reject(Error(data.error))
+      else resolve(data.output)
+    }
+    worker.onerror = (e) => {
+      e.preventDefault()
+      stop()
+      reject(Error('format'))
+    }
+    try {
+      worker.postMessage(request)
+    } catch {
+      stop()
+      reject(Error('format'))
+    }
+  })
 }
-export function loadLocal(data: Awaited<ReturnType<typeof readLocal>>) {
-  const { dims, spacing, values, modality, hu, mono1 } = data
-  const v: Volume = {
+
+function localWindow({ values, hu }: LocalImage): Windowing {
+  if (!values.some(Number.isFinite)) throw Error('pixels')
+  if (hu) {
+    const p = preset('soft')
+    return { ww: p.width, wl: p.level, presetId: p.id }
+  }
+  const sample: number[] = []
+  for (let i = 0; i < values.length; i += Math.ceil(values.length / 45000)) {
+    if (Number.isFinite(values[i])) sample.push(values[i])
+  }
+  sample.sort((a, b) => a - b)
+  const lo = sample[Math.floor(0.005 * sample.length)],
+    hi = sample[Math.floor(0.995 * sample.length)]
+  if (lo == null || hi == null) throw Error('pixels')
+  return { ww: Math.max(0.001, hi - lo), wl: (hi + lo) / 2, presetId: 'auto' }
+}
+function volume(im: LocalImage): Volume {
+  const { dims, spacing, values, modality, hu, mono1, resampled } = im
+  return {
     dims,
     spacing,
     image: { dims, spacing, values },
@@ -36,35 +69,30 @@ export function loadLocal(data: Awaited<ReturnType<typeof readLocal>>) {
     key: 'local',
     modality,
     hu,
+    mono1,
+    format: im.format,
+    resampled,
+    window: localWindow(im),
   }
+}
+export function loadLocal(data: LocalStudy) {
+  const v = volume(data.image)
+  if (data.other) v.partner = volume(data.other)
   const start = midpoint(v),
     at = worldToVoxel(start, v)
+  const axis = axes.find((_, i) => v.dims[2 - i] === 1) ?? 'axial'
+  const { ww, wl, presetId } = v.window!
   const ds: Dataset = {
     id: 'local',
     name: { vi: 'Tệp tại máy', en: 'Local data' },
     initialPoint: at,
     initialLabel: 0,
     manifest: '',
-    modality,
-    defaultPreset: hu ? 'soft' : 'auto',
+    modality: v.modality,
+    defaultPreset: presetId,
     referenceId: [],
   }
-  let ww = preset('soft').width,
-    wl = preset('soft').level
-  if (!hu) {
-    const sample: number[] = []
-    for (let i = 0; i < values.length; i += Math.ceil(values.length / 45000)) {
-      if (Number.isFinite(values[i])) sample.push(values[i])
-    }
-    sample.sort((a, b) => a - b)
-    const lo = sample[Math.floor(0.005 * sample.length)],
-      hi = sample[Math.floor(0.995 * sample.length)]
-    if (lo == null || hi == null) throw Error('no values')
-    ww = Math.max(0.001, hi - lo)
-    wl = (hi + lo) / 2
-  }
-  const axis = axes.find((_, i) => dims[2 - i] === 1) ?? 'axial'
-  const base: Partial<Study> = {
+  change({
     isLocal: true,
     dataset: ds,
     items: [],
@@ -77,6 +105,7 @@ export function loadLocal(data: Awaited<ReturnType<typeof readLocal>>) {
     left: false,
     right: false,
     hidden: [],
+    alpha: {},
     hovered: 0,
     selected: 0,
     showMarker: true,
@@ -96,9 +125,15 @@ export function loadLocal(data: Awaited<ReturnType<typeof readLocal>>) {
     ready: true,
     ww,
     wl,
-    presetId: ds.defaultPreset,
-    invert: mono1,
-    layout: 'pair',
-  }
-  change({ ...base, localDefaults: { ww, wl, axis, invert: mono1 }, resetTick: get().resetTick + 1 })
+    presetId,
+    invert: false,
+    layout: v.partner ? 'compare' : 'pair',
+    alternate: false,
+    second: v.partner?.window ?? otherWindow(presetId),
+    projectionAngle: 0,
+    projectionContrast: 1,
+    projectionOutline: true,
+    localDefaults: { ww, wl, axis, invert: false },
+    resetTick: get().resetTick + 1,
+  })
 }

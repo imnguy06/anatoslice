@@ -15,7 +15,10 @@ for (const path of [
   'LICENSE',
   'NOTICE.md',
   'public/MNI-COPYING.txt',
-  ...'Inter IBM-Plex-Mono NiiVue react-three-fiber maath Apache-2.0'
+  'node_modules/dicom-parser/LICENSE',
+  'node_modules/jpeg-lossless-decoder-js/LICENSE',
+  'node_modules/@cornerstonejs/codec-charls/LICENSE',
+  ...'Inter IBM-Plex-Mono NiiVue react-three-fiber maath Apache-2.0 CornerstoneCodecs CharLS OpenJPEG libjpeg-turbo IJG'
     .split(' ')
     .map((id) => 'licenses/' + id + '.txt'),
 ]) {

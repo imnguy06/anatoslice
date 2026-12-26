@@ -52,6 +52,77 @@ async function openRegion(id) {
   return config
 }
 const both = (key) => loc('.scan').evaluateAll((list, key) => list.map((el) => el.dataset[key]), key)
+async function localCodecs() {
+  const open = async (a, b) => {
+    await click('#files')
+    await loc('#pick-1').setInputFiles('tests/phantoms/' + a)
+    if (b) {
+      await loc('#link-series').check()
+      await loc('#pick-2').setInputFiles('tests/phantoms/' + b)
+      assert.ok(await loc('#confirm-local').isDisabled())
+      await loc('#confirm-registration').check()
+    }
+    assert.ok(await loc('#confirm-local').isEnabled())
+    await click('#confirm-local')
+    await page.waitForFunction(
+      () => document.querySelector('.import-error') || !document.querySelector('#confirm-local'),
+      undefined,
+      { timeout: 30000 },
+    )
+  }
+  const storage = await page.evaluate(() => JSON.stringify(localStorage))
+  await open('multi.dcm', 'mr.dcm')
+  await see('.import-error')
+  assert.match(await loc('.import-error').textContent(), /Không thể đồng bộ/)
+  await closeDialog()
+  await open('raw.dcm', 'mr.dcm')
+  await see('.panes.local.compare .scan')
+  assert.deepEqual(await both('units'), ['HU', 'a.u.'])
+  assert.deepEqual(await both('modality'), ['CT', 'MR'])
+  await click('#series-1')
+  await frames()
+  assert.deepEqual(await both('units'), ['a.u.', 'HU'])
+  await key('r')
+  assert.deepEqual(await both('modality'), ['CT', 'MR'])
+  assert.equal(await loc('.viewer3').count(), 0)
+  pass(
+    'Local CT/MR: refused insufficient overlap, required registration consent, swapped and reset paired windows',
+  )
+  for (const [name, expected] of [
+    ['rle.dcm', true],
+    ['jls.dcm', true],
+    ['j2k.dcm', true],
+    ['lossless.dcm', false],
+    ['baseline.dcm', false],
+    ['oblique2.nii.gz', true],
+  ]) {
+    await open(name)
+    assert.equal(await loc('.import-error').count(), 0, name)
+    await see('.scan[data-resampled="' + expected + '"]')
+    assert.equal(await attr('.scan', 'data-units'), name.endsWith('.dcm') ? 'HU' : 'a.u.')
+    // The range input is 1-based, whereas data-drawn is a 0-based voxel index.
+    if (expected) assert.equal(await attr('#slice', 'max'), '3')
+    assert.equal(await loc('.viewer3').count(), 0)
+  }
+  await open('oblique.nii.gz', 'oblique.nii.gz')
+  await see('.panes.local.compare .scan')
+  await key('ArrowUp')
+  assert.deepEqual(await both('drawn'), ['2', '2'])
+  assert.equal(await page.evaluate(() => JSON.stringify(localStorage)), storage)
+  assert.equal(
+    await page.evaluate(async () =>
+      (await Promise.all((await caches.keys()).map(async (k) => (await caches.open(k)).keys())))
+        .flat()
+        .some((r) => /phantoms|\.dcm|oblique2?\.nii/.test(r.url)),
+    ),
+    false,
+  )
+  await click('.layouts>button')
+  await waitAtlas()
+  pass(
+    'Browser worker: RLE, JPEG-LS, JPEG 2000, JPEG Lossless, baseline, NIfTI-2 and paired NIfTI-1; no persisted files',
+  )
+}
 async function expanded() {
   await click('#xray')
   const films = []
@@ -297,7 +368,10 @@ try {
   await see('.credits')
   await closeDialog()
   pass('Quiz, saved progress, checklist, ' + refs.length + ' references, PubMed search, credits')
-  if (webgl) await expanded()
+  if (webgl) {
+    await expanded()
+    await localCodecs()
+  }
   if (!webgl) {
     await see('[data-offline=atlas], [data-offline=all]', 90000)
     await click('#settings')
@@ -326,6 +400,7 @@ try {
     await waitAtlas()
     pass('Offline reload and both lesion CTs with independent reference volume')
     await expanded()
+    await localCodecs()
     const manifest = JSON.parse(await readFile('public/volumes/thorax/manifest.json', 'utf8'))
     const file = await readFile('public/' + manifest.preview.url)
     const storage = await page.evaluate(() => JSON.stringify(localStorage))

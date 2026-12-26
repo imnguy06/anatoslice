@@ -460,5 +460,103 @@
       "checked": "2026-12-26T18:20:56.518Z",
       "method": "fetch_url · text UTF-8 · max_length 55000"
     }
+  },
+  "dcm-frame": {
+    "checked": "2026-12-26T18:40:28.221Z",
+    "fingerprint": "efe6c1096c176376115a3aaa7bcb0408f98e00f795fd80572f68a3f255272681",
+    "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.7.4.html",
+    "web": {
+      "id": "dcm-frame",
+      "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.7.4.html",
+      "sha256": "fe36a156521e28842288c27a02cde34e17ef1dc54adc9157eb43f5676a5af170",
+      "bytes": 4942,
+      "probe": "Frame of Reference UID",
+      "checked": "2026-12-26T18:40:28.221Z",
+      "method": "fetch_url · text UTF-8 · max_length 55000"
+    }
+  },
+  "dcm-segments": {
+    "checked": "2026-12-26T18:40:28.073Z",
+    "fingerprint": "c2edd193bf0e5b2245c155fd54d5a0e71ec0d6938fe8b411a844ce5b10b6a35f",
+    "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part05/sect_G.2.html",
+    "web": {
+      "id": "dcm-segments",
+      "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part05/sect_G.2.html",
+      "sha256": "2e2ab3327a8b5039f203f019fbe54df5f519bc931b3bd013f96a8ea1a4ad2076",
+      "bytes": 1458,
+      "probe": "most significant byte",
+      "checked": "2026-12-26T18:40:28.073Z",
+      "method": "fetch_url · text UTF-8 · max_length 55000"
+    }
+  },
+  "dcm-rle": {
+    "checked": "2026-12-26T18:40:28.079Z",
+    "fingerprint": "fbf7b6ecc337d8fca1e64249c3950db3f2f58df235b8f2afb1c21bd9e22d6d13",
+    "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part05/sect_G.3.2.html",
+    "web": {
+      "id": "dcm-rle",
+      "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part05/sect_G.3.2.html",
+      "sha256": "cdc55e882f8605e6ed61bf2ed9041739a328c0b3519143f81c41dd9e17ac3c26",
+      "bytes": 721,
+      "probe": "Pseudo code for the RLE decoder",
+      "checked": "2026-12-26T18:40:28.079Z",
+      "method": "fetch_url · text UTF-8 · max_length 55000"
+    }
+  },
+  "dcm-offset": {
+    "checked": "2026-12-26T18:40:28.182Z",
+    "fingerprint": "fe34d38a097af1b64f147e03ab1be6003cb2a78fb5f05c74809a3bfffcc29b57",
+    "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part05/sect_G.5.html",
+    "web": {
+      "id": "dcm-offset",
+      "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part05/sect_G.5.html",
+      "sha256": "42277398d11dbd66dda28cf0443ebda7473cee54cb58682f231a1763bbeaa70a",
+      "bytes": 1263,
+      "probe": "The RLE Header contains",
+      "checked": "2026-12-26T18:40:28.182Z",
+      "method": "fetch_url · text UTF-8 · max_length 55000"
+    }
+  },
+  "nifti-space": {
+    "checked": "2026-12-26T18:40:28.230Z",
+    "fingerprint": "6c1265383cfddf66979cc60bdd030fe60b368745db6fac73dd6acdcd0f7d24ba",
+    "url": "https://nifti.nimh.nih.gov/nifti-1/documentation/nifti1fields/nifti1fields_pages/qsform.html",
+    "web": {
+      "id": "nifti-space",
+      "url": "https://nifti.nimh.nih.gov/nifti-1/documentation/nifti1fields/nifti1fields_pages/qsform.html",
+      "sha256": "86625473846ff5f6740e8a75cf2b35daa78f12d98ab92281005ac2d8f1733c59",
+      "bytes": 7404,
+      "probe": "METHOD 3",
+      "checked": "2026-12-26T18:40:28.230Z",
+      "method": "fetch_url · text UTF-8 · max_length 55000"
+    }
+  },
+  "nifti-faq": {
+    "checked": "2026-12-26T18:40:28.250Z",
+    "fingerprint": "2046fb8bdfdea29d3b32282c91ac360a7706799f2e255fe37da231d8c8e14e91",
+    "url": "https://nifti.nimh.nih.gov/nifti-1/documentation/faq/",
+    "web": {
+      "id": "nifti-faq",
+      "url": "https://nifti.nimh.nih.gov/nifti-1/documentation/faq/",
+      "sha256": "2184d36a7d465239ce7942cc97931d1d03f2ce5458ba20921a0b8b000cbad500",
+      "bytes": 40629,
+      "probe": "must** be consistent",
+      "checked": "2026-12-26T18:40:28.250Z",
+      "method": "fetch_url · text UTF-8 · max_length 55000"
+    }
+  },
+  "nifti-two": {
+    "checked": "2026-12-26T18:40:28.264Z",
+    "fingerprint": "8282909de87fa673eb417de54719bd248df7b5050cea88cb840c4d7a900f415f",
+    "url": "https://nifti.nimh.nih.gov/nifti-2/",
+    "web": {
+      "id": "nifti-two",
+      "url": "https://nifti.nimh.nih.gov/nifti-2/",
+      "sha256": "d1909613291debba88f1c1805649dd661bdd4501bd6e092405d6f4a3b6061c5a",
+      "bytes": 2585,
+      "probe": "64-bit storage",
+      "checked": "2026-12-26T18:40:28.264Z",
+      "method": "fetch_url · text UTF-8 · max_length 55000"
+    }
   }
 }

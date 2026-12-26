@@ -257,7 +257,7 @@ export default function App() {
             <span className="num">
               {projection ? t('X-quang mô phỏng', 'Simulated X-ray') : display?.modality}
               {v.meta?.sequences ? t(' · Mẫu trung bình', ' · Average template') : ''}
-              {v.resampled ? t(' · Tái tạo RAS', ' · RAS reslice') : ''}
+              {display?.resampled ? t(' · Tái tạo RAS', ' · RAS reslice') : ''}
               {' · '}
               {v.dims.join(' × ')} · {v.spacing[2].toFixed(1)} mm
             </span>

@@ -7,7 +7,7 @@ import { step, change, get, shownames, useStudy, useText } from '../stores/study
 import type { Tool } from '../stores/study'
 import { identityTilt, linearIndex, clamp, relative } from '../lib/space'
 import type { Axis } from '../lib/space'
-import { labelAt } from '../lib/volume'
+import { labelAt, scalar } from '../lib/volume'
 import type { Volume } from '../lib/volume'
 import { createRenderer, frame, toWorld } from '../lib/reslice'
 import { fastSlice } from '../lib/fast'
@@ -45,7 +45,7 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
       pan: s.pan,
       ww: match ? s.second.ww : s.ww,
       wl: match ? s.second.wl : s.wl,
-      invert: s.invert,
+      invert: s.invert !== Boolean(v.mono1),
       selected:
         s.hidden.includes(s.selected) || s.alpha[s.items.find((i) => i.id === s.selected)?.group ?? ''] === 0
           ? 0
@@ -139,7 +139,7 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
     if (mode === 'select') pick(e)
     else if (mode === 'hu' || mode === 'measure' || mode === 'arrow' || mode === 'note') {
       const a = toWorld(xy, f)
-      if (linearIndex(a, v) < 0) return
+      if (linearIndex(a, v) < 0 || !Number.isFinite(scalar(v, a))) return
       const draw: Mark = { a, b: a, kind: mode, key: markKey(f) }
       down.current.draft = draw
       setDraft(draw)
@@ -166,7 +166,7 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
       if (start.tool === 'zoom') change({ zoom: clamp(g.zoom * Math.exp(-dy / 140), 0.25, 8) })
       if (start.draft) {
         const b = toWorld([x, y], g)
-        if (linearIndex(b, v) >= 0) {
+        if (linearIndex(b, v) >= 0 && Number.isFinite(scalar(v, b))) {
           start.draft = { ...start.draft, b }
           setDraft(start.draft)
         }
@@ -200,6 +200,7 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
             {ref ? t('Tham chiếu', 'Reference') : isCase ? t('CT ca', 'Case CT') : v.modality} ·{' '}
             {axNames[axis][lang]}
             {d.tilt.some(Boolean) ? t(' nghiêng', ' oblique') : ''}
+            {v.resampled ? t(' · Nội suy', ' · Interpolated') : ''}
           </span>
         }
         name={name}
@@ -241,6 +242,8 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
           aria-label={v.modality + ' ' + axNames[axis][lang] + ' ' + (f.b.index + 1)}
           data-index={f.b.index}
           data-modality={v.modality}
+          data-resampled={String(!!v.resampled)}
+          data-inverted={String(d.invert)}
           data-units={v.hu ? 'HU' : 'a.u.'}
           data-width={Math.round(f.ww)}
           data-level={Math.round(f.wl)}

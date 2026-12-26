@@ -298,7 +298,7 @@ for (const r of records) {
       // independently fetched receipt; the CLI network can block NEMA.
       const web = JSON.parse(readFileSync('scripts/standard-evidence.json', 'utf8')).find((x) => x.id === id)
       if (!web || web.probe !== r.probe || web.url !== r.url || !web.sha256)
-        throw Error('Recheck NEMA standard ' + id)
+        throw Error('Recheck technical standard ' + id)
       receipt.web = web
       receipt.checked = web.checked
       console.log('Using document receipt (not a live DOI lookup):', id, web.checked)

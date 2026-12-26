@@ -2,6 +2,7 @@ import { asset } from './catalog'
 import type { FileInfo, Manifest, Dataset } from './catalog'
 import type { Grid, V } from './space'
 import { linearIndex, worldToVoxel, clamp } from './space'
+import { gunzip } from './inflate'
 
 export type SourceVolume = Grid & { values: Int16Array | Float32Array }
 export type Windowing = { ww: number; wl: number; presetId: string }
@@ -19,6 +20,8 @@ export type Volume = Grid & {
   window?: Windowing
   signalScale?: number
   resampled?: boolean
+  mono1?: boolean
+  format?: 'nifti' | 'dicom'
 }
 export const intensity = (v: Volume, n: number) =>
   v.signalScale ? (n * v.signalScale).toFixed(2) : v.hu ? String(Math.round(n)) : String(Number(n.toFixed(3)))
@@ -50,41 +53,24 @@ export function nearestLabelPoint(p: V, v: Volume, id: number): V {
       }
   return result
 }
-export async function gunzip(buffer: ArrayBuffer, max = 430_000_000): Promise<ArrayBuffer> {
-  if (new Uint8Array(buffer, 0, 1)[0] !== 31) return buffer
-  const stream = new Blob([buffer]).stream().pipeThrough(new DecompressionStream('gzip'))
-  const reader = stream.getReader()
-  const chunks: Uint8Array<ArrayBuffer>[] = []
-  let bytes = 0
-  for (;;) {
-    const { value, done } = await reader.read()
-    if (done) break
-    bytes += value.byteLength
-    if (bytes > max) {
-      await reader.cancel()
-      throw Error('Volume is too large')
-    }
-    chunks.push(value as Uint8Array<ArrayBuffer>)
-  }
-  return new Blob(chunks).arrayBuffer()
-}
 /** NVImage provides NIfTI decoding, scaling metadata and orientation. Hand
  * the native grid to the reslicer, keeping physical extent at preview LOD. */
-export async function nifti(buffer: ArrayBuffer, local = false): Promise<SourceVolume> {
+export async function nifti(buffer: ArrayBuffer): Promise<SourceVolume> {
   const [{ NVImage }, raw] = await Promise.all([import('@niivue/niivue'), gunzip(buffer)])
   const im = await NVImage.loadFromUrl({ url: raw, name: 'volume.nii', percentileFrac: 0 })
   const h = im.hdr
   if (!h || !im.img || !im.dimsRAS || !im.pixDimsRAS || !im.matRAS) throw Error('Missing NIfTI grid')
-  if (local && (!(h.sform_code || h.qform_code) || h.dims[4] > 1)) throw Error('Need an oriented 3D NIfTI')
+  if (!(h.sform_code || h.qform_code) || h.dims[4] > 1) throw Error('Need an oriented 3D NIfTI')
   const dims = Array.from(im.dimsRAS.slice(1, 4)) as V
   const spacing = Array.from(im.pixDimsRAS.slice(1, 4)).map(Math.abs) as V
-  if (local) {
-    const mmUnit = h.xyzt_units & 7
-    if (mmUnit !== 2 && mmUnit !== 0) throw Error('Use millimetres')
-    for (let i = 0; i < 3; i++)
-      for (let j = 0; j < 3; j++)
-        if (i !== j && Math.abs(im.matRAS[4 * i + j]) > 0.0001) throw Error('Oblique acquisition')
-  }
+  // Published atlases are already in the canonical grid by construction.
+  if (
+    (h.xyzt_units & 7) !== 2 ||
+    Array.from(im.matRAS).some(
+      (v, i) => i < 12 && i % 4 !== 3 && Math.abs(v - (i % 5 === 0 ? spacing[i / 5] : 0)) > 0.0001,
+    )
+  )
+    throw Error('Atlas must be RAS, millimetres')
   const count = dims.reduce((a, b) => a * b, 1)
   if (dims.some((n) => n < 1 || n > 2048) || spacing.some((n) => !(n > 0)) || count > 110e6)
     throw Error('Unsupported voxel grid')

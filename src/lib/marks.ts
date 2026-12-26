@@ -42,7 +42,11 @@ export function paintMarks(canvas: HTMLCanvasElement, dpr: number, f: Frame, mar
         }
       }
     }
-    if (m.kind === 'hu') text = intensity(f.v, scalar(f.v, m.b)) + (f.v.hu ? ' HU' : ' a.u.')
+    if (m.kind === 'hu') {
+      const value = scalar(f.v, m.b)
+      if (!Number.isFinite(value)) continue
+      text = intensity(f.v, value) + (f.v.hu ? ' HU' : ' a.u.')
+    }
     if (m.kind !== 'arrow') {
       c.beginPath()
       c.arc(a, b, 3, 0, 2 * Math.PI)

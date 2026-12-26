@@ -62,7 +62,9 @@ void main(){
   if(any(lessThan(uvw,vec3(0.)))||any(greaterThan(uvw,vec3(1.)))){
     rgba=vec4(.018,.022,.025,1.);return;
   }
-  float gray=clamp((texture(volume,uvw).r-level)/width+.5,0.,1.);
+  float sampleValue=texture(volume,uvw).r;
+  if(isnan(sampleValue)||isinf(sampleValue)){rgba=vec4(.018,.022,.025,1.);return;}
+  float gray=clamp((sampleValue-level)/width+.5,0.,1.);
   vec3 rgb=vec3(invert?1.-gray:gray);
   if(high>.5||low>.5){
     float id=label(p);

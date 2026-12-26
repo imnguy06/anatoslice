@@ -43,7 +43,12 @@ try {
         await page.waitForSelector('.triplet [data-handle=slide]')
         await page.waitForSelector('.case .response h3')
       }
-      if (stage === 'j') await page.locator('#files').click()
+      if (stage === 'j') {
+        await page.locator('#files').click()
+        await page.locator('#pick-1').setInputFiles('tests/phantoms/raw.dcm')
+        await page.locator('#link-series').check()
+        await page.locator('#pick-2').setInputFiles('tests/phantoms/mr.dcm')
+      }
     }
     if (stage.startsWith('i-drr')) {
       const angle = stage.split('-')[2] || 0

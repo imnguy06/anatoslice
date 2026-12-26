@@ -1,5 +1,8 @@
 [
   { "id": "dicom", "referenceId": ["dcm-plane", "dcm-hu", "dcm-multi", "dcm-codec", "dcm-lut"] },
+  { "id": "rle", "referenceId": ["dcm-segments", "dcm-rle", "dcm-offset"] },
+  { "id": "nifti", "referenceId": ["nifti-space", "nifti-faq", "nifti-two"] },
+  { "id": "alignment", "referenceId": ["dcm-frame", "nifti-space", "nifti-faq"] },
   { "id": "atlas-sample", "referenceId": ["ts2", "dcm-hu"] },
   {
     "id": "mri",

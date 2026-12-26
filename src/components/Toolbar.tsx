@@ -183,12 +183,17 @@ export function Toolbar() {
             {[series!, series!.partner!].map((vol, i) => (
               <Button
                 key={i}
-                label={vol.modality + ' · ' + t('Khung A', 'Pane A')}
+                label={
+                  vol.modality +
+                  ' · ' +
+                  t('Đưa vào khung A', 'Set as pane A') +
+                  (local ? ' · ' + (i + 1) : '')
+                }
                 id={'series-' + i}
                 active={alternate === Boolean(i)}
                 onClick={() => get().setSeries(Boolean(i))}
               >
-                {local ? (i ? 'B' : 'A') : vol.window?.presetId}
+                {local ? i + 1 : vol.window?.presetId}
               </Button>
             ))}
           </div>
@@ -200,7 +205,7 @@ export function Toolbar() {
           icon={Columns2}
           onClick={() => setLayout('pair')}
         >
-          <span>{local ? d.modality : '3D + ' + d.modality}</span>
+          <span>{local ? (alternate ? series?.partner?.modality : d.modality) : '3D + ' + d.modality}</span>
         </Button>
         <Button
           id="mpr"
