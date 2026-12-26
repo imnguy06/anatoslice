@@ -14,11 +14,7 @@
     "preset": "lung",
     "axis": "coronal",
     "section": "Airway (trachea and bronchus)",
-    "referenceId": [
-      "blind",
-      "ts2",
-      "wl-chest"
-    ]
+    "referenceId": ["blind", "ts2", "wl-chest"]
   },
   {
     "id": "lungs",
@@ -35,11 +31,7 @@
     "preset": "lung",
     "axis": "axial",
     "section": "Lung",
-    "referenceId": [
-      "blind",
-      "ts2",
-      "wl-chest"
-    ]
+    "referenceId": ["blind", "ts2", "wl-chest"]
   },
   {
     "id": "pleura",
@@ -56,12 +48,7 @@
     "preset": "lung",
     "axis": "coronal",
     "section": "Pleura",
-    "referenceId": [
-      "blind",
-      "ts2",
-      "wl-chest",
-      "fleischner"
-    ]
+    "referenceId": ["blind", "ts2", "wl-chest", "fleischner"]
   },
   {
     "id": "heart",
@@ -78,12 +65,7 @@
     "preset": "mediastinum",
     "axis": "axial",
     "section": "Heart",
-    "referenceId": [
-      "blind",
-      "ts2",
-      "wl-chest",
-      "pericardium"
-    ]
+    "referenceId": ["blind", "ts2", "wl-chest", "pericardium"]
   },
   {
     "id": "vessels",
@@ -100,11 +82,7 @@
     "preset": "mediastinum",
     "axis": "axial",
     "section": "Vascular structure",
-    "referenceId": [
-      "blind",
-      "ts2",
-      "wl-chest"
-    ]
+    "referenceId": ["blind", "ts2", "wl-chest"]
   },
   {
     "id": "bones",
@@ -121,10 +99,317 @@
     "preset": "bone",
     "axis": "sagittal",
     "section": "Osseous structures",
-    "referenceId": [
-      "blind",
-      "ts2",
-      "wl-other"
-    ]
+    "referenceId": ["blind", "ts2", "wl-other"]
+  },
+  {
+    "dataset": "abdomen",
+    "id": "upper",
+    "title": {
+      "vi": "Gan và túi mật",
+      "en": "Liver and gallbladder"
+    },
+    "instruction": {
+      "vi": "Tìm vòm gan và bờ dưới. Lần theo hố túi mật từ phía dưới trên các lát liên tiếp.",
+      "en": "Locate the hepatic dome and lower edge. Trace the gallbladder fossa from below on consecutive slices."
+    },
+    "anchor": 1,
+    "preset": "soft",
+    "axis": "coronal",
+    "section": "Figs. 1–3 · tr. 204",
+    "referenceId": ["abd-pelvis", "yhn", "ts2", "wl-other"]
+  },
+  {
+    "dataset": "abdomen",
+    "id": "pancreas",
+    "title": {
+      "vi": "Dạ dày, tụy và lách",
+      "en": "Stomach, pancreas and spleen"
+    },
+    "instruction": {
+      "vi": "Tìm tụy sau dạ dày. Từ tá tràng, theo tụy sang trái tới gần lách.",
+      "en": "Find the pancreas behind the stomach. Follow it from the duodenum to the left toward the spleen."
+    },
+    "anchor": 4,
+    "preset": "soft",
+    "axis": "axial",
+    "section": "Fig. 4 · tr. 197, 206",
+    "referenceId": ["abd-pelvis", "yhn", "ts2", "wl-other"]
+  },
+  {
+    "dataset": "abdomen",
+    "id": "renal",
+    "title": {
+      "vi": "Thận và tuyến thượng thận",
+      "en": "Kidneys and adrenals"
+    },
+    "instruction": {
+      "vi": "Kiểm tra từ cực trên đến cực dưới từng thận. Quay lại vùng trên rốn thận để tìm hai tuyến thượng thận.",
+      "en": "Review each kidney from upper to lower pole. Return above the renal hila to locate both adrenals."
+    },
+    "anchor": 9,
+    "preset": "soft",
+    "axis": "coronal",
+    "section": "Fig. 4 · tr. 211",
+    "referenceId": ["abd-pelvis", "yhn", "ts2", "wl-other"]
+  },
+  {
+    "dataset": "abdomen",
+    "id": "vessels",
+    "title": {
+      "vi": "Mạch máu lớn",
+      "en": "Great vessels"
+    },
+    "instruction": {
+      "vi": "Theo động mạch chủ tới chỗ chia đôi rồi đối chiếu đường đi của tĩnh mạch chủ dưới.",
+      "en": "Trace the aorta to its bifurcation, then compare the course of the inferior vena cava."
+    },
+    "anchor": 15,
+    "preset": "soft",
+    "axis": "axial",
+    "section": "tr. 181–182",
+    "referenceId": ["yhn", "ts2", "wl-other"]
+  },
+  {
+    "dataset": "abdomen",
+    "id": "bowel",
+    "title": {
+      "vi": "Các quai ruột",
+      "en": "Bowel loops"
+    },
+    "instruction": {
+      "vi": "So vị trí tương đối giữa tá tràng, các quai ruột non và đại tràng ở cả hai mặt phẳng.",
+      "en": "Compare the duodenum, small bowel loops and colon in two planes."
+    },
+    "anchor": 6,
+    "preset": "soft",
+    "axis": "coronal",
+    "section": "Fig. 4 · tr. 198–202",
+    "referenceId": ["abd-pelvis", "yhn", "ts2", "wl-other"]
+  },
+  {
+    "dataset": "abdomen",
+    "id": "bladder",
+    "title": {
+      "vi": "Vùng chậu",
+      "en": "Pelvis"
+    },
+    "instruction": {
+      "vi": "Tìm bàng quang, sau đó xác nhận vị trí tuyến tiền liệt của mẫu này trên lát dọc.",
+      "en": "Find the bladder and confirm the location of the prostate in this study on the sagittal view."
+    },
+    "anchor": 13,
+    "preset": "soft",
+    "axis": "sagittal",
+    "section": "Figs. 5, 8 · tr. 215–216",
+    "referenceId": ["abd-pelvis", "yhn", "ts2", "wl-other"]
+  },
+  {
+    "dataset": "abdomen",
+    "id": "skeleton",
+    "title": {
+      "vi": "Cửa sổ xương",
+      "en": "Bone window"
+    },
+    "instruction": {
+      "vi": "Theo cột sống thắt lưng đến xương cùng. So hai ổ cối và hai đầu trên xương đùi.",
+      "en": "Follow the lumbar spine to the sacrum. Compare both acetabula and proximal femurs."
+    },
+    "anchor": 18,
+    "preset": "bone",
+    "axis": "coronal",
+    "section": "s0193 · vertebrae_L1–L5, sacrum, hip, femur",
+    "referenceId": ["ts2", "ta2", "wl-other"]
+  },
+  {
+    "dataset": "brain",
+    "id": "orientation",
+    "title": {
+      "vi": "Định hướng trên T1",
+      "en": "Orient on T1"
+    },
+    "instruction": {
+      "vi": "Bắt đầu từ lát dọc giữa. Nhận diện thân não, tiểu não và não thất IV.",
+      "en": "Start in the midsagittal plane. Identify the brainstem, cerebellum and fourth ventricle."
+    },
+    "anchor": 16,
+    "preset": "T1",
+    "axis": "sagittal",
+    "section": "Bài 18 · tr. 240–241",
+    "referenceId": ["yhn", "cerebra", "icbm", "mr-signal"]
+  },
+  {
+    "dataset": "brain",
+    "id": "ventricles",
+    "title": {
+      "vi": "Dịch não tủy trên T2",
+      "en": "CSF on T2"
+    },
+    "instruction": {
+      "vi": "Đối chiếu hai não thất bên. Chọn So sánh để xem tín hiệu dịch ở cùng vị trí trên T1 và T2.",
+      "en": "Compare the lateral ventricles. Use Compare to inspect fluid signal at the same point on T1 and T2."
+    },
+    "anchor": 13,
+    "preset": "T2",
+    "axis": "axial",
+    "section": "Table 1 · T1/T2",
+    "referenceId": ["mr-signal", "icbm", "cerebra"]
+  },
+  {
+    "dataset": "brain",
+    "id": "thalamus",
+    "title": {
+      "vi": "Đường giữa và đồi thị",
+      "en": "Midline and thalami"
+    },
+    "instruction": {
+      "vi": "Tìm não thất III, đối chiếu bờ trong hai đồi thị ở hai bên.",
+      "en": "Locate the third ventricle and compare the medial margins of the thalami."
+    },
+    "anchor": 15,
+    "preset": "T2",
+    "axis": "coronal",
+    "section": "Thalamus · Fig. 2",
+    "referenceId": ["deep", "yhn", "cerebra", "icbm"]
+  },
+  {
+    "dataset": "brain",
+    "id": "nuclei",
+    "title": {
+      "vi": "Các nhân sâu",
+      "en": "Deep nuclei"
+    },
+    "instruction": {
+      "vi": "Xác định đầu nhân đuôi, nhân bèo sẫm và nhân cầu nhạt. Phân biệt phía trong và phía ngoài.",
+      "en": "Identify the caudate head, putamen and globus pallidus. Distinguish medial and lateral."
+    },
+    "anchor": 5,
+    "preset": "T1",
+    "axis": "axial",
+    "section": "Striatum / Globus Pallidus · Fig. 1",
+    "referenceId": ["deep", "hue", "cerebra", "icbm"]
+  },
+  {
+    "dataset": "brain",
+    "id": "temporal",
+    "title": {
+      "vi": "Thái dương trong",
+      "en": "Medial temporal lobe"
+    },
+    "instruction": {
+      "vi": "Trên mặt trán, theo thể hạnh nhân đến vùng đầu hải mã ở phía sau và dưới.",
+      "en": "Scroll coronally from the amygdala to the hippocampal head posterior and inferior to it."
+    },
+    "anchor": 9,
+    "preset": "T1",
+    "axis": "coronal",
+    "section": "Introduction · hippocampus / amygdala",
+    "referenceId": ["temporal", "cerebra", "icbm"]
+  },
+  {
+    "dataset": "brain",
+    "id": "central",
+    "title": {
+      "vi": "Rãnh trung tâm",
+      "en": "Central sulcus"
+    },
+    "instruction": {
+      "vi": "Chọn lần lượt hồi trước và sau trung tâm. Dùng MPR để xem hai bờ rãnh trên ba mặt phẳng.",
+      "en": "Select the precentral and postcentral gyri in turn. Use MPR to see the two banks in three planes."
+    },
+    "anchor": 21,
+    "preset": "T1",
+    "axis": "sagittal",
+    "section": "Bài 18 · tr. 236–238",
+    "referenceId": ["yhn", "cerebra", "icbm"]
+  },
+  {
+    "dataset": "thorax",
+    "id": "drr-airway",
+    "title": {
+      "vi": "Khí quản",
+      "en": "Trachea"
+    },
+    "instruction": {
+      "vi": "Bắt đầu ở hình chiếu thẳng. Tìm cột khí quản, bật rồi tắt đường viền để kiểm tra vị trí.",
+      "en": "Start on the frontal projection. Locate the tracheal air column and toggle the contour to check it."
+    },
+    "anchor": 6,
+    "preset": "lung",
+    "axis": "axial",
+    "section": "ABCDE · Airway / trachea",
+    "referenceId": ["cxr-study", "drr-chest", "ts2", "blind", "wl-chest"],
+    "projection": 0
+  },
+  {
+    "dataset": "thorax",
+    "id": "drr-lungs",
+    "title": {
+      "vi": "Hai trường phổi",
+      "en": "Lung fields"
+    },
+    "instruction": {
+      "vi": "So hai bên từ đỉnh xuống đáy. Thử góc nghiêng để thấy vùng chồng hình thay đổi.",
+      "en": "Compare both sides from apex to base. Change the angle to see how superimposition changes."
+    },
+    "anchor": 3,
+    "preset": "lung",
+    "axis": "axial",
+    "section": "ABCDE · Lung",
+    "referenceId": ["cxr-study", "drr-chest", "ts2", "blind", "wl-chest"],
+    "projection": 0
+  },
+  {
+    "dataset": "thorax",
+    "id": "drr-heart",
+    "title": {
+      "vi": "Bóng tim",
+      "en": "Cardiac silhouette"
+    },
+    "instruction": {
+      "vi": "Đối chiếu bờ tim với phổi ở hình thẳng và nghiêng. Không đo kích thước tim từ hình mô phỏng này.",
+      "en": "Compare heart and lung margins on both projections. Do not measure cardiac size from this simulation."
+    },
+    "anchor": 7,
+    "preset": "lung",
+    "axis": "axial",
+    "section": "ABCDE · Heart",
+    "referenceId": ["cxr-study", "drr-chest", "ts2", "blind", "wl-chest"],
+    "projection": 90
+  },
+  {
+    "dataset": "thorax",
+    "id": "drr-bases",
+    "title": {
+      "vi": "Đáy phổi",
+      "en": "Lung bases"
+    },
+    "instruction": {
+      "vi": "Quan sát bờ dưới hai phổi. Quay lại CT để kiểm tra cấu trúc chồng lên nhau tại đáy phổi.",
+      "en": "Trace both lower lung margins. Return to CT to separate overlapping structures at the bases."
+    },
+    "anchor": 5,
+    "preset": "lung",
+    "axis": "axial",
+    "section": "ABCDE · Lung / pleura",
+    "referenceId": ["cxr-study", "drr-chest", "ts2", "blind", "wl-chest"],
+    "projection": 0
+  },
+  {
+    "dataset": "thorax",
+    "id": "drr-ribs",
+    "title": {
+      "vi": "Khung xương",
+      "en": "Bones"
+    },
+    "instruction": {
+      "vi": "Theo đường cong các xương sườn, rồi đổi góc chiếu để tìm cột sống ngực.",
+      "en": "Follow the rib contours, then change the projection angle to locate the thoracic spine."
+    },
+    "anchor": 24,
+    "preset": "lung",
+    "axis": "axial",
+    "section": "ABCDE · Osseous structures",
+    "referenceId": ["cxr-study", "drr-chest", "ts2", "blind", "wl-chest"],
+    "projection": 30
   }
 ]

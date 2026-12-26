@@ -1,4 +1,16 @@
 [
-  {"id":"dicom","referenceId":["dcm-plane","dcm-hu"]},
-  {"id":"atlas-sample","referenceId":["ts2","dcm-hu"]}
+  { "id": "dicom", "referenceId": ["dcm-plane", "dcm-hu", "dcm-multi", "dcm-codec", "dcm-lut"] },
+  { "id": "atlas-sample", "referenceId": ["ts2", "dcm-hu"] },
+  {
+    "id": "mri",
+    "referenceId": ["icbm", "cerebra", "cerebra-paper", "mr-signal"],
+    "vi": "Ảnh trung bình ICBM 2009c, không phải phim cá nhân. Dịch não tủy thường tối trên T1, sáng trên T2. Tín hiệu hiển thị theo đơn vị tương đối, không phải HU.",
+    "en": "ICBM 2009c population average, not an individual scan. CSF is usually dark on T1 and bright on T2. Signal is in arbitrary units, not HU."
+  },
+  {
+    "id": "drr",
+    "referenceId": ["drr", "drr-chest"],
+    "vi": "Chiếu tia song song qua toàn bộ CT. Nhiều lớp mô cùng góp vào một điểm ảnh, không suy ra độ sâu hoặc HU tại điểm đó. Không phải phim X-quang chụp trực tiếp.",
+    "en": "Parallel projection through the CT. Multiple tissues contribute to each pixel, so it has no unique depth or HU. This is not an acquired radiograph."
+  }
 ]

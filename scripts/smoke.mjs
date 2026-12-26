@@ -2,6 +2,8 @@ import { chromium } from 'playwright'
 import { mkdir, readFile, writeFile, stat } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 const args = process.argv.slice(2)
+const refs = JSON.parse(await readFile('src/data/references.json', 'utf8'))
+const steps = JSON.parse(await readFile('src/data/checklist.json', 'utf8'))
 const root = args.find((a) => a.startsWith('http')) ?? 'http://127.0.0.1:4173/anatoslice/'
 const webgl = args.includes('--webgl')
 const browser = await chromium.launch({
@@ -31,6 +33,90 @@ const waitAtlas = async () => {
   await see(ready + ' [data-handle=slide]', 90000)
   await see(ready + ' [data-drawn="114"]', 90000)
   await page.evaluate(() => document.fonts.ready)
+}
+async function openRegion(id) {
+  const config = JSON.parse(await readFile('src/data/datasets/' + id + '.json', 'utf8'))
+  await click('#dataset')
+  await click('#dataset-' + id)
+  await see(
+    ready +
+      ' .scan[data-drawn="' +
+      config.initialPoint[2] +
+      '"][data-highlight="' +
+      config.initialLabel +
+      '"]',
+    90000,
+  )
+  await see(ready + ' [data-handle=slide]', 90000)
+  await frames()
+  return config
+}
+const both = (key) => loc('.scan').evaluateAll((list, key) => list.map((el) => el.dataset[key]), key)
+async function expanded() {
+  await click('#xray')
+  const films = []
+  for (const angle of [0, 45, 90]) {
+    await click('#angle-' + angle)
+    await see('.film-canvas[data-angle="' + angle + '"]')
+    films.push(await loc('.film-canvas').evaluate((c) => c.toDataURL().slice(-2000)))
+  }
+  assert.equal(new Set(films).size, 3)
+  await click('#angle-0')
+  await see('.film-canvas[data-angle="0"]')
+  await pressAt('.film .image-area', 0.5, 0.5)
+  await see('.ray-choice')
+  assert.ok((await loc('.ray-choice > button').count()) > 1)
+  await click('.ray-choice > button')
+  await click('#check')
+  await click('[data-step=drr-airway] header button')
+  await see('.film-canvas[data-angle="0"][data-highlight="6"]')
+  assert.equal(await loc('#hu').count(), 0)
+  await click('#explore')
+  await click('#pair')
+  await key('r')
+  pass('Whole-volume CT projections at 0/45/90 degrees, overlapping labels and DRR checklist')
+  await openRegion('brain')
+  assert.equal(await loc('#xray').count(), 0)
+  await click('#compare')
+  await see('[data-pane=match] [data-modality="MRI T2"]')
+  assert.deepEqual(await both('modality'), ['MRI T1', 'MRI T2'])
+  assert.deepEqual(await both('units'), ['a.u.', 'a.u.'])
+  assert.deepEqual(await both('width'), ['9266', '9953'])
+  await nextSlice()
+  await drag('[data-pane=match] .image-area', 0.45, 0.4, 32, 22, 'right')
+  const [a, b] = await both('width')
+  assert.equal(a, '9266')
+  assert.notEqual(b, '9953')
+  await click('#series-1')
+  await frames()
+  assert.deepEqual(await both('width'), [b, a])
+  assert.deepEqual(await both('drawn'), ['86', '86'])
+  assert.deepEqual(await both('modality'), ['MRI T2', 'MRI T1'])
+  await key('r')
+  assert.deepEqual(await both('width'), ['9266', '9953'])
+  await click('#pair')
+  await click('#check')
+  assert.equal(await loc('.checklist .step').count(), steps.filter((s) => s.dataset === 'brain').length)
+  await click('.step:nth-of-type(2) header button')
+  await see('[data-modality="MRI T2"]')
+  await click('#explore')
+  pass('MRI T1/T2 matched grid, units, W/L swap and reset, scroll and signal checklist')
+  await openRegion('abdomen')
+  await click('#check')
+  assert.equal(await loc('.checklist .step').count(), steps.filter((s) => s.dataset === 'abdomen').length)
+  await click('#cases')
+  await see('.triplet [data-handle=slide]', 90000)
+  await see('#reveal-case')
+  assert.match(await loc('.case').innerText(), /s0193/)
+  await click('#reveal-case')
+  await see('.case .response h3')
+  assert.equal((await loc('.case .response h3').textContent()).trim(), 'Nang thận trái')
+  assert.equal(await attr('[data-pane=slice] .scan', 'data-highlight'), '2')
+  assert.equal(await attr('[data-pane=reference] .scan', 'data-highlight'), '0')
+  await click('#explore')
+  await see(ready + ' [data-handle=slide]')
+  await openRegion('thorax')
+  pass('Abdomen/pelvis CT, renal lesion, separate control study, return to thorax')
 }
 const frames = () =>
   page.evaluate(
@@ -197,20 +283,21 @@ try {
   )
   await click('#check')
   await see('.checklist')
-  assert.equal(await loc('.checklist .step').count(), 6)
+  assert.equal(await loc('.checklist .step').count(), steps.filter((s) => s.dataset === 'thorax').length)
   await click('.step input')
   await click('.step:nth-of-type(6) header button')
   assert.equal(await attr('#slice', 'max'), '237')
   await click('#explore')
   await click('#library')
-  assert.equal(await loc('dialog .citation').count(), 15)
+  assert.equal(await loc('dialog .citation').count(), refs.length)
   await loc('dialog .searchbox input').fill('41195303')
   assert.equal(await loc('dialog .citation').count(), 1)
   await closeDialog()
   await click('#credits')
   await see('.credits')
   await closeDialog()
-  pass('Quiz, saved progress, checklist, 15 references, PubMed search, credits')
+  pass('Quiz, saved progress, checklist, ' + refs.length + ' references, PubMed search, credits')
+  if (webgl) await expanded()
   if (!webgl) {
     await see('[data-offline=atlas], [data-offline=all]', 90000)
     await click('#settings')
@@ -238,6 +325,7 @@ try {
     await click('#explore')
     await waitAtlas()
     pass('Offline reload and both lesion CTs with independent reference volume')
+    await expanded()
     const manifest = JSON.parse(await readFile('public/volumes/thorax/manifest.json', 'utf8'))
     const file = await readFile('public/' + manifest.preview.url)
     const storage = await page.evaluate(() => JSON.stringify(localStorage))

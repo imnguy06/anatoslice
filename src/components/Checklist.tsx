@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { LocateFixed, RotateCcw } from 'lucide-react'
-import { useStudy, useText, get } from '../stores/study'
+import { useStudy, useText, get, change } from '../stores/study'
+import { setLayout } from './Panes'
 import { checklist, saveStored, loadStored } from '../lib/learning'
 import { Button } from './ui'
 import { Notes, Sources } from './SourcesPanel'
@@ -18,17 +19,24 @@ export default function Checklist() {
     saveStored('steps-' + ds, next)
   }
   const [active, select] = useState(0)
+  const full = useStudy((s) => s.volume?.quality === 'full')
   const jump = (n: number) => {
     const s = items[n]
+    if (s.projection !== undefined && !full) return
     select(n)
+    if (s.projection !== undefined) {
+      setLayout('projection')
+      change({ projectionAngle: s.projection, projectionOutline: true, showCross: true })
+    } else if (get().layout === 'projection') setLayout('pair')
     get().setAxis(s.axis as Axis)
     get().setPreset(s.preset)
     get().focus(s.anchor)
+    if (innerWidth <= 960) change({ right: false })
   }
   return (
     <div className="article checklist">
       <div className="row-between">
-        {t('Các vùng dễ bỏ sót', 'Blind spots')}
+        {t('Các bước đọc phim', 'Image review steps')}
         <span className="num">
           {done.length}/{items.length}
         </span>
@@ -42,7 +50,7 @@ export default function Checklist() {
         <Notes ids={[...new Set(items.map((step) => step.referenceId[0]))]} />
       </p>
       {items.map((step, i) => (
-        <section key={step.id} className={'step' + (active === i ? ' current' : '')}>
+        <section key={step.id} data-step={step.id} className={'step' + (active === i ? ' current' : '')}>
           <header>
             <input
               type="checkbox"
@@ -52,8 +60,13 @@ export default function Checklist() {
                 update(e.target.checked ? done.concat(step.id) : done.filter((x) => x !== step.id))
               }
             />
-            <button onClick={() => jump(i)} aria-expanded={active === i}>
+            <button
+              disabled={!full && step.projection !== undefined}
+              onClick={() => jump(i)}
+              aria-expanded={active === i}
+            >
               {i + 1}. {step.title[lang]}
+              {step.projection !== undefined && <span className="step-angle"> · DRR {step.projection}°</span>}
             </button>
           </header>
           {active === i && (

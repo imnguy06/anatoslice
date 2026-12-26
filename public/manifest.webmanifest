@@ -1,8 +1,8 @@
 {
-  "name": "AnatoSlice | Giải phẫu trên CT",
+  "name": "AnatoSlice | Giải phẫu trên CT và MRI",
   "short_name": "AnatoSlice",
   "lang": "vi",
-  "description": "Học giải phẫu lồng ngực trên mô hình 3D và lát cắt CT liên kết.",
+  "description": "Học giải phẫu 3D trên CT ngực, bụng chậu, MRI não T1/T2 và X-quang mô phỏng.",
   "id": "./",
   "scope": "./",
   "start_url": "./",

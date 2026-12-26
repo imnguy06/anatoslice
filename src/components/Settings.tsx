@@ -12,6 +12,8 @@ export default function Settings() {
     offline = useStudy((s) => s.offline)
   const [value, setValue] = useState(() => loadStored('renderer', 'auto' as string))
   const debug = useStudy((s) => s.debug)
+  const bytes = useStudy((s) => s.offlineBytes),
+    done = useStudy((s) => s.offlineDone)
   const choices = [
     ['auto', t('Tự động', 'Automatic')],
     ['cpu', t('Nhẹ · CPU', 'Low · CPU')],
@@ -32,18 +34,18 @@ export default function Settings() {
       'Offline copy unavailable. Check HTTPS and browser storage.',
     ),
     atlas: t(
-      'Atlas lồng ngực và bài học đã lưu. Các ca CT tải khi mở.',
-      'The atlas and lessons are cached. Case CTs load on demand.',
+      'Đã lưu CT ngực và bài học. CT bụng, MRI và các ca được lưu khi mở. Có thể tải phần còn lại ngay.',
+      'Chest CT and lessons saved. Abdomen CT, MRI and cases are cached on demand. You can save the rest now.',
     ),
     all: t(
-      'Đã lưu atlas và các ca CT trên trình duyệt này.',
-      'The atlas and case CTs are saved in this browser.',
+      'Đã lưu cả ba vùng, hai chuỗi MRI và ba ca CT trên trình duyệt này.',
+      'All three regions, both MRI series and three CT cases are saved in this browser.',
     ),
     failed: t(
-      'Không lưu được các ca. Kiểm tra kết nối hoặc bộ nhớ trống.',
-      'Could not save cases. Check your connection or free storage.',
+      'Chưa lưu đủ. Kiểm tra kết nối hoặc bộ nhớ trống rồi thử tiếp.',
+      'Incomplete download. Check your connection or free storage and retry.',
     ),
-    saving: t('Đang lưu các ca CT.', 'Saving case CTs.'),
+    saving: t('Đang lưu dữ liệu.', 'Saving data.'),
   }
   return (
     <Modal title={t('Cài đặt', 'Settings')} small>
@@ -66,8 +68,8 @@ export default function Settings() {
           {t('Đang dùng: ', 'In use: ')}
           {low ? 'CPU. ' : 'WebGL 2. '}
           {t(
-            'Chế độ nhẹ giảm độ phân giải khi kéo rồi vẽ lại khi dừng. Phép đo dùng voxel gốc.',
-            'Low mode temporarily reduces resolution during movement. Measurements use source voxels.',
+            'Chế độ nhẹ giảm độ phân giải khi kéo rồi vẽ lại khi dừng. Phép đo dùng lưới đang mở, không đo màu màn hình.',
+            'Low mode temporarily reduces resolution during movement. Measurements sample the loaded grid, not the display.',
           )}
         </p>
         <label className="opt">
@@ -79,13 +81,17 @@ export default function Settings() {
         {['atlas', 'failed', 'saving'].includes(offline) && (
           <Button
             id="cache-cases"
-            label={t('Lưu cả hai ca', 'Cache both cases')}
+            label={t('Lưu mọi bộ ảnh', 'Cache all studies')}
             icon={CloudDownload}
             disabled={offline === 'saving'}
             onClick={() => void updateOffline(true)}
           >
-            {t('Lưu cả hai ca', 'Cache both cases')} · ~28 MB
+            {t('Lưu mọi bộ ảnh', 'Cache all studies')}
+            {bytes > 0 && ' · ' + ((bytes - done) / 1e6).toFixed(1) + ' MB'}
           </Button>
+        )}
+        {offline === 'saving' && bytes > 0 && (
+          <progress aria-label={status.saving} max={bytes} value={done} />
         )}
         {offline === 'all' && (
           <div className="stored">

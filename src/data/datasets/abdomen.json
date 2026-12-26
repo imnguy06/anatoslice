@@ -1,0 +1,647 @@
+{
+  "id": "abdomen",
+  "name": {
+    "vi": "Bụng và chậu",
+    "en": "Abdomen and pelvis"
+  },
+  "modality": "CT",
+  "manifest": "volumes/abdomen/manifest.json",
+  "initialPoint": [155, 110, 178],
+  "initialLabel": 4,
+  "defaultPreset": "soft",
+  "referenceId": ["ts2", "ts-paper", "abd-pelvis"],
+  "groups": [
+    {
+      "id": "digest",
+      "vi": "Tiêu hóa",
+      "en": "Digestive",
+      "opacity": 0.9
+    },
+    {
+      "id": "splenic",
+      "vi": "Lách",
+      "en": "Spleen",
+      "opacity": 1
+    },
+    {
+      "id": "urinary",
+      "vi": "Tiết niệu và sinh dục",
+      "en": "Genitourinary",
+      "opacity": 1
+    },
+    {
+      "id": "endocrine",
+      "vi": "Nội tiết",
+      "en": "Endocrine",
+      "opacity": 1
+    },
+    {
+      "id": "cardiac",
+      "vi": "Tim mạch",
+      "en": "Cardiovascular",
+      "opacity": 1
+    },
+    {
+      "id": "bone",
+      "vi": "Xương và sụn",
+      "en": "Bones and cartilage",
+      "opacity": 0.62
+    },
+    {
+      "id": "muscle",
+      "vi": "Cơ",
+      "en": "Muscles",
+      "opacity": 0.6
+    }
+  ],
+  "items": [
+    {
+      "dataset": "abdomen",
+      "id": 1,
+      "vi": "Gan",
+      "en": "Liver",
+      "latin": "Hepar",
+      "ta": 3023,
+      "part": 3,
+      "page": 204,
+      "group": "digest",
+      "color": "#b97063",
+      "description": {
+        "vi": "Hố túi mật và rãnh tĩnh mạch chủ dưới nằm trên mặt tạng của gan.",
+        "en": "The gallbladder fossa and the groove for the inferior vena cava are on the visceral surface of the liver."
+      },
+      "clinical": {
+        "vi": "Dùng lát trán để theo vòm gan. Đối chiếu cửa sổ mô mềm và cửa sổ gan trên cùng lát ngang.",
+        "en": "Trace the hepatic dome in coronal view. Compare the soft-tissue and liver windows on one axial slice."
+      },
+      "referenceId": ["yhn", "ta2", "ts2", "abd-pelvis", "wl-liver", "wl-other"]
+    },
+    {
+      "dataset": "abdomen",
+      "id": 2,
+      "vi": "Túi mật",
+      "en": "Gallbladder",
+      "latin": "Vesica biliaris",
+      "ta": 3081,
+      "part": 3,
+      "page": 204,
+      "group": "digest",
+      "color": "#8eaa85",
+      "description": {
+        "vi": "Túi mật nằm trong hố túi mật ở mặt tạng của gan.",
+        "en": "The gallbladder lies in a fossa on the visceral surface of the liver."
+      },
+      "clinical": {
+        "vi": "Tìm túi mật ở mặt dưới gan rồi chuyển sang lát trán để theo trục dài của túi.",
+        "en": "Locate the gallbladder along the inferior liver surface, then switch to coronal view to follow its long axis."
+      },
+      "referenceId": ["yhn", "ta2", "ts2", "abd-pelvis"]
+    },
+    {
+      "dataset": "abdomen",
+      "id": 3,
+      "vi": "Dạ dày",
+      "en": "Stomach",
+      "latin": "Gaster",
+      "ta": 2901,
+      "part": 3,
+      "page": 197,
+      "group": "digest",
+      "color": "#d09684",
+      "description": {
+        "vi": "Mặt sau dạ dày liên quan với tụy qua túi mạc nối.",
+        "en": "The posterior stomach is related to the pancreas across the lesser sac."
+      },
+      "clinical": {
+        "vi": "Lần theo bờ sau dạ dày trên các lát liên tiếp rồi chọn tụy để đối chiếu.",
+        "en": "Trace the posterior stomach on consecutive slices and select the pancreas for comparison."
+      },
+      "referenceId": ["yhn", "ta2", "ts2", "abd-pelvis"]
+    },
+    {
+      "dataset": "abdomen",
+      "id": 4,
+      "vi": "Tụy",
+      "en": "Pancreas",
+      "latin": "Pancreas",
+      "ta": 3114,
+      "part": 3,
+      "page": 206,
+      "group": "digest",
+      "color": "#dcab79",
+      "description": {
+        "vi": "Tụy đi từ khung tá tràng sang trái về phía cuống lách, ngang trước cột sống.",
+        "en": "The pancreas passes from the duodenal loop toward the splenic hilum, anterior to the spine."
+      },
+      "clinical": {
+        "vi": "Từ đầu tụy cạnh tá tràng, cuộn qua các lát kề để theo thân và đuôi tụy. Kiểm lại ở mặt trán.",
+        "en": "From the head next to the duodenum, scroll through adjacent slices to trace the body and tail. Confirm on a coronal view."
+      },
+      "referenceId": ["yhn", "ta2", "ts2", "abd-pelvis"]
+    },
+    {
+      "dataset": "abdomen",
+      "id": 5,
+      "vi": "Lách",
+      "en": "Spleen",
+      "latin": "Splen",
+      "ta": 5159,
+      "part": 4,
+      "page": 181,
+      "group": "splenic",
+      "color": "#a57682",
+      "description": {
+        "vi": "Động mạch lách đi dọc bờ trên tụy tới lách. Lách nằm bên trái dạ dày.",
+        "en": "The splenic artery runs along the upper border of the pancreas to the spleen. The spleen lies to the left of the stomach."
+      },
+      "clinical": {
+        "vi": "Tìm lách phía trên thận trái rồi đối chiếu với dạ dày và đuôi tụy trên các lát kề.",
+        "en": "Locate the spleen superior to the left kidney. Compare the stomach and pancreatic tail on nearby slices."
+      },
+      "referenceId": ["yhn", "ta2", "ts2", "abd-pelvis"]
+    },
+    {
+      "dataset": "abdomen",
+      "id": 6,
+      "vi": "Tá tràng",
+      "en": "Duodenum",
+      "latin": "Duodenum",
+      "ta": 2944,
+      "part": 3,
+      "page": 198,
+      "group": "digest",
+      "color": "#cf9270",
+      "description": {
+        "vi": "Đoạn đầu ruột non đi từ môn vị tới góc tá hỗng tràng, ôm lấy đầu tụy.",
+        "en": "The first segment of small bowel runs from the pylorus to the duodenojejunal flexure around the head of the pancreas."
+      },
+      "clinical": {
+        "vi": "Đối chiếu lần lượt tá tràng và đầu tụy. Theo đoạn ngang ở phía trước các mạch lớn.",
+        "en": "Compare the duodenum and pancreatic head, then follow the horizontal portion in front of the major vessels."
+      },
+      "referenceId": ["yhn", "ta2", "ts2", "abd-pelvis"]
+    },
+    {
+      "dataset": "abdomen",
+      "id": 7,
+      "vi": "Các quai ruột non",
+      "en": "Small bowel loops",
+      "latin": "Intestinum tenue",
+      "ta": 2933,
+      "part": 3,
+      "page": 198,
+      "group": "digest",
+      "color": "#d7a08a",
+      "description": {
+        "vi": "Ruột non gồm tá tràng, hỗng tràng và hồi tràng. Atlas tách tá tràng thành nhãn riêng.",
+        "en": "The small intestine comprises duodenum, jejunum and ileum. The atlas labels the duodenum separately."
+      },
+      "clinical": {
+        "vi": "Xem nhiều lát liền nhau để theo một quai ruột. Nhãn gộp không phân ranh giới hỗng tràng và hồi tràng.",
+        "en": "Scroll through consecutive slices to follow a loop. This combined mask does not separate jejunum from ileum."
+      },
+      "referenceId": ["yhn", "ta2", "ts2", "abd-pelvis"]
+    },
+    {
+      "dataset": "abdomen",
+      "id": 8,
+      "vi": "Đại tràng",
+      "en": "Colon",
+      "latin": "Colon",
+      "ta": 2981,
+      "part": 3,
+      "page": 202,
+      "group": "digest",
+      "color": "#c08273",
+      "description": {
+        "vi": "Đại tràng có các phần lên, ngang, xuống và sigma. Đây là nhãn gộp theo bộ dữ liệu.",
+        "en": "The colon includes ascending, transverse, descending and sigmoid portions. The dataset uses a combined mask."
+      },
+      "clinical": {
+        "vi": "Theo đường viền xuống chậu trên mặt trán. Tắt nhãn và xem lại từng đoạn trên lát ngang.",
+        "en": "Trace the contour toward the pelvis in coronal view. Hide the label and check each segment axially."
+      },
+      "referenceId": ["yhn", "ta2", "ts2", "abd-pelvis"]
+    },
+    {
+      "dataset": "abdomen",
+      "id": 9,
+      "vi": "Thận phải",
+      "en": "Right kidney",
+      "latin": "Ren dexter",
+      "ta": 3358,
+      "part": 3,
+      "page": 211,
+      "group": "urinary",
+      "color": "#ac605a",
+      "description": {
+        "vi": "Mặt trước thận phải liên quan với gan, tá tràng và góc đại tràng phải.",
+        "en": "The anterior right kidney is related to the liver, duodenum and right colic flexure."
+      },
+      "clinical": {
+        "vi": "Ở mặt trán, tìm cực trên thận phải dưới gan. So sánh với thận đối bên.",
+        "en": "Find the right upper pole below the liver on a coronal view. Compare with the opposite kidney."
+      },
+      "referenceId": ["yhn", "ta2", "ts2", "abd-pelvis"]
+    },
+    {
+      "dataset": "abdomen",
+      "id": 10,
+      "vi": "Thận trái",
+      "en": "Left kidney",
+      "latin": "Ren sinister",
+      "ta": 3358,
+      "part": 3,
+      "page": 211,
+      "group": "urinary",
+      "color": "#b76560",
+      "description": {
+        "vi": "Mặt trước thận trái liên quan với dạ dày, lách, tụy và các quai ruột.",
+        "en": "The anterior left kidney is related to the stomach, spleen, pancreas and bowel."
+      },
+      "clinical": {
+        "vi": "Tìm rốn thận ở bờ trong rồi xem tương quan giữa cực trên, lách và đuôi tụy.",
+        "en": "Find the renal hilum along the medial border, then compare the upper pole with the spleen and pancreatic tail."
+      },
+      "referenceId": ["yhn", "ta2", "ts2", "abd-pelvis"]
+    },
+    {
+      "dataset": "abdomen",
+      "id": 11,
+      "vi": "Tuyến thượng thận phải",
+      "en": "Right adrenal gland",
+      "latin": "Glandula suprarenalis dextra",
+      "ta": 3874,
+      "part": 4,
+      "page": 211,
+      "group": "endocrine",
+      "color": "#dfb877",
+      "description": {
+        "vi": "Tuyến nằm phía trên vùng rốn thận, cùng thận trong khoang quanh thận.",
+        "en": "The gland lies superior to the renal hilum in the perinephric space with the kidney."
+      },
+      "clinical": {
+        "vi": "Xác định cực trên thận trên lát trán rồi dùng lát ngang để xem ranh giới tuyến. Đây là nhãn nhỏ.",
+        "en": "Identify the upper renal pole on a coronal image, then check the small adrenal outline in axial view."
+      },
+      "referenceId": ["yhn", "ta2", "ts2", "abd-pelvis"]
+    },
+    {
+      "dataset": "abdomen",
+      "id": 12,
+      "vi": "Tuyến thượng thận trái",
+      "en": "Left adrenal gland",
+      "latin": "Glandula suprarenalis sinistra",
+      "ta": 3874,
+      "part": 4,
+      "page": 211,
+      "group": "endocrine",
+      "color": "#dfb877",
+      "description": {
+        "vi": "Tuyến nằm phía trên vùng rốn thận, cùng thận trong khoang quanh thận.",
+        "en": "The gland lies superior to the renal hilum in the perinephric space with the kidney."
+      },
+      "clinical": {
+        "vi": "Xác định cực trên thận trên lát trán rồi dùng lát ngang để xem ranh giới tuyến. Đây là nhãn nhỏ.",
+        "en": "Identify the upper renal pole on a coronal image, then check the small adrenal outline in axial view."
+      },
+      "referenceId": ["yhn", "ta2", "ts2", "abd-pelvis"]
+    },
+    {
+      "dataset": "abdomen",
+      "id": 13,
+      "vi": "Bàng quang",
+      "en": "Urinary bladder",
+      "latin": "Vesica urinaria",
+      "ta": 3401,
+      "part": 3,
+      "page": 215,
+      "group": "urinary",
+      "color": "#b9a389",
+      "description": {
+        "vi": "Đỉnh bàng quang hướng ra trước. Hai niệu quản đổ vào ở vùng đáy phía sau.",
+        "en": "The bladder apex points anteriorly. The ureters enter at the posterior base."
+      },
+      "clinical": {
+        "vi": "So hình dạng trên mặt dọc và mặt trán. Đối chiếu vị trí cổ bàng quang với tuyến tiền liệt của mẫu này.",
+        "en": "Compare the shape on sagittal and coronal views. Relate the bladder neck to the prostate in this study."
+      },
+      "referenceId": ["yhn", "ta2", "ts2", "abd-pelvis"]
+    },
+    {
+      "dataset": "abdomen",
+      "id": 14,
+      "vi": "Tuyến tiền liệt",
+      "en": "Prostate",
+      "latin": "Prostata",
+      "ta": 3637,
+      "part": 3,
+      "page": 216,
+      "group": "urinary",
+      "color": "#ca9286",
+      "description": {
+        "vi": "Niệu đạo nam từ cổ bàng quang đi qua tuyến tiền liệt.",
+        "en": "The male urethra passes from the bladder neck through the prostate."
+      },
+      "clinical": {
+        "vi": "Tìm đường giữa trên lát dọc, đi xuống từ bàng quang để định vị tuyến. Nhãn không phân vùng bên trong.",
+        "en": "At the midline, trace inferiorly from the bladder on sagittal images. The mask does not show internal zones."
+      },
+      "referenceId": ["yhn", "ta2", "ts2", "abd-pelvis"]
+    },
+    {
+      "dataset": "abdomen",
+      "id": 15,
+      "vi": "Động mạch chủ",
+      "en": "Aorta",
+      "latin": "Aorta",
+      "ta": 4175,
+      "part": 4,
+      "page": 181,
+      "group": "cardiac",
+      "color": "#de625d",
+      "description": {
+        "vi": "Động mạch chủ bụng chia thành hai động mạch chậu chung. Nhãn chỉ thể hiện phần nằm trong trường quét.",
+        "en": "The abdominal aorta divides into the common iliac arteries. Only the scanned portion is labeled."
+      },
+      "clinical": {
+        "vi": "Tìm mạch trước cột sống và theo xuống chỗ chia đôi. Phân biệt với tĩnh mạch chủ dưới.",
+        "en": "Find the vessel anterior to the spine and trace it down to its bifurcation. Distinguish it from the inferior vena cava."
+      },
+      "referenceId": ["yhn", "ta2", "ts2", "abd-pelvis"]
+    },
+    {
+      "dataset": "abdomen",
+      "id": 16,
+      "vi": "Tĩnh mạch chủ dưới",
+      "en": "Inferior vena cava",
+      "latin": "Vena cava inferior",
+      "ta": 4991,
+      "part": 4,
+      "page": 182,
+      "group": "cardiac",
+      "color": "#7496bd",
+      "description": {
+        "vi": "Tĩnh mạch chủ dưới hình thành từ hai tĩnh mạch chậu chung.",
+        "en": "The inferior vena cava is formed by the two common iliac veins."
+      },
+      "clinical": {
+        "vi": "Từ bên phải động mạch chủ, theo tĩnh mạch lên trên tới vùng gan trên các lát ngang.",
+        "en": "Starting to the right of the aorta, trace the vein superiorly toward the liver on axial slices."
+      },
+      "referenceId": ["yhn", "ta2", "ts2", "abd-pelvis"]
+    },
+    {
+      "dataset": "abdomen",
+      "id": 17,
+      "vi": "Các đốt sống thắt lưng",
+      "en": "Lumbar vertebrae",
+      "latin": "Vertebrae lumbales",
+      "ta": 1067,
+      "part": 2,
+      "page": 142,
+      "group": "bone",
+      "color": "#cfc5ac",
+      "description": {
+        "vi": "Năm đốt sống thắt lưng được gộp thành một nhãn từ L1 đến L5.",
+        "en": "The five lumbar vertebrae are combined in one mask from L1 to L5."
+      },
+      "clinical": {
+        "vi": "Chọn cửa sổ xương và dùng mặt dọc để đếm thân đốt từ trên xuống dưới.",
+        "en": "Use a bone window and count the vertebral bodies from top to bottom on a sagittal slice."
+      },
+      "referenceId": ["yhn", "ta2", "ts2", "ts-paper", "wl-other"]
+    },
+    {
+      "dataset": "abdomen",
+      "id": 18,
+      "vi": "Xương cùng",
+      "en": "Sacrum",
+      "latin": "Os sacrum",
+      "ta": 1071,
+      "part": 2,
+      "page": 202,
+      "group": "bone",
+      "color": "#cebda5",
+      "description": {
+        "vi": "Xương ở đường giữa, dưới cột sống thắt lưng và giữa hai xương chậu.",
+        "en": "A midline bone below the lumbar spine and between the hip bones."
+      },
+      "clinical": {
+        "vi": "Xem mặt dọc để xác định chỗ nối thắt lưng cùng. Đổi qua mặt trán để so hai bên.",
+        "en": "Check the lumbosacral junction on a sagittal view. Switch to coronal to compare sides."
+      },
+      "referenceId": ["yhn", "ta2", "ts2", "ts-paper", "wl-other"]
+    },
+    {
+      "dataset": "abdomen",
+      "id": 19,
+      "vi": "Xương chậu phải",
+      "en": "Right hip bone",
+      "latin": "Os coxae dextrum",
+      "ta": 1307,
+      "part": 2,
+      "page": 169,
+      "group": "bone",
+      "color": "#d1c6b3",
+      "description": {
+        "vi": "Xương chậu tạo thành một bên khung chậu. Ổ cối tiếp khớp với chỏm xương đùi.",
+        "en": "The hip bone forms one side of the pelvis. Its acetabulum articulates with the femoral head."
+      },
+      "clinical": {
+        "vi": "Tìm ổ cối ở cửa sổ xương rồi đối chiếu với chỏm xương đùi cùng bên.",
+        "en": "Find the acetabulum on a bone window and compare with the ipsilateral femoral head."
+      },
+      "referenceId": ["yhn", "ta2", "ts2", "ts-paper", "wl-other"]
+    },
+    {
+      "dataset": "abdomen",
+      "id": 20,
+      "vi": "Xương chậu trái",
+      "en": "Left hip bone",
+      "latin": "Os coxae sinistrum",
+      "ta": 1307,
+      "part": 2,
+      "page": 169,
+      "group": "bone",
+      "color": "#d1c6b3",
+      "description": {
+        "vi": "Xương chậu tạo thành một bên khung chậu. Ổ cối tiếp khớp với chỏm xương đùi.",
+        "en": "The hip bone forms one side of the pelvis. Its acetabulum articulates with the femoral head."
+      },
+      "clinical": {
+        "vi": "Tìm ổ cối ở cửa sổ xương rồi đối chiếu với chỏm xương đùi cùng bên.",
+        "en": "Find the acetabulum on a bone window and compare with the ipsilateral femoral head."
+      },
+      "referenceId": ["yhn", "ta2", "ts2", "ts-paper", "wl-other"]
+    },
+    {
+      "dataset": "abdomen",
+      "id": 21,
+      "vi": "Xương đùi phải",
+      "en": "Right femur",
+      "latin": "Os femoris dextrum",
+      "ta": 1360,
+      "part": 2,
+      "page": 168,
+      "group": "bone",
+      "color": "#ded2bd",
+      "description": {
+        "vi": "Chỉ phần gần của xương đùi nằm trong trường quét. Chỏm xương đùi nằm trong ổ cối.",
+        "en": "Only the proximal femur is within the scan. The femoral head sits in the acetabulum."
+      },
+      "clinical": {
+        "vi": "So chỏm và cổ xương đùi ở hai bên trên mặt trán. Đường cắt ở đầu dưới mô hình là giới hạn ảnh.",
+        "en": "Compare both femoral heads and necks on a coronal image. The lower cut edge is the limit of the scan."
+      },
+      "referenceId": ["yhn", "ta2", "ts2", "ts-paper", "wl-other"]
+    },
+    {
+      "dataset": "abdomen",
+      "id": 22,
+      "vi": "Xương đùi trái",
+      "en": "Left femur",
+      "latin": "Os femoris sinistrum",
+      "ta": 1360,
+      "part": 2,
+      "page": 168,
+      "group": "bone",
+      "color": "#ded2bd",
+      "description": {
+        "vi": "Chỉ phần gần của xương đùi nằm trong trường quét. Chỏm xương đùi nằm trong ổ cối.",
+        "en": "Only the proximal femur is within the scan. The femoral head sits in the acetabulum."
+      },
+      "clinical": {
+        "vi": "So chỏm và cổ xương đùi ở hai bên trên mặt trán. Đường cắt ở đầu dưới mô hình là giới hạn ảnh.",
+        "en": "Compare both femoral heads and necks on a coronal image. The lower cut edge is the limit of the scan."
+      },
+      "referenceId": ["yhn", "ta2", "ts2", "ts-paper", "wl-other"]
+    },
+    {
+      "dataset": "abdomen",
+      "id": 23,
+      "vi": "Cơ thắt lưng chậu phải",
+      "en": "Right iliopsoas",
+      "latin": "Iliopsoas dexter",
+      "ta": 2593,
+      "part": 2,
+      "page": 168,
+      "group": "muscle",
+      "color": "#a65f57",
+      "description": {
+        "vi": "Cơ thắt lưng chậu tham gia gấp đùi. Nhãn gộp phần thắt lưng và phần chậu.",
+        "en": "The iliopsoas contributes to hip flexion. This label combines the psoas and iliacus components."
+      },
+      "clinical": {
+        "vi": "Trên mặt ngang, theo khối cơ cạnh thân đốt thắt lưng xuống dưới về phía đùi.",
+        "en": "On axial slices, follow the muscle beside the lumbar bodies down toward the thigh."
+      },
+      "referenceId": ["yhn", "ta2", "ts2", "ts-paper", "wl-other"]
+    },
+    {
+      "dataset": "abdomen",
+      "id": 24,
+      "vi": "Cơ thắt lưng chậu trái",
+      "en": "Left iliopsoas",
+      "latin": "Iliopsoas sinister",
+      "ta": 2593,
+      "part": 2,
+      "page": 168,
+      "group": "muscle",
+      "color": "#a65f57",
+      "description": {
+        "vi": "Cơ thắt lưng chậu tham gia gấp đùi. Nhãn gộp phần thắt lưng và phần chậu.",
+        "en": "The iliopsoas contributes to hip flexion. This label combines the psoas and iliacus components."
+      },
+      "clinical": {
+        "vi": "Trên mặt ngang, theo khối cơ cạnh thân đốt thắt lưng xuống dưới về phía đùi.",
+        "en": "On axial slices, follow the muscle beside the lumbar bodies down toward the thigh."
+      },
+      "referenceId": ["yhn", "ta2", "ts2", "ts-paper", "wl-other"]
+    },
+    {
+      "dataset": "abdomen",
+      "id": 25,
+      "vi": "Cơ mông lớn phải",
+      "en": "Right gluteus maximus",
+      "latin": "Musculus gluteus maximus dexter",
+      "ta": 2598,
+      "part": 2,
+      "page": 166,
+      "group": "muscle",
+      "color": "#b56861",
+      "description": {
+        "vi": "Cơ mông lớn là lớp cơ nông hơn cơ mông nhỡ ở vùng mông.",
+        "en": "Gluteus maximus lies superficial to gluteus medius in the buttock."
+      },
+      "clinical": {
+        "vi": "So đường viền nông và sâu với cơ mông nhỡ trên các lát qua chậu.",
+        "en": "Compare the superficial and deep borders with gluteus medius on pelvic slices."
+      },
+      "referenceId": ["yhn", "ta2", "ts2", "ts-paper", "wl-other"]
+    },
+    {
+      "dataset": "abdomen",
+      "id": 26,
+      "vi": "Cơ mông lớn trái",
+      "en": "Left gluteus maximus",
+      "latin": "Musculus gluteus maximus sinister",
+      "ta": 2598,
+      "part": 2,
+      "page": 166,
+      "group": "muscle",
+      "color": "#b56861",
+      "description": {
+        "vi": "Cơ mông lớn là lớp cơ nông hơn cơ mông nhỡ ở vùng mông.",
+        "en": "Gluteus maximus lies superficial to gluteus medius in the buttock."
+      },
+      "clinical": {
+        "vi": "So đường viền nông và sâu với cơ mông nhỡ trên các lát qua chậu.",
+        "en": "Compare the superficial and deep borders with gluteus medius on pelvic slices."
+      },
+      "referenceId": ["yhn", "ta2", "ts2", "ts-paper", "wl-other"]
+    },
+    {
+      "dataset": "abdomen",
+      "id": 27,
+      "vi": "Cơ mông nhỡ phải",
+      "en": "Right gluteus medius",
+      "latin": "Musculus gluteus medius dexter",
+      "ta": 2599,
+      "part": 2,
+      "page": 166,
+      "group": "muscle",
+      "color": "#c47d71",
+      "description": {
+        "vi": "Cơ mông nhỡ nằm giữa lớp cơ mông lớn và cơ mông bé.",
+        "en": "Gluteus medius lies between gluteus maximus and gluteus minimus."
+      },
+      "clinical": {
+        "vi": "Ẩn cơ mông lớn rồi đối chiếu vị trí cơ mông nhỡ với cánh chậu cùng bên.",
+        "en": "Hide gluteus maximus, then compare gluteus medius with the ipsilateral iliac wing."
+      },
+      "referenceId": ["yhn", "ta2", "ts2", "ts-paper", "wl-other"]
+    },
+    {
+      "dataset": "abdomen",
+      "id": 28,
+      "vi": "Cơ mông nhỡ trái",
+      "en": "Left gluteus medius",
+      "latin": "Musculus gluteus medius sinister",
+      "ta": 2599,
+      "part": 2,
+      "page": 166,
+      "group": "muscle",
+      "color": "#c47d71",
+      "description": {
+        "vi": "Cơ mông nhỡ nằm giữa lớp cơ mông lớn và cơ mông bé.",
+        "en": "Gluteus medius lies between gluteus maximus and gluteus minimus."
+      },
+      "clinical": {
+        "vi": "Ẩn cơ mông lớn rồi đối chiếu vị trí cơ mông nhỡ với cánh chậu cùng bên.",
+        "en": "Hide gluteus maximus, then compare gluteus medius with the ipsilateral iliac wing."
+      },
+      "referenceId": ["yhn", "ta2", "ts2", "ts-paper", "wl-other"]
+    }
+  ]
+}

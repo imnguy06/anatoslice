@@ -1,5 +1,5 @@
 /* self.BUILD is injected from final dist files. Only shipped GET URLs are eligible. */
-const { version, core, optional } = self.BUILD
+const { version, core, optional, bytes } = self.BUILD
 const scope = self.registration.scope
 const id = 'anatoslice:' + scope + ':'
 const key = id + version
@@ -51,10 +51,25 @@ self.addEventListener('message', (event) => {
         const cache = await caches.open(key)
         const keys = new Set((await cache.keys()).map((req) => req.url))
         const missing = optional.filter((path) => !keys.has(absolute(path)))
-        if (event.data === 'store' && missing.length) await cache.addAll(missing.map(request))
+        const size = missing.reduce((s, p) => s + bytes[p], 0)
+        if (event.data === 'store' && missing.length) {
+          // Limit concurrent large fetches. A partial download can be resumed.
+          const queue = missing.slice()
+          let done = 0
+          async function fill() {
+            while (queue.length) {
+              const path = queue.shift()
+              await cache.add(request(path))
+              done += bytes[path]
+              port.postMessage({ progress: true, done, size })
+            }
+          }
+          await Promise.all([fill(), fill()])
+        }
         port.postMessage({
           ready: core.every((path) => keys.has(absolute(path))),
           all: event.data === 'store' || !missing.length,
+          size: event.data === 'store' ? 0 : size,
         })
       } catch {
         port.postMessage({ error: true })

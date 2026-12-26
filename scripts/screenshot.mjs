@@ -20,6 +20,37 @@ try {
     await page.waitForSelector('[data-ready="yes"][data-quality="full"] [data-handle=slide]', {
       timeout: 90000,
     })
+    if (
+      ['i', 'i-mpr', 'i-compare', 'i-tablet', 'j'].includes(stage) ||
+      ['i-renal', 'i-abdomen'].includes(stage)
+    ) {
+      const region = stage.startsWith('i-r') || stage === 'i-abdomen' ? 'abdomen' : 'brain'
+      await page.locator('#dataset').click()
+      await page.locator('#dataset-' + region).click()
+      await page.waitForSelector(
+        '[data-ready="yes"][data-quality="full"] .scan[data-drawn="' + (region === 'brain' ? 85 : 178) + '"]',
+        { timeout: 90000 },
+      )
+      await page.waitForSelector('[data-handle=slide]')
+      if (stage === 'i-mpr') await page.locator('#mpr').click()
+      if (['i-compare', 'i-tablet'].includes(stage)) {
+        await page.locator('#compare').click()
+        await page.waitForSelector('[data-pane=match] [data-modality="MRI T2"][data-drawn="85"]')
+      }
+      if (stage === 'i-renal') {
+        await page.locator('#cases').click()
+        await page.locator('#reveal-case').click({ timeout: 90000 })
+        await page.waitForSelector('.triplet [data-handle=slide]')
+        await page.waitForSelector('.case .response h3')
+      }
+      if (stage === 'j') await page.locator('#files').click()
+    }
+    if (stage.startsWith('i-drr')) {
+      const angle = stage.split('-')[2] || 0
+      await page.locator('#xray').click()
+      await page.locator('#angle-' + angle).click()
+      await page.waitForSelector('.film-canvas[data-angle="' + angle + '"]')
+    }
     if (stage === 'c') await page.locator('#mpr').click()
     if (stage === 'd') {
       await page.locator('#measure').click()
@@ -42,9 +73,10 @@ try {
       await page.locator('#compare').click()
       await page.waitForSelector('[data-pane=match] [data-drawn="114"]')
     }
-    if (stage === 'g')
+    if (stage === 'g' || stage === 'k')
       await page.waitForSelector('[data-offline=atlas], [data-offline=all]', { timeout: 90000 })
   }
+  await page.mouse.move(1, 1)
   await page.evaluate(() => document.fonts.ready)
   await page.evaluate(
     () =>

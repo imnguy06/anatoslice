@@ -156,8 +156,8 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
       if (start.tool === 'select') pick(e)
       if (start.tool === 'window') {
         const windowing = {
-          ww: clamp(g.ww + dx * Math.max(1, g.ww / 150), 0.01, 160000),
-          wl: clamp(g.wl - dy * Math.max(0.5, g.ww / 240), -80000, 80000),
+          ww: clamp(g.ww + dx * Math.max(0.00001, g.ww / 150), 0.00001, 1e9),
+          wl: clamp(g.wl - dy * Math.max(0.00001, g.ww / 240), -1e9, 1e9),
           presetId: '',
         }
         change(match ? { second: windowing } : windowing)
@@ -240,6 +240,8 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
           ref={canvas}
           aria-label={v.modality + ' ' + axNames[axis][lang] + ' ' + (f.b.index + 1)}
           data-index={f.b.index}
+          data-modality={v.modality}
+          data-units={v.hu ? 'HU' : 'a.u.'}
           data-width={Math.round(f.ww)}
           data-level={Math.round(f.wl)}
           data-highlight={f.selected}
@@ -263,7 +265,7 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
     </section>
   )
 }
-function useSize() {
+export function useSize() {
   const ref = useRef<HTMLDivElement>(null)
   const [size, set] = useState<XY>([0, 0])
   useLayoutEffect(() => {

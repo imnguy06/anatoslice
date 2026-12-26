@@ -4,6 +4,7 @@ import type { Grid, V } from './space'
 import { linearIndex, worldToVoxel, clamp } from './space'
 
 export type SourceVolume = Grid & { values: Int16Array | Float32Array }
+export type Windowing = { ww: number; wl: number; presetId: string }
 export type Volume = Grid & {
   image: SourceVolume
   labels: Uint8Array
@@ -13,6 +14,16 @@ export type Volume = Grid & {
   modality: string
   hu: boolean
   key: string
+  /** Same physical frame and voxel grid only. Never used for independent patients. */
+  partner?: Volume
+  window?: Windowing
+  signalScale?: number
+  resampled?: boolean
+}
+export const intensity = (v: Volume, n: number) =>
+  v.signalScale ? (n * v.signalScale).toFixed(2) : v.hu ? String(Math.round(n)) : String(Number(n.toFixed(3)))
+export function sameGrid(a: Grid, b: Grid) {
+  return a.dims.every((n, k) => b.dims[k] === n && Math.abs(a.spacing[k] - b.spacing[k]) < 0.0001)
 }
 export const scalar = (v: Volume, p: V) => v.image.values[linearIndex(p, v.image)]
 export const labelAt = (v: Volume, p: V) => v.labels[linearIndex(p, v)] || 0
@@ -127,23 +138,28 @@ export async function openAtlas(
   const m: Manifest = await response.json()
   if (m.convention !== 'RAS' || d.id !== m.id) throw Error('Invalid atlas convention')
   let loaded = 0
-  const bytes = m.model.bytes + m.labels.bytes + m.preview.bytes
+  const mr = m.sequences
+  if (!!mr !== (d.modality === 'MRI')) throw Error('Modality mismatch')
+  const files = mr ? [mr.T1.preview, mr.T2.preview] : [m.preview!]
+  const bytes = m.model.bytes + m.labels.bytes + files.reduce((n, f) => n + f.bytes, 0)
   const tick = (n: number) => {
     loaded += n
     progress(Math.floor((loaded / bytes) * 98))
   }
-  const [image, mask, model] = await Promise.all([
-    download(m.preview, signal, tick).then((b) => nifti(b)),
+  const [images, mask, model] = await Promise.all([
+    Promise.all(files.map((file) => download(file, signal, tick).then((b) => nifti(b)))),
     download(m.labels, signal, tick).then((b) => gunzip(b)),
     download(m.model, signal, tick),
   ])
   const labels = new Uint8Array(mask, 352)
+  const [image, other] = images
   if (
     labels.length !== m.dims.reduce((a, b) => a * b, 1) ||
+    (other && !sameGrid(image, other)) ||
     m.dims.some((n, k) => Math.abs((image.dims[k] - 1) * image.spacing[k] - (n - 1) * m.spacing[k]) > 0.01)
   )
     throw Error('Inconsistent grid')
-  return {
+  const common: Volume = {
     meta: m,
     dims: m.dims,
     spacing: m.spacing,
@@ -155,17 +171,36 @@ export async function openAtlas(
     hu: d.modality === 'CT',
     key: m.id,
   }
+  if (!mr) return common
+  const sequence = (id: 'T1' | 'T2', source: SourceVolume): Volume => ({
+    ...common,
+    image: source,
+    modality: 'MRI ' + id,
+    signalScale: mr[id].signalScale,
+    window: { ww: mr[id].width, wl: mr[id].level, presetId: id },
+  })
+  const t1 = sequence('T1', image),
+    t2 = sequence('T2', other)
+  return d.defaultPreset === 'T2' ? { ...t2, partner: t1 } : { ...t1, partner: t2 }
 }
 export async function upgrade(v: Volume, signal: AbortSignal, tick: (p: number) => void): Promise<Volume> {
   const m = v.meta!
   let n = 0
-  const image = await nifti(
-    await download(m.ct, signal, (k) => {
-      n += k
-      tick(Math.floor((98 * n) / m.ct.bytes))
-    }),
-  )
-  if (m.dims.some((d, i) => d !== image.dims[i] || Math.abs(m.spacing[i] - image.spacing[i]) > 0.001))
-    throw Error('Wrong CT grid')
-  return { ...v, image, quality: 'full' }
+  const file = (volume: Volume) =>
+    m.sequences ? m.sequences[volume.window!.presetId as 'T1' | 'T2'].image : m.ct!
+  const size = file(v).bytes + (v.partner ? file(v.partner).bytes : 0)
+  const load = async (vol: Volume): Promise<Volume> => {
+    const image = await nifti(
+      await download(file(vol), signal, (k) => {
+        n += k
+        tick(Math.floor((98 * n) / size))
+      }),
+    )
+    if (!sameGrid(m, image)) throw Error('Wrong volume grid')
+    return { ...vol, image, quality: 'full' }
+  }
+  if (!v.partner) return load(v)
+  // Upgrade both views atomically; a full study is never compared with a preview.
+  const [main, partner] = await Promise.all([load(v), load(v.partner)])
+  return { ...main, partner }
 }

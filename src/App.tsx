@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { ShieldCheck, RefreshCcw, HardDriveDownload } from 'lucide-react'
-import { change, get, useStudy, useText } from './stores/study'
+import { activeVolume, change, get, useStudy, useText } from './stores/study'
 import { updated, disclaimer } from './lib/catalog'
 import { voxelToWorld } from './lib/space'
 import { openAtlas, upgrade } from './lib/volume'
@@ -137,6 +137,8 @@ export default function App() {
     saved = useStudy((s) => s.marksSaved)
   const local = useStudy((s) => s.isLocal)
   useKeys()
+  const display = useStudy((s) => activeVolume(s))
+  const projection = useStudy((s) => s.layout === 'projection')
   useEffect(() => {
     document.documentElement.lang = lang
   }, [lang])
@@ -154,6 +156,9 @@ export default function App() {
         if (signal.aborted) return
         change({
           volume: preview,
+          alternate: false,
+          ...(preview.window ?? {}),
+          ...(preview.partner?.window ? { second: preview.partner.window } : {}),
           marks: restoreMarks(preview),
           point: voxelToWorld(d.initialPoint, preview),
           firstMs: performance.now() - start,
@@ -211,7 +216,7 @@ export default function App() {
             ) : (
               <>
                 <p>
-                  {t('Đang tải mô hình và ảnh CT', 'Loading 3D model and CT')} · {progress}%
+                  {t('Đang tải mô hình và ảnh', 'Loading 3D model and images')} · {progress}%
                 </p>
                 <progress max="100" value={progress} />
               </>
@@ -238,7 +243,7 @@ export default function App() {
               onClick={() => change({ modal: 'settings' })}
             >
               <HardDriveDownload size={14} />
-              {t('Ngoại tuyến', 'Offline ready')}
+              {offline === 'all' ? t('Ngoại tuyến', 'Offline ready') : t('Đã lưu CT ngực', 'Chest CT saved')}
             </button>
           )}
           {v?.quality === 'low' && !local && (
@@ -250,7 +255,11 @@ export default function App() {
           )}
           {v && (
             <span className="num">
-              {v.modality} · {v.dims.join(' × ')} · {v.spacing[2].toFixed(1)} mm
+              {projection ? t('X-quang mô phỏng', 'Simulated X-ray') : display?.modality}
+              {v.meta?.sequences ? t(' · Mẫu trung bình', ' · Average template') : ''}
+              {v.resampled ? t(' · Tái tạo RAS', ' · RAS reslice') : ''}
+              {' · '}
+              {v.dims.join(' × ')} · {v.spacing[2].toFixed(1)} mm
             </span>
           )}
           <span>

@@ -14,6 +14,7 @@ await copyFile('dist/index.html', 'dist/404.html')
 for (const path of [
   'LICENSE',
   'NOTICE.md',
+  'public/MNI-COPYING.txt',
   ...'Inter IBM-Plex-Mono NiiVue react-three-fiber maath Apache-2.0'
     .split(' ')
     .map((id) => 'licenses/' + id + '.txt'),
@@ -33,7 +34,11 @@ const primary = JSON.parse(
   ),
 )
 const meta = JSON.parse(await readFile('dist/' + primary.manifest, 'utf8'))
-const atlas = new Set([primary.manifest, ...['preview', 'model', 'ct', 'labels'].map((k) => meta[k].url)])
+const mainFiles = meta.sequences
+  ? Object.values(meta.sequences).flatMap((s) => [s.preview, s.image])
+  : [meta.preview, meta.ct]
+const atlas = new Set([primary.manifest, meta.model.url, meta.labels.url, ...mainFiles.map((f) => f.url)])
+const bytes = {}
 for (const name of files) {
   const f = await stat(path.join('dist', name))
   if (!f.isFile() || name === 'sw.js') continue
@@ -42,12 +47,14 @@ for (const name of files) {
   const url = name.split(path.sep).join('/')
   versionHash.update(url).update(await readFile(path.join('dist', name)))
   if (url === '404.html') continue
-  if (!atlas.has(url) && /^(models|volumes)\//.test(url)) optional.push(url)
-  else core.push(url)
+  if (!atlas.has(url) && /^(models|volumes)\//.test(url)) {
+    optional.push(url)
+    bytes[url] = f.size
+  } else core.push(url)
 }
 const code = await readFile('scripts/service-worker.js', 'utf8')
 const version = versionHash.update(code).digest('hex').slice(0, 20)
-const sw = 'self.BUILD=' + JSON.stringify({ version, core, optional }) + ';\n' + code
+const sw = 'self.BUILD=' + JSON.stringify({ version, core, optional, bytes }) + ';\n' + code
 await writeFile('dist/sw.js', sw)
 total += Buffer.byteLength(sw)
 if (total > 300_000_000) throw Error('Site exceeds 300 MB')

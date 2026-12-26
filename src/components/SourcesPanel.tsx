@@ -271,7 +271,7 @@ export function Credits() {
               <p>
                 {r.apa.split('https:')[0]}{' '}
                 <a {...ext} href={r.url}>
-                  Zenodo
+                  {r.publisher}
                 </a>{' '}
                 ·{' '}
                 <a {...ext} href={r.licenseUrl}>
@@ -279,6 +279,13 @@ export function Credits() {
                 </a>
               </p>
               <p>{r.location}</p>
+              {r.id === 'icbm' && (
+                <p>
+                  <a {...ext} href={asset('MNI-COPYING.txt')}>
+                    MNI COPYING · Louis Collins / McGill University
+                  </a>
+                </p>
+              )}
               {r.id === 'effusions' && (
                 <p>
                   {t(
@@ -291,8 +298,8 @@ export function Credits() {
           ))}
         <p>
           {t(
-            'Biến đổi: chuẩn hóa RAS, cắt vùng ngực, loại thông tin đầu tệp, tạo bản xem nhanh và gộp nhãn. Mô hình được dựng từ nhãn cùng nghiên cứu bằng marching cubes, làm mượt, giảm tam giác và nén meshopt. Không có mô hình bên ngoài.',
-            'Changes: RAS orientation, cropped thorax, stripped headers, preview resampling and label merging. Meshes derived from the same study with marching cubes, smoothing, decimation and meshopt. No external atlas meshes.',
+            'Biến đổi: chuẩn hóa RAS, cắt vùng CT, chuẩn hóa thang hiển thị MRI, loại thông tin đầu tệp, tạo bản xem nhanh và gộp nhãn. Mô hình được dựng từ nhãn cùng bộ ảnh bằng marching cubes, làm mượt, giảm tam giác và nén meshopt. Không dùng mô hình ngoài.',
+            'Changes: RAS orientation, CT cropping, scaled MRI intensities, stripped headers, preview resampling and label merging. Meshes derived from the corresponding labels with marching cubes, smoothing, decimation and meshopt. No external atlas meshes.',
           )}
         </p>
         <h3>{t('Thuật ngữ và tài liệu', 'Terminology and literature')}</h3>

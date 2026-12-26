@@ -16,5 +16,32 @@
     "probe": "Rescale Intercept",
     "checked": "2026-12-26T17:24:39.766Z",
     "method": "fetch_url · text UTF-8"
+  },
+  {
+    "id": "dcm-multi",
+    "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.7.6.16.html",
+    "sha256": "64384166c869bcab73c712482a51b22143dd3d9fc0fd018dc03189bd4b90d7ac",
+    "bytes": 7628,
+    "probe": "Multi-frame Functional Groups Module",
+    "checked": "2026-12-26T18:20:56.296Z",
+    "method": "fetch_url · text UTF-8 · max_length 55000"
+  },
+  {
+    "id": "dcm-codec",
+    "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part05/sect_8.2.html",
+    "sha256": "c8888c2c4b920bd6d08b3d079d2535e67412f64565528d5e3cef794d1dcf5f78",
+    "bytes": 14894,
+    "probe": "Native or Encapsulated Format Encoding",
+    "checked": "2026-12-26T18:20:56.412Z",
+    "method": "fetch_url · text UTF-8 · max_length 55000"
+  },
+  {
+    "id": "dcm-lut",
+    "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.11.html",
+    "sha256": "4b40c936e8568c83c35e41473c7a77d36e9d016e46a7aab16d093a62bb27fb26",
+    "bytes": 12409,
+    "probe": "Modality LUT Module",
+    "checked": "2026-12-26T18:20:56.518Z",
+    "method": "fetch_url · text UTF-8 · max_length 55000"
   }
 ]

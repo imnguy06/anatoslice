@@ -3,512 +3,686 @@
     "id": "thorax-1",
     "dataset": "thorax",
     "answer": 1,
-    "choices": [
-      1,
-      2,
-      3,
-      4
-    ],
-    "referenceId": [
-      "yhn",
-      "ta2",
-      "ts2",
-      "blind",
-      "fleischner"
-    ]
+    "choices": [1, 2, 3, 4],
+    "referenceId": ["yhn", "ta2", "ts2", "blind", "fleischner"]
   },
   {
     "id": "thorax-2",
     "dataset": "thorax",
     "answer": 2,
-    "choices": [
-      2,
-      1,
-      3,
-      4
-    ],
-    "referenceId": [
-      "yhn",
-      "ta2",
-      "ts2",
-      "blind",
-      "fleischner"
-    ]
+    "choices": [2, 1, 3, 4],
+    "referenceId": ["yhn", "ta2", "ts2", "blind", "fleischner"]
   },
   {
     "id": "thorax-3",
     "dataset": "thorax",
     "answer": 3,
-    "choices": [
-      3,
-      1,
-      2,
-      4
-    ],
-    "referenceId": [
-      "yhn",
-      "ta2",
-      "ts2",
-      "blind",
-      "fleischner"
-    ]
+    "choices": [3, 1, 2, 4],
+    "referenceId": ["yhn", "ta2", "ts2", "blind", "fleischner"]
   },
   {
     "id": "thorax-4",
     "dataset": "thorax",
     "answer": 4,
-    "choices": [
-      4,
-      1,
-      2,
-      3
-    ],
-    "referenceId": [
-      "yhn",
-      "ta2",
-      "ts2",
-      "blind",
-      "fleischner"
-    ]
+    "choices": [4, 1, 2, 3],
+    "referenceId": ["yhn", "ta2", "ts2", "blind", "fleischner"]
   },
   {
     "id": "thorax-5",
     "dataset": "thorax",
     "answer": 5,
-    "choices": [
-      5,
-      1,
-      2,
-      3
-    ],
-    "referenceId": [
-      "yhn",
-      "ta2",
-      "ts2",
-      "blind",
-      "fleischner"
-    ]
+    "choices": [5, 1, 2, 3],
+    "referenceId": ["yhn", "ta2", "ts2", "blind", "fleischner"]
   },
   {
     "id": "thorax-6",
     "dataset": "thorax",
     "answer": 6,
-    "choices": [
-      6,
-      1,
-      2,
-      3
-    ],
-    "referenceId": [
-      "yhn",
-      "ta2",
-      "ts2",
-      "blind"
-    ]
+    "choices": [6, 1, 2, 3],
+    "referenceId": ["yhn", "ta2", "ts2", "blind"]
   },
   {
     "id": "thorax-7",
     "dataset": "thorax",
     "answer": 7,
-    "choices": [
-      7,
-      8,
-      9,
-      10
-    ],
-    "referenceId": [
-      "yhn",
-      "ta2",
-      "ts2",
-      "blind"
-    ]
+    "choices": [7, 8, 9, 10],
+    "referenceId": ["yhn", "ta2", "ts2", "blind"]
   },
   {
     "id": "thorax-8",
     "dataset": "thorax",
     "answer": 8,
-    "choices": [
-      8,
-      7,
-      9,
-      10
-    ],
-    "referenceId": [
-      "yhn",
-      "ta2",
-      "ts2",
-      "blind"
-    ]
+    "choices": [8, 7, 9, 10],
+    "referenceId": ["yhn", "ta2", "ts2", "blind"]
   },
   {
     "id": "thorax-9",
     "dataset": "thorax",
     "answer": 9,
-    "choices": [
-      9,
-      7,
-      8,
-      10
-    ],
-    "referenceId": [
-      "yhn",
-      "ta2",
-      "ts2",
-      "blind"
-    ]
+    "choices": [9, 7, 8, 10],
+    "referenceId": ["yhn", "ta2", "ts2", "blind"]
   },
   {
     "id": "thorax-10",
     "dataset": "thorax",
     "answer": 10,
-    "choices": [
-      10,
-      7,
-      8,
-      9
-    ],
-    "referenceId": [
-      "yhn",
-      "ta2",
-      "ts2",
-      "blind"
-    ]
+    "choices": [10, 7, 8, 9],
+    "referenceId": ["yhn", "ta2", "ts2", "blind"]
   },
   {
     "id": "thorax-11",
     "dataset": "thorax",
     "answer": 11,
-    "choices": [
-      11,
-      7,
-      8,
-      9
-    ],
-    "referenceId": [
-      "yhn",
-      "ta2",
-      "ts2",
-      "blind"
-    ]
+    "choices": [11, 7, 8, 9],
+    "referenceId": ["yhn", "ta2", "ts2", "blind"]
   },
   {
     "id": "thorax-12",
     "dataset": "thorax",
     "answer": 12,
-    "choices": [
-      12,
-      7,
-      8,
-      9
-    ],
-    "referenceId": [
-      "yhn",
-      "ta2",
-      "ts2",
-      "blind"
-    ]
+    "choices": [12, 7, 8, 9],
+    "referenceId": ["yhn", "ta2", "ts2", "blind"]
   },
   {
     "id": "thorax-13",
     "dataset": "thorax",
     "answer": 13,
-    "choices": [
-      13,
-      7,
-      8,
-      9
-    ],
-    "referenceId": [
-      "yhn",
-      "ta2",
-      "ts2",
-      "blind"
-    ]
+    "choices": [13, 7, 8, 9],
+    "referenceId": ["yhn", "ta2", "ts2", "blind"]
   },
   {
     "id": "thorax-14",
     "dataset": "thorax",
     "answer": 14,
-    "choices": [
-      14,
-      7,
-      8,
-      9
-    ],
-    "referenceId": [
-      "yhn",
-      "ta2",
-      "ts2",
-      "blind"
-    ]
+    "choices": [14, 7, 8, 9],
+    "referenceId": ["yhn", "ta2", "ts2", "blind"]
   },
   {
     "id": "thorax-15",
     "dataset": "thorax",
     "answer": 15,
-    "choices": [
-      15,
-      7,
-      8,
-      9
-    ],
-    "referenceId": [
-      "yhn",
-      "ta2",
-      "ts2",
-      "blind"
-    ]
+    "choices": [15, 7, 8, 9],
+    "referenceId": ["yhn", "ta2", "ts2", "blind"]
   },
   {
     "id": "thorax-16",
     "dataset": "thorax",
     "answer": 16,
-    "choices": [
-      16,
-      7,
-      8,
-      9
-    ],
-    "referenceId": [
-      "yhn",
-      "ta2",
-      "ts2",
-      "blind"
-    ]
+    "choices": [16, 7, 8, 9],
+    "referenceId": ["yhn", "ta2", "ts2", "blind"]
   },
   {
     "id": "thorax-17",
     "dataset": "thorax",
     "answer": 17,
-    "choices": [
-      17,
-      7,
-      8,
-      9
-    ],
-    "referenceId": [
-      "yhn",
-      "ta2",
-      "ts2",
-      "blind"
-    ]
+    "choices": [17, 7, 8, 9],
+    "referenceId": ["yhn", "ta2", "ts2", "blind"]
   },
   {
     "id": "thorax-18",
     "dataset": "thorax",
     "answer": 18,
-    "choices": [
-      18,
-      7,
-      8,
-      9
-    ],
-    "referenceId": [
-      "yhn",
-      "ta2",
-      "ts2",
-      "blind"
-    ]
+    "choices": [18, 7, 8, 9],
+    "referenceId": ["yhn", "ta2", "ts2", "blind"]
   },
   {
     "id": "thorax-19",
     "dataset": "thorax",
     "answer": 19,
-    "choices": [
-      19,
-      7,
-      8,
-      9
-    ],
-    "referenceId": [
-      "yhn",
-      "ta2",
-      "ts2",
-      "blind"
-    ]
+    "choices": [19, 7, 8, 9],
+    "referenceId": ["yhn", "ta2", "ts2", "blind"]
   },
   {
     "id": "thorax-20",
     "dataset": "thorax",
     "answer": 20,
-    "choices": [
-      20,
-      1,
-      2,
-      3
-    ],
-    "referenceId": [
-      "yhn",
-      "ta2",
-      "ts2"
-    ]
+    "choices": [20, 1, 2, 3],
+    "referenceId": ["yhn", "ta2", "ts2"]
   },
   {
     "id": "thorax-21",
     "dataset": "thorax",
     "answer": 21,
-    "choices": [
-      21,
-      1,
-      2,
-      3
-    ],
-    "referenceId": [
-      "yhn",
-      "ta2",
-      "ts2"
-    ]
+    "choices": [21, 1, 2, 3],
+    "referenceId": ["yhn", "ta2", "ts2"]
   },
   {
     "id": "thorax-22",
     "dataset": "thorax",
     "answer": 22,
-    "choices": [
-      22,
-      23,
-      24,
-      25
-    ],
-    "referenceId": [
-      "yhn",
-      "ta2",
-      "ts2",
-      "blind"
-    ]
+    "choices": [22, 23, 24, 25],
+    "referenceId": ["yhn", "ta2", "ts2", "blind"]
   },
   {
     "id": "thorax-23",
     "dataset": "thorax",
     "answer": 23,
-    "choices": [
-      23,
-      22,
-      24,
-      25
-    ],
-    "referenceId": [
-      "yhn",
-      "ta2",
-      "ts2",
-      "blind"
-    ]
+    "choices": [23, 22, 24, 25],
+    "referenceId": ["yhn", "ta2", "ts2", "blind"]
   },
   {
     "id": "thorax-24",
     "dataset": "thorax",
     "answer": 24,
-    "choices": [
-      24,
-      22,
-      23,
-      25
-    ],
-    "referenceId": [
-      "yhn",
-      "ta2",
-      "ts2",
-      "blind"
-    ]
+    "choices": [24, 22, 23, 25],
+    "referenceId": ["yhn", "ta2", "ts2", "blind"]
   },
   {
     "id": "thorax-25",
     "dataset": "thorax",
     "answer": 25,
-    "choices": [
-      25,
-      22,
-      23,
-      24
-    ],
-    "referenceId": [
-      "yhn",
-      "ta2",
-      "ts2",
-      "blind"
-    ]
+    "choices": [25, 22, 23, 24],
+    "referenceId": ["yhn", "ta2", "ts2", "blind"]
   },
   {
     "id": "thorax-26",
     "dataset": "thorax",
     "answer": 26,
-    "choices": [
-      26,
-      22,
-      23,
-      24
-    ],
-    "referenceId": [
-      "yhn",
-      "ta2",
-      "ts2"
-    ]
+    "choices": [26, 22, 23, 24],
+    "referenceId": ["yhn", "ta2", "ts2"]
   },
   {
     "id": "thorax-27",
     "dataset": "thorax",
     "answer": 27,
-    "choices": [
-      27,
-      22,
-      23,
-      24
-    ],
-    "referenceId": [
-      "yhn",
-      "ta2",
-      "ts2",
-      "blind"
-    ]
+    "choices": [27, 22, 23, 24],
+    "referenceId": ["yhn", "ta2", "ts2", "blind"]
   },
   {
     "id": "thorax-28",
     "dataset": "thorax",
     "answer": 28,
-    "choices": [
-      28,
-      22,
-      23,
-      24
-    ],
-    "referenceId": [
-      "yhn",
-      "ta2",
-      "ts2",
-      "blind"
-    ]
+    "choices": [28, 22, 23, 24],
+    "referenceId": ["yhn", "ta2", "ts2", "blind"]
   },
   {
     "id": "thorax-29",
     "dataset": "thorax",
     "answer": 29,
-    "choices": [
-      29,
-      22,
-      23,
-      24
-    ],
-    "referenceId": [
-      "yhn",
-      "ta2",
-      "ts2",
-      "blind"
-    ]
+    "choices": [29, 22, 23, 24],
+    "referenceId": ["yhn", "ta2", "ts2", "blind"]
   },
   {
     "id": "thorax-30",
     "dataset": "thorax",
     "answer": 30,
-    "choices": [
-      30,
-      22,
-      23,
-      24
-    ],
-    "referenceId": [
-      "yhn",
-      "ta2",
-      "ts2",
-      "blind"
-    ]
+    "choices": [30, 22, 23, 24],
+    "referenceId": ["yhn", "ta2", "ts2", "blind"]
+  },
+  {
+    "id": "brain-1",
+    "dataset": "brain",
+    "answer": 1,
+    "choices": [1, 2, 3, 4],
+    "referenceId": ["yhn", "ta2", "cerebra", "deep", "cerebra-paper"]
+  },
+  {
+    "id": "brain-2",
+    "dataset": "brain",
+    "answer": 2,
+    "choices": [2, 1, 3, 4],
+    "referenceId": ["yhn", "ta2", "cerebra", "deep", "cerebra-paper"]
+  },
+  {
+    "id": "brain-3",
+    "dataset": "brain",
+    "answer": 3,
+    "choices": [3, 2, 4, 1],
+    "referenceId": ["yhn", "ta2", "cerebra", "deep", "cerebra-paper"]
+  },
+  {
+    "id": "brain-4",
+    "dataset": "brain",
+    "answer": 4,
+    "choices": [4, 3, 5, 2],
+    "referenceId": ["yhn", "ta2", "cerebra", "deep", "cerebra-paper"]
+  },
+  {
+    "id": "brain-5",
+    "dataset": "brain",
+    "answer": 5,
+    "choices": [5, 4, 6, 3],
+    "referenceId": ["hue", "ta2", "cerebra", "deep", "cerebra-paper"]
+  },
+  {
+    "id": "brain-6",
+    "dataset": "brain",
+    "answer": 6,
+    "choices": [6, 5, 7, 4],
+    "referenceId": ["hue", "ta2", "cerebra", "deep", "cerebra-paper"]
+  },
+  {
+    "id": "brain-7",
+    "dataset": "brain",
+    "answer": 7,
+    "choices": [7, 6, 8, 5],
+    "referenceId": ["hue", "ta2", "cerebra", "deep", "cerebra-paper"]
+  },
+  {
+    "id": "brain-8",
+    "dataset": "brain",
+    "answer": 8,
+    "choices": [8, 7, 6, 5],
+    "referenceId": ["hue", "ta2", "cerebra", "deep", "cerebra-paper"]
+  },
+  {
+    "id": "brain-9",
+    "dataset": "brain",
+    "answer": 9,
+    "choices": [9, 10, 11, 12],
+    "referenceId": ["temporal", "ta2", "cerebra", "cerebra-paper"]
+  },
+  {
+    "id": "brain-10",
+    "dataset": "brain",
+    "answer": 10,
+    "choices": [10, 9, 11, 12],
+    "referenceId": ["temporal", "ta2", "cerebra", "cerebra-paper"]
+  },
+  {
+    "id": "brain-11",
+    "dataset": "brain",
+    "answer": 11,
+    "choices": [11, 10, 12, 9],
+    "referenceId": ["yhn", "ta2", "cerebra", "temporal", "cerebra-paper"]
+  },
+  {
+    "id": "brain-12",
+    "dataset": "brain",
+    "answer": 12,
+    "choices": [12, 11, 10, 9],
+    "referenceId": ["yhn", "ta2", "cerebra", "temporal", "cerebra-paper"]
+  },
+  {
+    "id": "brain-13",
+    "dataset": "brain",
+    "answer": 13,
+    "choices": [13, 14, 15, 16],
+    "referenceId": ["yhn", "ta2", "cerebra", "mr-signal", "cerebra-paper"]
+  },
+  {
+    "id": "brain-14",
+    "dataset": "brain",
+    "answer": 14,
+    "choices": [14, 13, 15, 16],
+    "referenceId": ["yhn", "ta2", "cerebra", "mr-signal", "cerebra-paper"]
+  },
+  {
+    "id": "brain-15",
+    "dataset": "brain",
+    "answer": 15,
+    "choices": [15, 14, 16, 13],
+    "referenceId": ["yhn", "ta2", "cerebra", "mr-signal", "cerebra-paper"]
+  },
+  {
+    "id": "brain-16",
+    "dataset": "brain",
+    "answer": 16,
+    "choices": [16, 15, 14, 13],
+    "referenceId": ["yhn", "ta2", "cerebra", "mr-signal", "cerebra-paper"]
+  },
+  {
+    "id": "brain-17",
+    "dataset": "brain",
+    "answer": 17,
+    "choices": [17, 18, 19, 20],
+    "referenceId": ["yhn", "ta2", "cerebra", "deep", "cerebra-paper"]
+  },
+  {
+    "id": "brain-18",
+    "dataset": "brain",
+    "answer": 18,
+    "choices": [18, 17, 19, 20],
+    "referenceId": ["yhn", "ta2", "cerebra", "mr-signal", "cerebra-paper"]
+  },
+  {
+    "id": "brain-19",
+    "dataset": "brain",
+    "answer": 19,
+    "choices": [19, 18, 20, 17],
+    "referenceId": ["yhn", "ta2", "cerebra", "mr-signal", "cerebra-paper"]
+  },
+  {
+    "id": "brain-20",
+    "dataset": "brain",
+    "answer": 20,
+    "choices": [20, 19, 18, 17],
+    "referenceId": ["yhn", "ta2", "cerebra", "cerebra-paper"]
+  },
+  {
+    "id": "brain-21",
+    "dataset": "brain",
+    "answer": 21,
+    "choices": [21, 22, 23, 24],
+    "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
+  },
+  {
+    "id": "brain-22",
+    "dataset": "brain",
+    "answer": 22,
+    "choices": [22, 21, 23, 24],
+    "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
+  },
+  {
+    "id": "brain-23",
+    "dataset": "brain",
+    "answer": 23,
+    "choices": [23, 22, 24, 21],
+    "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
+  },
+  {
+    "id": "brain-24",
+    "dataset": "brain",
+    "answer": 24,
+    "choices": [24, 23, 25, 22],
+    "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
+  },
+  {
+    "id": "brain-25",
+    "dataset": "brain",
+    "answer": 25,
+    "choices": [25, 24, 26, 23],
+    "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
+  },
+  {
+    "id": "brain-26",
+    "dataset": "brain",
+    "answer": 26,
+    "choices": [26, 25, 27, 24],
+    "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
+  },
+  {
+    "id": "brain-27",
+    "dataset": "brain",
+    "answer": 27,
+    "choices": [27, 26, 28, 25],
+    "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
+  },
+  {
+    "id": "brain-28",
+    "dataset": "brain",
+    "answer": 28,
+    "choices": [28, 27, 29, 26],
+    "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
+  },
+  {
+    "id": "brain-29",
+    "dataset": "brain",
+    "answer": 29,
+    "choices": [29, 28, 30, 27],
+    "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
+  },
+  {
+    "id": "brain-30",
+    "dataset": "brain",
+    "answer": 30,
+    "choices": [30, 29, 31, 28],
+    "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
+  },
+  {
+    "id": "brain-31",
+    "dataset": "brain",
+    "answer": 31,
+    "choices": [31, 30, 32, 29],
+    "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
+  },
+  {
+    "id": "brain-32",
+    "dataset": "brain",
+    "answer": 32,
+    "choices": [32, 31, 33, 30],
+    "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
+  },
+  {
+    "id": "brain-33",
+    "dataset": "brain",
+    "answer": 33,
+    "choices": [33, 32, 34, 31],
+    "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
+  },
+  {
+    "id": "brain-34",
+    "dataset": "brain",
+    "answer": 34,
+    "choices": [34, 33, 35, 32],
+    "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
+  },
+  {
+    "id": "brain-35",
+    "dataset": "brain",
+    "answer": 35,
+    "choices": [35, 34, 36, 33],
+    "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
+  },
+  {
+    "id": "brain-36",
+    "dataset": "brain",
+    "answer": 36,
+    "choices": [36, 35, 37, 34],
+    "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
+  },
+  {
+    "id": "brain-37",
+    "dataset": "brain",
+    "answer": 37,
+    "choices": [37, 36, 38, 35],
+    "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
+  },
+  {
+    "id": "brain-38",
+    "dataset": "brain",
+    "answer": 38,
+    "choices": [38, 37, 39, 36],
+    "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
+  },
+  {
+    "id": "brain-39",
+    "dataset": "brain",
+    "answer": 39,
+    "choices": [39, 38, 40, 37],
+    "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
+  },
+  {
+    "id": "brain-40",
+    "dataset": "brain",
+    "answer": 40,
+    "choices": [40, 39, 38, 37],
+    "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
+  },
+  {
+    "id": "abdomen-1",
+    "dataset": "abdomen",
+    "answer": 1,
+    "choices": [1, 2, 3, 4],
+    "referenceId": ["yhn", "ta2", "ts2", "abd-pelvis", "wl-liver", "wl-other"]
+  },
+  {
+    "id": "abdomen-2",
+    "dataset": "abdomen",
+    "answer": 2,
+    "choices": [2, 1, 3, 4],
+    "referenceId": ["yhn", "ta2", "ts2", "abd-pelvis"]
+  },
+  {
+    "id": "abdomen-3",
+    "dataset": "abdomen",
+    "answer": 3,
+    "choices": [3, 2, 4, 1],
+    "referenceId": ["yhn", "ta2", "ts2", "abd-pelvis"]
+  },
+  {
+    "id": "abdomen-4",
+    "dataset": "abdomen",
+    "answer": 4,
+    "choices": [4, 3, 2, 6],
+    "referenceId": ["yhn", "ta2", "ts2", "abd-pelvis"]
+  },
+  {
+    "id": "abdomen-5",
+    "dataset": "abdomen",
+    "answer": 5,
+    "choices": [5, 4, 6, 3],
+    "referenceId": ["yhn", "ta2", "ts2", "abd-pelvis"]
+  },
+  {
+    "id": "abdomen-6",
+    "dataset": "abdomen",
+    "answer": 6,
+    "choices": [6, 7, 4, 8],
+    "referenceId": ["yhn", "ta2", "ts2", "abd-pelvis"]
+  },
+  {
+    "id": "abdomen-7",
+    "dataset": "abdomen",
+    "answer": 7,
+    "choices": [7, 6, 8, 4],
+    "referenceId": ["yhn", "ta2", "ts2", "abd-pelvis"]
+  },
+  {
+    "id": "abdomen-8",
+    "dataset": "abdomen",
+    "answer": 8,
+    "choices": [8, 7, 6, 4],
+    "referenceId": ["yhn", "ta2", "ts2", "abd-pelvis"]
+  },
+  {
+    "id": "abdomen-9",
+    "dataset": "abdomen",
+    "answer": 9,
+    "choices": [9, 10, 13, 14],
+    "referenceId": ["yhn", "ta2", "ts2", "abd-pelvis"]
+  },
+  {
+    "id": "abdomen-10",
+    "dataset": "abdomen",
+    "answer": 10,
+    "choices": [10, 9, 13, 14],
+    "referenceId": ["yhn", "ta2", "ts2", "abd-pelvis"]
+  },
+  {
+    "id": "abdomen-11",
+    "dataset": "abdomen",
+    "answer": 11,
+    "choices": [11, 12, 10, 9],
+    "referenceId": ["yhn", "ta2", "ts2", "abd-pelvis"]
+  },
+  {
+    "id": "abdomen-12",
+    "dataset": "abdomen",
+    "answer": 12,
+    "choices": [12, 11, 13, 10],
+    "referenceId": ["yhn", "ta2", "ts2", "abd-pelvis"]
+  },
+  {
+    "id": "abdomen-13",
+    "dataset": "abdomen",
+    "answer": 13,
+    "choices": [13, 14, 10, 9],
+    "referenceId": ["yhn", "ta2", "ts2", "abd-pelvis"]
+  },
+  {
+    "id": "abdomen-14",
+    "dataset": "abdomen",
+    "answer": 14,
+    "choices": [14, 13, 10, 9],
+    "referenceId": ["yhn", "ta2", "ts2", "abd-pelvis"]
+  },
+  {
+    "id": "abdomen-15",
+    "dataset": "abdomen",
+    "answer": 15,
+    "choices": [15, 16, 14, 13],
+    "referenceId": ["yhn", "ta2", "ts2", "abd-pelvis"]
+  },
+  {
+    "id": "abdomen-16",
+    "dataset": "abdomen",
+    "answer": 16,
+    "choices": [16, 15, 17, 14],
+    "referenceId": ["yhn", "ta2", "ts2", "abd-pelvis"]
+  },
+  {
+    "id": "abdomen-17",
+    "dataset": "abdomen",
+    "answer": 17,
+    "choices": [17, 18, 19, 20],
+    "referenceId": ["yhn", "ta2", "ts2", "ts-paper", "wl-other"]
+  },
+  {
+    "id": "abdomen-18",
+    "dataset": "abdomen",
+    "answer": 18,
+    "choices": [18, 17, 19, 20],
+    "referenceId": ["yhn", "ta2", "ts2", "ts-paper", "wl-other"]
+  },
+  {
+    "id": "abdomen-19",
+    "dataset": "abdomen",
+    "answer": 19,
+    "choices": [19, 18, 20, 17],
+    "referenceId": ["yhn", "ta2", "ts2", "ts-paper", "wl-other"]
+  },
+  {
+    "id": "abdomen-20",
+    "dataset": "abdomen",
+    "answer": 20,
+    "choices": [20, 19, 21, 18],
+    "referenceId": ["yhn", "ta2", "ts2", "ts-paper", "wl-other"]
+  },
+  {
+    "id": "abdomen-21",
+    "dataset": "abdomen",
+    "answer": 21,
+    "choices": [21, 20, 22, 19],
+    "referenceId": ["yhn", "ta2", "ts2", "ts-paper", "wl-other"]
+  },
+  {
+    "id": "abdomen-22",
+    "dataset": "abdomen",
+    "answer": 22,
+    "choices": [22, 21, 20, 19],
+    "referenceId": ["yhn", "ta2", "ts2", "ts-paper", "wl-other"]
+  },
+  {
+    "id": "abdomen-23",
+    "dataset": "abdomen",
+    "answer": 23,
+    "choices": [23, 24, 25, 26],
+    "referenceId": ["yhn", "ta2", "ts2", "ts-paper", "wl-other"]
+  },
+  {
+    "id": "abdomen-24",
+    "dataset": "abdomen",
+    "answer": 24,
+    "choices": [24, 23, 25, 26],
+    "referenceId": ["yhn", "ta2", "ts2", "ts-paper", "wl-other"]
+  },
+  {
+    "id": "abdomen-25",
+    "dataset": "abdomen",
+    "answer": 25,
+    "choices": [25, 24, 26, 23],
+    "referenceId": ["yhn", "ta2", "ts2", "ts-paper", "wl-other"]
+  },
+  {
+    "id": "abdomen-26",
+    "dataset": "abdomen",
+    "answer": 26,
+    "choices": [26, 25, 27, 24],
+    "referenceId": ["yhn", "ta2", "ts2", "ts-paper", "wl-other"]
+  },
+  {
+    "id": "abdomen-27",
+    "dataset": "abdomen",
+    "answer": 27,
+    "choices": [27, 26, 28, 25],
+    "referenceId": ["yhn", "ta2", "ts2", "ts-paper", "wl-other"]
+  },
+  {
+    "id": "abdomen-28",
+    "dataset": "abdomen",
+    "answer": 28,
+    "choices": [28, 27, 26, 25],
+    "referenceId": ["yhn", "ta2", "ts2", "ts-paper", "wl-other"]
   }
 ]

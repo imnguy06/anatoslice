@@ -1,7 +1,7 @@
 {
   "ts2": {
-    "checked": "2026-12-26T17:47:48.631Z",
-    "fingerprint": "0d0b8d852a79e35a593247daa25f006005b6bd2e32277f8c4276bf349e8e75d5",
+    "checked": "2026-12-26T18:23:38.147Z",
+    "fingerprint": "4e71c500987c2c80032a1bc88374042f6b1d4aacbbd36552b091743c32641a0d",
     "url": "https://zenodo.org/records/10047292",
     "crossref": {
       "url": "https://api.crossref.org/works/10.5281/zenodo.10047292",
@@ -33,8 +33,8 @@
     }
   },
   "ta2": {
-    "checked": "2026-12-26T17:47:50.539Z",
-    "fingerprint": "93973b6396455ed6060c01601f7b26e06f3520d58a85eba99ef562b78a89ccb8",
+    "checked": "2026-12-26T18:23:38.743Z",
+    "fingerprint": "384e1a625e16fc29a284c9110f0c1a18f8e5fbc88dab7d069cdc11679fcc0554",
     "url": "https://ta2viewer.openanatomy.org/",
     "web": {
       "bytes": 3397,
@@ -42,8 +42,8 @@
     }
   },
   "yhn": {
-    "checked": "2026-12-26T17:47:50.714Z",
-    "fingerprint": "81022fb23469684ceb82274262258896eb950037d2cea0ef5654b18068b99ab2",
+    "checked": "2026-12-26T18:23:38.932Z",
+    "fingerprint": "d5c3db3c89c68aa44efecb5527201d7ae3e2902542b3d700fea09946fe1627bf",
     "url": "https://yhn.edu.vn/portals/0/tailieu/chung/cautaocothe/files/basic-html/page1.html",
     "web": {
       "bytes": 8273,
@@ -228,6 +228,237 @@
       "pmid": "36896275",
       "title": "A Brisk and Life-Saving Diagnosis of Pericardial Effusion as the Cause for Recurrent Dyspnea.",
       "doi": "10.24908/pocus.v7i1.15162"
+    }
+  },
+  "icbm": {
+    "checked": "2026-12-26T18:23:39.993Z",
+    "fingerprint": "5609058ee7893070c0a24988a763b93846b0aebffd23b88f7b591f61907b0533",
+    "url": "https://www.bic.mni.mcgill.ca/ServicesAtlases/ICBM152NLin2009",
+    "web": {
+      "bytes": 20777,
+      "sha256": "452f3a3141cb1b52ea46edb3f2d30933a8cddf58be12462ca1c3269342d32990"
+    }
+  },
+  "cerebra": {
+    "checked": "2026-12-26T18:23:41.273Z",
+    "fingerprint": "fdeb1204526ba3dad6ade64e2c16a847b3f92de2bf344313bc84b9889651c4ae",
+    "url": "https://doi.gin.g-node.org/10.12751/g-node.be5e62/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.12751/g-node.be5e62",
+      "status": 404
+    },
+    "datacite": {
+      "url": "https://api.datacite.org/dois/10.12751/g-node.be5e62",
+      "status": 200,
+      "license": "https://creativecommons.org/publicdomain/zero/1.0"
+    },
+    "doi": "10.12751/g-node.be5e62",
+    "title": "CerebrA: Accurate registration and manual label correction of the Mindboggle-101 atlas for the MNI-ICBM152 template"
+  },
+  "cerebra-paper": {
+    "checked": "2026-12-26T18:23:42.829Z",
+    "fingerprint": "cf4754576f07fd7092de6fe0242cf6d2dfefeabb97b60ab660aed5914302e200",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7363886/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.1038/s41597-020-0557-9",
+      "status": 200
+    },
+    "doi": "10.1038/s41597-020-0557-9",
+    "title": "CerebrA, registration and manual label correction of Mindboggle-101 atlas for MNI-ICBM152 template",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=32669554&retmode=json",
+      "pmid": "32669554",
+      "title": "CerebrA, registration and manual label correction of Mindboggle-101 atlas for MNI-ICBM152 template.",
+      "doi": "10.1038/s41597-020-0557-9"
+    }
+  },
+  "mr-signal": {
+    "checked": "2026-12-26T18:23:45.173Z",
+    "fingerprint": "5c6bc46650bcf7d3f07653193bda9f3e1691885a0fc64bbfa37857de7a1bbd4e",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11308535/table/t1/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.6004/jadpro.2024.15.1.7",
+      "status": 200
+    },
+    "doi": "10.6004/jadpro.2024.15.1.7",
+    "title": "Guess What Is in My Brain",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=39119082&retmode=json",
+      "pmid": "39119082",
+      "title": "Guess What Is in My Brain.",
+      "doi": "10.6004/jadpro.2024.15.1.7"
+    }
+  },
+  "deep": {
+    "checked": "2026-12-26T18:23:47.428Z",
+    "fingerprint": "79ac9cb095cd074eaadb3f24996c1d2c6861653af1740418f7bcdca178c866e5",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4202840/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.15274/NRJ-2014-10004",
+      "status": 200
+    },
+    "doi": "10.15274/nrj-2014-10004",
+    "title": "MR Anatomy of Deep Brain Nuclei with Special Reference to Specific Diseases and Deep Brain Stimulation Localization",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=24571832&retmode=json",
+      "pmid": "24571832",
+      "title": "MR anatomy of deep brain nuclei with special reference to specific diseases and deep brain stimulation localization.",
+      "doi": "10.15274/NRJ-2014-10004"
+    }
+  },
+  "temporal": {
+    "checked": "2026-12-26T18:23:49.659Z",
+    "fingerprint": "16b79ea46ef7115fd6293cf81c1ea86033e147246d17251fd13e7c922d67d1d7",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6122279/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.4103/sni.sni_446_17",
+      "status": 200
+    },
+    "doi": "10.4103/sni.sni_446_17",
+    "title": "External cortical landmarks for localization of the hippocampus: Application for temporal lobectomy and amygdalohippocampectomy",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=30210904&retmode=json",
+      "pmid": "30210904",
+      "title": "External cortical landmarks for localization of the hippocampus: Application for temporal lobectomy and amygdalohippocampectomy.",
+      "doi": "10.4103/sni.sni_446_17"
+    }
+  },
+  "hue": {
+    "checked": "2026-12-26T18:23:51.912Z",
+    "fingerprint": "5bcdd9f35f39b75f097d02ed58fe75fe511d85cc500d08252088dd2c519526f7",
+    "url": "https://bomonnoiydhue.edu.vn/storage/files/ctnao.pdf",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.1136/sbmj.f871",
+      "status": 200
+    },
+    "doi": "10.1136/sbmj.f871",
+    "title": "Interpreting head computed tomography scans"
+  },
+  "abd-pelvis": {
+    "checked": "2026-12-26T18:23:53.008Z",
+    "fingerprint": "e256503c1738981626d6bcc061c0c602f15c93ad1600a210fca6500e78d8cd50",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4584112/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.1007/s00261-015-0429-5",
+      "status": 200
+    },
+    "doi": "10.1007/s00261-015-0429-5",
+    "title": "The subperitoneal space and peritoneal cavity: basic concepts",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=26006061&retmode=json",
+      "pmid": "26006061",
+      "title": "The subperitoneal space and peritoneal cavity: basic concepts.",
+      "doi": "10.1007/s00261-015-0429-5"
+    }
+  },
+  "kobayashi": {
+    "checked": "2026-12-26T18:23:55.261Z",
+    "fingerprint": "20f65e99edee710d32e172418bc4de4d768954ed14ec1747d25c3cbb01d3194d",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8889350/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.1016/j.ijscr.2022.106866",
+      "status": 200
+    },
+    "doi": "10.1016/j.ijscr.2022.106866",
+    "title": "A case involving laparoscopic decortication of a large simple renal cyst using conventional monopolar device",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=35240486&retmode=json",
+      "pmid": "35240486",
+      "title": "A case involving laparoscopic decortication of a large simple renal cyst using conventional monopolar device.",
+      "doi": "10.1016/j.ijscr.2022.106866"
+    }
+  },
+  "drr": {
+    "checked": "2026-12-26T18:23:57.500Z",
+    "fingerprint": "aa7f89ccbc71638aa24f974f9dfd7c6027b60f35293937b17e4d085a91210e36",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3532107/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.1118/1.4769413",
+      "status": 200
+    },
+    "doi": "10.1118/1.4769413",
+    "title": "A digitally reconstructed radiograph algorithm calculated from first principles",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=23298093&retmode=json",
+      "pmid": "23298093",
+      "title": "A digitally reconstructed radiograph algorithm calculated from first principles.",
+      "doi": "10.1118/1.4769413"
+    }
+  },
+  "drr-chest": {
+    "checked": "2026-12-26T18:24:00.001Z",
+    "fingerprint": "1b2bc9787a0d2301952c04ddc9d1703b2e24b2445b87dc7200eb1a51850f43e0",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12572527/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.1007/s10278-025-01406-9",
+      "status": 200
+    },
+    "doi": "10.1007/s10278-025-01406-9",
+    "title": "Assessing the Image Quality of Digitally Reconstructed Radiographs from Chest CT",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=39871039&retmode=json",
+      "pmid": "39871039",
+      "title": "Assessing the Image Quality of Digitally Reconstructed Radiographs from Chest CT.",
+      "doi": "10.1007/s10278-025-01406-9"
+    }
+  },
+  "cxr-study": {
+    "checked": "2026-12-26T18:24:02.252Z",
+    "fingerprint": "aae97b65bb5a7a2addf7ed3c68c77487fa525e081f565cc5d6e2cdaec4764fa9",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13081502/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.1186/s12909-026-08971-9",
+      "status": 200
+    },
+    "doi": "10.1186/s12909-026-08971-9",
+    "title": "From image to clinical judgment: a randomized near-peer teaching trial on systematic chest radiograph interpretation",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=41792727&retmode=json",
+      "pmid": "41792727",
+      "title": "From image to clinical judgment: a randomized near-peer teaching trial on systematic chest radiograph interpretation.",
+      "doi": "10.1186/s12909-026-08971-9"
+    }
+  },
+  "dcm-multi": {
+    "checked": "2026-12-26T18:20:56.296Z",
+    "fingerprint": "c0b49f04e08814f6b32bfb0e89a0f37825c74734ff9c1b56b66b04b2ee17e5c7",
+    "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.7.6.16.html",
+    "web": {
+      "id": "dcm-multi",
+      "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.7.6.16.html",
+      "sha256": "64384166c869bcab73c712482a51b22143dd3d9fc0fd018dc03189bd4b90d7ac",
+      "bytes": 7628,
+      "probe": "Multi-frame Functional Groups Module",
+      "checked": "2026-12-26T18:20:56.296Z",
+      "method": "fetch_url · text UTF-8 · max_length 55000"
+    }
+  },
+  "dcm-codec": {
+    "checked": "2026-12-26T18:20:56.412Z",
+    "fingerprint": "2f50128dc74eede4a46762586c87a92f9106556061f02353f83e7826410c1e14",
+    "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part05/sect_8.2.html",
+    "web": {
+      "id": "dcm-codec",
+      "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part05/sect_8.2.html",
+      "sha256": "c8888c2c4b920bd6d08b3d079d2535e67412f64565528d5e3cef794d1dcf5f78",
+      "bytes": 14894,
+      "probe": "Native or Encapsulated Format Encoding",
+      "checked": "2026-12-26T18:20:56.412Z",
+      "method": "fetch_url · text UTF-8 · max_length 55000"
+    }
+  },
+  "dcm-lut": {
+    "checked": "2026-12-26T18:20:56.518Z",
+    "fingerprint": "3b7d5700851a05193481dd66e29ab8019e16c8ba38e1579449b573dd8dc25133",
+    "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.11.html",
+    "web": {
+      "id": "dcm-lut",
+      "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.11.html",
+      "sha256": "4b40c936e8568c83c35e41473c7a77d36e9d016e46a7aab16d093a62bb27fb26",
+      "bytes": 12409,
+      "probe": "Modality LUT Module",
+      "checked": "2026-12-26T18:20:56.518Z",
+      "method": "fetch_url · text UTF-8 · max_length 55000"
     }
   }
 }

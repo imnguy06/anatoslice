@@ -10,7 +10,7 @@ import { restoreMarks } from './annotations'
 let request: AbortController | undefined
 export function switchMode(mode: Mode) {
   const s = get()
-  if (s.isLocal || !s.volume) return
+  if (s.isLocal || !s.volume || (mode === 'cases' && !cases.some((c) => c.dataset === s.dataset.id))) return
   if (mode === s.mode) {
     change({ right: true })
     return
@@ -42,6 +42,7 @@ export function switchMode(mode: Mode) {
     left: mode === 'explore' && !matchMedia('(max-width: 1150px)').matches,
     hovered: 0,
     tool: 'select',
+    ...(s.layout === 'projection' && mode !== 'explore' ? { layout: 'pair', order: [] } : {}),
     max: '',
   })
   if (mode === 'cases') void startCase(cases.find((c) => c.dataset === s.dataset.id)!.id)
@@ -50,7 +51,7 @@ export function switchMode(mode: Mode) {
 export async function startCase(id: string) {
   const c = cases.find((x) => x.id === id)
   const s = get()
-  if (!c || !s.volume || s.mode !== 'cases') return
+  if (!c || !s.volume || s.mode !== 'cases' || c.dataset !== s.dataset.id) return
   request?.abort()
   request = new AbortController()
   const signal = request.signal
@@ -62,7 +63,7 @@ export async function startCase(id: string) {
     name: c.name,
     referenceId: c.referenceId,
     modality: 'CT',
-    defaultPreset: 'mediastinum',
+    defaultPreset: c.preset ?? 'mediastinum',
     initialLabel: 0,
     initialPoint: c.initialPoint as V,
   }
@@ -79,7 +80,12 @@ export async function startCase(id: string) {
     caseAttempt: 'none',
   })
   const items: Structure[] = [
-    { id: 1, group: 'resp', vi: 'Phổi', en: 'Lung', color: '#ce9a95' },
+    {
+      id: 1,
+      group: c.context ? c.group : 'resp',
+      ...(c.context ?? { vi: 'Phổi', en: 'Lungs' }),
+      color: '#ce9a95',
+    },
     { id: c.lesion, group: c.group, vi: c.label.vi, en: c.label.en, color: '#48c9b1' },
   ].map((r) => ({
     ...r,
@@ -126,7 +132,7 @@ export async function startCase(id: string) {
       ready: false,
       resetTick: s.resetTick + 1,
     })
-    get().setPreset('mediastinum')
+    get().setPreset(d.defaultPreset)
   } catch {
     if (valid()) change({ caseProgress: -1 })
   }

@@ -82,8 +82,31 @@ const validManifest = (d, m) => {
       Number.isInteger(o.id) && o.id > 0 && o.id <= 255 && inside(o.point, m.dims),
       d.id + ' invalid object ' + o.id,
     )
-  for (const key of ['preview', 'ct', 'labels', 'model']) {
-    const f = m[key]
+  const assets = { labels: m.labels, model: m.model }
+  if (m.sequences) {
+    verify(
+      d.modality === 'MRI' &&
+        !m.ct &&
+        !m.preview &&
+        Object.keys(m.sequences).length === 2 &&
+        m.sequences.T1 &&
+        m.sequences.T2,
+      d.id + ' invalid MRI sequence pair',
+    )
+    for (const [key, data] of Object.entries(m.sequences)) {
+      verify(
+        data.width > 0 && Number.isFinite(data.level) && data.signalScale > 0,
+        d.id + ' invalid signal display',
+      )
+      assets[key] = data.image
+      assets[key + '-preview'] = data.preview
+    }
+    verify(m.sequences.T1?.image?.sha256 !== m.sequences.T2?.image?.sha256, d.id + ' duplicated MRI data')
+  } else {
+    verify(d.modality !== 'MRI', d.id + ' no MRI images')
+    Object.assign(assets, { preview: m.preview, ct: m.ct })
+  }
+  for (const [key, f] of Object.entries(assets)) {
     verify(
       f?.url && existsSync('public/' + f.url) && f.bytes > 0 && /^[0-9a-f]{64}$/.test(f.sha256),
       d.id + ' missing asset ' + key,
@@ -100,7 +123,10 @@ for (const d of datasets) {
   validManifest(d, manifest)
   verify(hasType(d.referenceId?.[0], 'dataset'), d.id + ' needs a dataset reference for credits')
   verify(
-    bilingual(d.name) && json('presets').some((p) => p.id === d.defaultPreset),
+    bilingual(d.name) &&
+      (d.modality === 'MRI'
+        ? !!manifest.sequences?.[d.defaultPreset]
+        : json('presets').some((p) => p.id === d.defaultPreset)),
     d.id + ' invalid name or preset',
   )
   const groups = d.groups?.map((x) => x.id) ?? ['resp', 'cardiac', 'bone', 'digest', 'nerve']
@@ -172,7 +198,10 @@ for (const file of entries) {
       const m = manifestOf(x)
       validManifest(x, m)
       verify(
-        hasType(x.referenceId?.[0], 'dataset') && hasType(x.referenceId?.[3], 'dataset'),
+        hasType(x.referenceId?.[0], 'dataset') &&
+          hasType(x.controlRef ?? x.referenceId?.[3], 'dataset') &&
+          (!x.controlRef || x.referenceId.includes(x.controlRef)) &&
+          datasets.find((a) => a.id === x.dataset)?.referenceId.includes(x.controlRef ?? x.referenceId?.[3]),
         key + ' missing lesion or control data source',
       )
       verify(
@@ -181,7 +210,7 @@ for (const file of entries) {
       )
       verify([x.name, x.label, x.history, x.task, x.explanation].every(bilingual), key + ' incomplete case')
       verify(
-        x.referenceId?.length >= 4 &&
+        x.referenceId?.length >= (x.controlRef ? 3 : 4) &&
           x.referenceId.some((id) => records.some((r) => r.id === id && r.level === 'case')),
         key + ' missing clinical vignette citation',
       )
@@ -192,7 +221,9 @@ for (const file of entries) {
           bilingual(x.instruction) &&
           bilingual(x.title) &&
           x.section &&
-          json('presets').some((p) => p.id === x.preset),
+          (datasets.find((d) => d.id === x.dataset)?.modality === 'MRI'
+            ? ['T1', 'T2'].includes(x.preset)
+            : json('presets').some((p) => p.id === x.preset)),
         key + ' invalid step',
       )
   }
@@ -229,6 +260,7 @@ for (const r of records) {
   if (doi) verify(/^10\.\d{4,9}\/[-._;()/:A-Z0-9]+$/i.test(doi) && r.apa.includes(doi), id + ' bad DOI')
   if (pmid) verify(/^[1-9]\d{0,8}$/.test(pmid), id + ' bad PMID')
   if (checking && !(incremental && receipts[id]?.fingerprint === hash(r))) {
+    if (doi) await delay(1000)
     const receipt = { checked: new Date().toISOString(), fingerprint: hash(r), url: r.url }
     if (doi) {
       const crossref = 'https://api.crossref.org/works/' + doi

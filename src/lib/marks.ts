@@ -2,7 +2,7 @@ import { length, sub, clamp } from './space'
 import type { V } from './space'
 import { toScreen } from './reslice'
 import type { Frame } from './reslice'
-import { scalar } from './volume'
+import { intensity, scalar } from './volume'
 export type Mark = { key: string; kind: 'hu' | 'measure' | 'arrow' | 'note'; a: V; b: V; text?: string }
 export const markKey = (f: Frame) => [f.v.key, f.axis, ...f.tilt, f.b.index].join(':')
 export const distance = (a: V, b: V) => length(sub(a, b))
@@ -42,7 +42,7 @@ export function paintMarks(canvas: HTMLCanvasElement, dpr: number, f: Frame, mar
         }
       }
     }
-    if (m.kind === 'hu') text = Math.round(scalar(f.v, m.b)) + (f.v.hu ? ' HU' : ' a.u.')
+    if (m.kind === 'hu') text = intensity(f.v, scalar(f.v, m.b)) + (f.v.hu ? ' HU' : ' a.u.')
     if (m.kind !== 'arrow') {
       c.beginPath()
       c.arc(a, b, 3, 0, 2 * Math.PI)

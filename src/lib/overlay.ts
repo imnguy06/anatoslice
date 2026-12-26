@@ -1,7 +1,7 @@
 import { direction, scale } from './space'
 import { toScreen } from './reslice'
 import type { Frame } from './reslice'
-import { scalar } from './volume'
+import { intensity, scalar } from './volume'
 export function drawOverlay(canvas: HTMLCanvasElement, dpr: number, f: Frame) {
   const c = canvas.getContext('2d')!,
     { w, h, b } = f
@@ -63,11 +63,13 @@ export function drawOverlay(canvas: HTMLCanvasElement, dpr: number, f: Frame) {
   c.font = (small ? '11px ' : '12px ') + mono
   const num = b.index + 1,
     raw = scalar(f.v, f.point)
+  const compact = w < 325
   write(f.v.modality + '  ' + num + ' / ' + b.count, inset, inset + 5, 'left', true)
   if (!small) write((b.offset + b.extent).toFixed(1) + ' mm', inset, inset + 5 + lh)
-  write('W ' + Math.round(f.ww) + '  L ' + Math.round(f.wl), w - inset, inset + 5, 'right')
+  const wl = (n: number) => (f.v.signalScale ? (n * f.v.signalScale).toFixed(1) : Math.round(n))
+  write('W ' + wl(f.ww) + '  L ' + wl(f.wl), w - inset, inset + 5 + (compact ? lh : 0), 'right')
   if (!small) write('×' + f.zoom.toFixed(2), w - inset, inset + 5 + lh, 'right')
-  if (Number.isFinite(raw)) write(Math.round(raw) + (f.v.hu ? ' HU' : ' a.u.'), inset, h - inset - 5)
+  if (Number.isFinite(raw)) write(intensity(f.v, raw) + (f.v.hu ? ' HU' : ' a.u.'), inset, h - inset - 5)
   if (!small) {
     const span = [100, 50, 20, 10, 5, 2, 1].find((m) => m * f.px < w * 0.205) ?? 1
     const x2 = w - inset,
@@ -88,6 +90,6 @@ export function drawOverlay(canvas: HTMLCanvasElement, dpr: number, f: Frame) {
   c.font = '600 ' + (small ? '12px ' : '13px ') + '"Inter Variable",sans-serif'
   write(direction(scale(b.u, -1)), inset, h / 2, 'center', true)
   write(direction(b.u), w - inset, h / 2, 'center', true)
-  write(direction(scale(b.v, -1)), w / 2, inset + 5, 'center', true)
-  write(direction(b.v), w / 2, h - inset - 5, 'center', true)
+  write(direction(scale(b.v, -1)), w / 2, inset + 5 + (compact ? 2 * lh : 0), 'center', true)
+  write(direction(b.v), w / 2, h - inset - 5 - (w < 200 ? lh : 0), 'center', true)
 }

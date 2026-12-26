@@ -6,11 +6,7 @@
     "manifest": "volumes/pleural/manifest.json",
     "study": "2zHKMjiC9JcwK4Fc",
     "lesion": 2,
-    "initialPoint": [
-      124,
-      104,
-      135
-    ],
+    "initialPoint": [124, 104, 135],
     "name": {
       "vi": "Khó thở khi gắng sức",
       "en": "Exertional dyspnea"
@@ -31,12 +27,7 @@
       "vi": "Trên CT, dịch làm rộng khoang màng phổi và có thể có đậm độ khác nhau. Theo viền nhãn từ đáy phổi lên trên, đối chiếu với bờ phổi trên phim tham chiếu.",
       "en": "On CT, effusion widens the pleural space and can vary in attenuation. Follow the outlined region upward from the bases and compare with the reference lung margins."
     },
-    "referenceId": [
-      "effusions",
-      "fleischner",
-      "amini",
-      "ts2"
-    ]
+    "referenceId": ["effusions", "fleischner", "amini", "ts2"]
   },
   {
     "id": "pericardial",
@@ -45,11 +36,7 @@
     "manifest": "volumes/pericardial/manifest.json",
     "study": "4aNzm3bJxzZGwh1O",
     "lesion": 2,
-    "initialPoint": [
-      123,
-      109,
-      107
-    ],
+    "initialPoint": [123, 109, 107],
     "name": {
       "vi": "Khó thở tái diễn",
       "en": "Recurrent dyspnea"
@@ -70,11 +57,33 @@
       "vi": "Nhãn cho thấy dịch trong khoang màng ngoài tim. So bờ tim qua nhiều lát; không suy ra chèn ép tim chỉ từ kích thước vùng dịch trên CT. Siêu âm tim là phương tiện đánh giá chính.",
       "en": "The label shows fluid in the pericardial space. Compare consecutive slices. CT fluid size alone cannot establish tamponade; echocardiography is the main assessment tool."
     },
-    "referenceId": [
-      "effusions",
-      "pericardium",
-      "sundberg",
-      "ts2"
-    ]
+    "referenceId": ["effusions", "pericardium", "sundberg", "ts2"]
+  },
+  {
+    "id": "renal",
+    "dataset": "abdomen",
+    "group": "urinary",
+    "study": "s0150",
+    "manifest": "volumes/renal/manifest.json",
+    "lesion": 2,
+    "initialPoint": [109, 99, 63],
+    "preset": "soft",
+    "context": { "vi": "Hai thận", "en": "Kidneys" },
+    "name": { "vi": "Đau lưng và đầy bụng", "en": "Back pain and abdominal fullness" },
+    "history": {
+      "vi": "Trong báo cáo ca, một phụ nữ 34 tuổi thấy đau lưng tăng dần trong sáu tháng, kèm cảm giác đầy bụng. Ca trong bài ở bên phải; hãy xác định bên độc lập trên CT thực hành.",
+      "en": "In the published report, a 34-year-old woman had progressively worsening back pain over six months and abdominal fullness. The reported finding was right-sided. Establish the side independently on this practice CT."
+    },
+    "task": {
+      "vi": "So sánh hai thận từ trên xuống dưới. Chọn một điểm trong vùng tròn giảm đậm độ sát thận rồi kiểm tra lại ở mặt đứng ngang.",
+      "en": "Compare the kidneys from top to bottom. Mark the rounded low-attenuation region along a kidney and confirm it on a coronal view."
+    },
+    "label": { "vi": "Nang thận trái", "en": "Left renal cyst" },
+    "explanation": {
+      "vi": "Vùng được tô là nhãn kidney_cyst_left trên CT s0150. Đối chiếu bờ nang với nhu mô thận trái trên các lát kề nhau. Nhãn này không xác định phân loại Bosniak hay nguyên nhân triệu chứng.",
+      "en": "The outline follows kidney_cyst_left on CT s0150. Trace its interface with the left renal parenchyma on adjacent slices. The label does not establish a Bosniak class or the cause of symptoms."
+    },
+    "controlRef": "ts2",
+    "referenceId": ["ts2", "abd-pelvis", "kobayashi", "wl-other"]
   }
 ]

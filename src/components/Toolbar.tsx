@@ -13,8 +13,10 @@ import {
   LayoutGrid,
   CircleHelp,
   Layers,
+  ScanLine,
 } from 'lucide-react'
 import { setLayout } from './Panes'
+import { ProjectionBar, ProjectionTools } from './Radiograph'
 import {
   FolderOpen,
   ArrowLeft,
@@ -33,7 +35,7 @@ import PACS from './PACS'
 import { primary } from '../lib/catalog'
 import { get, change, step, useStudy, useText } from '../stores/study'
 import { axNames, datasets } from '../lib/catalog'
-import { plane, axes } from '../lib/space'
+import { plane, axes, clamp } from '../lib/space'
 import type { Volume } from '../lib/volume'
 import { Brand, Button, Pop, Split } from './ui'
 import { undoMark } from '../stores/annotations'
@@ -123,7 +125,10 @@ export function Toolbar() {
   const layout = useStudy((s) => s.layout)
   const local = useStudy((s) => s.isLocal)
   const study = useStudy((s) => s.mode === 'cases' || s.mode === 'quiz')
-  const canCompare = useStudy((s) => s.ready && s.volume?.hu && s.mode !== 'cases')
+  const linked = useStudy((s) => !!s.volume?.partner)
+  const alternate = useStudy((s) => s.alternate)
+  const canCompare = useStudy((s) => s.ready && (s.volume?.hu || !!s.volume?.partner) && s.mode !== 'cases')
+  const series = useStudy((s) => s.volume)
   return (
     <div className="tools">
       <div className="layouts">
@@ -154,6 +159,7 @@ export function Toolbar() {
             {datasets.map((ds) => (
               <Button
                 key={ds.id}
+                id={'dataset-' + ds.id}
                 active={d.id === ds.id}
                 label={ds.name[lang]}
                 onClick={() => {
@@ -172,6 +178,21 @@ export function Toolbar() {
           onClick={() => change({ modal: 'files' })}
         />
         <Split />
+        {linked && (
+          <div className="segmented series">
+            {[series!, series!.partner!].map((vol, i) => (
+              <Button
+                key={i}
+                label={vol.modality + ' · ' + t('Khung A', 'Pane A')}
+                id={'series-' + i}
+                active={alternate === Boolean(i)}
+                onClick={() => get().setSeries(Boolean(i))}
+              >
+                {local ? (i ? 'B' : 'A') : vol.window?.presetId}
+              </Button>
+            ))}
+          </div>
+        )}
         <Button
           id="pair"
           label={t('Khung liên kết', 'Linked view')}
@@ -193,18 +214,32 @@ export function Toolbar() {
         {canCompare && (
           <Button
             id="compare"
-            label={t('So sánh hai cửa sổ cùng CT', 'Compare two windows of the same CT')}
+            label={
+              linked
+                ? t('So sánh hai chuỗi cùng tọa độ', 'Compare linked series')
+                : t('So sánh hai cửa sổ cùng CT', 'Compare two windows of the same CT')
+            }
             active={layout === 'compare'}
             icon={Compare}
             onClick={() => setLayout('compare')}
           >
-            <span>{t('So sánh', 'Compare')}</span>
+            <span>{linked && !local ? 'T1 / T2' : t('So sánh', 'Compare')}</span>
+          </Button>
+        )}
+        {series?.hu && !linked && !study && series.dims[2] > 1 && (
+          <Button
+            id="xray"
+            icon={ScanLine}
+            active={layout === 'projection'}
+            disabled={series.quality !== 'full' || !canCompare}
+            label={t('X-quang mô phỏng từ CT', 'Simulated X-ray from CT')}
+            onClick={() => setLayout('projection')}
+          >
+            <span>{t('X-quang', 'X-ray')}</span>
           </Button>
         )}
       </div>
-      <div className="pacs">
-        <PACS />
-      </div>
+      <div className="pacs">{layout === 'projection' ? <ProjectionTools /> : <PACS />}</div>
       <div className="tool-end ml-auto flex items-center gap-1">
         {!study && !local && (
           <Button
@@ -236,6 +271,8 @@ export function Transport({ v }: { v: Volume }) {
     lang = useStudy((s) => s.lang),
     t = useText()
   const b = plane(v, p, axis, tilt)
+  const projection = useStudy((s) => s.layout === 'projection')
+  if (projection) return <ProjectionBar />
   return (
     <div className="transport">
       <div className="segmented">
@@ -345,8 +382,17 @@ export function useKeys() {
       if (key === 'r') s.reset()
       else if (key === 'l') change({ labels: !s.labels })
       else if (key === 'd') change({ debug: !s.debug })
-      else if (['1', '2', '3'].includes(key)) s.setAxis(axes[+key - 1])
-      else if (['arrowup', 'arrowright', 'pagedown'].includes(key)) step(key === 'pagedown' ? 10 : 1)
+      else if (['1', '2', '3'].includes(key)) {
+        if (s.layout === 'projection') setLayout('pair')
+        s.setAxis(axes[+key - 1])
+      } else if (
+        s.layout === 'projection' &&
+        ['arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'pageup', 'pagedown'].includes(key)
+      ) {
+        const delta =
+          (['arrowup', 'arrowright', 'pagedown'].includes(key) ? 1 : -1) * (key.startsWith('page') ? 10 : 1)
+        change({ projectionAngle: clamp(s.projectionAngle + delta, -90, 90) })
+      } else if (['arrowup', 'arrowright', 'pagedown'].includes(key)) step(key === 'pagedown' ? 10 : 1)
       else if (['arrowdown', 'arrowleft', 'pageup'].includes(key)) step(key === 'pageup' ? -10 : -1)
       else return
       e.preventDefault()

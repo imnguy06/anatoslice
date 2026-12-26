@@ -1,10 +1,12 @@
 import { lazy, Suspense, useState, Component } from 'react'
 import type { ReactNode, PointerEvent, CSSProperties } from 'react'
-import { change, get, otherWindow, useStudy, useText } from '../stores/study'
+import { activeVolume, change, get, otherWindow, useStudy, useText } from '../stores/study'
 import { axes, clamp } from '../lib/space'
 import type { Axis } from '../lib/space'
 import type { Volume } from '../lib/volume'
 import SliceViewer from './SliceViewer'
+import Radiograph from './Radiograph'
+import type { Layout } from '../stores/study'
 const Viewer3D = lazy(() => import('./Viewer3D'))
 
 class SafeViewer extends Component<{ children: ReactNode }, { error: boolean }> {
@@ -84,19 +86,25 @@ export default function Panes({ v }: { v: Volume }) {
   const order = useStudy((s) => s.order),
     max = useStudy((s) => s.max)
   const mpr = layout === 'mpr'
+  const first = useStudy((s) => activeVolume(s))!
+  const second = useStudy((s) => activeVolume(s, true))!
   const ref = useStudy((s) => (s.mode === 'cases' && s.caseReady ? s.referenceVolume : undefined))
   const normal: string[] =
-    layout === 'compare'
-      ? ['slice', 'match']
-      : v.model
-        ? mpr
-          ? ['3d', ...axes]
-          : ref
-            ? ['3d', 'slice', 'reference']
-            : ['3d', 'slice']
-        : mpr
-          ? [...axes]
-          : ['slice']
+    layout === 'projection'
+      ? v.model
+        ? ['3d', 'projection']
+        : ['projection']
+      : layout === 'compare'
+        ? ['slice', 'match']
+        : v.model
+          ? mpr
+            ? ['3d', ...axes]
+            : ref
+              ? ['3d', 'slice', 'reference']
+              : ['3d', 'slice']
+          : mpr
+            ? [...axes]
+            : ['slice']
   const triplet = !!ref && layout === 'pair'
   const keys = order.length === normal.length && normal.every((x) => order.includes(x)) ? order : normal
   const [x, setX] = useState(50),
@@ -130,12 +138,18 @@ export default function Panes({ v }: { v: Volume }) {
           }}
         >
           <SafeViewer>
-            {k === '3d' ? (
+            {k === 'projection' ? (
+              <Radiograph v={v} />
+            ) : k === '3d' ? (
               <Suspense fallback={<div className="skeleton" />}>
                 <Viewer3D key={v.key} v={v} />
               </Suspense>
             ) : (
-              <SliceViewer v={k === 'reference' ? ref! : v} name={k} axis={mpr ? (k as Axis) : axis} />
+              <SliceViewer
+                v={k === 'reference' ? ref! : k === 'match' ? second : first}
+                name={k}
+                axis={mpr ? (k as Axis) : axis}
+              />
             )}
           </SafeViewer>
         </div>
@@ -155,11 +169,37 @@ export default function Panes({ v }: { v: Volume }) {
     </div>
   )
 }
-export function setLayout(layout: 'mpr' | 'pair' | 'compare') {
+export function setLayout(layout: Layout) {
   if (get().layout !== layout) {
     const s = get()
+    if (
+      layout === 'projection' &&
+      (!s.volume?.hu ||
+        s.volume.quality !== 'full' ||
+        s.volume.partner ||
+        s.mode === 'quiz' ||
+        s.mode === 'cases')
+    )
+      return
     const second =
-      layout === 'compare' && s.presetId === s.second.presetId ? otherWindow(s.presetId) : s.second
-    change({ layout, max: '', order: [], second })
+      layout === 'compare' && !s.volume?.partner && s.presetId === s.second.presetId
+        ? otherWindow(s.presetId)
+        : s.second
+    change({
+      layout,
+      max: '',
+      order: [],
+      second,
+      ...(s.layout === 'projection' || layout === 'projection'
+        ? {
+            zoom: 1,
+            pan: [0, 0],
+            tool: 'select',
+            hovered: 0,
+            flip: false,
+            quarter: 0,
+          }
+        : {}),
+    })
   }
 }

@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process'
 import { cpSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { tmpdir } from 'node:os'
-import { questions, cases, schedule, deck } from '../src/lib/learning'
+import { questions, cases, schedule, deck, checklist } from '../src/lib/learning'
 import { byId, refs, bibtex, ris, filterRefs } from '../src/lib/references'
 import { relative } from '../src/lib/space'
 import type { V } from '../src/lib/space'
@@ -13,13 +13,32 @@ import { allStructures } from '../src/lib/catalog'
 it('covers all atlas questions with unique choices and cited explanations', () => {
   const pool = questions.filter((x) => x.dataset === 'thorax')
   expect(pool).toHaveLength(30)
-  for (const x of pool) {
+  expect(questions).toHaveLength(allStructures.length)
+  expect(new Set(questions.map((q) => q.dataset + ':' + q.answer)).size).toBe(questions.length)
+  expect(new Set(questions.map((q) => q.id)).size).toBe(questions.length)
+  for (const x of questions) {
     const answer = allStructures.find((i) => i.id === x.answer && i.dataset === x.dataset)!
     expect(answer.description.en.length).toBeGreaterThan(8)
     expect(answer.description.vi.length).toBeGreaterThan(8)
     expect(x.choices).toContain(x.answer)
     expect(new Set(x.choices).size).toBe(4)
     expect(x.referenceId.every((id) => byId(id).status === 'verified')).toBe(true)
+  }
+})
+it('each structure has a glossary entry, image attribution, question and explicit locator', () => {
+  for (const s of allStructures) {
+    expect(s.ta).toBeGreaterThan(0)
+    expect(s.part).toBeGreaterThanOrEqual(2)
+    expect(s.referenceId).toContain('ta2')
+    expect(s.referenceId.some((id) => byId(id).type === 'dataset')).toBe(true)
+    if (s.referenceId.includes('yhn')) expect(s.page).toBeGreaterThan(0)
+    expect(questions.find((q) => q.dataset === s.dataset && q.answer === s.id)?.referenceId).toEqual(
+      s.referenceId,
+    )
+  }
+  for (const i of checklist) {
+    expect(i.section.length).toBeGreaterThan(2)
+    expect(i.referenceId.every((id) => byId(id)?.status === 'verified')).toBe(true)
   }
 })
 it('schedules incorrect answers after 10 min and lengthens subsequent intervals', () => {
@@ -54,8 +73,12 @@ for (const c of cases)
     const [x, y, z] = m.objects.find((r: { id: number }) => r.id === c.lesion).point
     const labels = gunzipSync(readFileSync('public/' + m.labels.url))
     expect(labels[352 + x + m.dims[0] * (y + m.dims[1] * z)]).toBe(c.lesion)
-    const atlas = json('public/volumes/thorax/manifest.json'),
+    const atlas = json('public/volumes/' + c.dataset + '/manifest.json'),
       point: V = [117, 117, 78]
+    expect(atlas.study).not.toBe(m.study)
+    expect(c.study).toBe(m.study)
+    expect(byId(c.referenceId[2]).level).toBe('case')
+    expect(byId(c.controlRef ?? c.referenceId[3]).type).toBe('dataset')
     relative(relative(point, m, atlas), atlas, m).forEach((u, i) => expect(u).toBeCloseTo(point[i]))
   })
 it('fails the reference gate for missing evidence, forged identifiers, repeats and orphan records', () => {

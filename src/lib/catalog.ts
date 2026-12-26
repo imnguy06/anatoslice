@@ -20,12 +20,20 @@ export type Structure = Both &
     clinical: Both
   }
 export type FileInfo = { url: string; sha256: string; bytes: number; rawBytes?: number; rawSha256?: string }
+export type Sequence = {
+  preview: FileInfo
+  image: FileInfo
+  signalScale: number
+  width: number
+  level: number
+}
 export type Manifest = Grid & {
   id: string
   study: string
   convention: 'RAS'
-  preview: FileInfo
-  ct: FileInfo
+  preview?: FileInfo
+  ct?: FileInfo
+  sequences?: Record<'T1' | 'T2', Sequence>
   labels: FileInfo
   model: FileInfo
   objects: Array<{ id: number; point: V; bbox: Array<[number, number]>; voxels: number; sources: string[] }>
@@ -43,7 +51,9 @@ export type Dataset = Citation & {
   items?: Structure[]
 }
 const configs = import.meta.glob<Dataset>('../data/datasets/*.json', { eager: true, import: 'default' })
-export const datasets = Object.values(configs)
+export const datasets = Object.values(configs).sort(
+  (a, b) => Number(b.id === 'thorax') - Number(a.id === 'thorax') || a.id.localeCompare(b.id),
+)
 export const primary = datasets.find((d) => d.id === 'thorax') ?? datasets[0]
 export const allStructures: Structure[] = [...cells, ...datasets.flatMap((d) => d.items ?? [])]
 export const structuresFor = (id: string) => allStructures.filter((s) => s.dataset === id)
@@ -58,7 +68,11 @@ export const getGroups = (d: Dataset) => d.groups ?? defaultGroups
 export const defaultAlpha = (d: Dataset): Record<string, number> =>
   Object.fromEntries(getGroups(d).map((g) => [g.id, g.opacity]))
 export const presets = list
-export const preset = (id: string) => list.find((p) => p.id === id) ?? list[0]
+export function preset(id: string) {
+  const found = list.find((p) => p.id === id)
+  if (!found) throw Error('Unknown CT preset: ' + id)
+  return found
+}
 export const updated = '27/12/2026'
 export const base = import.meta.env.BASE_URL
 export const asset = (path: string) => base + path.replace(/^\/+/, '')

@@ -3,6 +3,7 @@ import { change, useText, useStudy, activeItem, shownames, get } from '../stores
 import { getGroups } from '../lib/catalog'
 import { Button } from './ui'
 import { Notes, Sources } from './SourcesPanel'
+import imaging from '../data/imaging.json'
 import Quiz from './Quiz'
 import Checklist from './Checklist'
 import CaseMode from './CaseMode'
@@ -31,6 +32,7 @@ export function Anatomy() {
       </div>
     )
   const group = getGroups(dataset).find((g) => g.id === item.group)
+  const template = dataset.referenceId.includes('icbm') ? imaging.find((i) => i.id === 'mri') : undefined
   return (
     <div className="article" key={item.id}>
       <div className="group-name">
@@ -66,8 +68,14 @@ export function Anatomy() {
       </h3>
       <p>
         {item.clinical[lang]}
-        <Notes ids={item.referenceId.length > 3 ? item.referenceId.slice(3) : item.referenceId.slice(0, 1)} />
+        <Notes ids={item.referenceId.length > 2 ? item.referenceId.slice(2) : item.referenceId} />
       </p>
+      {template && (
+        <p className="series-note">
+          {template[lang]}
+          <Notes ids={template.referenceId} />
+        </p>
+      )}
       <Sources ids={item.referenceId} item={item} />
     </div>
   )

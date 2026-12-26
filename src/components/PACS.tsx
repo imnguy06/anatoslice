@@ -14,7 +14,7 @@ import {
   MessageSquarePlus,
   NotebookPen,
 } from 'lucide-react'
-import { useStudy, change, useText, get } from '../stores/study'
+import { activeVolume, useStudy, change, useText, get } from '../stores/study'
 import type { Tool } from '../stores/study'
 import { presets } from '../lib/catalog'
 import { Button, Pop, Split } from './ui'
@@ -31,8 +31,10 @@ export default function PACS() {
     quarter = useStudy((s) => s.quarter)
   const wl = useStudy((s) => s.presetId),
     marks = useStudy((s) => s.marks)
-  const hu = useStudy((s) => s.volume?.hu ?? true),
+  const vol = useStudy((s) => activeVolume(s))
+  const hu = vol?.hu ?? false,
     local = useStudy((s) => s.isLocal)
+  const note = imaging.find((i) => i.id === (local ? 'dicom' : hu ? 'atlas-sample' : 'mri'))!
   const choices: [Tool, typeof Ruler, string][] = [
     ['select', MousePointer2, t('Chọn điểm', 'Pick point')],
     ['pan', Hand, t('Di chuyển ảnh', 'Pan')],
@@ -58,9 +60,16 @@ export default function PACS() {
       ))}
       <Pop
         id="wl"
-        text={<span>{presets.find((p) => p.id === wl)?.[lang] ?? t('Tùy chỉnh', 'Custom')}</span>}
-        label={t('Cửa sổ CT', 'CT windows')}
+        text={
+          <span>{hu ? (presets.find((p) => p.id === wl)?.[lang] ?? t('Tùy chỉnh', 'Custom')) : 'W/L'}</span>
+        }
+        label={hu ? t('Cửa sổ CT', 'CT windows') : t('Cửa sổ tín hiệu', 'Signal window')}
       >
+        {vol?.window && (
+          <Button label={t('Khôi phục W/L', 'Reset W/L')} onClick={() => change(vol.window!)}>
+            {t('Khôi phục W/L', 'Reset W/L')} · {vol.modality}
+          </Button>
+        )}
         {hu &&
           presets.map((p) => (
             <div key={p.id} className="preset">
@@ -77,8 +86,9 @@ export default function PACS() {
           {t(
             'Kéo chuột phải: ngang đổi W, dọc đổi L. Giá trị điểm lấy từ voxel gần nhất.',
             'Right drag: horizontal W, vertical L. Values use the nearest voxel.',
-          )}
-          <Notes ids={imaging[local ? 0 : 1].referenceId} />
+          )}{' '}
+          {note[lang]}
+          <Notes ids={note.referenceId} />
         </p>
       </Pop>
       <Split />

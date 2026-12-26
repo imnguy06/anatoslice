@@ -15,7 +15,9 @@ export default function CaseMode() {
   const list = cases.filter((c) => c.dataset === get().dataset.id),
     c = list.find((x) => x.id === id)
   if (!c) return null
-  const [data, explanation, history, control] = c.referenceId
+  const [data, explanation, history] = c.referenceId
+  const control = c.controlRef ?? c.referenceId[3]
+  const study = get().referenceVolume?.meta?.study ?? ''
   function reveal() {
     change({ answered: true, hidden: [], selected: c!.lesion, hovered: 0 })
     get().focus(c!.lesion)
@@ -28,18 +30,20 @@ export default function CaseMode() {
   }
   return (
     <div className="article case">
-      <div className="segmented">
-        {list.map((entry, i) => (
-          <Button
-            key={entry.id}
-            active={entry.id === id}
-            label={t('Ca ', 'Case ') + (i + 1)}
-            onClick={() => void startCase(entry.id)}
-          >
-            {t('Ca ', 'Case ') + (i + 1)}
-          </Button>
-        ))}
-      </div>
+      {list.length > 1 && (
+        <div className="segmented">
+          {list.map((entry, i) => (
+            <Button
+              key={entry.id}
+              active={entry.id === id}
+              label={t('Ca ', 'Case ') + (i + 1)}
+              onClick={() => void startCase(entry.id)}
+            >
+              {t('Ca ', 'Case ') + (i + 1)}
+            </Button>
+          ))}
+        </div>
+      )}
       <h1>{c.name[lang]}</h1>
       <h3>{t('Bệnh cảnh từ y văn', 'Published vignette')}</h3>
       <p>
@@ -73,7 +77,7 @@ export default function CaseMode() {
               </h3>
               <p>
                 {c.task[lang]}
-                <Notes ids={[data, explanation]} />
+                <Notes ids={[data, explanation, ...(c.controlRef ? c.referenceId.slice(3) : [])]} />
               </p>
               <Button
                 className="primary"
@@ -109,19 +113,25 @@ export default function CaseMode() {
               <Button icon={RotateCcw} label={t('Tìm lại', 'Try again')} onClick={() => get().reset()}>
                 {t('Tìm lại', 'Try again')}
               </Button>
-              <Button
-                icon={ArrowRight}
-                label={t('Đổi ca', 'Next case')}
-                onClick={() => void startCase(list[(list.indexOf(c) + 1) % list.length].id)}
-              >
-                {t('Đổi ca', 'Next case')}
-              </Button>
+              {list.length > 1 && (
+                <Button
+                  icon={ArrowRight}
+                  label={t('Đổi ca', 'Next case')}
+                  onClick={() => void startCase(list[(list.indexOf(c) + 1) % list.length].id)}
+                >
+                  {t('Đổi ca', 'Next case')}
+                </Button>
+              )}
             </div>
           )}
           <p className="case-notice">
             {t(
-              'Đối chiếu: s0372, nhãn “no_pathology” của bộ dữ liệu. Hai phim cuộn theo vị trí tương đối, chưa đăng ký giải phẫu.',
-              'Reference: s0372, labeled “no_pathology” in the dataset. Scroll is relative, not anatomically registered.',
+              'Đối chiếu: ' +
+                study +
+                ', nhãn “no_pathology” của bộ dữ liệu. Hai phim cuộn theo vị trí tương đối, chưa đăng ký giải phẫu.',
+              'Reference: ' +
+                study +
+                ', labeled “no_pathology” in the dataset. Scroll is relative, not anatomically registered.',
             )}
             <Notes ids={[control]} />
           </p>

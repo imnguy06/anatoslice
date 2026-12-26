@@ -10,7 +10,7 @@ import type { Angles, Axis, V } from '../lib/space'
 
 export type Tool = 'select' | 'pan' | 'zoom' | 'window' | 'measure' | 'hu' | 'arrow' | 'note'
 export type Mode = 'explore' | 'quiz' | 'cases' | 'check'
-export type Layout = 'pair' | 'mpr' | 'compare'
+export type Layout = 'pair' | 'mpr' | 'compare' | 'projection'
 export type Modal = 'none' | 'sources' | 'credits' | 'files' | 'settings' | 'guide' | 'note' | 'marks'
 export type Clip = 'solid' | 'context' | 'cut'
 type View = {
@@ -25,6 +25,10 @@ type View = {
 type Display = {
   tool: Tool
   layout: Layout
+  alternate: boolean
+  projectionAngle: number
+  projectionContrast: number
+  projectionOutline: boolean
   mode: Mode
   modal: Modal
   lang: Lang
@@ -74,6 +78,8 @@ export type Study = View &
     sourceId: string
     answered: boolean
     offline: 'preparing' | 'atlas' | 'saving' | 'failed' | 'all' | 'unavailable'
+    offlineBytes: number
+    offlineDone: number
     update: (delta: Partial<Study>) => void
     setAxis: (axis: Axis) => void
     setSlice: (index: number, axis?: Axis) => void
@@ -81,12 +87,21 @@ export type Study = View &
     focus: (id: number) => void
     reset: () => void
     setPreset: (id: string) => void
+    setSeries: (alternate: boolean) => void
     chooseDataset: (d: Dataset) => void
   }
 export const get = () => useStudy.getState()
 const initial = (d: Dataset, v?: Volume) => {
-  const p = preset(d.defaultPreset)
+  // CT presets are not MRI windows. The latter come from their own signal distributions.
+  const p =
+    d.modality === 'MRI' || d.defaultPreset === 'auto'
+      ? { width: 1, level: 0, id: d.defaultPreset }
+      : preset(d.defaultPreset)
   return {
+    alternate: false,
+    projectionAngle: 0,
+    projectionContrast: 1,
+    projectionOutline: true,
     axis: 'axial' as Axis,
     point: v ? voxelToWorld(d.initialPoint, v) : ([0, 0, 0] as V),
     tilt: [0, 0] as Angles,
@@ -100,15 +115,17 @@ const initial = (d: Dataset, v?: Volume) => {
     planeVisible: true,
     showMarker: true,
     showCross: true,
-    ww: p.width,
-    wl: p.level,
-    presetId: p.id,
+    ww: v?.window?.ww ?? p.width,
+    wl: v?.window?.wl ?? p.level,
+    presetId: v?.window?.presetId ?? p.id,
     invert: false,
     quarter: 0,
     flip: false,
     zoom: 1,
     pan: [0, 0] as [number, number],
-    second: otherWindow(p.id),
+    second:
+      v?.partner?.window ??
+      (v?.hu === false || d.modality === 'MRI' ? { ww: 1, wl: 0, presetId: 'auto' } : otherWindow(p.id)),
   }
 }
 export function otherWindow(id: string) {
@@ -145,6 +162,8 @@ export const useStudy = create<Study>((set, get) => ({
   sourceId: '',
   answered: false,
   offline: 'preparing',
+  offlineBytes: 0,
+  offlineDone: 0,
   caseId: '',
   caseProgress: 0,
   caseReady: false,
@@ -202,7 +221,7 @@ export const useStudy = create<Study>((set, get) => ({
         max: '',
         resetTick: s.resetTick + 1,
       })
-      get().setPreset('mediastinum')
+      get().setPreset(c.preset ?? 'mediastinum')
       return
     }
     set({
@@ -215,8 +234,22 @@ export const useStudy = create<Study>((set, get) => ({
     if (s.mode === 'quiz') get().focus(s.selected)
   },
   setPreset: (id) => {
+    const s = get()
+    if (s.volume?.partner && ['T1', 'T2'].includes(id)) {
+      const alternate = s.volume.partner.window?.presetId === id
+      s.setSeries(alternate)
+      const win = activeVolume(get())?.window
+      if (win) set(win)
+      return
+    }
+    if (activeVolume(get())?.hu === false || id === 'T1' || id === 'T2') return
     const p = preset(id)
     set({ ww: p.width, wl: p.level, presetId: p.id })
+  },
+  setSeries: (alternate) => {
+    const s = get()
+    if (!s.volume?.partner || s.alternate === alternate) return
+    set({ alternate, ...s.second, second: { ww: s.ww, wl: s.wl, presetId: s.presetId } })
   },
   chooseDataset: (d) =>
     set({
@@ -241,6 +274,8 @@ export const useStudy = create<Study>((set, get) => ({
     }),
 }))
 export const change = (delta: Partial<Study>) => get().update(delta)
+export const activeVolume = (s: Study, second = false) =>
+  s.volume?.partner && s.alternate !== second ? s.volume.partner : s.volume
 export const shownames = (s: Study) => s.labels && (!['quiz', 'cases'].includes(s.mode) || s.answered)
 export const activeItem = (s: Study) => s.items.find((x) => x.id === s.selected)
 export const step = (count: number, axis?: Axis) => {

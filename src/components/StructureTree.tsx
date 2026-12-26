@@ -25,7 +25,12 @@ export default function StructureTree() {
     alpha = useStudy((s) => s.alpha),
     names = useStudy(shownames)
   const [filter, setFilter] = useState('')
-  const [closed, collapse] = useState<string[]>(['bone', 'digest', 'nerve'])
+  const [closed, collapse] = useState<string[]>(() =>
+    getGroups(dataset)
+      .slice(2)
+      .map((g) => g.id)
+      .filter((id) => id !== items.find((i) => i.id === selected)?.group),
+  )
   const q = names ? fold(filter) : ''
   const results = items.filter((i) => !q || [i.vi, i.en, i.latin].some((name) => fold(name).includes(q)))
   const toggle = (ids: number[]) => {
