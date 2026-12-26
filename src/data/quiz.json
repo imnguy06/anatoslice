@@ -270,14 +270,14 @@
     "dataset": "brain",
     "answer": 9,
     "choices": [9, 10, 11, 12],
-    "referenceId": ["temporal", "ta2", "cerebra", "cerebra-paper"]
+    "referenceId": ["temporal", "ta2", "cerebra", "cerebra-paper", "hippocampus-vi"]
   },
   {
     "id": "brain-10",
     "dataset": "brain",
     "answer": 10,
     "choices": [10, 9, 11, 12],
-    "referenceId": ["temporal", "ta2", "cerebra", "cerebra-paper"]
+    "referenceId": ["temporal", "ta2", "cerebra", "cerebra-paper", "hippocampus-vi"]
   },
   {
     "id": "brain-11",

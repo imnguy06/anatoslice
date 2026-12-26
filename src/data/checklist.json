@@ -303,7 +303,7 @@
     "preset": "T1",
     "axis": "coronal",
     "section": "Introduction · hippocampus / amygdala",
-    "referenceId": ["temporal", "cerebra", "icbm"]
+    "referenceId": ["temporal", "cerebra", "icbm", "hippocampus-vi"]
   },
   {
     "dataset": "brain",

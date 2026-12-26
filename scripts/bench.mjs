@@ -5,11 +5,17 @@
  * Run against vite preview, not a dev/HMR server.
  */
 import { chromium } from 'playwright'
-import { writeFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 const args = process.argv.slice(2)
 const root = args.find((a) => a.startsWith('http')) ?? 'http://127.0.0.1:4173/anatoslice/'
 const mode = args.includes('--swiftshader') ? 'swiftshader' : args.includes('--native') ? 'native' : 'cpu'
+const dataset = args.find((a) => a.startsWith('--dataset='))?.slice(10) ?? 'thorax'
+assert.match(dataset, /^[a-z0-9_-]+$/)
+const study = JSON.parse(await readFile('src/data/datasets/' + dataset + '.json', 'utf8'))
+const t2 = args.includes('--t2')
+assert.ok(!t2 || study.modality === 'MRI', '--t2 requires a paired MRI atlas')
+const modality = study.modality === 'MRI' ? (t2 ? 'MRI T2' : 'MRI T1') : 'CT'
 const launch =
   mode === 'swiftshader'
     ? ['--enable-unsafe-swiftshader', '--use-angle=swiftshader']
@@ -30,13 +36,21 @@ const stats = (values) => {
   const at = (q) => round(sorted[Math.ceil(sorted.length * q) - 1])
   return { median: at(0.5), p95: at(0.95), max: at(1), atLeast50ms: sorted.filter((n) => n >= 50).length }
 }
-const result = { root, mode, viewport, browser: browser.version(), measuredUTC: new Date().toISOString() }
+const result = {
+  root,
+  dataset,
+  modality,
+  mode,
+  viewport,
+  browser: browser.version(),
+  measuredUTC: new Date().toISOString(),
+}
 try {
   await page.goto(root, { waitUntil: 'domcontentloaded', timeout: 90000 })
-  await page.waitForSelector('.app[data-ready=yes][data-quality=full] [data-handle=slide]', {
-    timeout: 90000,
-  })
-  result.loadToFullMs = await page.evaluate(() => Math.round(performance.now()))
+  const ready = '.app[data-ready=yes][data-quality=full] '
+  const waitHandle = () => page.waitForSelector(ready + '[data-handle=slide]', { timeout: 90000 })
+  await waitHandle()
+  result.homeToFullMs = await page.evaluate(() => Math.round(performance.now()))
   result.renderer = (await page.locator('.cpu-model').count()) ? 'CPU depth + Canvas 2D' : 'WebGL 2'
   await page.waitForFunction(
     () => document.querySelector('.app').dataset.offline !== 'preparing',
@@ -44,8 +58,22 @@ try {
     { timeout: 90000 },
   )
   await page.evaluate(() => document.fonts.ready)
+  if (dataset !== 'thorax') {
+    await page.locator('#dataset').click()
+    const start = await page.evaluate(() => performance.now())
+    await page.locator('#dataset-' + dataset).click()
+    await page.waitForSelector(ready + '.scan[data-drawn="' + study.initialPoint[2] + '"]', {
+      timeout: 90000,
+    })
+    await waitHandle()
+    result.switchToFullMs = await page.evaluate((start) => Math.round(performance.now() - start), start)
+  } else result.loadToFullMs = result.homeToFullMs
   for (const kind of ['wheel', 'drag']) {
     await page.keyboard.press('r')
+    if (t2) await page.locator('#series-1').click()
+    await page.waitForSelector(
+      ready + '.scan[data-modality="' + modality + '"][data-drawn="' + study.initialPoint[2] + '"]',
+    )
     const handle = page.locator('[data-handle=slide]')
     const r = await handle.boundingBox()
     const x = Math.round(r.x + r.width / 2),
@@ -133,7 +161,8 @@ try {
   console.log(JSON.stringify(result, null, 2))
   if (args.includes('--save')) {
     const prefix = new URL(root).hostname.endsWith('.github.io') ? 'bench-live-' : 'bench-'
-    await writeFile('docs/qa/' + prefix + mode + '.json', JSON.stringify(result, null, 2) + '\n')
+    const suffix = dataset === 'thorax' ? '' : '-' + dataset + (t2 ? '-t2' : '')
+    await writeFile('docs/qa/' + prefix + mode + suffix + '.json', JSON.stringify(result, null, 2) + '\n')
   }
   if (args.includes('--strict'))
     for (const kind of ['drag', 'wheel'])

@@ -1,0 +1,250 @@
+{
+  "scope": "Second check of identifiers for version 27/12/2026, separate from src/data/verification.json. Dataset DOIs are checked at their DataCite record; the initial Crossref status is in verification.json. This is not a clinical review.",
+  "startedUTC": "2026-12-26T19:08:09.401Z",
+  "completedUTC": "2026-12-26T19:08:57Z",
+  "doi": [
+    {
+      "id": "ts2",
+      "registry": "DataCite",
+      "api": "https://api.datacite.org/dois/10.5281/zenodo.10047292",
+      "doi": "10.5281/zenodo.10047292",
+      "title": "Dataset with segmentations of 117 important anatomical structures in 1228 CT images",
+      "compared": "DOI and normalized title match",
+      "cached": false
+    },
+    {
+      "id": "ts-paper",
+      "registry": "Crossref",
+      "api": "https://api.crossref.org/works/10.1148/ryai.230024",
+      "doi": "10.1148/ryai.230024",
+      "title": "TotalSegmentator: Robust Segmentation of 104 Anatomic Structures in CT Images",
+      "compared": "DOI and normalized title match",
+      "cached": false
+    },
+    {
+      "id": "blind",
+      "registry": "Crossref",
+      "api": "https://api.crossref.org/works/10.21037/jtd-24-1125",
+      "doi": "10.21037/jtd-24-1125",
+      "title": "The blind spots on chest computed tomography: what do we miss",
+      "compared": "DOI and normalized title match",
+      "cached": false
+    },
+    {
+      "id": "fleischner",
+      "registry": "Crossref",
+      "api": "https://api.crossref.org/works/10.1148/radiol.232558",
+      "doi": "10.1148/radiol.232558",
+      "title": "Fleischner Society: Glossary of Terms for Thoracic Imaging",
+      "compared": "DOI and normalized title match",
+      "cached": false
+    },
+    {
+      "id": "wl-chest",
+      "registry": "Crossref",
+      "api": "https://api.crossref.org/works/10.2147/CMAR.S516235",
+      "doi": "10.2147/cmar.s516235",
+      "title": "Clinical Value of Low-Dose Spiral CT Combined with Serum CEA in the Differential Diagnosis of Early Lung Cancer",
+      "compared": "DOI and normalized title match",
+      "cached": false
+    },
+    {
+      "id": "wl-other",
+      "registry": "Crossref",
+      "api": "https://api.crossref.org/works/10.3390/diagnostics16172776",
+      "doi": "10.3390/diagnostics16172776",
+      "title": "A Resource-Efficient Hybrid Deep Learning Framework with External Validation for Intracranial Hemorrhage Detection in CT Scans",
+      "compared": "DOI and normalized title match",
+      "cached": false
+    },
+    {
+      "id": "wl-liver",
+      "registry": "Crossref",
+      "api": "https://api.crossref.org/works/10.1371/journal.pone.0312105",
+      "doi": "10.1371/journal.pone.0312105",
+      "title": "Liver tumor segmentation method combining multi-axis attention and conditional generative adversarial networks",
+      "compared": "DOI and normalized title match",
+      "cached": false
+    },
+    {
+      "id": "effusions",
+      "registry": "DataCite",
+      "api": "https://api.datacite.org/dois/10.5281/zenodo.20272295",
+      "doi": "10.5281/zenodo.20272295",
+      "title": "Training dataset for TotalSegmentator task \"pleural_pericard_effusion\"",
+      "compared": "DOI and normalized title match",
+      "cached": false
+    },
+    {
+      "id": "pericardium",
+      "registry": "Crossref",
+      "api": "https://api.crossref.org/works/10.7759/cureus.92177",
+      "doi": "10.7759/cureus.92177",
+      "title": "Pericardial Effusion: Overview of Aetiology, Pathophysiology, Diagnosis, and Management",
+      "compared": "DOI and normalized title match",
+      "cached": false
+    },
+    {
+      "id": "amini",
+      "registry": "Crossref",
+      "api": "https://api.crossref.org/works/10.1002/rcr2.70397",
+      "doi": "10.1002/rcr2.70397",
+      "title": "Isolated Unilateral Pleural Effusion Associated With Hypothyroidism: A Case Report and Review of the Literature",
+      "compared": "DOI and normalized title match",
+      "cached": false
+    },
+    {
+      "id": "sundberg",
+      "registry": "Crossref",
+      "api": "https://api.crossref.org/works/10.24908/pocus.v7i1.15162",
+      "doi": "10.24908/pocus.v7i1.15162",
+      "title": "A Brisk and Life-Saving Diagnosis of Pericardial Effusion as the Cause for Recurrent Dyspnea",
+      "compared": "DOI and normalized title match",
+      "cached": false
+    },
+    {
+      "id": "cerebra",
+      "registry": "DataCite",
+      "api": "https://api.datacite.org/dois/10.12751/g-node.be5e62",
+      "doi": "10.12751/g-node.be5e62",
+      "title": "CerebrA: Accurate registration and manual label correction of the Mindboggle-101 atlas for the MNI-ICBM152 template",
+      "compared": "DOI and normalized title match",
+      "cached": false
+    },
+    {
+      "id": "cerebra-paper",
+      "registry": "Crossref",
+      "api": "https://api.crossref.org/works/10.1038/s41597-020-0557-9",
+      "doi": "10.1038/s41597-020-0557-9",
+      "title": "CerebrA, registration and manual label correction of Mindboggle-101 atlas for MNI-ICBM152 template",
+      "compared": "DOI and normalized title match",
+      "cached": false
+    },
+    {
+      "id": "mr-signal",
+      "registry": "Crossref",
+      "api": "https://api.crossref.org/works/10.6004/jadpro.2024.15.1.7",
+      "doi": "10.6004/jadpro.2024.15.1.7",
+      "title": "Guess What Is in My Brain",
+      "compared": "DOI and normalized title match",
+      "cached": false
+    },
+    {
+      "id": "deep",
+      "registry": "Crossref",
+      "api": "https://api.crossref.org/works/10.15274/NRJ-2014-10004",
+      "doi": "10.15274/nrj-2014-10004",
+      "title": "MR Anatomy of Deep Brain Nuclei with Special Reference to Specific Diseases and Deep Brain Stimulation Localization",
+      "compared": "DOI and normalized title match",
+      "cached": false
+    },
+    {
+      "id": "temporal",
+      "registry": "Crossref",
+      "api": "https://api.crossref.org/works/10.4103/sni.sni_446_17",
+      "doi": "10.4103/sni.sni_446_17",
+      "title": "External cortical landmarks for localization of the hippocampus: Application for temporal lobectomy and amygdalohippocampectomy",
+      "compared": "DOI and normalized title match",
+      "cached": false
+    },
+    {
+      "id": "hue",
+      "registry": "Crossref",
+      "api": "https://api.crossref.org/works/10.1136/sbmj.f871",
+      "doi": "10.1136/sbmj.f871",
+      "title": "Interpreting head computed tomography scans",
+      "compared": "DOI and normalized title match",
+      "cached": false
+    },
+    {
+      "id": "abd-pelvis",
+      "registry": "Crossref",
+      "api": "https://api.crossref.org/works/10.1007/s00261-015-0429-5",
+      "doi": "10.1007/s00261-015-0429-5",
+      "title": "The subperitoneal space and peritoneal cavity: basic concepts",
+      "compared": "DOI and normalized title match",
+      "cached": false
+    },
+    {
+      "id": "kobayashi",
+      "registry": "Crossref",
+      "api": "https://api.crossref.org/works/10.1016/j.ijscr.2022.106866",
+      "doi": "10.1016/j.ijscr.2022.106866",
+      "title": "A case involving laparoscopic decortication of a large simple renal cyst using conventional monopolar device",
+      "compared": "DOI and normalized title match",
+      "cached": false
+    },
+    {
+      "id": "drr",
+      "registry": "Crossref",
+      "api": "https://api.crossref.org/works/10.1118/1.4769413",
+      "doi": "10.1118/1.4769413",
+      "title": "A digitally reconstructed radiograph algorithm calculated from first principles",
+      "compared": "DOI and normalized title match",
+      "cached": false
+    },
+    {
+      "id": "drr-chest",
+      "registry": "Crossref",
+      "api": "https://api.crossref.org/works/10.1007/s10278-025-01406-9",
+      "doi": "10.1007/s10278-025-01406-9",
+      "title": "Assessing the Image Quality of Digitally Reconstructed Radiographs from Chest CT",
+      "compared": "DOI and normalized title match",
+      "cached": false
+    },
+    {
+      "id": "cxr-study",
+      "registry": "Crossref",
+      "api": "https://api.crossref.org/works/10.1186/s12909-026-08971-9",
+      "doi": "10.1186/s12909-026-08971-9",
+      "title": "From image to clinical judgment: a randomized near-peer teaching trial on systematic chest radiograph interpretation",
+      "compared": "DOI and normalized title match",
+      "cached": false
+    },
+    {
+      "id": "esc-pericardial",
+      "registry": "Crossref",
+      "api": "https://api.crossref.org/works/10.1093/eurheartj/ehaf192",
+      "doi": "10.1093/eurheartj/ehaf192",
+      "title": "2025 ESC Guidelines for the management of myocarditis and pericarditis",
+      "compared": "DOI and normalized title match",
+      "cached": false
+    },
+    {
+      "id": "hippocampus-vi",
+      "registry": "Crossref",
+      "api": "https://api.crossref.org/works/10.55046/vjrnm.7.261.2012",
+      "doi": "10.55046/vjrnm.7.261.2012",
+      "title": "KÉN HỒI HẢI MÃ BẨM SINH TRÊN CHỤP CỘNG HƯỞNG TỪ",
+      "compared": "DOI and normalized title match",
+      "cached": false
+    }
+  ],
+  "misses": [],
+  "pubmed": {
+    "checkedUTC": "2026-12-26T19:07:54.874Z",
+    "api": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=37795137,39831206,38411514,40692946,42739206,39625955,41084698,41195303,36896275,32669554,39119082,24571832,30210904,26006061,35240486,23298093,39871039,41792727,40878297&retmode=json",
+    "pmids": [
+      "37795137",
+      "39831206",
+      "38411514",
+      "40692946",
+      "42739206",
+      "39625955",
+      "41084698",
+      "41195303",
+      "36896275",
+      "32669554",
+      "39119082",
+      "24571832",
+      "30210904",
+      "26006061",
+      "35240486",
+      "23298093",
+      "39871039",
+      "41792727",
+      "40878297"
+    ],
+    "compared": "19/19 returned UIDs, normalized titles and DOIs matched references.json in the PubMed esummary batch."
+  }
+}

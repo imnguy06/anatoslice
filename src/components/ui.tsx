@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import { ChevronDown, X, Expand, Shrink, GripVertical } from 'lucide-react'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Children, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { get, useStudy, useText, change } from '../stores/study'
 
 type Btn = ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -11,10 +11,14 @@ type Btn = ButtonHTMLAttributes<HTMLButtonElement> & {
   size?: number
 }
 export function Button({ icon: Icon, label, active, children, className = '', size = 17, ...rest }: Btn) {
+  // Use the displayed words for voice control. The title adds a description,
+  // and supplies a name when compact layouts hide the text. Icon-only buttons
+  // always receive an explicit name.
+  const iconOnly = Children.toArray(children).length === 0
   return (
     <button
       type="button"
-      aria-label={label}
+      aria-label={iconOnly ? label : undefined}
       title={label}
       aria-pressed={active}
       className={'btn ' + className + (active ? ' active' : '')}

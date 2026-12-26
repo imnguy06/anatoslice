@@ -642,5 +642,42 @@
     "apa": "Reynolds, R. (2020, April 27). NIfTI-2 Data Format. Neuroimaging Informatics Technology Initiative. https://nifti.nimh.nih.gov/nifti-2/",
     "accessed": "2026-12-27",
     "status": "verified"
+  },
+  {
+    "id": "esc-pericardial",
+    "type": "article",
+    "level": "guideline",
+    "author": "Schulz-Menger, J.; Collini, V.; Gröschel, J.; Adler, Y.; Brucato, A.; Christian, V.; Ferreira, V. M.; Gandjbakhch, E.; Heidecker, B.; Kerneis, M.; Klein, A. L.; Klingel, K.; Lazaros, G.; Lorusso, R.; Nesukay, E. G.; Rahimi, K.; Ristić, A. D.; Rucinski, M.; Sade, L. E.; Schaubroeck, H.; Semb, A. G.; Sinagra, G.; Thune, J. J.; Imazio, M.; ESC Scientific Document Group",
+    "year": 2025,
+    "title": "2025 ESC Guidelines for the management of myocarditis and pericarditis",
+    "publisher": "European Heart Journal",
+    "volume": "46",
+    "issue": "40",
+    "pages": "3952–4041",
+    "pmid": "40878297",
+    "doi": "10.1093/eurheartj/ehaf192",
+    "url": "https://academic.oup.com/eurheartj/article/46/40/3952/8234483",
+    "location": "ESC · §11.7.3 Diagnosis (pericardial effusion) · §11.8.2 Aetiology and diagnosis (cardiac tamponade), Table 17",
+    "apa": "Schulz-Menger, J., Collini, V., Gröschel, J., Adler, Y., Brucato, A., Christian, V., Ferreira, V. M., Gandjbakhch, E., Heidecker, B., Kerneis, M., Klein, A. L., Klingel, K., Lazaros, G., Lorusso, R., Nesukay, E. G., Rahimi, K., Ristić, A. D., Rucinski, M., Sade, L. E., . . . ESC Scientific Document Group. (2025). 2025 ESC guidelines for the management of myocarditis and pericarditis. European Heart Journal, 46(40), 3952–4041. https://doi.org/10.1093/eurheartj/ehaf192",
+    "accessed": "2026-12-27",
+    "status": "verified"
+  },
+  {
+    "id": "hippocampus-vi",
+    "type": "article",
+    "level": "case",
+    "author": "Vũ, H. T.; Vũ, L.",
+    "year": 2022,
+    "title": "Kén hồi hải mã bẩm sinh trên chụp cộng hưởng từ",
+    "publisher": "Tạp chí Điện quang & Y học hạt nhân Việt Nam",
+    "issue": "7",
+    "pages": "198–200",
+    "pmid": null,
+    "doi": "10.55046/vjrnm.7.261.2012",
+    "url": "https://vjrnm.edu.vn/index.php/vjrnm/article/view/261",
+    "location": "Chỉ đối chiếu thuật ngữ Việt: tên bài, Summary và mục 3, tr. 198–199. Bản in số 7 (03/2012); năm xuất bản trực tuyến theo tạp chí và Crossref: 2022.",
+    "apa": "Vũ, H. T., & Vũ, L. (2022). Kén hồi hải mã bẩm sinh trên chụp cộng hưởng từ. Tạp chí Điện quang & Y học hạt nhân Việt Nam, (7), 198–200. https://doi.org/10.55046/vjrnm.7.261.2012",
+    "accessed": "2026-12-27",
+    "status": "verified"
   }
 ]

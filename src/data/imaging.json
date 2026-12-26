@@ -1,17 +1,49 @@
 [
-  { "id": "dicom", "referenceId": ["dcm-plane", "dcm-hu", "dcm-multi", "dcm-codec", "dcm-lut"] },
-  { "id": "rle", "referenceId": ["dcm-segments", "dcm-rle", "dcm-offset"] },
-  { "id": "nifti", "referenceId": ["nifti-space", "nifti-faq", "nifti-two"] },
-  { "id": "alignment", "referenceId": ["dcm-frame", "nifti-space", "nifti-faq"] },
-  { "id": "atlas-sample", "referenceId": ["ts2", "dcm-hu"] },
+  {
+    "id": "dicom",
+    "title": { "vi": "Hướng và giá trị điểm ảnh DICOM", "en": "DICOM orientation and pixel values" },
+    "vi": "Trình đọc sắp xếp lát theo vị trí và hướng trong hệ tọa độ người bệnh, không theo tên tệp. Kiểm tra phép đổi thang giá trị và đơn vị trước khi đọc HU.",
+    "en": "The reader orders slices by patient position and orientation, not file names. Check rescaling and units before interpreting HU.",
+    "referenceId": ["dcm-plane", "dcm-hu", "dcm-multi", "dcm-codec", "dcm-lut"]
+  },
+  {
+    "id": "rle",
+    "title": { "vi": "Giải nén DICOM RLE", "en": "DICOM RLE decoding" },
+    "vi": "Trình đọc dùng vị trí các đoạn trong tiêu đề RLE, giải nén từng đoạn và ghép các byte theo thứ tự của điểm ảnh.",
+    "en": "The reader checks segment offsets in the RLE header, decodes the segments and combines the bytes of each pixel.",
+    "referenceId": ["dcm-segments", "dcm-rle", "dcm-offset"]
+  },
+  {
+    "id": "nifti",
+    "title": { "vi": "Hướng ảnh NIfTI", "en": "NIfTI orientation" },
+    "vi": "Kiểm tra sform hoặc qform trước khi dựng lại ảnh. Ứng dụng từ chối tệp thiếu thông tin định hướng hoặc có hai phép biến đổi mâu thuẫn về bên.",
+    "en": "Check the sform or qform before reslicing. The app rejects missing orientation and transforms with conflicting handedness.",
+    "referenceId": ["nifti-space", "nifti-faq", "nifti-two"]
+  },
+  {
+    "id": "alignment",
+    "title": { "vi": "So sánh hai chuỗi tại máy", "en": "Comparing two local series" },
+    "vi": "Chỉ ghép hai chuỗi của cùng một người đã được căn chỉnh. Kích thước ảnh giống nhau không chứng minh hai chuỗi khớp giải phẫu. Ứng dụng không tự đăng ký ảnh.",
+    "en": "Use only previously aligned series of the same subject. Matching dimensions do not establish anatomical correspondence. The app does not register scans.",
+    "referenceId": ["dcm-frame", "nifti-space", "nifti-faq"]
+  },
+  {
+    "id": "atlas-sample",
+    "title": { "vi": "Đo HU trên atlas CT", "en": "HU sampling in the CT atlas" },
+    "vi": "Đầu dò hiển thị giá trị tại voxel của lưới đang mở, không đo độ sáng của điểm ảnh trên màn hình. Đợi tải đủ trước khi đối chiếu các điểm đo.",
+    "en": "The probe reads a voxel from the loaded grid, not the brightness of a screen pixel. Wait for full resolution before comparing readings.",
+    "referenceId": ["ts2", "dcm-hu"]
+  },
   {
     "id": "mri",
+    "title": { "vi": "Tín hiệu MRI T1 và T2", "en": "T1 and T2 MRI signal" },
     "referenceId": ["icbm", "cerebra", "cerebra-paper", "mr-signal"],
     "vi": "Ảnh trung bình ICBM 2009c, không phải phim cá nhân. Dịch não tủy thường tối trên T1, sáng trên T2. Tín hiệu hiển thị theo đơn vị tương đối, không phải HU.",
     "en": "ICBM 2009c population average, not an individual scan. CSF is usually dark on T1 and bright on T2. Signal is in arbitrary units, not HU."
   },
   {
     "id": "drr",
+    "title": { "vi": "X-quang mô phỏng từ CT", "en": "Simulated X-ray from CT" },
     "referenceId": ["drr", "drr-chest"],
     "vi": "Chiếu tia song song qua toàn bộ CT. Nhiều lớp mô cùng góp vào một điểm ảnh, không suy ra độ sâu hoặc HU tại điểm đó. Không phải phim X-quang chụp trực tiếp.",
     "en": "Parallel projection through the CT. Multiple tissues contribute to each pixel, so it has no unique depth or HU. This is not an acquired radiograph."

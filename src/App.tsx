@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { CSSProperties } from 'react'
-import { ShieldCheck, RefreshCcw, HardDriveDownload } from 'lucide-react'
+import { ShieldCheck, RefreshCcw, HardDriveDownload, ClipboardCheck } from 'lucide-react'
 import { activeVolume, change, get, useStudy, useText } from './stores/study'
 import { updated, disclaimer } from './lib/catalog'
 import { voxelToWorld } from './lib/space'
@@ -16,6 +16,7 @@ import { Library, Credits } from './components/SourcesPanel'
 import { restoreMarks } from './stores/annotations'
 import Annotations from './components/Annotations'
 import Settings, { Meter } from './components/Settings'
+import { visitReview, placeReviewAnchor } from './stores/faculty'
 function Workbench({ v }: { v: Volume }) {
   const left = useStudy((s) => s.left),
     right = useStudy((s) => s.right)
@@ -27,7 +28,11 @@ function Workbench({ v }: { v: Volume }) {
     const narrow = matchMedia('(max-width: 960px)'),
       small = matchMedia('(max-width: 1150px)')
     const adapt = () => {
-      if (!get().isLocal) change({ left: !small.matches && get().mode === 'explore', right: !narrow.matches })
+      if (!get().isLocal)
+        change({
+          left: !small.matches && !get().reviewKey && get().mode === 'explore',
+          right: !narrow.matches,
+        })
     }
     narrow.addEventListener('change', adapt)
     small.addEventListener('change', adapt)
@@ -86,25 +91,26 @@ function Workbench({ v }: { v: Volume }) {
 function QuickGuide() {
   const t = useText(),
     lang = useStudy((s) => s.lang)
+  const canReview = useStudy((s) => !s.isLocal && !s.reviewKey)
   return (
     <Modal title={t('Hướng dẫn nhanh', 'Quick guide')} small>
       <ol className="steps">
         <li>
           {t(
-            'Kéo mô hình để xoay, chuột phải để dịch, cuộn để phóng.',
-            'Drag to orbit, right-drag to pan and scroll to zoom.',
+            'Chọn vùng ở thanh công cụ: CT ngực, CT bụng và chậu hoặc MRI não. Có thể so sánh T1 với T2 hoặc tạo X-quang mô phỏng từ CT.',
+            'Choose chest CT, abdominal and pelvic CT, or brain MRI. Compare T1 and T2 or simulate an X-ray from CT.',
           )}
         </li>
         <li>
           {t(
-            'Kéo tay nắm giữa viền để chuyển lát. Kéo hai nút tròn để nghiêng.',
-            'Drag the grip on the plane to scroll. Use the round handles to tilt.',
+            'Kéo mô hình để xoay, chuột phải để dịch, cuộn để phóng. Kéo tay nắm giữa viền để chuyển lát, hai nút tròn để nghiêng.',
+            'Drag to orbit, right-drag to pan and scroll to zoom. Drag the central grip to move the plane and the round handles to tilt it.',
           )}
         </li>
         <li>
           {t(
-            'Đổi mặt phẳng bằng 1, 2, 3. Dùng ↑ ↓ để chuyển từng lát.',
-            'Switch planes with 1, 2, 3. Use ↑ ↓ to step through slices.',
+            'Trên ảnh, cuộn hoặc dùng ↑ ↓ để chuyển lát. Kéo chuột phải để chỉnh W/L. Phím 1, 2, 3 đổi mặt phẳng.',
+            'On the slice, scroll or use ↑ ↓ to step. Right-drag for W/L. Switch planes with 1, 2, 3.',
           )}
         </li>
         <li>
@@ -115,9 +121,25 @@ function QuickGuide() {
         </li>
       </ol>
       <p className="notice">{disclaimer[lang]}</p>
-      <Button className="primary" label={t('Tiếp tục', 'Continue')} onClick={() => change({ modal: 'none' })}>
-        {t('Tiếp tục', 'Continue')}
-      </Button>
+      <div className="guide-actions">
+        {canReview && (
+          <Button
+            id="review-start"
+            icon={ClipboardCheck}
+            label={t('Rà soát cho giảng viên', 'Faculty review')}
+            onClick={() => visitReview()}
+          >
+            {t('Rà soát cho giảng viên', 'Faculty review')}
+          </Button>
+        )}
+        <Button
+          className="primary"
+          label={t('Tiếp tục', 'Continue')}
+          onClick={() => change({ modal: 'none' })}
+        >
+          {t('Tiếp tục', 'Continue')}
+        </Button>
+      </div>
     </Modal>
   )
 }
@@ -139,6 +161,10 @@ export default function App() {
   useKeys()
   const display = useStudy((s) => activeVolume(s))
   const projection = useStudy((s) => s.layout === 'projection')
+  const reviewing = useStudy((s) => (s.reviewPending ? s.reviewKey : ''))
+  useEffect(() => {
+    if (reviewing && ready && v?.quality === 'full') placeReviewAnchor()
+  }, [reviewing, ready, v])
   useEffect(() => {
     document.documentElement.lang = lang
   }, [lang])
@@ -218,7 +244,11 @@ export default function App() {
                 <p>
                   {t('Đang tải mô hình và ảnh', 'Loading 3D model and images')} · {progress}%
                 </p>
-                <progress max="100" value={progress} />
+                <progress
+                  aria-label={t('Tải mô hình và ảnh', 'Load model and images')}
+                  max="100"
+                  value={progress}
+                />
               </>
             )}
             <p className="notice">
@@ -239,7 +269,6 @@ export default function App() {
             <button
               className="cached"
               title={t('Đã lưu atlas ngoại tuyến', 'Atlas cached offline')}
-              aria-label={t('Đã lưu atlas ngoại tuyến', 'Atlas cached offline')}
               onClick={() => change({ modal: 'settings' })}
             >
               <HardDriveDownload size={14} />

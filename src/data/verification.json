@@ -558,5 +558,33 @@
       "checked": "2026-12-26T18:40:28.264Z",
       "method": "fetch_url · text UTF-8 · max_length 55000"
     }
+  },
+  "esc-pericardial": {
+    "checked": "2026-12-26T18:48:02.743Z",
+    "fingerprint": "86f481a5b413134211e16a5a8b852cbce8b619b18f5b00f1b68885bbaec231a8",
+    "url": "https://academic.oup.com/eurheartj/article/46/40/3952/8234483",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.1093/eurheartj/ehaf192",
+      "status": 200
+    },
+    "doi": "10.1093/eurheartj/ehaf192",
+    "title": "2025 ESC Guidelines for the management of myocarditis and pericarditis",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=40878297&retmode=json",
+      "pmid": "40878297",
+      "title": "2025 ESC Guidelines for the management of myocarditis and pericarditis.",
+      "doi": "10.1093/eurheartj/ehaf192"
+    }
+  },
+  "hippocampus-vi": {
+    "checked": "2026-12-26T18:48:05.015Z",
+    "fingerprint": "7387ff4510d923170086421ae3f0700b89ef4a3878cf5760a57b6f951c94fd48",
+    "url": "https://vjrnm.edu.vn/index.php/vjrnm/article/view/261",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.55046/vjrnm.7.261.2012",
+      "status": 200
+    },
+    "doi": "10.55046/vjrnm.7.261.2012",
+    "title": "KÉN HỒI HẢI MÃ BẨM SINH TRÊN CHỤP CỘNG HƯỞNG TỪ"
   }
 }

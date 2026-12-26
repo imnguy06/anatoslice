@@ -1,12 +1,11 @@
 import { lazy, Suspense, useState, Component } from 'react'
 import type { ReactNode, PointerEvent, CSSProperties } from 'react'
-import { activeVolume, change, get, otherWindow, useStudy, useText } from '../stores/study'
+import { activeVolume, change, useStudy, useText } from '../stores/study'
 import { axes, clamp } from '../lib/space'
 import type { Axis } from '../lib/space'
 import type { Volume } from '../lib/volume'
 import SliceViewer from './SliceViewer'
 import Radiograph from './Radiograph'
-import type { Layout } from '../stores/study'
 const Viewer3D = lazy(() => import('./Viewer3D'))
 
 class SafeViewer extends Component<{ children: ReactNode }, { error: boolean }> {
@@ -168,38 +167,4 @@ export default function Panes({ v }: { v: Volume }) {
       )}
     </div>
   )
-}
-export function setLayout(layout: Layout) {
-  if (get().layout !== layout) {
-    const s = get()
-    if (
-      layout === 'projection' &&
-      (!s.volume?.hu ||
-        s.volume.quality !== 'full' ||
-        s.volume.partner ||
-        s.mode === 'quiz' ||
-        s.mode === 'cases')
-    )
-      return
-    const second =
-      layout === 'compare' && !s.volume?.partner && s.presetId === s.second.presetId
-        ? otherWindow(s.presetId)
-        : s.second
-    change({
-      layout,
-      max: '',
-      order: [],
-      second,
-      ...(s.layout === 'projection' || layout === 'projection'
-        ? {
-            zoom: 1,
-            pan: [0, 0],
-            tool: 'select',
-            hovered: 0,
-            flip: false,
-            quarter: 0,
-          }
-        : {}),
-    })
-  }
 }

@@ -57,7 +57,7 @@
       "vi": "Nhãn cho thấy dịch trong khoang màng ngoài tim. So bờ tim qua nhiều lát; không suy ra chèn ép tim chỉ từ kích thước vùng dịch trên CT. Siêu âm tim là phương tiện đánh giá chính.",
       "en": "The label shows fluid in the pericardial space. Compare consecutive slices. CT fluid size alone cannot establish tamponade; echocardiography is the main assessment tool."
     },
-    "referenceId": ["effusions", "pericardium", "sundberg", "ts2"]
+    "referenceId": ["effusions", "pericardium", "sundberg", "ts2", "esc-pericardial"]
   },
   {
     "id": "renal",

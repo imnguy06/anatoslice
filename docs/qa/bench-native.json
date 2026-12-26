@@ -1,47 +1,50 @@
 {
   "root": "http://127.0.0.1:4173/anatoslice/",
+  "dataset": "thorax",
+  "modality": "CT",
   "mode": "native",
   "viewport": {
     "width": 1366,
     "height": 768
   },
   "browser": "159.0.8154.6",
-  "measuredUTC": "2026-12-26T17:53:58.936Z",
-  "loadToFullMs": 1911,
+  "measuredUTC": "2026-12-26T19:06:41.069Z",
+  "homeToFullMs": 1903,
   "renderer": "CPU depth + Canvas 2D",
+  "loadToFullMs": 1903,
   "wheel": {
     "synchronizedUpdates": 80,
     "commitMs": {
-      "median": 8.8,
-      "p95": 13,
-      "max": 25.1,
+      "median": 8.5,
+      "p95": 11.9,
+      "max": 14.6,
       "atLeast50ms": 0
     },
     "throughNextRafMs": {
       "median": 16.6,
-      "p95": 17.7,
-      "max": 27.8,
+      "p95": 17,
+      "max": 20.3,
       "atLeast50ms": 0
     },
-    "updatesPerSecond": 60.21,
+    "updatesPerSecond": 60.84,
     "minIndex": 114,
     "maxIndex": 134
   },
   "drag": {
     "synchronizedUpdates": 80,
     "commitMs": {
-      "median": 10.2,
-      "p95": 15,
-      "max": 25.5,
+      "median": 9.7,
+      "p95": 20.3,
+      "max": 30.5,
       "atLeast50ms": 0
     },
     "throughNextRafMs": {
       "median": 16.6,
-      "p95": 18.1,
-      "max": 33.4,
+      "p95": 22.9,
+      "max": 33.3,
       "atLeast50ms": 0
     },
-    "updatesPerSecond": 58.65,
+    "updatesPerSecond": 58.57,
     "minIndex": 114,
     "maxIndex": 157
   }

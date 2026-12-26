@@ -1,0 +1,51 @@
+{
+  "root": "http://127.0.0.1:4173/anatoslice/",
+  "dataset": "abdomen",
+  "modality": "CT",
+  "mode": "native",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "browser": "159.0.8154.6",
+  "measuredUTC": "2026-12-26T19:06:47.283Z",
+  "homeToFullMs": 1903,
+  "renderer": "CPU depth + Canvas 2D",
+  "switchToFullMs": 1531,
+  "wheel": {
+    "synchronizedUpdates": 80,
+    "commitMs": {
+      "median": 8.3,
+      "p95": 13.2,
+      "max": 18.5,
+      "atLeast50ms": 0
+    },
+    "throughNextRafMs": {
+      "median": 15.9,
+      "p95": 18.5,
+      "max": 28,
+      "atLeast50ms": 0
+    },
+    "updatesPerSecond": 62.95,
+    "minIndex": 178,
+    "maxIndex": 198
+  },
+  "drag": {
+    "synchronizedUpdates": 80,
+    "commitMs": {
+      "median": 9.1,
+      "p95": 11.3,
+      "max": 12,
+      "atLeast50ms": 0
+    },
+    "throughNextRafMs": {
+      "median": 16.6,
+      "p95": 16.8,
+      "max": 19.5,
+      "atLeast50ms": 0
+    },
+    "updatesPerSecond": 61.15,
+    "minIndex": 178,
+    "maxIndex": 224
+  }
+}

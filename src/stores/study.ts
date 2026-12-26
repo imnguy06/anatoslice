@@ -4,6 +4,7 @@ import { primary, structuresFor, defaultAlpha, preset } from '../lib/catalog'
 import { labelAt, nearestLabelPoint } from '../lib/volume'
 import type { Volume } from '../lib/volume'
 import type { Mark } from '../lib/marks'
+import type { NotesByKey } from '../lib/faculty'
 import { cases } from '../lib/learning'
 import { plane, limit, voxelToWorld, slicePoint, clamp } from '../lib/space'
 import type { Angles, Axis, V } from '../lib/space'
@@ -58,6 +59,10 @@ type Display = {
 }
 export type Study = View &
   Display & {
+    reviewKey: string
+    reviewPending: boolean
+    facultyNotes?: NotesByKey
+    unsavedReviews: string[]
     marks: Mark[]
     pending?: Mark
     marksSaved: boolean
@@ -137,6 +142,9 @@ const en: Text = (_, e) => e
 export const useText = () => useStudy((s) => (s.lang === 'vi' ? vi : en))
 export const useStudy = create<Study>((set, get) => ({
   dataset: primary,
+  reviewKey: '',
+  reviewPending: false,
+  unsavedReviews: [],
   items: structuresFor(primary.id),
   ready: false,
   isLocal: false,
@@ -254,6 +262,8 @@ export const useStudy = create<Study>((set, get) => ({
   chooseDataset: (d) =>
     set({
       dataset: d,
+      reviewKey: '',
+      reviewPending: false,
       volume: undefined,
       items: structuresFor(d.id),
       ready: false,
@@ -269,6 +279,7 @@ export const useStudy = create<Study>((set, get) => ({
       order: [],
       max: '',
       referenceVolume: undefined,
+      caseId: '',
       caseReady: false,
       resetTick: get().resetTick + 1,
     }),

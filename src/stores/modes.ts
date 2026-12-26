@@ -1,5 +1,5 @@
-import { change, get } from './study'
-import type { Mode } from './study'
+import { change, get, otherWindow } from './study'
+import type { Layout, Mode } from './study'
 import { cases } from '../lib/learning'
 import { structuresFor, defaultAlpha } from '../lib/catalog'
 import type { Dataset, Structure } from '../lib/catalog'
@@ -8,6 +8,40 @@ import { voxelToWorld } from '../lib/space'
 import type { V } from '../lib/space'
 import { restoreMarks } from './annotations'
 let request: AbortController | undefined
+export function setLayout(layout: Layout) {
+  if (get().layout !== layout) {
+    const s = get()
+    if (
+      layout === 'projection' &&
+      (!s.volume?.hu ||
+        s.volume.quality !== 'full' ||
+        s.volume.partner ||
+        s.mode === 'quiz' ||
+        s.mode === 'cases')
+    )
+      return
+    const second =
+      layout === 'compare' && !s.volume?.partner && s.presetId === s.second.presetId
+        ? otherWindow(s.presetId)
+        : s.second
+    change({
+      layout,
+      max: '',
+      order: [],
+      second,
+      ...(s.layout === 'projection' || layout === 'projection'
+        ? {
+            zoom: 1,
+            pan: [0, 0],
+            tool: 'select',
+            hovered: 0,
+            flip: false,
+            quarter: 0,
+          }
+        : {}),
+    })
+  }
+}
 export function switchMode(mode: Mode) {
   const s = get()
   if (s.isLocal || !s.volume || (mode === 'cases' && !cases.some((c) => c.dataset === s.dataset.id))) return

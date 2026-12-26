@@ -1,0 +1,51 @@
+{
+  "root": "http://127.0.0.1:4173/anatoslice/",
+  "dataset": "brain",
+  "modality": "MRI T2",
+  "mode": "native",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "browser": "159.0.8154.6",
+  "measuredUTC": "2026-12-26T19:07:03.199Z",
+  "homeToFullMs": 1990,
+  "renderer": "CPU depth + Canvas 2D",
+  "switchToFullMs": 1845,
+  "wheel": {
+    "synchronizedUpdates": 80,
+    "commitMs": {
+      "median": 9.2,
+      "p95": 13.3,
+      "max": 16.8,
+      "atLeast50ms": 0
+    },
+    "throughNextRafMs": {
+      "median": 15.9,
+      "p95": 17.2,
+      "max": 20.3,
+      "atLeast50ms": 0
+    },
+    "updatesPerSecond": 63.45,
+    "minIndex": 85,
+    "maxIndex": 105
+  },
+  "drag": {
+    "synchronizedUpdates": 80,
+    "commitMs": {
+      "median": 10.6,
+      "p95": 25.4,
+      "max": 29.9,
+      "atLeast50ms": 0
+    },
+    "throughNextRafMs": {
+      "median": 16.6,
+      "p95": 29.6,
+      "max": 33.2,
+      "atLeast50ms": 0
+    },
+    "updatesPerSecond": 57.17,
+    "minIndex": 85,
+    "maxIndex": 120
+  }
+}

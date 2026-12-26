@@ -225,7 +225,7 @@
         "vi": "Trên mặt trán, theo hải mã ra sau từ vị trí ngay dưới và sau thể hạnh nhân.",
         "en": "On coronal images, follow the hippocampus posteriorly from just below and behind the amygdala."
       },
-      "referenceId": ["temporal", "ta2", "cerebra", "cerebra-paper"]
+      "referenceId": ["temporal", "ta2", "cerebra", "cerebra-paper", "hippocampus-vi"]
     },
     {
       "dataset": "brain",
@@ -245,7 +245,7 @@
         "vi": "Trên mặt trán, theo hải mã ra sau từ vị trí ngay dưới và sau thể hạnh nhân.",
         "en": "On coronal images, follow the hippocampus posteriorly from just below and behind the amygdala."
       },
-      "referenceId": ["temporal", "ta2", "cerebra", "cerebra-paper"]
+      "referenceId": ["temporal", "ta2", "cerebra", "cerebra-paper", "hippocampus-vi"]
     },
     {
       "dataset": "brain",

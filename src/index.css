@@ -777,6 +777,11 @@ a,
 sup button {
   color: var(--mint);
 }
+p a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
 a:hover,
 sup button:hover {
   text-decoration: underline;
@@ -1386,6 +1391,155 @@ sup {
 }
 .info-scroll {
   scrollbar-gutter: stable;
+}
+.guide-actions,
+.review-nav,
+.review-links,
+.review-verdicts,
+.review-options li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.guide-actions {
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.guide-actions .primary {
+  margin-left: auto;
+}
+@media (min-width: 961px) {
+  .info.info-review {
+    width: var(--right, clamp(320px, 25vw, 396px));
+  }
+}
+.review-picker,
+.review-fields {
+  background: var(--top);
+  padding: 12px 16px;
+}
+.review-picker {
+  padding-bottom: 4px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.review-picker select {
+  width: 100%;
+  text-overflow: ellipsis;
+  background: var(--base);
+  min-width: 0;
+  height: 32px;
+}
+.review-links {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.review-links .btn,
+.review-verdicts .btn {
+  font-size: 12px;
+  padding: 0 4px;
+  gap: 6px;
+}
+.review-nav .btn,
+.review-verdicts .btn,
+#review-export {
+  border: 1px solid #39464e;
+}
+.faculty .article {
+  padding: 12px 16px 0;
+}
+.faculty .article h1 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  margin: 4px 0 8px;
+}
+.faculty .article h3 {
+  margin: 16px 0 4px;
+}
+.faculty .article p {
+  line-height: 1.55;
+  font-size: 13px;
+}
+.faculty .article .review-hint,
+.review-fields p,
+.review-loading {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 8px 0;
+}
+.review-options {
+  margin: 12px 0;
+  border-block: 1px solid var(--line);
+  counter-reset: choice;
+}
+.review-options li {
+  counter-increment: choice;
+  padding: 6px 0;
+  gap: 8px;
+  color: var(--sub);
+}
+.review-options li::before {
+  content: counter(choice, upper-alpha);
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.review-options li.right-answer {
+  color: var(--mint);
+  font-weight: 550;
+}
+.faculty .sources {
+  margin-top: 12px;
+  border-bottom: none;
+}
+.review-loading {
+  padding: 12px 16px;
+}
+.review-fields {
+  border-top: 1px solid var(--line);
+}
+.review-verdicts {
+  flex-wrap: wrap;
+}
+.review-verdicts .btn {
+  flex: 1;
+  padding: 0 6px;
+}
+.review-verdicts .btn.active {
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.review-fields label {
+  display: block;
+  font-weight: 550;
+  margin: 12px 0 4px;
+}
+.review-fields textarea {
+  display: block;
+  color: var(--text);
+  background: var(--base);
+  border: 1px solid #414e57;
+  border-radius: 5px;
+  padding: 8px;
+  width: 100%;
+  min-height: 56px;
+  resize: vertical;
+}
+.review-fields textarea::placeholder {
+  color: var(--muted);
+}
+.review-fields p.review-error {
+  color: var(--text);
+  border-left: 2px solid var(--accent);
+  padding-left: 8px;
+}
+#review-export {
+  width: 100%;
+  font-size: 12px;
 }
 .row-between {
   justify-content: space-between;

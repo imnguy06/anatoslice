@@ -15,20 +15,21 @@ import {
   Layers,
   ScanLine,
 } from 'lucide-react'
-import { setLayout } from './Panes'
 import { ProjectionBar, ProjectionTools } from './Radiograph'
 import {
   FolderOpen,
   ArrowLeft,
   Layers3,
   ClipboardList,
+  ClipboardCheck,
   Stethoscope,
   BookOpen,
   Info,
   SquareSplitHorizontal as Compare,
   Settings2,
 } from 'lucide-react'
-import { switchMode } from '../stores/modes'
+import { setLayout, switchMode } from '../stores/modes'
+import { leaveReview } from '../stores/faculty'
 import type { Mode } from '../stores/study'
 import { questions, cases, checklist } from '../lib/learning'
 import PACS from './PACS'
@@ -46,6 +47,7 @@ export function Head() {
     local = useStudy((s) => s.isLocal),
     ds = useStudy((s) => s.dataset.id)
   const loaded = useStudy((s) => s.ready)
+  const reviewing = useStudy((s) => !!s.reviewKey)
   const nav: [Mode, typeof Compass, string, boolean][] = [
     ['explore', Compass, t('Khám phá', 'Explore'), true],
     ['quiz', Layers3, t('Trắc nghiệm', 'Quiz'), questions.some((q) => q.dataset === ds)],
@@ -55,7 +57,27 @@ export function Head() {
   return (
     <header className="top">
       <Brand />
-      {!local ? (
+      {reviewing && !local ? (
+        <nav className="faculty-nav">
+          <Button
+            id="review-exit"
+            label={t('Thoát rà soát', 'Exit review')}
+            icon={ArrowLeft}
+            onClick={leaveReview}
+          >
+            {t('Về học', 'Study')}
+          </Button>
+          <Button
+            id="review-show"
+            label={t('Mở phiếu rà soát', 'Open review panel')}
+            icon={ClipboardCheck}
+            active
+            onClick={() => change({ right: true, left: false })}
+          >
+            {t('Rà soát', 'Review')}
+          </Button>
+        </nav>
+      ) : !local ? (
         <nav>
           {nav
             .filter((row) => row[3])
@@ -105,7 +127,8 @@ export function Head() {
         />
         <Split />
         <Button
-          label={t('English', 'Tiếng Việt')}
+          label={t('Chuyển sang tiếng Anh', 'Switch to Vietnamese')}
+          aria-label={t('VI · Chuyển sang tiếng Anh', 'EN · Switch to Vietnamese')}
           className="lang"
           onClick={() => change({ lang: lang === 'vi' ? 'en' : 'vi' })}
         >
@@ -296,11 +319,12 @@ export function Transport({ v }: { v: Volume }) {
       <Pop label={t('Nghiêng mặt cắt', 'Oblique plane')} icon={ChevronsUpDown} side="up">
         {tilt.map((val, i) => (
           <div key={i} className="opacity">
-            <label>
+            <label htmlFor={'tilt-' + i}>
               {t('Nghiêng', 'Tilt')} {'UV'[i]} <span>{val}°</span>
             </label>
             <input
-              aria-label={'UV'[i]}
+              id={'tilt-' + i}
+              aria-valuetext={val + '°'}
               type="range"
               min="-80"
               max="80"

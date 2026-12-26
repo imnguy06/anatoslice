@@ -7,6 +7,7 @@ import { refs, refNumber, byId, bibtex, ris, filterRefs, downloadBlob } from '..
 import type { Ref } from '../lib/references'
 import { Button, Modal } from './ui'
 import proof from '../data/verification.json'
+import { entryByKey } from '../lib/faculty'
 const order = (ids: string[]) => [...new Set(ids)].sort((a, b) => refNumber(a) - refNumber(b))
 const libraryGroups = [...new Map(datasets.flatMap(getGroups).map((group) => [group.id, group])).values()]
 const ext = { target: '_blank', rel: 'noreferrer' } as const
@@ -75,9 +76,13 @@ function Citation({ entry: r, brief = false, item }: { entry: Ref; brief?: boole
         ? t('Giáo trình', 'Textbook')
         : r.type === 'dataset'
           ? t('Dữ liệu', 'Dataset')
-          : r.level === 'case'
-            ? t('Ca minh họa', 'Case report')
-            : t('Bài bình duyệt', 'Peer reviewed')
+          : r.level === 'guideline'
+            ? t('Hướng dẫn hiệp hội', 'Society guideline')
+            : r.level === 'education'
+              ? t('Tài liệu giảng dạy', 'Teaching material')
+              : r.level === 'case'
+                ? t('Ca minh họa', 'Case report')
+                : t('Bài bình duyệt', 'Peer reviewed')
   const receipt = proof[r.id as keyof typeof proof]
   const doi = r.doi ? 'https://doi.org/' + r.doi : ''
   const text = r.apa.replace(doi || r.url, '').trim()
@@ -176,7 +181,7 @@ export function Library() {
     id = useStudy((s) => s.sourceId)
   const [q, search] = useState(''),
     [group, filter] = useState('')
-  const active = useStudy((s) => s.items.find((i) => i.id === s.selected))
+  const active = useStudy((s) => entryByKey(s.reviewKey)?.item ?? s.items.find((i) => i.id === s.selected))
   const list = id ? [byId(id)] : filterRefs(q, group)
   const save = (format: string) =>
     downloadBlob(

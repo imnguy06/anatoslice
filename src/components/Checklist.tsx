@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { LocateFixed, RotateCcw } from 'lucide-react'
 import { useStudy, useText, get, change } from '../stores/study'
-import { setLayout } from './Panes'
+import { setLayout } from '../stores/modes'
 import { checklist, saveStored, loadStored } from '../lib/learning'
 import { Button } from './ui'
 import { Notes, Sources } from './SourcesPanel'
@@ -41,7 +41,7 @@ export default function Checklist() {
           {done.length}/{items.length}
         </span>
       </div>
-      <progress value={done.length} max={items.length} />
+      <progress aria-label={t('Số bước đã làm', 'Completed steps')} value={done.length} max={items.length} />
       <p>
         {t(
           'Bài tập rà soát hình ảnh, không phải quy trình chẩn đoán.',

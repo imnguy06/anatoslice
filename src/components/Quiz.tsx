@@ -102,7 +102,11 @@ export default function Quiz() {
           {t('Đúng', 'Correct')} {score}
         </span>
       </div>
-      <progress max={queue.length} value={n + Number(!!choice)} />
+      <progress
+        aria-label={t('Số câu đã trả lời', 'Questions answered')}
+        max={queue.length}
+        value={n + Number(!!choice)}
+      />
       <h1>{t('Đây là cấu trúc nào?', 'Which structure is this?')}</h1>
       <p>
         {t('Xác định cấu trúc có viền màu trên lát cắt.', 'Identify the outlined structure on the slice.')}

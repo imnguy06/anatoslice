@@ -194,6 +194,9 @@ for (const file of entries) {
         key + ' missing answer references',
       )
     }
+    if (file === 'imaging') verify(bilingual(x) && bilingual(x.title), key + ' incomplete imaging note')
+    if (file === 'presets')
+      verify(bilingual(x) && x.width > 0 && Number.isFinite(x.level), key + ' invalid window')
     if (file === 'cases') {
       const m = manifestOf(x)
       validManifest(x, m)
