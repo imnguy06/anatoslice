@@ -119,9 +119,8 @@ def build(config):
         part.update(sources=sources[label], overlap=collisions.get(label,0))
         print(label, part['point'], part['faces'], flush=True)
         objects.append(part)
-    if not is_case:
-        for right, left in [(1,4),(3,5),(14,15),(16,17),(18,19),(24,25),(27,28),(29,30)]:
-            assert np.nonzero(seg == right)[0].mean() > np.nonzero(seg == left)[0].mean()
+    for right, left in config.get('rightLeftPairs', []):
+        assert np.nonzero(seg == right)[0].mean() > np.nonzero(seg == left)[0].mean()
     manifest = dict(id=code, study=study, convention='RAS', sourceShape=list(ct.shape),
                     crop=config['crop'], dims=list(vol.shape), spacing=side.tolist(), objects=objects,
                     ct=save_vol(vol, side, out/'ct.nii.gz'),

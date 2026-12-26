@@ -1,0 +1,64 @@
+/* self.BUILD is injected from final dist files. Only shipped GET URLs are eligible. */
+const { version, core, optional } = self.BUILD
+const scope = self.registration.scope
+const id = 'anatoslice:' + scope + ':'
+const key = id + version
+const absolute = (path) => new URL(path, scope).href
+const shipped = new Set([...core, ...optional].map(absolute))
+const request = (path) =>
+  new Request(absolute(path), {
+    cache: path.startsWith('assets/') || /\.[0-9a-f]{10}\./.test(path) ? 'force-cache' : 'reload',
+  })
+self.addEventListener('install', (event) => {
+  event.waitUntil(caches.open(key).then((cache) => cache.addAll(core.map(request))))
+})
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    (async () => {
+      for (const name of await caches.keys())
+        if (name.startsWith(id) && name !== key) await caches.delete(name)
+      await self.clients.claim()
+    })(),
+  )
+})
+self.addEventListener('fetch', (event) => {
+  const req = event.request
+  if (req.method !== 'GET' || !req.url.startsWith(scope) || req.headers.has('range')) return
+  const url = new URL(req.url)
+  const home =
+    req.mode === 'navigate' &&
+    (url.pathname === new URL(scope).pathname || url.pathname === new URL('index.html', scope).pathname)
+  const path = home ? absolute('index.html') : req.url
+  if (!shipped.has(path)) return
+  event.respondWith(
+    (async () => {
+      const cache = await caches.open(key)
+      const hit = await cache.match(path)
+      if (hit) return hit
+      const res = await fetch(req)
+      if (res.status === 200 && res.type === 'basic')
+        event.waitUntil(cache.put(path, res.clone()).catch(() => {}))
+      return res
+    })(),
+  )
+})
+self.addEventListener('message', (event) => {
+  if (!['status', 'store'].includes(event.data) || !event.ports[0]) return
+  event.waitUntil(
+    (async () => {
+      const port = event.ports[0]
+      try {
+        const cache = await caches.open(key)
+        const keys = new Set((await cache.keys()).map((req) => req.url))
+        const missing = optional.filter((path) => !keys.has(absolute(path)))
+        if (event.data === 'store' && missing.length) await cache.addAll(missing.map(request))
+        port.postMessage({
+          ready: core.every((path) => keys.has(absolute(path))),
+          all: event.data === 'store' || !missing.length,
+        })
+      } catch {
+        port.postMessage({ error: true })
+      }
+    })(),
+  )
+})

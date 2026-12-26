@@ -1,0 +1,48 @@
+{
+  "root": "http://127.0.0.1:4173/anatoslice/",
+  "mode": "cpu",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "browser": "159.0.8154.6",
+  "measuredUTC": "2026-12-26T17:53:34.180Z",
+  "loadToFullMs": 1561,
+  "renderer": "CPU depth + Canvas 2D",
+  "wheel": {
+    "synchronizedUpdates": 80,
+    "commitMs": {
+      "median": 8.4,
+      "p95": 10.3,
+      "max": 12.8,
+      "atLeast50ms": 0
+    },
+    "throughNextRafMs": {
+      "median": 16.6,
+      "p95": 16.8,
+      "max": 19.8,
+      "atLeast50ms": 0
+    },
+    "updatesPerSecond": 60.19,
+    "minIndex": 114,
+    "maxIndex": 134
+  },
+  "drag": {
+    "synchronizedUpdates": 80,
+    "commitMs": {
+      "median": 10,
+      "p95": 14.5,
+      "max": 19.2,
+      "atLeast50ms": 0
+    },
+    "throughNextRafMs": {
+      "median": 16.6,
+      "p95": 18.5,
+      "max": 26.4,
+      "atLeast50ms": 0
+    },
+    "updatesPerSecond": 59.66,
+    "minIndex": 114,
+    "maxIndex": 157
+  }
+}

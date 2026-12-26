@@ -1,13 +1,44 @@
-import {copyFile, readdir, stat} from 'node:fs/promises'
+import { copyFile, readdir, stat, readFile, writeFile } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
 import path from 'node:path'
-await copyFile('dist/index.html','dist/404.html')
-const files=(await readdir('dist',{recursive:true})).sort()
-let total=0
-for(const name of files){
-  const f=await stat(path.join('dist',name))
-  if(!f.isFile())continue
-  if(f.size>=100_000_000)throw Error('Asset too large: '+name)
-  total+=f.size
+const policy =
+  "default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; img-src 'self' data: blob:; connect-src 'self' blob: data:; font-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:"
+const html = await readFile('dist/index.html', 'utf8')
+await writeFile(
+  'dist/index.html',
+  html.replace('<head>', '<head>\n    <meta http-equiv="Content-Security-Policy" content="' + policy + '">'),
+)
+await copyFile('dist/index.html', 'dist/404.html')
+const files = (await readdir('dist', { recursive: true })).sort()
+let total = 0
+const core = [],
+  optional = [],
+  versionHash = createHash('sha256')
+const configs = (await readdir('src/data/datasets')).filter((n) => n.endsWith('.json')).sort()
+const primary = JSON.parse(
+  await readFile(
+    'src/data/datasets/' + (configs.includes('thorax.json') ? 'thorax.json' : configs[0]),
+    'utf8',
+  ),
+)
+const meta = JSON.parse(await readFile('dist/' + primary.manifest, 'utf8'))
+const atlas = new Set([primary.manifest, ...['preview', 'model', 'ct', 'labels'].map((k) => meta[k].url)])
+for (const name of files) {
+  const f = await stat(path.join('dist', name))
+  if (!f.isFile() || name === 'sw.js') continue
+  if (f.size >= 100_000_000) throw Error('Asset too large: ' + name)
+  total += f.size
+  const url = name.split(path.sep).join('/')
+  versionHash.update(url).update(await readFile(path.join('dist', name)))
+  if (url === '404.html') continue
+  if (!atlas.has(url) && /^(models|volumes)\//.test(url)) optional.push(url)
+  else core.push(url)
 }
-if(total>300_000_000)throw Error('Site exceeds 300 MB')
-console.log('Pages assets:',total,'bytes')
+const code = await readFile('scripts/service-worker.js', 'utf8')
+const version = versionHash.update(code).digest('hex').slice(0, 20)
+const sw = 'self.BUILD=' + JSON.stringify({ version, core, optional }) + ';\n' + code
+await writeFile('dist/sw.js', sw)
+total += Buffer.byteLength(sw)
+if (total > 300_000_000) throw Error('Site exceeds 300 MB')
+console.log('Offline', version, core.length, 'core files;', optional.length, 'on demand')
+console.log('Pages assets:', total, 'bytes')

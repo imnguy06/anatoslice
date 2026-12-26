@@ -1,42 +1,66 @@
-import {chromium} from 'playwright'
+import { chromium } from 'playwright'
 import fs from 'node:fs/promises'
-const [stage='g', root='http://127.0.0.1:5173/anatoslice/', w='1440', h='900'] = process.argv.slice(2)
-const browser=await chromium.launch({args:['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader']})
-const page=await browser.newPage({viewport:{width:+w,height:+h},deviceScaleFactor:1})
-page.on('pageerror',err=>console.error(err.message))
-page.on('console',msg=>{if(['warning','error'].includes(msg.type()))console.log(msg.type(),msg.text().slice(0,220))})
-page.on('response',response=>{if(response.status()>=400) console.error('HTTP',response.status(),response.url())})
-await fs.mkdir('docs/milestones',{recursive:true})
+const [stage = 'g', root = 'http://127.0.0.1:5173/anatoslice/', w = '1440', h = '900'] = process.argv.slice(2)
+const browser = await chromium.launch({
+  args: ['--no-sandbox', '--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
+})
+const page = await browser.newPage({ viewport: { width: +w, height: +h }, deviceScaleFactor: 1 })
+page.on('pageerror', (err) => console.error(err.message))
+page.on('console', (msg) => {
+  if (['warning', 'error'].includes(msg.type())) console.log(msg.type(), msg.text().slice(0, 220))
+})
+page.on('response', (response) => {
+  if (response.status() >= 400) console.error('HTTP', response.status(), response.url())
+})
+await fs.mkdir('docs/milestones', { recursive: true })
 try {
-  await page.goto(root+(stage==='a'?'docs/qa/':''),{waitUntil:'domcontentloaded'})
-  if(stage==='a') await page.waitForSelector('#dist strong')
+  await page.goto(root + (stage === 'a' ? 'docs/qa/' : ''), { waitUntil: 'domcontentloaded', timeout: 90000 })
+  if (stage === 'a') await page.waitForSelector('#dist strong')
   else {
-    await page.waitForSelector('[data-ready="yes"]',{timeout:45000})
-    if(stage==='c') await page.locator('#mpr').click()
-    if(stage==='d'){
+    await page.waitForSelector('[data-ready="yes"][data-quality="full"] [data-handle=slide]', {
+      timeout: 90000,
+    })
+    if (stage === 'c') await page.locator('#mpr').click()
+    if (stage === 'd') {
       await page.locator('#measure').click()
-      const r=await page.locator('.image-area').boundingBox()
-      await page.mouse.move(r.x+r.width*.19,r.y+r.height*.46)
+      const r = await page.locator('.image-area').boundingBox()
+      await page.mouse.move(r.x + r.width * 0.19, r.y + r.height * 0.46)
       await page.mouse.down()
-      await page.mouse.move(r.x+r.width*.37,r.y+r.height*.49)
+      await page.mouse.move(r.x + r.width * 0.37, r.y + r.height * 0.49)
       await page.mouse.up()
       await page.waitForSelector('[data-marks="1"]')
-      await page.mouse.move(20,20)
+      await page.mouse.move(20, 20)
     }
-    if(stage==='e') await page.locator('#quiz').click()
-    if(stage==='cases') {
+    if (stage === 'e') await page.locator('#quiz').click()
+    if (stage === 'cases') {
       await page.locator('#cases').click()
       await page.locator('#reveal-case').click()
       await page.waitForSelector('.triplet [data-handle=slide]')
     }
-    if(stage==='refs') await page.locator('#library').click()
-    if(stage==='f') await page.locator('#compare').click()
+    if (stage === 'refs') await page.locator('#library').click()
+    if (stage === 'f') {
+      await page.locator('#compare').click()
+      await page.waitForSelector('[data-pane=match] [data-drawn="114"]')
+    }
+    if (stage === 'g')
+      await page.waitForSelector('[data-offline=atlas], [data-offline=all]', { timeout: 90000 })
   }
-  await page.evaluate(()=>document.fonts.ready)
-  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))))
-  await page.screenshot({path:'docs/milestones/'+stage+'.png',animations:'disabled'})
-  console.log(await page.title(),stage, await page.evaluate(()=>[document.body.scrollWidth,document.body.scrollHeight]))
-} catch(e) {
-  console.log((await page.locator('body').innerText()).slice(0,800))
+  await page.evaluate(() => document.fonts.ready)
+  await page.evaluate(
+    () =>
+      new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+      ),
+  )
+  await page.screenshot({ path: 'docs/milestones/' + stage + '.png', animations: 'disabled' })
+  console.log(
+    await page.title(),
+    stage,
+    await page.evaluate(() => [document.body.scrollWidth, document.body.scrollHeight]),
+  )
+} catch (e) {
+  console.log((await page.locator('body').innerText()).slice(0, 800))
   throw e
-} finally {await browser.close()}
+} finally {
+  await browser.close()
+}

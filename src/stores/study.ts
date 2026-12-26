@@ -1,121 +1,272 @@
-import {create} from 'zustand'
-import type {Dataset,Lang,Structure,Text} from '../lib/catalog'
-import {primary,structuresFor,defaultAlpha,preset} from '../lib/catalog'
-import {labelAt} from '../lib/volume'
-import type {Volume} from '../lib/volume'
-import type {Mark} from '../lib/marks'
-import {cases} from '../lib/learning'
-import {plane,limit,voxelToWorld,slicePoint,clamp} from '../lib/space'
-import type {Angles,Axis,V} from '../lib/space'
+import { create } from 'zustand'
+import type { Dataset, Lang, Structure, Text } from '../lib/catalog'
+import { primary, structuresFor, defaultAlpha, preset } from '../lib/catalog'
+import { labelAt, nearestLabelPoint } from '../lib/volume'
+import type { Volume } from '../lib/volume'
+import type { Mark } from '../lib/marks'
+import { cases } from '../lib/learning'
+import { plane, limit, voxelToWorld, slicePoint, clamp } from '../lib/space'
+import type { Angles, Axis, V } from '../lib/space'
 
-export type Tool='select'|'pan'|'zoom'|'window'|'measure'|'hu'|'arrow'|'note'
-export type Mode='explore'|'quiz'|'cases'|'check'
-export type Layout='pair'|'mpr'|'compare'
-export type Modal='none'|'sources'|'credits'|'help'|'files'|'settings'|'guide'
-export type Clip='solid'|'context'|'cut'
-type View={axis:Axis;point:V;tilt:Angles;selected:number;hovered:number;focusTick:number;resetTick:number}
-type Display={
-  tool:Tool;layout:Layout;mode:Mode;modal:Modal;lang:Lang
-  hidden:number[];alpha:Record<string,number>;clip:Clip;cutSide:1|-1;planeVisible:boolean
-  labels:boolean;showMarker:boolean;showCross:boolean;low:boolean;debug:boolean
-  left:boolean;right:boolean;max:string;order:string[]
-  ww:number;wl:number;presetId:string;invert:boolean;quarter:number;flip:boolean;zoom:number;pan:[number,number]
+export type Tool = 'select' | 'pan' | 'zoom' | 'window' | 'measure' | 'hu' | 'arrow' | 'note'
+export type Mode = 'explore' | 'quiz' | 'cases' | 'check'
+export type Layout = 'pair' | 'mpr' | 'compare'
+export type Modal = 'none' | 'sources' | 'credits' | 'files' | 'settings' | 'guide' | 'note' | 'marks'
+export type Clip = 'solid' | 'context' | 'cut'
+type View = {
+  axis: Axis
+  point: V
+  tilt: Angles
+  selected: number
+  hovered: number
+  focusTick: number
+  resetTick: number
 }
-export type Study=View & Display & {
-  marks:Mark[]
-  referenceVolume?:Volume;caseId:string;caseProgress:number;caseReady:boolean;caseAttempt:'none'|'hit'|'miss'
-  localDefaults?:{ww:number;wl:number;axis:Axis;invert:boolean}
-  dataset:Dataset;volume?:Volume;items:Structure[];isLocal:boolean;ready:boolean
-  frameTime:number;firstMs:number;fullMs:number;sourceId:string;answered:boolean
-  update:(delta:Partial<Study>)=>void
-  setAxis:(axis:Axis)=>void
-  setSlice:(index:number,axis?:Axis)=>void
-  move:(p:V,select?:boolean,id?:number)=>void
-  focus:(id:number)=>void
-  reset:()=>void
-  setPreset:(id:string)=>void
-  chooseDataset:(d:Dataset)=>void
+type Display = {
+  tool: Tool
+  layout: Layout
+  mode: Mode
+  modal: Modal
+  lang: Lang
+  hidden: number[]
+  alpha: Record<string, number>
+  clip: Clip
+  cutSide: 1 | -1
+  planeVisible: boolean
+  labels: boolean
+  showMarker: boolean
+  showCross: boolean
+  low: boolean
+  debug: boolean
+  left: boolean
+  right: boolean
+  max: string
+  order: string[]
+  second: { ww: number; wl: number; presetId: string }
+  ww: number
+  wl: number
+  presetId: string
+  invert: boolean
+  quarter: number
+  flip: boolean
+  zoom: number
+  pan: [number, number]
 }
-export const get=()=>useStudy.getState()
-const initial=(d:Dataset,v?:Volume)=>{
-  const p=preset(d.defaultPreset)
+export type Study = View &
+  Display & {
+    marks: Mark[]
+    pending?: Mark
+    marksSaved: boolean
+    referenceVolume?: Volume
+    caseId: string
+    caseProgress: number
+    caseReady: boolean
+    caseAttempt: 'none' | 'hit' | 'miss'
+    localDefaults?: { ww: number; wl: number; axis: Axis; invert: boolean }
+    dataset: Dataset
+    volume?: Volume
+    items: Structure[]
+    isLocal: boolean
+    ready: boolean
+    frameTime: number
+    firstMs: number
+    fullMs: number
+    sourceId: string
+    answered: boolean
+    offline: 'preparing' | 'atlas' | 'saving' | 'failed' | 'all' | 'unavailable'
+    update: (delta: Partial<Study>) => void
+    setAxis: (axis: Axis) => void
+    setSlice: (index: number, axis?: Axis) => void
+    move: (p: V, select?: boolean, id?: number) => void
+    focus: (id: number) => void
+    reset: () => void
+    setPreset: (id: string) => void
+    chooseDataset: (d: Dataset) => void
+  }
+export const get = () => useStudy.getState()
+const initial = (d: Dataset, v?: Volume) => {
+  const p = preset(d.defaultPreset)
   return {
-    axis:'axial' as Axis,point:v?voxelToWorld(d.initialPoint,v):[0,0,0] as V,
-    tilt:[0,0] as Angles,selected:d.initialLabel,hovered:0,
-    tool:'select' as Tool,hidden:[] as number[],alpha:defaultAlpha(d),
-    clip:'context' as Clip,cutSide:-1 as const,planeVisible:true,showMarker:true,showCross:true,
-    ww:p.width,wl:p.level,presetId:p.id,invert:false,quarter:0,flip:false,zoom:1,pan:[0,0] as [number,number],
+    axis: 'axial' as Axis,
+    point: v ? voxelToWorld(d.initialPoint, v) : ([0, 0, 0] as V),
+    tilt: [0, 0] as Angles,
+    selected: d.initialLabel,
+    hovered: 0,
+    tool: 'select' as Tool,
+    hidden: [] as number[],
+    alpha: defaultAlpha(d),
+    clip: 'context' as Clip,
+    cutSide: -1 as const,
+    planeVisible: true,
+    showMarker: true,
+    showCross: true,
+    ww: p.width,
+    wl: p.level,
+    presetId: p.id,
+    invert: false,
+    quarter: 0,
+    flip: false,
+    zoom: 1,
+    pan: [0, 0] as [number, number],
+    second: otherWindow(p.id),
   }
 }
-const vi:Text=(v)=>v
-const en:Text=(_,e)=>e
-export const useText=()=>useStudy(s=>s.lang==='vi'?vi:en)
-export const useStudy=create<Study>((set,get)=>({
-  dataset:primary,items:structuresFor(primary.id),ready:false,isLocal:false,
-  ...initial(primary),focusTick:0,resetTick:0,layout:'pair',mode:'explore',modal:'none',lang:'vi',
-  labels:true,low:false,debug:false,left:true,right:true,max:'',order:[],marks:[],
-  frameTime:0,firstMs:0,fullMs:0,sourceId:'',answered:false,
-  caseId:'',caseProgress:0,caseReady:false,caseAttempt:'none',
-  update:delta=>set(delta),
-  setAxis:axis=>set({axis,tilt:[0,0],flip:false,quarter:0,pan:[0,0],zoom:1}),
-  setSlice:(index,axis)=>{
-    const s=get(),v=s.volume
-    if(!v)return
-    const b=plane(v,s.point,axis??s.axis,axis&&axis!==s.axis?[0,0]:s.tilt)
-    set({point:slicePoint(s.point,b,index),hovered:0,frameTime:performance.now()})
+export function otherWindow(id: string) {
+  const p = preset(id === 'mediastinum' ? 'lung' : 'mediastinum')
+  return { ww: p.width, wl: p.level, presetId: p.id }
+}
+const vi: Text = (v) => v
+const en: Text = (_, e) => e
+export const useText = () => useStudy((s) => (s.lang === 'vi' ? vi : en))
+export const useStudy = create<Study>((set, get) => ({
+  dataset: primary,
+  items: structuresFor(primary.id),
+  ready: false,
+  isLocal: false,
+  ...initial(primary),
+  focusTick: 0,
+  resetTick: 0,
+  layout: 'pair',
+  mode: 'explore',
+  modal: 'none',
+  lang: 'vi',
+  labels: true,
+  low: false,
+  debug: false,
+  left: true,
+  right: true,
+  max: '',
+  order: [],
+  marks: [],
+  marksSaved: true,
+  frameTime: 0,
+  firstMs: 0,
+  fullMs: 0,
+  sourceId: '',
+  answered: false,
+  offline: 'preparing',
+  caseId: '',
+  caseProgress: 0,
+  caseReady: false,
+  caseAttempt: 'none',
+  update: (delta) => set(delta),
+  setAxis: (axis) => set({ axis, tilt: [0, 0], flip: false, quarter: 0, pan: [0, 0], zoom: 1 }),
+  setSlice: (index, axis) => {
+    const s = get(),
+      v = s.volume
+    if (!v) return
+    const b = plane(v, s.point, axis ?? s.axis, axis && axis !== s.axis ? [0, 0] : s.tilt)
+    set({ point: slicePoint(s.point, b, index), hovered: 0, frameTime: performance.now() })
   },
-  move:(p,select=false,id)=>{
-    const s=get(),v=s.volume
-    if(!v)return
-    const point=limit(p,v)
-    const found=id??labelAt(v,point)
-    const selected=select&&s.mode!=='quiz'&&s.mode!=='cases'&&!s.hidden.includes(found)?found:s.selected
-    set({point,selected,showMarker:true,frameTime:performance.now()})
+  move: (p, select = false, id) => {
+    const s = get(),
+      v = s.volume
+    if (!v) return
+    const point = limit(select && id ? nearestLabelPoint(p, v, id) : p, v)
+    const found = id ?? labelAt(v, point)
+    const selected =
+      select && s.mode !== 'quiz' && s.mode !== 'cases' && !s.hidden.includes(found) ? found : s.selected
+    set({ point, selected, showMarker: true, frameTime: performance.now() })
   },
-  focus:id=>{
-    const s=get(),v=s.volume
-    const item=v?.meta?.objects.find(m=>m.id===id)
-    if(!item||!v)return
-    const group=s.items.find(it=>it.id===id)?.group
-    set({point:voxelToWorld(item.point,v),selected:id,hidden:s.hidden.filter(x=>x!==id),hovered:0,
-      alpha:group&&s.alpha[group]===0?{...s.alpha,[group]:1}:s.alpha,
-      showMarker:true,focusTick:s.focusTick+1,pan:[0,0],zoom:1,frameTime:performance.now()})
+  focus: (id) => {
+    const s = get(),
+      v = s.volume
+    const item = v?.meta?.objects.find((m) => m.id === id)
+    if (!item || !v) return
+    const group = s.items.find((it) => it.id === id)?.group
+    set({
+      point: voxelToWorld(item.point, v),
+      selected: id,
+      hidden: s.hidden.filter((x) => x !== id),
+      hovered: 0,
+      alpha: group && s.alpha[group] === 0 ? { ...s.alpha, [group]: 1 } : s.alpha,
+      showMarker: true,
+      focusTick: s.focusTick + 1,
+      pan: [0, 0],
+      zoom: 1,
+      frameTime: performance.now(),
+    })
   },
-  reset:()=>{
-    const s=get()
-    const state=initial(s.dataset,s.volume)
-    if(s.mode==='cases'&&s.caseReady&&s.volume){
-      const c=cases.find(x=>x.id===s.caseId)!
-      set({...state,point:voxelToWorld(c.initialPoint as V,s.volume),selected:0,hidden:[c.lesion],
-        answered:false,caseAttempt:'none',max:'',resetTick:s.resetTick+1})
+  reset: () => {
+    const s = get()
+    const state = initial(s.dataset, s.volume)
+    if (s.mode === 'cases' && s.caseReady && s.volume) {
+      const c = cases.find((x) => x.id === s.caseId)!
+      set({
+        ...state,
+        point: voxelToWorld(c.initialPoint as V, s.volume),
+        selected: 0,
+        hidden: [c.lesion],
+        answered: false,
+        caseAttempt: 'none',
+        max: '',
+        resetTick: s.resetTick + 1,
+      })
       get().setPreset('mediastinum')
       return
     }
-    set({...state,...(s.isLocal?s.localDefaults:{}),max:'',resetTick:s.resetTick+1,selected:s.mode==='quiz'?s.selected:state.selected})
-    if(s.mode==='quiz')get().focus(s.selected)
+    set({
+      ...state,
+      ...(s.isLocal ? s.localDefaults : {}),
+      max: '',
+      resetTick: s.resetTick + 1,
+      selected: s.mode === 'quiz' ? s.selected : state.selected,
+    })
+    if (s.mode === 'quiz') get().focus(s.selected)
   },
-  setPreset:id=>{
-    const p=preset(id)
-    set({ww:p.width,wl:p.level,presetId:p.id})
+  setPreset: (id) => {
+    const p = preset(id)
+    set({ ww: p.width, wl: p.level, presetId: p.id })
   },
-  chooseDataset:d=>set({dataset:d,volume:undefined,items:structuresFor(d.id),ready:false,marks:[],left:true,right:true,
-    ...initial(d),mode:'explore',isLocal:false,layout:'pair',order:[],max:'',referenceVolume:undefined,caseReady:false,resetTick:get().resetTick+1}),
+  chooseDataset: (d) =>
+    set({
+      dataset: d,
+      volume: undefined,
+      items: structuresFor(d.id),
+      ready: false,
+      marks: [],
+      pending: undefined,
+      marksSaved: true,
+      left: typeof window === 'undefined' || innerWidth > 1150,
+      right: typeof window === 'undefined' || innerWidth > 960,
+      ...initial(d),
+      mode: 'explore',
+      isLocal: false,
+      layout: 'pair',
+      order: [],
+      max: '',
+      referenceVolume: undefined,
+      caseReady: false,
+      resetTick: get().resetTick + 1,
+    }),
 }))
-export const change=(delta:Partial<Study>)=>get().update(delta)
-export const shownames=(s:Study)=>s.labels&&(!['quiz','cases'].includes(s.mode)||s.answered)
-export const activeItem=(s:Study)=>s.items.find(x=>x.id===s.selected)
-export const step=(count:number,axis?:Axis)=>{
-  const s=get()
-  if(!s.volume)return
-  const b=plane(s.volume,s.point,axis??s.axis,axis&&axis!==s.axis?[0,0]:s.tilt)
-  s.setSlice(clamp(b.index+count,0,b.count-1),axis)
+export const change = (delta: Partial<Study>) => get().update(delta)
+export const shownames = (s: Study) => s.labels && (!['quiz', 'cases'].includes(s.mode) || s.answered)
+export const activeItem = (s: Study) => s.items.find((x) => x.id === s.selected)
+export const step = (count: number, axis?: Axis) => {
+  const s = get()
+  if (!s.volume) return
+  const b = plane(s.volume, s.point, axis ?? s.axis, axis && axis !== s.axis ? [0, 0] : s.tilt)
+  s.setSlice(clamp(b.index + count, 0, b.count - 1), axis)
 }
-export function coalesce<T extends unknown[]>(work:(...args:T)=>void){
-  let frame=0, last:T
-  const next=(...args:T)=>{
-    last=args
-    if(!frame)frame=requestAnimationFrame(()=>{frame=0;work(...last)})
+export function coalesce<T extends unknown[]>(work: (...args: T) => void, leading = true) {
+  let frame = 0,
+    time = -Infinity,
+    last: T
+  const commit = () => {
+    frame = 0
+    time = performance.now()
+    work(...last)
   }
-  next.cancel=()=>{cancelAnimationFrame(frame);frame=0}
+  const next = (...args: T) => {
+    last = args
+    if (frame) return
+    if (leading && performance.now() - time >= 14) commit()
+    else frame = requestAnimationFrame(commit)
+  }
+  next.cancel = () => {
+    cancelAnimationFrame(frame)
+    frame = 0
+  }
   return next
 }
