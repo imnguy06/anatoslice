@@ -14,8 +14,17 @@ root = Path(__file__).resolve().parents[2]
 def run(code):
     tmp = root/'.cache'/'mesh'/code
     manifest = json.loads((root/'public'/'volumes'/code/'manifest.json').read_text())
-    ct, seg = [np.asanyarray(nib.load(root/'public'/manifest[key]['url']).dataobj)
-               for key in ('ct', 'labels')]
+    seq = manifest.get('sequences', {})
+    def volume(entry):
+        return nib.load(root/'public'/entry['url'])
+    labels = volume(manifest['labels'])
+    for item in seq.values():
+        full = volume(item['image'])
+        assert full.shape == labels.shape and np.array_equal(full.affine, labels.affine)
+        np.testing.assert_array_equal(np.asanyarray(full.dataobj)[::2, ::2, ::2],
+                                      np.asanyarray(volume(item['preview']).dataobj))
+    ct = np.asanyarray(volume(seq['T1']['image'] if seq else manifest['ct']).dataobj)
+    seg = np.asanyarray(labels.dataobj)
     assert ct.shape == seg.shape == tuple(manifest['dims'])
     spacing = np.array(manifest['spacing'])
     checks, samples, surfaces = [], [], []
@@ -49,11 +58,11 @@ def run(code):
     print(code,len(dist),'samples; distance to interpolated mask interface (mm)',
           result['p95mm'],'P95;',result['maxMm'],'max')
     # Exact intersections of each GLB triangle with three radiological planes.
-    target = [114,100,119] if code=='thorax' else manifest['objects'][-1]['point']
+    target = manifest.get('auditPoint', [114,100,119] if code=='thorax' else manifest['objects'][-1]['point'])
     for axis, u, v, su, sv in [(2,0,1,-1,-1),(1,0,2,-1,-1),(0,1,2,-1,-1)]:
         pos = target[axis]
         a = np.take(ct,pos,axis=axis).T[::sv,::su]
-        gray = np.clip((a.astype(float)+1200)*255/1700,0,255).astype('uint8')
+        gray = np.clip(a* (255./9500) if seq else (a.astype(float)+1200)*255/1700,0,255).astype('uint8')
         scale = 5
         image = Image.fromarray(gray).convert('RGB').resize((gray.shape[1]*scale,gray.shape[0]*scale), Image.Resampling.BILINEAR)
         draw = ImageDraw.Draw(image, 'RGBA')

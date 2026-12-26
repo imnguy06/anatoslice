@@ -1,0 +1,1265 @@
+{
+  "id": "brain",
+  "study": "ICBM152-2009c-sym",
+  "convention": "RAS",
+  "sourceShape": [
+    193,
+    229,
+    193
+  ],
+  "crop": [
+    [
+      0,
+      193
+    ],
+    [
+      0,
+      229
+    ],
+    [
+      0,
+      193
+    ]
+  ],
+  "dims": [
+    193,
+    229,
+    193
+  ],
+  "spacing": [
+    1,
+    1,
+    1
+  ],
+  "objects": [
+    {
+      "id": 1,
+      "point": [
+        108,
+        112,
+        85
+      ],
+      "bbox": [
+        [
+          96,
+          122
+        ],
+        [
+          96,
+          132
+        ],
+        [
+          72,
+          98
+        ]
+      ],
+      "voxels": 10038,
+      "faces": 3136,
+      "rawFaces": 8712,
+      "sources": [
+        "CerebrA:40"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 2,
+      "point": [
+        84,
+        112,
+        85
+      ],
+      "bbox": [
+        [
+          70,
+          95
+        ],
+        [
+          96,
+          132
+        ],
+        [
+          72,
+          98
+        ]
+      ],
+      "voxels": 10037,
+      "faces": 3132,
+      "rawFaces": 8704,
+      "sources": [
+        "CerebrA:91"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 3,
+      "point": [
+        108,
+        148,
+        84
+      ],
+      "bbox": [
+        [
+          101,
+          118
+        ],
+        [
+          103,
+          159
+        ],
+        [
+          68,
+          105
+        ]
+      ],
+      "voxels": 5643,
+      "faces": 2712,
+      "rawFaces": 7536,
+      "sources": [
+        "CerebrA:49"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 4,
+      "point": [
+        84,
+        148,
+        84
+      ],
+      "bbox": [
+        [
+          74,
+          91
+        ],
+        [
+          103,
+          159
+        ],
+        [
+          68,
+          105
+        ]
+      ],
+      "voxels": 5643,
+      "faces": 2712,
+      "rawFaces": 7536,
+      "sources": [
+        "CerebrA:100"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 5,
+      "point": [
+        119,
+        143,
+        75
+      ],
+      "bbox": [
+        [
+          109,
+          130
+        ],
+        [
+          110,
+          153
+        ],
+        [
+          65,
+          92
+        ]
+      ],
+      "voxels": 6626,
+      "faces": 2798,
+      "rawFaces": 7774,
+      "sources": [
+        "CerebrA:21"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 6,
+      "point": [
+        73,
+        143,
+        75
+      ],
+      "bbox": [
+        [
+          62,
+          83
+        ],
+        [
+          110,
+          153
+        ],
+        [
+          65,
+          92
+        ]
+      ],
+      "voxels": 6626,
+      "faces": 2798,
+      "rawFaces": 7774,
+      "sources": [
+        "CerebrA:72"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 7,
+      "point": [
+        113,
+        132,
+        76
+      ],
+      "bbox": [
+        [
+          105,
+          123
+        ],
+        [
+          118,
+          140
+        ],
+        [
+          69,
+          84
+        ]
+      ],
+      "voxels": 1701,
+      "faces": 1400,
+      "rawFaces": 2964,
+      "sources": [
+        "CerebrA:27"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 8,
+      "point": [
+        79,
+        132,
+        76
+      ],
+      "bbox": [
+        [
+          69,
+          87
+        ],
+        [
+          118,
+          140
+        ],
+        [
+          69,
+          84
+        ]
+      ],
+      "voxels": 1701,
+      "faces": 1400,
+      "rawFaces": 2964,
+      "sources": [
+        "CerebrA:78"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 9,
+      "point": [
+        127,
+        113,
+        61
+      ],
+      "bbox": [
+        [
+          108,
+          132
+        ],
+        [
+          90,
+          127
+        ],
+        [
+          47,
+          86
+        ]
+      ],
+      "voxels": 4694,
+      "faces": 2722,
+      "rawFaces": 7562,
+      "sources": [
+        "CerebrA:48"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 10,
+      "point": [
+        65,
+        113,
+        61
+      ],
+      "bbox": [
+        [
+          60,
+          84
+        ],
+        [
+          90,
+          127
+        ],
+        [
+          47,
+          86
+        ]
+      ],
+      "voxels": 4694,
+      "faces": 2722,
+      "rawFaces": 7562,
+      "sources": [
+        "CerebrA:99"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 11,
+      "point": [
+        121,
+        128,
+        57
+      ],
+      "bbox": [
+        [
+          108,
+          129
+        ],
+        [
+          99,
+          132
+        ],
+        [
+          47,
+          71
+        ]
+      ],
+      "voxels": 1650,
+      "faces": 1400,
+      "rawFaces": 2894,
+      "sources": [
+        "CerebrA:19"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 12,
+      "point": [
+        71,
+        128,
+        57
+      ],
+      "bbox": [
+        [
+          63,
+          84
+        ],
+        [
+          99,
+          132
+        ],
+        [
+          47,
+          71
+        ]
+      ],
+      "voxels": 1650,
+      "faces": 1400,
+      "rawFaces": 2894,
+      "sources": [
+        "CerebrA:70"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 13,
+      "point": [
+        116,
+        95,
+        94
+      ],
+      "bbox": [
+        [
+          97,
+          135
+        ],
+        [
+          52,
+          162
+        ],
+        [
+          47,
+          106
+        ]
+      ],
+      "voxels": 10629,
+      "faces": 6990,
+      "rawFaces": 19420,
+      "sources": [
+        "CerebrA:41",
+        "CerebrA:5"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 14,
+      "point": [
+        76,
+        95,
+        94
+      ],
+      "bbox": [
+        [
+          57,
+          95
+        ],
+        [
+          52,
+          162
+        ],
+        [
+          47,
+          106
+        ]
+      ],
+      "voxels": 10629,
+      "faces": 6990,
+      "rawFaces": 19420,
+      "sources": [
+        "CerebrA:92",
+        "CerebrA:56"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 15,
+      "point": [
+        96,
+        109,
+        79
+      ],
+      "bbox": [
+        [
+          87,
+          105
+        ],
+        [
+          94,
+          135
+        ],
+        [
+          58,
+          93
+        ]
+      ],
+      "voxels": 1713,
+      "faces": 1660,
+      "rawFaces": 4612,
+      "sources": [
+        "CerebrA:29",
+        "CerebrA:80"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 16,
+      "point": [
+        96,
+        88,
+        47
+      ],
+      "bbox": [
+        [
+          84,
+          108
+        ],
+        [
+          77,
+          118
+        ],
+        [
+          36,
+          68
+        ]
+      ],
+      "voxels": 1384,
+      "faces": 1400,
+      "rawFaces": 3032,
+      "sources": [
+        "CerebrA:37",
+        "CerebrA:88"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 17,
+      "point": [
+        92,
+        105,
+        45
+      ],
+      "bbox": [
+        [
+          76,
+          116
+        ],
+        [
+          81,
+          126
+        ],
+        [
+          0,
+          80
+        ]
+      ],
+      "voxels": 32593,
+      "faces": 8642,
+      "rawFaces": 24008,
+      "sources": [
+        "CerebrA:11",
+        "CerebrA:62"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 18,
+      "point": [
+        60,
+        59,
+        43
+      ],
+      "bbox": [
+        [
+          38,
+          154
+        ],
+        [
+          39,
+          109
+        ],
+        [
+          10,
+          73
+        ]
+      ],
+      "voxels": 142458,
+      "faces": 33088,
+      "rawFaces": 91916,
+      "sources": [
+        "CerebrA:46",
+        "CerebrA:97"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 19,
+      "point": [
+        75,
+        79,
+        38
+      ],
+      "bbox": [
+        [
+          59,
+          133
+        ],
+        [
+          57,
+          110
+        ],
+        [
+          30,
+          60
+        ]
+      ],
+      "voxels": 25997,
+      "faces": 11118,
+      "rawFaces": 30888,
+      "sources": [
+        "CerebrA:39",
+        "CerebrA:90"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 20,
+      "point": [
+        96,
+        76,
+        67
+      ],
+      "bbox": [
+        [
+          87,
+          105
+        ],
+        [
+          51,
+          92
+        ],
+        [
+          29,
+          80
+        ]
+      ],
+      "voxels": 17397,
+      "faces": 5950,
+      "rawFaces": 16528,
+      "sources": [
+        "CerebrA:50",
+        "CerebrA:101",
+        "CerebrA:2",
+        "CerebrA:53",
+        "CerebrA:20",
+        "CerebrA:71"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 21,
+      "point": [
+        151,
+        134,
+        118
+      ],
+      "bbox": [
+        [
+          101,
+          162
+        ],
+        [
+          96,
+          146
+        ],
+        [
+          77,
+          159
+        ]
+      ],
+      "voxels": 21393,
+      "faces": 13726,
+      "rawFaces": 38132,
+      "sources": [
+        "CerebrA:35"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 22,
+      "point": [
+        41,
+        134,
+        118
+      ],
+      "bbox": [
+        [
+          30,
+          91
+        ],
+        [
+          96,
+          146
+        ],
+        [
+          77,
+          159
+        ]
+      ],
+      "voxels": 21393,
+      "faces": 13726,
+      "rawFaces": 38132,
+      "sources": [
+        "CerebrA:86"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 23,
+      "point": [
+        149,
+        111,
+        132
+      ],
+      "bbox": [
+        [
+          101,
+          166
+        ],
+        [
+          73,
+          130
+        ],
+        [
+          85,
+          160
+        ]
+      ],
+      "voxels": 18194,
+      "faces": 14054,
+      "rawFaces": 39040,
+      "sources": [
+        "CerebrA:13"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 24,
+      "point": [
+        30,
+        115,
+        98
+      ],
+      "bbox": [
+        [
+          26,
+          91
+        ],
+        [
+          73,
+          130
+        ],
+        [
+          85,
+          160
+        ]
+      ],
+      "voxels": 18194,
+      "faces": 14054,
+      "rawFaces": 39040,
+      "sources": [
+        "CerebrA:64"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 25,
+      "point": [
+        104,
+        185,
+        78
+      ],
+      "bbox": [
+        [
+          97,
+          130
+        ],
+        [
+          114,
+          206
+        ],
+        [
+          61,
+          156
+        ]
+      ],
+      "voxels": 52819,
+      "faces": 20000,
+      "rawFaces": 70650,
+      "sources": [
+        "CerebrA:38"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 26,
+      "point": [
+        88,
+        185,
+        78
+      ],
+      "bbox": [
+        [
+          62,
+          95
+        ],
+        [
+          114,
+          206
+        ],
+        [
+          61,
+          156
+        ]
+      ],
+      "voxels": 52819,
+      "faces": 20000,
+      "rawFaces": 70650,
+      "sources": [
+        "CerebrA:89"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 27,
+      "point": [
+        134,
+        145,
+        66
+      ],
+      "bbox": [
+        [
+          123,
+          142
+        ],
+        [
+          103,
+          163
+        ],
+        [
+          59,
+          99
+        ]
+      ],
+      "voxels": 9521,
+      "faces": 5540,
+      "rawFaces": 15392,
+      "sources": [
+        "CerebrA:23"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 28,
+      "point": [
+        56,
+        125,
+        74
+      ],
+      "bbox": [
+        [
+          50,
+          69
+        ],
+        [
+          103,
+          163
+        ],
+        [
+          59,
+          99
+        ]
+      ],
+      "voxels": 9521,
+      "faces": 5540,
+      "rawFaces": 15392,
+      "sources": [
+        "CerebrA:74"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 29,
+      "point": [
+        101,
+        59,
+        119
+      ],
+      "bbox": [
+        [
+          96,
+          123
+        ],
+        [
+          48,
+          96
+        ],
+        [
+          83,
+          157
+        ]
+      ],
+      "voxels": 18772,
+      "faces": 9710,
+      "rawFaces": 26974,
+      "sources": [
+        "CerebrA:31"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 30,
+      "point": [
+        91,
+        59,
+        119
+      ],
+      "bbox": [
+        [
+          69,
+          95
+        ],
+        [
+          48,
+          96
+        ],
+        [
+          83,
+          157
+        ]
+      ],
+      "voxels": 18771,
+      "faces": 9706,
+      "rawFaces": 26966,
+      "sources": [
+        "CerebrA:82"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 31,
+      "point": [
+        101,
+        48,
+        95
+      ],
+      "bbox": [
+        [
+          96,
+          117
+        ],
+        [
+          32,
+          79
+        ],
+        [
+          77,
+          122
+        ]
+      ],
+      "voxels": 8072,
+      "faces": 5150,
+      "rawFaces": 14310,
+      "sources": [
+        "CerebrA:43"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 32,
+      "point": [
+        91,
+        48,
+        95
+      ],
+      "bbox": [
+        [
+          75,
+          95
+        ],
+        [
+          32,
+          79
+        ],
+        [
+          77,
+          122
+        ]
+      ],
+      "voxels": 8066,
+      "faces": 5140,
+      "rawFaces": 14278,
+      "sources": [
+        "CerebrA:94"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 33,
+      "point": [
+        103,
+        63,
+        78
+      ],
+      "bbox": [
+        [
+          96,
+          129
+        ],
+        [
+          33,
+          95
+        ],
+        [
+          59,
+          101
+        ]
+      ],
+      "voxels": 12362,
+      "faces": 7440,
+      "rawFaces": 20672,
+      "sources": [
+        "CerebrA:12"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 34,
+      "point": [
+        86,
+        70,
+        81
+      ],
+      "bbox": [
+        [
+          63,
+          95
+        ],
+        [
+          33,
+          95
+        ],
+        [
+          59,
+          101
+        ]
+      ],
+      "voxels": 12359,
+      "faces": 7436,
+      "rawFaces": 20656,
+      "sources": [
+        "CerebrA:63"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 35,
+      "point": [
+        115,
+        95,
+        64
+      ],
+      "bbox": [
+        [
+          107,
+          133
+        ],
+        [
+          88,
+          115
+        ],
+        [
+          46,
+          76
+        ]
+      ],
+      "voxels": 2708,
+      "faces": 2448,
+      "rawFaces": 6800,
+      "sources": [
+        "CerebrA:18"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 36,
+      "point": [
+        77,
+        95,
+        64
+      ],
+      "bbox": [
+        [
+          59,
+          85
+        ],
+        [
+          88,
+          115
+        ],
+        [
+          46,
+          76
+        ]
+      ],
+      "voxels": 2708,
+      "faces": 2448,
+      "rawFaces": 6800,
+      "sources": [
+        "CerebrA:69"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 37,
+      "point": [
+        125,
+        77,
+        145
+      ],
+      "bbox": [
+        [
+          102,
+          141
+        ],
+        [
+          39,
+          97
+        ],
+        [
+          94,
+          154
+        ]
+      ],
+      "voxels": 19333,
+      "faces": 12822,
+      "rawFaces": 35620,
+      "sources": [
+        "CerebrA:9"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 38,
+      "point": [
+        66,
+        77,
+        145
+      ],
+      "bbox": [
+        [
+          51,
+          90
+        ],
+        [
+          39,
+          97
+        ],
+        [
+          94,
+          154
+        ]
+      ],
+      "voxels": 19333,
+      "faces": 12822,
+      "rawFaces": 35620,
+      "sources": [
+        "CerebrA:60"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 39,
+      "point": [
+        162,
+        98,
+        92
+      ],
+      "bbox": [
+        [
+          115,
+          168
+        ],
+        [
+          80,
+          158
+        ],
+        [
+          32,
+          99
+        ]
+      ],
+      "voxels": 25351,
+      "faces": 13308,
+      "rawFaces": 36972,
+      "sources": [
+        "CerebrA:45"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 40,
+      "point": [
+        30,
+        98,
+        92
+      ],
+      "bbox": [
+        [
+          24,
+          77
+        ],
+        [
+          80,
+          158
+        ],
+        [
+          32,
+          99
+        ]
+      ],
+      "voxels": 25351,
+      "faces": 13308,
+      "rawFaces": 36972,
+      "sources": [
+        "CerebrA:96"
+      ],
+      "overlap": 0
+    }
+  ],
+  "labels": {
+    "url": "volumes/brain/labels.c72491ebb9.nii.gz",
+    "sha256": "c72491ebb9b48aca3b45d159b0dc44b6cea407d9b7aa6cc61699b0adcdcf4984",
+    "bytes": 268549,
+    "rawBytes": 8530373,
+    "rawSha256": "80f518375516674e6b008c59cc8a90c0644fd8e5f451a8036e9f3b6c64a5cca5"
+  },
+  "sequences": {
+    "T1": {
+      "image": {
+        "url": "volumes/brain/T1.9a63150831.nii.gz",
+        "sha256": "9a631508314b716eb4bc3fd59878bfed4ed43c2c0175914fecd10e5a4a97e0db",
+        "bytes": 13183646,
+        "rawBytes": 17060394,
+        "rawSha256": "1bb8b3a0baa571fc7521e5d91394e82c0dcf8df0f8d2fd236213772e1db716a5"
+      },
+      "preview": {
+        "url": "volumes/brain/T1-preview.0e320e312d.nii.gz",
+        "sha256": "0e320e312d3dc26a7edea853fc851c78844eb47377cefb0fe97998336b3a2b03",
+        "bytes": 1725057,
+        "rawBytes": 2164422,
+        "rawSha256": "68217aed2989b234067950f20dd6e88491ffe2880e2b12f0ef655e5d820740db"
+      },
+      "signalScale": 0.01,
+      "width": 9266,
+      "level": 4665
+    },
+    "T2": {
+      "image": {
+        "url": "volumes/brain/T2.ed0a167fb5.nii.gz",
+        "sha256": "ed0a167fb58e31e9dde374e003097deca7e02b543e3779f64b0e094e90b650a6",
+        "bytes": 12882036,
+        "rawBytes": 17060394,
+        "rawSha256": "be3542f44c27b60a53d8f0a9413ce57f2635eab8b56559dbf5b70549902ccd07"
+      },
+      "preview": {
+        "url": "volumes/brain/T2-preview.c9f2e9ee66.nii.gz",
+        "sha256": "c9f2e9ee6661e17677378557aaf73018dae4622b4a5dad88ec509781f5848c0c",
+        "bytes": 1693653,
+        "rawBytes": 2164422,
+        "rawSha256": "93ffe843efe87bb12525b85359081539574bef1646e1f27dd98263a15bd30cea"
+      },
+      "signalScale": 0.01,
+      "width": 9953,
+      "level": 5000
+    }
+  },
+  "auditPoint": [
+    109,
+    112,
+    86
+  ],
+  "model": {
+    "url": "models/brain/mesh.f3d656cfbc.glb",
+    "sha256": "f3d656cfbce83d4e57bf04dbb6fd5837519ab0fddd2a7d99ef00630cde4c2c29",
+    "bytes": 2105868
+  }
+}

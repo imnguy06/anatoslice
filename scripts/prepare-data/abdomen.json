@@ -1,0 +1,18 @@
+{
+  "id":"abdomen", "study":"s0193",
+  "preserve":[7,8,18],
+  "crop":[[10,267],[0,173],[0,277]],"auditPoint":[132,96,185],
+  "rightLeftPairs":[[9,10],[11,12],[19,20],[21,22],[23,24],[25,26],[27,28]],
+  "labels":{
+    "1":"liver", "2":"gallbladder", "3":"stomach", "4":"pancreas", "5":"spleen",
+    "6":"duodenum","7":"small_bowel","8":"colon",
+    "9":"kidney_right","10":"kidney_left","11":"adrenal_gland_right","12":"adrenal_gland_left",
+    "13":"urinary_bladder","14":"prostate",
+    "15":"aorta","16":"inferior_vena_cava",
+    "17":"vertebrae_L*","18":"sacrum",
+    "19":"hip_right","20":"hip_left","21":"femur_right","22":"femur_left",
+    "23":"iliopsoas_right","24":"iliopsoas_left",
+    "25":"gluteus_maximus_right","26":"gluteus_maximus_left",
+    "27":"gluteus_medius_right","28":"gluteus_medius_left"
+  }
+}

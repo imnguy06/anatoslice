@@ -1,4 +1,4 @@
-"""Build a CT/labels/mesh triple, in millimetres with +R, +A, +S axes.
+"""Build a CT or co-registered MRI/labels/mesh pack in mm with +R, +A, +S axes.
 
 No header fields or original world origin leave the preprocessing workspace.
 The output origin is the centre of the first voxel, not an outer corner.
@@ -13,6 +13,7 @@ import fast_simplification
 import nibabel as nib
 import numpy as np
 import scipy.ndimage as ndi
+import scipy.sparse as sps
 from skimage.measure import marching_cubes
 import trimesh
 
@@ -23,12 +24,25 @@ SCRIPTS = Path(__file__).resolve().parent
 
 
 def load(path, reference=None):
-    im = nib.as_closest_canonical(nib.load(path), enforce_diag=True)
+    im = nib.as_closest_canonical(nib.load(path))
     assert nib.aff2axcodes(im.affine) == ('R', 'A', 'S')
     if reference is not None:
         assert im.shape == reference.shape, path
         np.testing.assert_allclose(im.affine, reference.affine, atol=1e-4, err_msg=str(path))
     return im, np.asarray(im.dataobj)
+
+
+def rectify(data, reference, spacing, mask=False):
+    """Regrid any residual rotation about the physical centre, without flipping a side.
+    Both the integer masks and intensity array use the exact same inverse mapping.
+    """
+    src = reference.affine[:3, :3]
+    if np.allclose(src, np.diag(spacing), atol=1e-6):
+        return data
+    transform = np.linalg.solve(src, np.diag(spacing))
+    centre = (np.array(reference.shape)-1)/2
+    return ndi.affine_transform(data, transform, offset=centre-transform @ centre,
+                                order=0 if mask else 1, cval=0 if mask else -1024, prefilter=False)
 
 
 def file_info(path):
@@ -49,7 +63,7 @@ def save_vol(array, spacing, out):
     return file_info(out)
 
 
-def mask_mesh(mask, spacing, label, tmp, light=False):
+def mask_mesh(mask, spacing, label, tmp, light=False, mr=False, preserve=False):
     box = ndi.find_objects(mask.astype('uint8'))[0]
     start = np.array([axis.start for axis in box])
     field = np.pad(mask[box].astype('uint8'), 1)
@@ -63,11 +77,25 @@ def mask_mesh(mask, spacing, label, tmp, light=False):
     surf = trimesh.Trimesh(vertices=coords, faces=triangles, process=False)
     if surf.volume < 0:
         surf.invert()
-    trimesh.smoothing.filter_taubin(surf, lamb=0.48, nu=0.5, iterations=12)
+    # At non-manifold junctions, the default valence weights can fail to sum
+    # to one. This produces strong origin-dependent spikes. Explicitly build
+    # a row-stochastic adjacency so smoothing commutes with translation.
+    i,j = surf.edges_unique.T
+    graph = sps.csr_matrix((np.ones(2*len(i)), (np.r_[i,j], np.r_[j,i])),
+                           shape=(len(coords),)*2)
+    lap = sps.diags(1/np.asarray(graph.sum(axis=1)).ravel()) @ graph
+    np.testing.assert_allclose(lap.sum(axis=1), 1.)
+    trimesh.smoothing.filter_taubin(surf, lamb=0.48, nu=0.5, iterations=6 if mr else 12,
+                                   laplacian_operator=lap)
+    assert surf.edges_unique_length.max() < 3*max(spacing)
     # Keep more triangles on the ribs and vertebrae than on the broad lobe surfaces.
     large = label in (22, 24, 25, 26)
     budget = (15500 if large else 11000) if not light else 12500
-    wanted = min(budget, max(1400, int(len(surf.faces)*(.30 if large else .22))))
+    if mr:
+        budget = 45000 if label in (18, 19) else 20000
+    wanted = min(budget, max(1400, int(len(surf.faces)*(.36 if mr else .30 if large else .22))))
+    if preserve:
+        wanted = int(len(surf.faces)*.30)
     if wanted < len(surf.faces):
         v, f = fast_simplification.simplify(np.array(surf.vertices), np.array(surf.faces, dtype='int32'),
                                              target_count=wanted, agg=5)
@@ -83,39 +111,56 @@ def mask_mesh(mask, spacing, label, tmp, light=False):
 def build(config):
     code, study = config['id'], config['study']
     is_case = 'lesion' in config
-    src = WORK / ('cases' if is_case else 'atlas') / study
+    mr = config.get('mr')
+    src = WORK / 'mni' if mr else WORK / ('cases' if is_case else 'atlas') / study
     out = PUBLIC / 'volumes' / code
     tmp = WORK / 'mesh' / code
     for directory in (out, tmp, PUBLIC / 'models' / code):
         directory.mkdir(parents=True, exist_ok=True)
-    reference, ct = load(src / 'ct.nii.gz')
-    side = np.diag(reference.affine)[:3]
+    reference, ct = load(src / (mr['T1'] if mr else 'ct.nii.gz'))
+    side = nib.affines.voxel_sizes(reference.affine).round(3)
+    if mr:
+        np.testing.assert_allclose(reference.affine[:3,:3], np.diag(side), atol=1e-6)
+    ct = rectify(ct, reference, side)
     crop = tuple(slice(a,b) for a,b in config['crop'])
-    vol = np.rint(ct[crop]).astype('int16')
+    # Retain two decimal places of the scaled MNI signal, not scanner units.
+    vol = np.rint(ct[crop]*(100 if mr else 1)).astype('int16')
     assert all(v % 2 == 1 for v in vol.shape), 'Preview endpoints must coincide with the full image'
     seg = np.zeros_like(vol, dtype='uint8')
     sources, collisions = {}, {}
-    if is_case:
+    if mr:
+        _, labels = load(src / config['segmentation'], reference)
+        atlas = labels[crop]
+        assert np.array_equal(atlas, atlas.round()) and np.max(atlas) == 102
+        for key, ids in config['labels'].items():
+            part = np.isin(atlas, ids)
+            assert not seg[part].any() and all(np.any(atlas == v) for v in ids)
+            sources[int(key)] = [f'CerebrA:{i}' for i in ids]
+            seg[part] = int(key)
+    elif is_case:
         _, labels = load(src / 'labels.nii.gz', reference)
+        labels = rectify(labels, reference, side, True)
         seg[labels[crop]==1] = 1
         seg[labels[crop]==config['lesion']] = 2
         sources = {1:['lung'], 2:[str(config['lesion'])]}
     else:
         for key, name in config['labels'].items():
             label = int(key)
-            files = sorted(src.glob(name+'.nii.gz'))
+            names = name if isinstance(name, list) else [name]
+            files = sorted(p for pattern in names for p in src.glob(pattern+'.nii.gz'))
             assert files
             sources[label] = [p.name[:-7] for p in files]
             collisions[label] = 0
             for path in files:
                 _, data = load(path, reference)
-                mask = data[crop] > 0
+                mask = rectify(data, reference, side, True)[crop] > 0
                 collisions[label] += int(np.count_nonzero(mask & (seg!=0)))
                 seg[mask] = label
     print('RAS+', code, vol.shape, side, 'overlap before resolving:', sum(collisions.values()), flush=True)
     objects = []
     for label in sources:
-        part = mask_mesh(seg == label, side, label, tmp, is_case)
+        part = mask_mesh(seg == label, side, label, tmp, is_case, bool(mr),
+                         label in config.get('preserve', []))
         part.update(sources=sources[label], overlap=collisions.get(label,0))
         print(label, part['point'], part['faces'], flush=True)
         objects.append(part)
@@ -123,9 +168,24 @@ def build(config):
         assert np.nonzero(seg == right)[0].mean() > np.nonzero(seg == left)[0].mean()
     manifest = dict(id=code, study=study, convention='RAS', sourceShape=list(ct.shape),
                     crop=config['crop'], dims=list(vol.shape), spacing=side.tolist(), objects=objects,
-                    ct=save_vol(vol, side, out/'ct.nii.gz'),
-                    preview=save_vol(vol[::2,::2,::2].copy(), side*2, out/'preview.nii.gz'),
                     labels=save_vol(seg, side, out/'labels.nii.gz'))
+    if mr:
+        manifest['sequences'] = {}
+        for key, path in mr.items():
+            _, data = load(src / path, reference)
+            intensity = data[crop] * 100
+            assert np.isfinite(intensity).all() and np.abs(intensity).max() < 32767
+            scaled = np.rint(intensity).astype('int16')
+            lo, hi = np.percentile(scaled, [.5,99.9]).round().astype(int).tolist()
+            manifest['sequences'][key] = dict(
+                image=save_vol(scaled, side, out/f'{key}.nii.gz'),
+                preview=save_vol(scaled[::2,::2,::2].copy(), side*2, out/f'{key}-preview.nii.gz'),
+                signalScale=.01, width=hi-lo, level=round((lo+hi)/2))
+    else:
+        manifest.update(ct=save_vol(vol, side, out/'ct.nii.gz'),
+                        preview=save_vol(vol[::2,::2,::2].copy(), side*2, out/'preview.nii.gz'))
+    if 'auditPoint' in config:
+        manifest['auditPoint'] = config['auditPoint']
     (tmp/'manifest.json').write_text(json.dumps(manifest, indent=2))
 
 

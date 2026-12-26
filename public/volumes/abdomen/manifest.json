@@ -1,0 +1,883 @@
+{
+  "id": "abdomen",
+  "study": "s0193",
+  "convention": "RAS",
+  "sourceShape": [
+    278,
+    174,
+    278
+  ],
+  "crop": [
+    [
+      10,
+      267
+    ],
+    [
+      0,
+      173
+    ],
+    [
+      0,
+      277
+    ]
+  ],
+  "dims": [
+    257,
+    173,
+    277
+  ],
+  "spacing": [
+    1.5,
+    1.5,
+    1.5
+  ],
+  "objects": [
+    {
+      "id": 1,
+      "point": [
+        193,
+        71,
+        223
+      ],
+      "bbox": [
+        [
+          96,
+          221
+        ],
+        [
+          37,
+          159
+        ],
+        [
+          170,
+          259
+        ]
+      ],
+      "voxels": 429029,
+      "faces": 11000,
+      "rawFaces": 121518,
+      "sources": [
+        "liver"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 2,
+      "point": [
+        199,
+        125,
+        183
+      ],
+      "bbox": [
+        [
+          172,
+          210
+        ],
+        [
+          105,
+          134
+        ],
+        [
+          175,
+          193
+        ]
+      ],
+      "voxels": 3696,
+      "faces": 1400,
+      "rawFaces": 4808,
+      "sources": [
+        "gallbladder"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 3,
+      "point": [
+        101,
+        120,
+        217
+      ],
+      "bbox": [
+        [
+          78,
+          167
+        ],
+        [
+          64,
+          170
+        ],
+        [
+          157,
+          250
+        ]
+      ],
+      "voxels": 126683,
+      "faces": 11000,
+      "rawFaces": 51760,
+      "sources": [
+        "stomach"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 4,
+      "point": [
+        155,
+        110,
+        178
+      ],
+      "bbox": [
+        [
+          76,
+          167
+        ],
+        [
+          89,
+          134
+        ],
+        [
+          152,
+          205
+        ]
+      ],
+      "voxels": 28998,
+      "faces": 5400,
+      "rawFaces": 24552,
+      "sources": [
+        "pancreas"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 5,
+      "point": [
+        67,
+        71,
+        217
+      ],
+      "bbox": [
+        [
+          54,
+          99
+        ],
+        [
+          48,
+          105
+        ],
+        [
+          200,
+          243
+        ]
+      ],
+      "voxels": 30588,
+      "faces": 4224,
+      "rawFaces": 19204,
+      "sources": [
+        "spleen"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 6,
+      "point": [
+        155,
+        113,
+        138
+      ],
+      "bbox": [
+        [
+          115,
+          183
+        ],
+        [
+          94,
+          137
+        ],
+        [
+          122,
+          187
+        ]
+      ],
+      "voxels": 31277,
+      "faces": 5004,
+      "rawFaces": 22752,
+      "sources": [
+        "duodenum"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 7,
+      "point": [
+        93,
+        130,
+        114
+      ],
+      "bbox": [
+        [
+          71,
+          193
+        ],
+        [
+          78,
+          162
+        ],
+        [
+          53,
+          178
+        ]
+      ],
+      "voxels": 200882,
+      "faces": 37008,
+      "rawFaces": 123360,
+      "sources": [
+        "small_bowel"
+      ],
+      "overlap": 5
+    },
+    {
+      "id": 8,
+      "point": [
+        129,
+        51,
+        47
+      ],
+      "bbox": [
+        [
+          44,
+          214
+        ],
+        [
+          24,
+          172
+        ],
+        [
+          23,
+          182
+        ]
+      ],
+      "voxels": 241433,
+      "faces": 42712,
+      "rawFaces": 142374,
+      "sources": [
+        "colon"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 9,
+      "point": [
+        191,
+        85,
+        155
+      ],
+      "bbox": [
+        [
+          165,
+          200
+        ],
+        [
+          63,
+          114
+        ],
+        [
+          125,
+          189
+        ]
+      ],
+      "voxels": 39500,
+      "faces": 5634,
+      "rawFaces": 25612,
+      "sources": [
+        "kidney_right"
+      ],
+      "overlap": 7
+    },
+    {
+      "id": 10,
+      "point": [
+        75,
+        85,
+        162
+      ],
+      "bbox": [
+        [
+          66,
+          105
+        ],
+        [
+          62,
+          113
+        ],
+        [
+          124,
+          195
+        ]
+      ],
+      "voxels": 44861,
+      "faces": 6154,
+      "rawFaces": 27976,
+      "sources": [
+        "kidney_left"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 11,
+      "point": [
+        156,
+        81,
+        208
+      ],
+      "bbox": [
+        [
+          148,
+          165
+        ],
+        [
+          59,
+          88
+        ],
+        [
+          198,
+          226
+        ]
+      ],
+      "voxels": 1642,
+      "faces": 1400,
+      "rawFaces": 3874,
+      "sources": [
+        "adrenal_gland_right"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 12,
+      "point": [
+        113,
+        93,
+        203
+      ],
+      "bbox": [
+        [
+          105,
+          120
+        ],
+        [
+          77,
+          105
+        ],
+        [
+          185,
+          218
+        ]
+      ],
+      "voxels": 1843,
+      "faces": 1400,
+      "rawFaces": 4312,
+      "sources": [
+        "adrenal_gland_left"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 13,
+      "point": [
+        125,
+        101,
+        35
+      ],
+      "bbox": [
+        [
+          113,
+          159
+        ],
+        [
+          71,
+          127
+        ],
+        [
+          25,
+          50
+        ]
+      ],
+      "voxels": 29815,
+      "faces": 3656,
+      "rawFaces": 16624,
+      "sources": [
+        "urinary_bladder"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 14,
+      "point": [
+        133,
+        73,
+        26
+      ],
+      "bbox": [
+        [
+          117,
+          152
+        ],
+        [
+          60,
+          90
+        ],
+        [
+          15,
+          38
+        ]
+      ],
+      "voxels": 13865,
+      "faces": 1946,
+      "rawFaces": 8848,
+      "sources": [
+        "prostate"
+      ],
+      "overlap": 110
+    },
+    {
+      "id": 15,
+      "point": [
+        129,
+        78,
+        215
+      ],
+      "bbox": [
+        [
+          114,
+          142
+        ],
+        [
+          60,
+          96
+        ],
+        [
+          125,
+          272
+        ]
+      ],
+      "voxels": 28247,
+      "faces": 4882,
+      "rawFaces": 22196,
+      "sources": [
+        "aorta"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 16,
+      "point": [
+        150,
+        89,
+        218
+      ],
+      "bbox": [
+        [
+          134,
+          161
+        ],
+        [
+          76,
+          103
+        ],
+        [
+          123,
+          272
+        ]
+      ],
+      "voxels": 23294,
+      "faces": 4430,
+      "rawFaces": 20140,
+      "sources": [
+        "inferior_vena_cava"
+      ],
+      "overlap": 4
+    },
+    {
+      "id": 17,
+      "point": [
+        131,
+        58,
+        192
+      ],
+      "bbox": [
+        [
+          103,
+          165
+        ],
+        [
+          13,
+          77
+        ],
+        [
+          105,
+          228
+        ]
+      ],
+      "voxels": 91153,
+      "faces": 11000,
+      "rawFaces": 89864,
+      "sources": [
+        "vertebrae_L1",
+        "vertebrae_L2",
+        "vertebrae_L3",
+        "vertebrae_L4",
+        "vertebrae_L5"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 18,
+      "point": [
+        160,
+        49,
+        93
+      ],
+      "bbox": [
+        [
+          95,
+          173
+        ],
+        [
+          6,
+          61
+        ],
+        [
+          23,
+          118
+        ]
+      ],
+      "voxels": 47561,
+      "faces": 15802,
+      "rawFaces": 52674,
+      "sources": [
+        "sacrum"
+      ],
+      "overlap": 50
+    },
+    {
+      "id": 19,
+      "point": [
+        187,
+        70,
+        58
+      ],
+      "bbox": [
+        [
+          135,
+          232
+        ],
+        [
+          16,
+          112
+        ],
+        [
+          1,
+          132
+        ]
+      ],
+      "voxels": 102497,
+      "faces": 11000,
+      "rawFaces": 80896,
+      "sources": [
+        "hip_right"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 20,
+      "point": [
+        81,
+        68,
+        58
+      ],
+      "bbox": [
+        [
+          36,
+          134
+        ],
+        [
+          14,
+          107
+        ],
+        [
+          1,
+          133
+        ]
+      ],
+      "voxels": 102482,
+      "faces": 11000,
+      "rawFaces": 81586,
+      "sources": [
+        "hip_left"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 21,
+      "point": [
+        191,
+        74,
+        31
+      ],
+      "bbox": [
+        [
+          174,
+          230
+        ],
+        [
+          41,
+          90
+        ],
+        [
+          0,
+          47
+        ]
+      ],
+      "voxels": 40099,
+      "faces": 4640,
+      "rawFaces": 21092,
+      "sources": [
+        "femur_right"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 22,
+      "point": [
+        78,
+        71,
+        32
+      ],
+      "bbox": [
+        [
+          37,
+          96
+        ],
+        [
+          39,
+          89
+        ],
+        [
+          0,
+          48
+        ]
+      ],
+      "voxels": 40803,
+      "faces": 6466,
+      "rawFaces": 21556,
+      "sources": [
+        "femur_left"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 23,
+      "point": [
+        163,
+        61,
+        144
+      ],
+      "bbox": [
+        [
+          150,
+          213
+        ],
+        [
+          41,
+          113
+        ],
+        [
+          2,
+          223
+        ]
+      ],
+      "voxels": 73528,
+      "faces": 11000,
+      "rawFaces": 54808,
+      "sources": [
+        "iliopsoas_right"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 24,
+      "point": [
+        82,
+        81,
+        78
+      ],
+      "bbox": [
+        [
+          50,
+          119
+        ],
+        [
+          42,
+          112
+        ],
+        [
+          3,
+          214
+        ]
+      ],
+      "voxels": 68394,
+      "faces": 15500,
+      "rawFaces": 54904,
+      "sources": [
+        "iliopsoas_left"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 25,
+      "point": [
+        199,
+        33,
+        57
+      ],
+      "bbox": [
+        [
+          150,
+          240
+        ],
+        [
+          7,
+          62
+        ],
+        [
+          3,
+          107
+        ]
+      ],
+      "voxels": 118582,
+      "faces": 15500,
+      "rawFaces": 54912,
+      "sources": [
+        "gluteus_maximus_right"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 26,
+      "point": [
+        76,
+        29,
+        53
+      ],
+      "bbox": [
+        [
+          32,
+          121
+        ],
+        [
+          8,
+          51
+        ],
+        [
+          2,
+          101
+        ]
+      ],
+      "voxels": 97539,
+      "faces": 14700,
+      "rawFaces": 49006,
+      "sources": [
+        "gluteus_maximus_left"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 27,
+      "point": [
+        227,
+        68,
+        61
+      ],
+      "bbox": [
+        [
+          178,
+          239
+        ],
+        [
+          32,
+          99
+        ],
+        [
+          20,
+          127
+        ]
+      ],
+      "voxels": 77272,
+      "faces": 9414,
+      "rawFaces": 42794,
+      "sources": [
+        "gluteus_medius_right"
+      ],
+      "overlap": 21
+    },
+    {
+      "id": 28,
+      "point": [
+        42,
+        59,
+        57
+      ],
+      "bbox": [
+        [
+          30,
+          90
+        ],
+        [
+          28,
+          92
+        ],
+        [
+          33,
+          125
+        ]
+      ],
+      "voxels": 77927,
+      "faces": 8946,
+      "rawFaces": 40664,
+      "sources": [
+        "gluteus_medius_left"
+      ],
+      "overlap": 0
+    }
+  ],
+  "labels": {
+    "url": "volumes/abdomen/labels.5897f84bb3.nii.gz",
+    "sha256": "5897f84bb386648f2c79f1e8e4dbd4abb861d1238448ecd67bb4700f057ed28e",
+    "bytes": 497653,
+    "rawBytes": 12316049,
+    "rawSha256": "71479be822a58f38c8667f74c8ffd99b9a9c2b8ea914a9e247b3dd0e1a65c72f"
+  },
+  "ct": {
+    "url": "volumes/abdomen/ct.4a3cec3426.nii.gz",
+    "sha256": "4a3cec3426dbf2a1b49ea3398a6eeaee92406ea49fe86847bcb8137513bc26d9",
+    "bytes": 14658108,
+    "rawBytes": 24631746,
+    "rawSha256": "5934d5e74c2ea7ea4e8f6fc4a8d0210c38d2f3bb797b0be4ef06982ca31acee8"
+  },
+  "preview": {
+    "url": "volumes/abdomen/preview.b0fa88d85b.nii.gz",
+    "sha256": "b0fa88d85b2acf2ab9589070d08911ea5202897f7c0bf3b2b1f7d1c7980c8601",
+    "bytes": 1935148,
+    "rawBytes": 3120346,
+    "rawSha256": "02ec74d3ba506ecc2547ac7f60a3cc7a1124769a41dcc0611f5652e9e702f0e0"
+  },
+  "auditPoint": [
+    132,
+    96,
+    185
+  ],
+  "model": {
+    "url": "models/abdomen/mesh.05f9c24197.glb",
+    "sha256": "05f9c241975dbc7e4c7ba9dfcb6afa49f36cfcc9d8472fa4ca903b7c13256da6",
+    "bytes": 1863216
+  }
+}

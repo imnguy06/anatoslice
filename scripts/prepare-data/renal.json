@@ -1,0 +1,6 @@
+{
+  "id":"renal",
+  "study":"s0150",
+  "crop":[[14,233],[18,217],[124,273]],
+  "labels":{"1":["kidney_right","kidney_left"],"2":"kidney_cyst_left"}
+}

@@ -1,0 +1,121 @@
+{
+  "id": "renal",
+  "study": "s0150",
+  "convention": "RAS",
+  "sourceShape": [
+    247,
+    247,
+    296
+  ],
+  "crop": [
+    [
+      14,
+      233
+    ],
+    [
+      18,
+      217
+    ],
+    [
+      124,
+      273
+    ]
+  ],
+  "dims": [
+    219,
+    199,
+    149
+  ],
+  "spacing": [
+    1.5,
+    1.5,
+    1.5
+  ],
+  "objects": [
+    {
+      "id": 1,
+      "point": [
+        170,
+        98,
+        73
+      ],
+      "bbox": [
+        [
+          36,
+          177
+        ],
+        [
+          71,
+          126
+        ],
+        [
+          33,
+          111
+        ]
+      ],
+      "voxels": 73200,
+      "faces": 11000,
+      "rawFaces": 57640,
+      "sources": [
+        "kidney_left",
+        "kidney_right"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 2,
+      "point": [
+        50,
+        73,
+        98
+      ],
+      "bbox": [
+        [
+          32,
+          72
+        ],
+        [
+          55,
+          94
+        ],
+        [
+          76,
+          117
+        ]
+      ],
+      "voxels": 34288,
+      "faces": 3530,
+      "rawFaces": 16048,
+      "sources": [
+        "kidney_cyst_left"
+      ],
+      "overlap": 0
+    }
+  ],
+  "labels": {
+    "url": "volumes/renal/labels.5178ee1b94.nii.gz",
+    "sha256": "5178ee1b94a1ee231fcb0746ee3d73d03f091f3d46e55190fc09ca6f4a791fec",
+    "bytes": 59378,
+    "rawBytes": 6493921,
+    "rawSha256": "66331496a6d16ab1be6ca72e58e5ac62b1f6eef2422e9177da8ea77a1d04bb2c"
+  },
+  "ct": {
+    "url": "volumes/renal/ct.9c8f13690a.nii.gz",
+    "sha256": "9c8f13690a17c0a54290696c48cf2ad58bbe953d75cedfbeed25a1d308cd456a",
+    "bytes": 8794136,
+    "rawBytes": 12987490,
+    "rawSha256": "43cb7e623213b24b1dbe443f67785b5f018a0f3c885812d54228bfb2e6338710"
+  },
+  "preview": {
+    "url": "volumes/renal/preview.b2c5c49f3b.nii.gz",
+    "sha256": "b2c5c49f3bcd96e179c97210f6cc63b648f335fdcb6d2075742a0f54032ce5ad",
+    "bytes": 1145820,
+    "rawBytes": 1650352,
+    "rawSha256": "d027b3e45fd30bcc71cac32d0e417a75d74c540a8e9818505600990edccf332c"
+  },
+  "model": {
+    "url": "models/renal/mesh.eaa8e07307.glb",
+    "sha256": "eaa8e07307db3505404aedcb3844e4f92755a5533f002024642d9dff0fe9b4cd",
+    "bytes": 98692
+  }
+}
