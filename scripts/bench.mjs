@@ -131,8 +131,10 @@ try {
   }
   assert.deepEqual(errors, [])
   console.log(JSON.stringify(result, null, 2))
-  if (args.includes('--save'))
-    await writeFile('docs/qa/bench-' + mode + '.json', JSON.stringify(result, null, 2) + '\n')
+  if (args.includes('--save')) {
+    const prefix = new URL(root).hostname.endsWith('.github.io') ? 'bench-live-' : 'bench-'
+    await writeFile('docs/qa/' + prefix + mode + '.json', JSON.stringify(result, null, 2) + '\n')
+  }
   if (args.includes('--strict'))
     for (const kind of ['drag', 'wheel'])
       assert.ok(result[kind].throughNextRafMs.p95 < 50, kind + ' p95 >=50 ms')

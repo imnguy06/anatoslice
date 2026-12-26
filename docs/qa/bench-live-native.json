@@ -1,0 +1,48 @@
+{
+  "root": "https://imnguy06.github.io/anatoslice/",
+  "mode": "native",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "browser": "159.0.8154.6",
+  "measuredUTC": "2026-12-26T18:00:41.056Z",
+  "loadToFullMs": 1925,
+  "renderer": "CPU depth + Canvas 2D",
+  "wheel": {
+    "synchronizedUpdates": 80,
+    "commitMs": {
+      "median": 8.6,
+      "p95": 14.7,
+      "max": 23.7,
+      "atLeast50ms": 0
+    },
+    "throughNextRafMs": {
+      "median": 16.6,
+      "p95": 19.4,
+      "max": 26.4,
+      "atLeast50ms": 0
+    },
+    "updatesPerSecond": 59.97,
+    "minIndex": 114,
+    "maxIndex": 134
+  },
+  "drag": {
+    "synchronizedUpdates": 80,
+    "commitMs": {
+      "median": 10.7,
+      "p95": 21.4,
+      "max": 30.7,
+      "atLeast50ms": 0
+    },
+    "throughNextRafMs": {
+      "median": 16.6,
+      "p95": 29.6,
+      "max": 34.5,
+      "atLeast50ms": 0
+    },
+    "updatesPerSecond": 56.61,
+    "minIndex": 114,
+    "maxIndex": 157
+  }
+}

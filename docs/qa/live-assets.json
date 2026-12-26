@@ -1,0 +1,304 @@
+{
+  "root": "https://imnguy06.github.io/anatoslice/",
+  "checkedUTC": "2026-12-26T18:01:22.618Z",
+  "count": 48,
+  "bytes": 47890097,
+  "largest": 12425067,
+  "issues": [],
+  "responses": [
+    {
+      "route": "./",
+      "status": 200,
+      "decoded": false,
+      "sha256": "77262502d2ac6dce68994bbfcd5ee5e8dbf4d0727a7404ac877080ae400c30c8"
+    },
+    {
+      "route": "404.html",
+      "status": 200,
+      "decoded": false,
+      "sha256": "77262502d2ac6dce68994bbfcd5ee5e8dbf4d0727a7404ac877080ae400c30c8"
+    },
+    {
+      "route": "app-192.png",
+      "status": 200,
+      "decoded": false,
+      "sha256": "de20343414c91829f3d08e69bd7ca4c1527f8bb34fc91221c68baf5790c3bb04"
+    },
+    {
+      "route": "app-512.png",
+      "status": 200,
+      "decoded": false,
+      "sha256": "9ce345fb5f4c4bb4f3d0d6588b475847121d0e761b2c6a5981727d9c74fe7459"
+    },
+    {
+      "route": "assets/blosc-BXsv-kgW.js",
+      "status": 200,
+      "decoded": false,
+      "sha256": "9b12f4cc404ab59431d0c143f78f25e912df286b8dcc83bb8c881660455e1437"
+    },
+    {
+      "route": "assets/chunk-INHXZS53-DAOLzMPX.js",
+      "status": 200,
+      "decoded": false,
+      "sha256": "aba197d984315ac87373cda899f22bf79abe2705e1adaa158d9bf0c8ed204cd6"
+    },
+    {
+      "route": "assets/dicom-DunjAo5C.js",
+      "status": 200,
+      "decoded": false,
+      "sha256": "ea62ff4966727b099bc5b1ab3ae6efa713ec3cc9cba0938331b7efd983f69c7d"
+    },
+    {
+      "route": "assets/ibm-plex-mono-cyrillic-400-normal-Dr9Flf8X.woff2",
+      "status": 200,
+      "decoded": false,
+      "sha256": "d1b96e1f3b6986db4666ab5eecf3d0f31958b57b3ee049e9b6d24f87d1029e63"
+    },
+    {
+      "route": "assets/ibm-plex-mono-cyrillic-ext-400-normal-D3cSlaqY.woff2",
+      "status": 200,
+      "decoded": false,
+      "sha256": "7d9be6eb666020275f19ffaede292afac93a572493b3403c1f73b4d70d106486"
+    },
+    {
+      "route": "assets/ibm-plex-mono-extra-400-normal-CxmUuivM.woff2",
+      "status": 200,
+      "decoded": false,
+      "sha256": "55f8ab1df25bc301f1ab90359ff6bd02b3ccb5b57386eadad1710541c2531002"
+    },
+    {
+      "route": "assets/ibm-plex-mono-latin-400-normal-pQfRb10J.woff2",
+      "status": 200,
+      "decoded": false,
+      "sha256": "b398bb9ac5851a7f30984dc501741f90fe57ee6d33280d5c9d7ee9bc63ca11c8"
+    },
+    {
+      "route": "assets/ibm-plex-mono-latin-ext-400-normal-DNGzVuFP.woff2",
+      "status": 200,
+      "decoded": false,
+      "sha256": "551db3bf9d398498cede7159f1e25bba04d9cc545a17cf07aba07e635533a89f"
+    },
+    {
+      "route": "assets/ibm-plex-mono-symbols2-400-normal-Dl9Kjps0.woff2",
+      "status": 200,
+      "decoded": false,
+      "sha256": "dc1d1648ee563e94f038187d71043a3d87e813f846762d45286b30d8a48664b8"
+    },
+    {
+      "route": "assets/ibm-plex-mono-vietnamese-400-normal-C25O_gUR.woff2",
+      "status": 200,
+      "decoded": false,
+      "sha256": "9efb7a12c1198dfb0d1348f0f4e73bf4c72770c22d236b3bfe20900476a5f9f0"
+    },
+    {
+      "route": "assets/index-DjC93Rj4.js",
+      "status": 200,
+      "decoded": false,
+      "sha256": "600c67d5f1c25b9214eadcd3850b6c3700c8d667ae941e0d2866acbafe6e1986"
+    },
+    {
+      "route": "assets/index-JU6s63_-.css",
+      "status": 200,
+      "decoded": false,
+      "sha256": "6746c27b9d79818f2a6dbdc98ce41cc632b0f83432d26b34ff2b8cc91a9462d4"
+    },
+    {
+      "route": "assets/inter-cyrillic-ext-wght-normal-BG0jYTdU.woff2",
+      "status": 200,
+      "decoded": false,
+      "sha256": "72df9828b1f4f9188360171a63a4d799c4bbb90c9bb4aa0783ec0f639f48a578"
+    },
+    {
+      "route": "assets/inter-cyrillic-wght-normal-D0yUc97B.woff2",
+      "status": 200,
+      "decoded": false,
+      "sha256": "0d5174e53fd0f68a521bda9803aaf8a0ad223f3093c2c7a7fc3c9e261b2f47e9"
+    },
+    {
+      "route": "assets/inter-extra-wght-normal-CwWlnjR_.woff2",
+      "status": 200,
+      "decoded": false,
+      "sha256": "c60bec5394d4b43b221bb24728962b1d261e90bf8b69ed483726d44d1a09e11a"
+    },
+    {
+      "route": "assets/inter-greek-ext-wght-normal-C3crNfvN.woff2",
+      "status": 200,
+      "decoded": false,
+      "sha256": "c6fe6df2ee08bcd8c79e2c50db965f03dcf12a63a49233402a2a8a6bdfce4f57"
+    },
+    {
+      "route": "assets/inter-greek-wght-normal-BtSaepdR.woff2",
+      "status": 200,
+      "decoded": false,
+      "sha256": "82e58a8dd5ed367f44a68d569ca5b1dbf8829881a6f2caf945961eedd59213c1"
+    },
+    {
+      "route": "assets/inter-latin-ext-wght-normal-DZcvxkTI.woff2",
+      "status": 200,
+      "decoded": false,
+      "sha256": "94a98d06adb9dec204fdd3e93b5f4358959297d6757c6643a48b780ee71ffe4b"
+    },
+    {
+      "route": "assets/inter-latin-wght-normal-CPo4TwZS.woff2",
+      "status": 200,
+      "decoded": false,
+      "sha256": "a2e46a1e7f9840d0f73f82010cb9acc0dd4e625de19e29b5b0ecf7ad14d27750"
+    },
+    {
+      "route": "assets/inter-vietnamese-wght-normal-DKY3fCyw.woff2",
+      "status": 200,
+      "decoded": false,
+      "sha256": "eee01ddd86492d5b424c871c66fd08971ac511ab9db412c1b8a87a9d266dd180"
+    },
+    {
+      "route": "assets/local-DwdkevUe.js",
+      "status": 200,
+      "decoded": false,
+      "sha256": "e4e20a43dbcd1a939d2da7c463cfbb9e2d00851cca105e690b0cd81769e50ef2"
+    },
+    {
+      "route": "assets/lz4-BNg2AEuB.js",
+      "status": 200,
+      "decoded": false,
+      "sha256": "9a2a547b81626947c2f0d477cf36accdc2669d8153cf1db5b60711cadc0bf588"
+    },
+    {
+      "route": "assets/niivue-Ombjzsfn.js",
+      "status": 200,
+      "decoded": false,
+      "sha256": "8a3143478fc50b940c8a8ceb4cce5c6b186082119121bc8075eadaca7a7d454e"
+    },
+    {
+      "route": "assets/Viewer3D-uMcsF4hW.js",
+      "status": 200,
+      "decoded": false,
+      "sha256": "552f67ef3a36a81ac93230e3661cd5fc539f604f44f8142ecee968dea8cb1a50"
+    },
+    {
+      "route": "assets/zstd-BE6vVklR.js",
+      "status": 200,
+      "decoded": false,
+      "sha256": "ec4db5037ba5ac03f0b13b3b825ed2d048d04280ece151377712b85388e74222"
+    },
+    {
+      "route": "icon.svg",
+      "status": 200,
+      "decoded": false,
+      "sha256": "e9c5755f8b99915ee489eda9931ebcf7a39bd3c5d6ef3f70ba40b74f072a079e"
+    },
+    {
+      "route": "index.html",
+      "status": 200,
+      "decoded": false,
+      "sha256": "77262502d2ac6dce68994bbfcd5ee5e8dbf4d0727a7404ac877080ae400c30c8"
+    },
+    {
+      "route": "manifest.webmanifest",
+      "status": 200,
+      "decoded": false,
+      "sha256": "58de2fe5ddc37fb1998bdbd495e903dc4d44220a7e139d283669363db661592e"
+    },
+    {
+      "route": "models/pericardial/mesh.3832058e3c.glb",
+      "status": 200,
+      "decoded": false,
+      "sha256": "3832058e3cf1e24362c8dfb576b0c80650aa34b3b7b0485c0b4dd0f0479832a9"
+    },
+    {
+      "route": "models/pleural/mesh.838a1b9bd7.glb",
+      "status": 200,
+      "decoded": false,
+      "sha256": "838a1b9bd7b3f6749226d24dcd26360a26f5bc208245b81d6561412f122d81bf"
+    },
+    {
+      "route": "models/thorax/mesh.93cb44484c.glb",
+      "status": 200,
+      "decoded": false,
+      "sha256": "93cb44484cdf44b6b15b05490aeaa7537eb7e43c7f99caa9a663f58d3b717f55"
+    },
+    {
+      "route": "sw.js",
+      "status": 200,
+      "decoded": false,
+      "sha256": "7f9f31f8fee7772c3d1a84ef991df72ac2b11b18b163a75bf7a752d7f542085a"
+    },
+    {
+      "route": "third-party.txt",
+      "status": 200,
+      "decoded": false,
+      "sha256": "cbaa6100bf0617ad0cfeaf6fb6f61189222c9161b3a00816fa4013ee04e6ae9b"
+    },
+    {
+      "route": "volumes/pericardial/ct.d829eed1af.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "d829eed1afc72f607f39ab1c94dd842fcd57782a8319a15e7ffad9b6a1345b33"
+    },
+    {
+      "route": "volumes/pericardial/labels.3976f303b6.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "3976f303b6a29f7ad415f1fe064d2e0913e7e467a6f60a596faa8033abfdf80f"
+    },
+    {
+      "route": "volumes/pericardial/manifest.json",
+      "status": 200,
+      "decoded": false,
+      "sha256": "a1f6f5a29123525c54b3a0e74c9e27ae8e1b3bbe0fff65aeded1552e0bf06fc0"
+    },
+    {
+      "route": "volumes/pericardial/preview.3ed73cd8a8.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "3ed73cd8a8850ac3c79436918ddb16a442ba5b0fe6ac3ec0a257a8ccb97fa939"
+    },
+    {
+      "route": "volumes/pleural/ct.78ca786b69.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "78ca786b691eeae07eb2cc816eef8d1f31a1e9f3bed0cc37863166bb86550174"
+    },
+    {
+      "route": "volumes/pleural/labels.c82a4a2f3d.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "c82a4a2f3dcd1bfdb5404c6133d0e79f94fa7a304328cef60305f96f34d6e526"
+    },
+    {
+      "route": "volumes/pleural/manifest.json",
+      "status": 200,
+      "decoded": false,
+      "sha256": "202c41e067ed560fe0bc4f23d0dee809717d71861334ab1347b5fefe0616db7a"
+    },
+    {
+      "route": "volumes/pleural/preview.fa95e5dfe2.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "fa95e5dfe236b3f4589f7a4ec3c390a3248a9874ec6aeea19ed374b5720d9b06"
+    },
+    {
+      "route": "volumes/thorax/ct.0fd9707726.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "0fd970772689411f6a3bcfd650f3f874ebdf7022f0ca7515cc3b67210355d52e"
+    },
+    {
+      "route": "volumes/thorax/labels.54f3d0f00e.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "54f3d0f00eb08670576cdaa1ea0effbdd367bbaf2c0d1c7650d911d6383203f0"
+    },
+    {
+      "route": "volumes/thorax/manifest.json",
+      "status": 200,
+      "decoded": false,
+      "sha256": "3c9b26756a86ca7b03bdc0dcd28e9bdc7da58db2be7927448dae353fd861227f"
+    },
+    {
+      "route": "volumes/thorax/preview.9da6c0453f.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "9da6c0453f8c7453e4b06d658697e3d60614812b53a17cb8eb41ab8eb613e161"
+    }
+  ]
+}

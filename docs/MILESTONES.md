@@ -1,6 +1,22 @@
 # AnatoSlice | Biên bản nghiệm thu
 
-Mỗi ảnh được chụp từ bản chạy tại mốc tương ứng, không dùng để vẽ lát CT trong trình xem. Thời gian và sai số kiểm thử kỹ thuật không phải kết quả thẩm định lâm sàng.
+Ngày 27/12/2026 · [Mở AnatoSlice](https://imnguy06.github.io/anatoslice/) · [Mã nguồn và cách chạy](https://github.com/imnguy06/anatoslice) · [Trạng thái triển khai](https://github.com/imnguy06/anatoslice/actions/workflows/deploy.yml)
+
+Từng ảnh được chụp từ bản chạy ở mốc tương ứng. Ứng dụng nội suy CT trực tiếp từ volume, không dùng ảnh chụp để tạo lát cắt. **Chỉ dùng học tập, không thay thế chẩn đoán lâm sàng.** Các kết quả hình học, tốc độ và kiểm tra nguồn không phải thẩm định lâm sàng.
+
+## Kết quả theo phiên bản
+
+Đã chạy lại `npm test` và `npm run check:refs` lần lượt trên các commit A đến F trong bản sao tách biệt. Mốc G chạy cả hai trong GitHub Actions. Số mục là số hàng dữ liệu học, không tính bản ghi cấu hình atlas.
+
+| Mốc và commit | Ảnh | Vitest | check:refs | Nguồn y khoa mới |
+| --- | --- | ---: | --- | ---: |
+| [A · Hình học](https://github.com/imnguy06/anatoslice/commit/2942c93ee3fee22b45ed6076e9ca08038d558955) | [Giao tuyến](milestones/a.png) | 17/17 | Đạt, 2 nguồn, 0 mục | 2 |
+| [B · Cắt 3D](https://github.com/imnguy06/anatoslice/commit/b4a6a1d4e5237d05000bb98c46646aa595e8f402) | [Mặt phẳng](milestones/b.png) | 17/17 | Đạt, 9 nguồn, 36 mục | 7 |
+| [C · Đồng bộ](https://github.com/imnguy06/anatoslice/commit/6afbd18a5a6ec7798b39aca6041a5a6af8cf878a) | [MPR](milestones/c.png) | 22/22 | Đạt, 9 nguồn, 36 mục | 0 |
+| [D · Đo và chọn](https://github.com/imnguy06/anatoslice/commit/b28e8bab29b932cef483f75ee705f8c741384575) | [Thước đo](milestones/d.png) | 28/28 | Đạt, 11 nguồn, 38 mục | 2 |
+| [E · Học](https://github.com/imnguy06/anatoslice/commit/6fdd824706ada39352f28076d3b16064c6e65b53) | [Câu hỏi](milestones/e.png) | 34/34 | Đạt, 15 nguồn, 76 mục | 4 |
+| [F · So sánh và ngoại tuyến](https://github.com/imnguy06/anatoslice/commit/b677955e002da17850173f8b108691a8604242d1) | [Hai cửa sổ](milestones/f.png) | 44/44 | Đạt, 15 nguồn, 76 mục | 0 |
+| [G · GitHub Pages](https://github.com/imnguy06/anatoslice/commit/49736c4e2fb5c4cb429c7368d8464b8a72643bb3) | [Bản công khai](milestones/g.png) | 44/44 | Đạt, 15 nguồn, 76 mục | 0 |
 
 ## A. Dữ liệu và hệ tọa độ
 
@@ -60,3 +76,39 @@ Chạy `npm ci && npm run dev`, mở đường dẫn `anatoslice/docs/qa/` ở m
 | [Ép ghép hình qua SwiftShader, ứng dụng chọn CPU](qa/bench-swiftshader.json) | 23,6 / 21,8 ms | 99,8 / 93,3 ms | 159/160 | 3.142 ms |
 
 Mốc 50 ms đạt ở hai cấu hình đầu, không đạt khi ép SwiftShader. Không có GPU vật lý để đo đối chứng. Các giá trị tải cục bộ không dự báo thời gian tải từ Pages qua mạng di động.
+
+## G. Kiểm tra trên GitHub Pages
+
+[Ảnh chụp 1440 × 900](milestones/g.png) · [Bản công khai](https://imnguy06.github.io/anatoslice/) · [Lần triển khai đầu](https://github.com/imnguy06/anatoslice/actions/runs/51986262635). Chỉ tải thư mục dist lên Pages. Không dùng máy chủ tính toán hay dịch vụ triển khai thứ hai.
+
+- **Triển khai**: [job kiểm thử](https://github.com/imnguy06/anatoslice/actions/runs/51986262635/job/160733947106) chạy Node.js 24.24.0, npm ci, lint, 44/44 Vitest, check:refs và build. [Job Pages](https://github.com/imnguy06/anatoslice/actions/runs/51986262635/job/160734218901) thành công. Bản ngoại tuyến 81441246c30e8aa1050e có 36 tệp cốt lõi và 10 tệp tùy chọn.
+- **Tài nguyên**: [trang gốc và 48 tệp](qa/live-assets.json) đều HTTP 200 và khớp bản dựng, gồm cả 404.html, sw.js, phông chữ, mesh và ba bộ CT. Tổng 47.890.097 byte (47,89 MB); tệp lớn nhất 12.425.067 byte (12,43 MB). Cách kiểm lại: `npm run build`, sau đó `npm run check:pages` từ cùng phiên bản.
+- **Thao tác thực tế**: [Chromium, CPU](qa/live.json) đạt 9 nhóm, 48 URL; [WebGL 2 qua SwiftShader](qa/live-webgl.json) đạt 6 nhóm, 38 URL. Không ghi nhận lỗi HTTP, lỗi trang hoặc yêu cầu gửi dữ liệu trong các luồng được thử. Đã kiểm tra hai chiều chọn cấu trúc và đổi lát, MPR, lát xiên, W/L, đo, xuất PNG, ngắt mạng, mở hai ca và thả tệp mẫu. Không thử với thông tin bệnh nhân thật.
+- **Tốc độ trên Pages**: [Chromium mặc định 1366 × 768, trình dựng CPU](qa/bench-live-native.json), 80 thao tác kéo và 80 cuộn sau làm nóng. P95 đến khung hình tiếp theo là 29,6 ms khi kéo và 19,4 ms khi cuộn, tối đa 34,5 và 26,4 ms. Không lượt nào trong 160 lượt chạm ngưỡng 50 ms. Lần chạy này tải xong bản đầy đủ sau 1,925 giây. Kết quả riêng lần đo, không phải cam kết cho mọi thiết bị hoặc đường truyền.
+- **Nguồn**: không thêm nguồn y khoa. `npm run check:refs` đạt 15 nguồn, 76 mục, không trùng hay mồ côi. Cả 30/30 cấu trúc, 30/30 câu hỏi và 2/2 ca đều có nguồn đã đối chiếu. Không còn hàng đánh dấu [CẦN NGUỒN] trong nội dung học. Tài liệu kỹ thuật mới: [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages), [giới hạn Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) và [ghi công, giấy phép](../NOTICE.md).
+
+## Rà soát giao diện
+
+Định hướng: sinh viên học bằng một điểm giải phẫu liên kết trên hai khung. Giao diện lấy cách bố trí của máy trạm đọc phim, giữ vùng điều khiển tối và gọn để người học tập trung vào CT và mô hình. Dấu hiệu nhận biết là tay nắm xanh ngọc trên mặt cắt đi cùng tâm ngắm của lát CT.
+
+Đây là sản phẩm xây mới, không có giao diện cũ để so sánh. Có thể đối chiếu [khung 3D ban đầu](milestones/b.png) với [bản hoàn thiện](milestones/g.png). Quy trình dựa trên [unslop của Damir Sokolovsky](https://github.com/heydamir/unslop), có điều chỉnh theo chức năng y khoa.
+
+| Hạng mục | Quyết định và cách kiểm tra |
+| --- | --- |
+| Khoảng cách | Dùng nút công cụ 32 px và nhóm theo thao tác. Cột tên, biểu tượng và nút mắt thẳng hàng để dò cấu trúc theo chiều dọc. |
+| Màu | Nền #0E1114, bảng #151A1F, nhấn #2BB5A0. Dùng thêm đường viền, tên, điểm đánh dấu và dấu chọn để không buộc người học phân biệt màu. |
+| Biểu tượng | Dùng bộ nét Lucide kèm mô tả thao tác. Nút ẩn nhãn và đặt lại luôn có phím tắt. |
+| Câu chữ | Đặt tên theo tác vụ: Khám phá, Trắc nghiệm, Ca lâm sàng, Đọc phim. Phân biệt phim tham chiếu và bệnh cảnh minh họa khác người. |
+| Chữ và số | Inter có dấu tiếng Việt cho văn bản. IBM Plex Mono cho HU, W/L, vị trí lát và tọa độ để số không nhảy cột. |
+| Bố cục | Cây bên trái, hai khung ở giữa, thông tin và trích dẫn bên phải. Thu bảng khi màn hình hẹp, cho đổi thứ tự, thay đổi kích thước và phóng riêng từng khung. |
+| Điều khiển | Viền mảnh, góc nút 5 px, chỉ báo tiêu điểm khi dùng bàn phím. Hướng và thước tỷ lệ nằm sát mép để không che giải phẫu ở tâm ảnh. |
+| Ảnh | Lát CT lấy từ volume, 3D từ nhãn trong cùng nghiên cứu. Không tạo ảnh minh họa bằng AI và không sử dụng lời nhắc tạo ảnh. |
+| Chuyển động | Phản hồi màu trong 140 ms, di chuyển camera khi định vị. Tôn trọng tùy chọn giảm chuyển động; không thêm hiệu ứng chuyển cảnh giữa các lát. |
+
+## Giới hạn và giai đoạn 2
+
+- **Kiểm duyệt**: cần giảng viên chẩn đoán hình ảnh rà từng nhãn, diễn giải, ca và bản dịch. Đối chiếu DOI/PMID và kiểm tra nhãn không thể thay thế bước này.
+- **Thiết bị**: cần đo trên GPU vật lý, iPad và máy cấu hình thấp, nhất là trường hợp ghép hình phần mềm chậm. Đã có điều khiển bàn phím, chỉ báo tiêu điểm và thử kích thước màn hình, chưa chứng nhận tuân thủ WCAG AA toàn diện.
+- **Ca lâm sàng**: không được diễn giải hai CT như phim trước và sau điều trị của một người. [Nguồn ảnh](https://zenodo.org/records/20272295) và [DataCite](https://api.datacite.org/dois/10.5281/zenodo.20272295) ghi CC BY 4.0; metadata bên trong bản tải ghi Apache 2.0. Đã giữ ghi công và cả văn bản giấy phép. Cần làm rõ khác biệt với tác giả trước khi tái sử dụng rộng hơn.
+- **Dữ liệu riêng**: không ghép mô hình atlas lên phim người khác. Chưa xử lý DICOM nén, đa khung hoặc ảnh nguồn xiên. Chỉ mở tệp đã ẩn danh.
+- **Mở rộng**: ưu tiên bộ đa phương thức đã đồng đăng ký để so sánh MRI T1/T2 hoặc CT/MRI. Sau đó mới thêm hình chiếu mô phỏng từ CT, ghi rõ không phải phim X-quang thật, rồi thêm vùng đầu não bằng cấu hình riêng.

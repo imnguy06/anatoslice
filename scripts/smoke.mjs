@@ -318,11 +318,11 @@ try {
     requests: [...http].sort(),
   }
   assert.deepEqual(issues, [])
-  if (args.includes('--save'))
-    await writeFile(
-      'docs/qa/' + (webgl ? 'webgl' : root.includes('github.io') ? 'live' : 'smoke') + '.json',
-      JSON.stringify(report, null, 2) + '\n',
-    )
+  if (args.includes('--save')) {
+    const live = new URL(root).hostname.endsWith('.github.io')
+    const name = live ? (webgl ? 'live-webgl' : 'live') : webgl ? 'webgl' : 'smoke'
+    await writeFile('docs/qa/' + name + '.json', JSON.stringify(report, null, 2) + '\n')
+  }
   console.log(
     'OK:',
     http.size,

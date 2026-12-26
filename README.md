@@ -6,7 +6,7 @@ Kéo mặt cắt trên mô hình lồng ngực để xem CT tại cùng vị tr�
 
 > **Chỉ dùng học tập, không thay thế chẩn đoán lâm sàng.** Mô hình minh họa, vị trí xấp xỉ, chỉ dùng cho học tập, không dùng chẩn đoán. Cập nhật nội dung: 27/12/2026.
 
-![Mô hình 3D và CT lồng ngực tại cùng một điểm giải phẫu](docs/milestones/tablet.png)
+![Mô hình 3D và CT lồng ngực tại cùng một điểm giải phẫu trên GitHub Pages](docs/milestones/g.png)
 
 ## Dùng thử trong một phút
 
@@ -61,6 +61,15 @@ npm run bench -- --swiftshader
 
 Các script trình duyệt chạy trên bản preview, không phải máy chủ HMR. Có thể truyền URL tuyệt đối kết thúc bằng dấu / và thêm `--save` để ghi báo cáo. `--native` giữ cấu hình trình duyệt mặc định, không đảm bảo có GPU thật. `--strict` tắt GPU và yêu cầu P95 dưới 50 ms ở cả kéo và cuộn. Ý nghĩa phép đo, cấu hình chậm và giới hạn thử nghiệm nằm trong [biên bản F](docs/MILESTONES.md#thời-gian-đồng-bộ).
 
+Để kiểm tra **sau triển khai**, đợi job Pages xanh rồi thực hiện từ đúng phiên bản đã build. Lệnh đầu dùng curl so sánh nội dung trang gốc và từng tệp với dist, kể cả 404.html, Service Worker và các ca tùy chọn. Chạy đo tốc độ riêng, không chạy song song với bài thử WebGL. Nếu đổi tên repo, truyền URL mới cho cả bốn lệnh.
+
+```sh
+npm run check:pages -- https://imnguy06.github.io/anatoslice/
+npm run smoke -- https://imnguy06.github.io/anatoslice/
+npm run smoke -- https://imnguy06.github.io/anatoslice/ --webgl
+npm run bench -- https://imnguy06.github.io/anatoslice/ --native --strict
+```
+
 ## Dữ liệu, tọa độ và giới hạn
 
 - **Atlas**: [TotalSegmentator v2.0.1](https://zenodo.org/records/10047292), s0372, nhãn no_pathology trong meta.csv. Một CT lồng ngực, 237 × 191 × 211 voxel, khoảng cách 1,5 mm trên ba trục, 30 mục, có gộp xương theo nhóm. Nhãn này không phải lời xác nhận phim bình thường của bác sĩ. [Bài báo gốc](https://pmc.ncbi.nlm.nih.gov/articles/PMC10546353/) mô tả phiên bản trước, không thay cho hồ sơ v2.
@@ -96,7 +105,7 @@ node scripts/prepare-data/compress.mjs thorax pleural pericardial
 python scripts/prepare-data/audit.py thorax pleural pericardial
 ```
 
-Với bộ mới, cung cấp CT và các mask nhị phân cùng affine, cùng kích thước trong `.cache/atlas/<study>/`. Tạo cấu hình xử lý theo [thorax.json](scripts/prepare-data/thorax.json), gồm giới hạn crop phải mở, kích thước lẻ, nhãn liên tiếp từ 1 và các cặp phải/trái cần kiểm tra. Truyền tên cấu hình cho ba lệnh cuối. Quy tắc gộp: nhãn sau ghi đè phần chồng lên nhãn trước. Kiểm tra trường overlap và ảnh giao tuyến trong `.cache/mesh/<id>/`. Khi đổi dữ liệu, rà lại tệp có hash cũ trước khi loại khỏi public.
+Với bộ mới, cung cấp CT và các mask nhị phân cùng affine, cùng kích thước trong `.cache/atlas/<study>/`. Tạo cấu hình xử lý theo [thorax.json](scripts/prepare-data/thorax.json). Khoảng cắt của từng trục bao gồm chỉ số đầu, không bao gồm chỉ số cuối. Chọn kích thước lẻ, nhãn liên tiếp từ 1 và các cặp phải/trái cần kiểm tra. Truyền tên cấu hình cho ba lệnh cuối. Quy tắc gộp: nhãn sau ghi đè phần chồng lên nhãn trước. Kiểm tra trường overlap và ảnh giao tuyến trong `.cache/mesh/<id>/`. Khi đổi dữ liệu, rà lại tệp có hash cũ trước khi loại khỏi public.
 
 ## Kiểm soát nguồn
 

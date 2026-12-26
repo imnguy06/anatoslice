@@ -12,6 +12,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "check:refs": "node scripts/check-refs.mjs",
+    "check:pages": "node scripts/check-pages.mjs",
     "verify:refs": "node scripts/check-refs.mjs --online",
     "lint": "tsc --noEmit && eslint src tests --max-warnings 0",
     "build": "npm run check:refs && tsc --noEmit && vite build && node scripts/post-build.mjs",
