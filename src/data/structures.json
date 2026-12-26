@@ -1,1 +1,784 @@
-[]
+[
+  {
+    "id": 1,
+    "dataset": "thorax",
+    "vi": "Thùy trên phổi phải",
+    "en": "Superior lobe of right lung",
+    "latin": "Lobus superior pulmonis dextri",
+    "ta": 3284,
+    "part": 3,
+    "page": 192,
+    "group": "resp",
+    "color": "#d7a69e",
+    "description": {
+      "vi": "Một trong ba thùy phổi phải. Khe ngang ngăn thùy trên với thùy giữa.",
+      "en": "One of the three right lung lobes. The horizontal fissure separates it from the middle lobe."
+    },
+    "clinical": {
+      "vi": "Theo dõi khe ngang và xem lại vùng sát trung thất trên lát trán.",
+      "en": "Follow the horizontal fissure and review the paramediastinal lung on coronal views."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "ts2",
+      "blind",
+      "fleischner"
+    ]
+  },
+  {
+    "id": 2,
+    "dataset": "thorax",
+    "vi": "Thùy giữa phổi phải",
+    "en": "Middle lobe of right lung",
+    "latin": "Lobus medius pulmonis dextri",
+    "ta": 3289,
+    "part": 3,
+    "page": 192,
+    "group": "resp",
+    "color": "#cd948c",
+    "description": {
+      "vi": "Nằm giữa khe ngang và khe chếch của phổi phải.",
+      "en": "Lies between the horizontal and oblique fissures of the right lung."
+    },
+    "clinical": {
+      "vi": "Đổi sang mặt phẳng dọc để nhận rõ hai khe và bờ thùy cạnh tim.",
+      "en": "Use a sagittal slice to trace both fissures and the margin next to the heart."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "ts2",
+      "blind",
+      "fleischner"
+    ]
+  },
+  {
+    "id": 3,
+    "dataset": "thorax",
+    "vi": "Thùy dưới phổi phải",
+    "en": "Inferior lobe of right lung",
+    "latin": "Lobus inferior pulmonis dextri",
+    "ta": 3293,
+    "part": 3,
+    "page": 192,
+    "group": "resp",
+    "color": "#ad7775",
+    "description": {
+      "vi": "Khe chếch ngăn thùy dưới với các thùy còn lại của phổi phải.",
+      "en": "The oblique fissure separates the lower lobe from the other right lung lobes."
+    },
+    "clinical": {
+      "vi": "Kiểm tra phần phổi sát cơ hoành và dọc bờ sau khi cuộn lát.",
+      "en": "Inspect the lung next to the diaphragm and posterior margin as you scroll."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "ts2",
+      "blind",
+      "fleischner"
+    ]
+  },
+  {
+    "id": 4,
+    "dataset": "thorax",
+    "vi": "Thùy trên phổi trái",
+    "en": "Superior lobe of left lung",
+    "latin": "Lobus superior pulmonis sinistri",
+    "ta": 3300,
+    "part": 3,
+    "page": 192,
+    "group": "resp",
+    "color": "#d7a29c",
+    "description": {
+      "vi": "Một trong hai thùy phổi trái, ngăn với thùy dưới bởi khe chếch.",
+      "en": "One of two lobes of the left lung, separated from the lower lobe by the oblique fissure."
+    },
+    "clinical": {
+      "vi": "Xem lại nhu mô sát cung động mạch chủ, nơi tổn thương nhỏ có thể bị bỏ qua.",
+      "en": "Recheck the lung beside the aortic arch, a potential blind spot."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "ts2",
+      "blind",
+      "fleischner"
+    ]
+  },
+  {
+    "id": 5,
+    "dataset": "thorax",
+    "vi": "Thùy dưới phổi trái",
+    "en": "Inferior lobe of left lung",
+    "latin": "Lobus inferior pulmonis sinistri",
+    "ta": 3308,
+    "part": 3,
+    "page": 192,
+    "group": "resp",
+    "color": "#b87e79",
+    "description": {
+      "vi": "Thùy phổi trái nằm dưới và sau khe chếch trên các lát dọc của bộ CT này.",
+      "en": "The left lung lobe below and behind the oblique fissure on this study’s sagittal views."
+    },
+    "clinical": {
+      "vi": "Theo dõi liên tục bờ phổi cạnh tim, động mạch chủ và cơ hoành.",
+      "en": "Follow the lung border along the heart, aorta and diaphragm."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "ts2",
+      "blind",
+      "fleischner"
+    ]
+  },
+  {
+    "id": 6,
+    "dataset": "thorax",
+    "vi": "Khí quản",
+    "en": "Trachea",
+    "latin": "Trachea",
+    "ta": 3213,
+    "part": 3,
+    "page": 189,
+    "group": "resp",
+    "color": "#acbfc2",
+    "description": {
+      "vi": "Ống dẫn khí nối tiếp thanh quản, chia thành hai phế quản chính ở đầu dưới.",
+      "en": "An airway that continues from the larynx and divides into the two main bronchi."
+    },
+    "clinical": {
+      "vi": "Cuộn qua chỗ phân đôi, kiểm tra lòng và đường viền thành khí quản.",
+      "en": "Scroll through the bifurcation and check the lumen and tracheal wall contour."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "ts2",
+      "blind"
+    ]
+  },
+  {
+    "id": 7,
+    "dataset": "thorax",
+    "vi": "Tim",
+    "en": "Heart",
+    "latin": "Cor",
+    "ta": 3932,
+    "part": 4,
+    "page": 174,
+    "group": "cardiac",
+    "color": "#b54e4c",
+    "description": {
+      "vi": "Tim nằm trên cơ hoành, sau xương ức và hơi lệch sang trái.",
+      "en": "The heart lies on the diaphragm, behind the sternum and slightly to the left."
+    },
+    "clinical": {
+      "vi": "Khi đọc CT ngực, xem lại tim và khoang màng ngoài tim ở cửa sổ trung thất.",
+      "en": "Review the heart and pericardial space on mediastinal windows."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "ts2",
+      "blind"
+    ]
+  },
+  {
+    "id": 8,
+    "dataset": "thorax",
+    "vi": "Động mạch chủ",
+    "en": "Aorta",
+    "latin": "Aorta",
+    "ta": 4175,
+    "part": 4,
+    "page": 180,
+    "group": "cardiac",
+    "color": "#df6661",
+    "description": {
+      "vi": "Động mạch chủ xuất phát từ tâm thất trái. Đoạn lên nối với cung động mạch chủ rồi chuyển thành đoạn xuống.",
+      "en": "The aorta arises from the left ventricle. The ascending aorta continues into the arch and then the descending aorta."
+    },
+    "clinical": {
+      "vi": "Theo dõi liên tục thành mạch qua cung và đoạn xuống. Đối chiếu thêm lát dọc để tránh bỏ sót bất thường khu trú.",
+      "en": "Trace the vessel wall through the arch and descending aorta. Cross-check sagittal images for focal abnormalities."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "ts2",
+      "blind"
+    ]
+  },
+  {
+    "id": 9,
+    "dataset": "thorax",
+    "vi": "Tĩnh mạch phổi",
+    "en": "Pulmonary veins",
+    "latin": "Venae pulmonales",
+    "ta": 4107,
+    "part": 4,
+    "page": 177,
+    "group": "cardiac",
+    "color": "#799ace",
+    "description": {
+      "vi": "Các tĩnh mạch phổi đổ vào tâm nhĩ trái. Nhãn này gộp các nhánh được phân đoạn.",
+      "en": "The pulmonary veins enter the left atrium. This label groups the segmented branches."
+    },
+    "clinical": {
+      "vi": "Theo từng nhánh từ rốn phổi về tâm nhĩ trái trên nhiều lát liên tiếp.",
+      "en": "Track each branch from the hilum toward the left atrium across successive images."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "ts2",
+      "blind"
+    ]
+  },
+  {
+    "id": 10,
+    "dataset": "thorax",
+    "vi": "Tĩnh mạch chủ trên",
+    "en": "Superior vena cava",
+    "latin": "Vena cava superior",
+    "ta": 4745,
+    "part": 4,
+    "page": 182,
+    "group": "cardiac",
+    "color": "#6c96c7",
+    "description": {
+      "vi": "Hai tĩnh mạch cánh tay đầu hợp thành tĩnh mạch chủ trên, đổ về tâm nhĩ phải.",
+      "en": "The brachiocephalic veins join to form the superior vena cava, which drains to the right atrium."
+    },
+    "clinical": {
+      "vi": "Tìm hợp lưu rồi cuộn xuống theo bờ phải xương ức đến tâm nhĩ phải.",
+      "en": "Find the confluence and scroll down along the right sternal border to the right atrium."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "ts2",
+      "blind"
+    ]
+  },
+  {
+    "id": 11,
+    "dataset": "thorax",
+    "vi": "Tĩnh mạch chủ dưới",
+    "en": "Inferior vena cava",
+    "latin": "Vena cava inferior",
+    "ta": 4991,
+    "part": 4,
+    "page": 182,
+    "group": "cardiac",
+    "color": "#7e9bbb",
+    "description": {
+      "vi": "Đưa máu tĩnh mạch từ phần cơ thể dưới cơ hoành về tâm nhĩ phải.",
+      "en": "Returns venous blood from below the diaphragm to the right atrium."
+    },
+    "clinical": {
+      "vi": "Tìm đoạn mạch đi qua cơ hoành. Nhãn chỉ bao phủ phần nằm trong vùng cắt.",
+      "en": "Find the vessel as it passes through the diaphragm. Only the cropped segment is shown."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "ts2",
+      "blind"
+    ]
+  },
+  {
+    "id": 12,
+    "dataset": "thorax",
+    "vi": "Tiểu nhĩ trái",
+    "en": "Left auricle of heart",
+    "latin": "Auricula sinistra cordis",
+    "ta": 4055,
+    "part": 4,
+    "page": 178,
+    "group": "cardiac",
+    "color": "#d78576",
+    "description": {
+      "vi": "Phần phụ thông với tâm nhĩ trái. Nhãn tiểu nhĩ được tách riêng khỏi khối tim.",
+      "en": "An appendage communicating with the left atrium. Its label is separate from the heart mask."
+    },
+    "clinical": {
+      "vi": "Đối chiếu vị trí tiểu nhĩ với bờ tim trái ở nhiều lát liên tiếp.",
+      "en": "Compare the appendage with the left cardiac contour on consecutive slices."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "ts2",
+      "blind"
+    ]
+  },
+  {
+    "id": 13,
+    "dataset": "thorax",
+    "vi": "Thân động mạch cánh tay đầu",
+    "en": "Brachiocephalic trunk",
+    "latin": "Truncus brachiocephalicus",
+    "ta": 4179,
+    "part": 4,
+    "page": 180,
+    "group": "cardiac",
+    "color": "#d85c57",
+    "description": {
+      "vi": "Nhánh của cung động mạch chủ chia thành động mạch cảnh chung phải và động mạch dưới đòn phải.",
+      "en": "An aortic arch branch that divides into the right common carotid and right subclavian arteries."
+    },
+    "clinical": {
+      "vi": "Lần từ cung lên chỗ chia nhánh, sau đó kiểm tra lại ở mặt phẳng trán.",
+      "en": "Follow it from the arch to the bifurcation and confirm on coronal views."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "ts2",
+      "blind"
+    ]
+  },
+  {
+    "id": 14,
+    "dataset": "thorax",
+    "vi": "Động mạch dưới đòn phải",
+    "en": "Right subclavian artery",
+    "latin": "Arteria subclavia dextra",
+    "ta": 4182,
+    "part": 4,
+    "page": 180,
+    "group": "cardiac",
+    "color": "#d55e58",
+    "description": {
+      "vi": "Nhánh của thân động mạch cánh tay đầu đi về phía chi trên phải.",
+      "en": "An artery arising from the brachiocephalic trunk toward the right upper limb."
+    },
+    "clinical": {
+      "vi": "So sánh nguyên ủy hai động mạch dưới đòn ở phần trên lồng ngực.",
+      "en": "Compare the origins of the subclavian arteries in the upper thorax."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "ts2",
+      "blind"
+    ]
+  },
+  {
+    "id": 15,
+    "dataset": "thorax",
+    "vi": "Động mạch dưới đòn trái",
+    "en": "Left subclavian artery",
+    "latin": "Arteria subclavia sinistra",
+    "ta": 4184,
+    "part": 4,
+    "page": 180,
+    "group": "cardiac",
+    "color": "#d55e58",
+    "description": {
+      "vi": "Nhánh trực tiếp của cung động mạch chủ đi về phía chi trên trái.",
+      "en": "A direct branch of the aortic arch toward the left upper limb."
+    },
+    "clinical": {
+      "vi": "Theo mạch từ cung, phân biệt với động mạch cảnh chung trái ở gần đó.",
+      "en": "Follow it from the arch and distinguish it from the left common carotid artery."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "ts2",
+      "blind"
+    ]
+  },
+  {
+    "id": 16,
+    "dataset": "thorax",
+    "vi": "Động mạch cảnh chung phải",
+    "en": "Right common carotid artery",
+    "latin": "Arteria carotis communis dextra",
+    "ta": 4181,
+    "part": 4,
+    "page": 180,
+    "group": "cardiac",
+    "color": "#cf615b",
+    "description": {
+      "vi": "Động mạch cấp máu vùng đầu cổ, xuất phát từ thân động mạch cánh tay đầu.",
+      "en": "An artery supplying the head and neck that arises from the brachiocephalic trunk."
+    },
+    "clinical": {
+      "vi": "Đối chiếu nhánh đi lên với động mạch dưới đòn phải đi ra ngoài.",
+      "en": "Compare its superior course with the lateral course of the right subclavian artery."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "ts2",
+      "blind"
+    ]
+  },
+  {
+    "id": 17,
+    "dataset": "thorax",
+    "vi": "Động mạch cảnh chung trái",
+    "en": "Left common carotid artery",
+    "latin": "Arteria carotis communis sinistra",
+    "ta": 4183,
+    "part": 4,
+    "page": 180,
+    "group": "cardiac",
+    "color": "#cf615b",
+    "description": {
+      "vi": "Nhánh cấp máu vùng đầu cổ, xuất phát trực tiếp từ cung động mạch chủ.",
+      "en": "An artery supplying the head and neck that arises directly from the aortic arch."
+    },
+    "clinical": {
+      "vi": "Kiểm tra nguyên ủy trên cung giữa thân cánh tay đầu và động mạch dưới đòn trái.",
+      "en": "Identify its origin between the brachiocephalic trunk and left subclavian artery."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "ts2",
+      "blind"
+    ]
+  },
+  {
+    "id": 18,
+    "dataset": "thorax",
+    "vi": "Tĩnh mạch cánh tay đầu phải",
+    "en": "Right brachiocephalic vein",
+    "latin": "Vena brachiocephalica dextra",
+    "ta": 4792,
+    "part": 4,
+    "page": 182,
+    "group": "cardiac",
+    "color": "#7799c8",
+    "description": {
+      "vi": "Hợp lưu của tĩnh mạch cảnh trong phải và tĩnh mạch dưới đòn phải.",
+      "en": "Formed by the union of the right internal jugular and right subclavian veins."
+    },
+    "clinical": {
+      "vi": "Lần xuống vị trí hợp với tĩnh mạch bên trái để tạo tĩnh mạch chủ trên.",
+      "en": "Trace it down to its junction with the left vein, where the superior vena cava begins."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "ts2",
+      "blind"
+    ]
+  },
+  {
+    "id": 19,
+    "dataset": "thorax",
+    "vi": "Tĩnh mạch cánh tay đầu trái",
+    "en": "Left brachiocephalic vein",
+    "latin": "Vena brachiocephalica sinistra",
+    "ta": 4794,
+    "part": 4,
+    "page": 182,
+    "group": "cardiac",
+    "color": "#7799c8",
+    "description": {
+      "vi": "Hợp lưu của tĩnh mạch cảnh trong trái và tĩnh mạch dưới đòn trái.",
+      "en": "Formed by the left internal jugular and left subclavian veins."
+    },
+    "clinical": {
+      "vi": "Xem đường đi ngang trung thất trên phim này tới hợp lưu tĩnh mạch chủ trên.",
+      "en": "Trace the course across the mediastinum in this study to the superior vena cava."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "ts2",
+      "blind"
+    ]
+  },
+  {
+    "id": 20,
+    "dataset": "thorax",
+    "vi": "Thực quản",
+    "en": "Esophagus",
+    "latin": "Oesophagus",
+    "ta": 2887,
+    "part": 3,
+    "page": 196,
+    "group": "digest",
+    "color": "#ccb29b",
+    "description": {
+      "vi": "Thực quản đi từ họng đến dạ dày. Đoạn ngực liên quan với khí quản ở trước và cột sống ở sau.",
+      "en": "The esophagus connects the pharynx to the stomach. In the chest, it is related anteriorly to the trachea and posteriorly to the spine."
+    },
+    "clinical": {
+      "vi": "Xem các chỗ liên quan với cung động mạch chủ và cơ hoành trên những lát liên tiếp.",
+      "en": "Inspect the relationships to the aortic arch and diaphragm on consecutive slices."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "ts2"
+    ]
+  },
+  {
+    "id": 21,
+    "dataset": "thorax",
+    "vi": "Tủy sống",
+    "en": "Spinal cord",
+    "latin": "Medulla spinalis",
+    "ta": 6049,
+    "part": 5,
+    "page": 227,
+    "group": "nerve",
+    "color": "#dcbd76",
+    "description": {
+      "vi": "Phần của hệ thần kinh trung ương nằm trong ống sống.",
+      "en": "The part of the central nervous system situated within the vertebral canal."
+    },
+    "clinical": {
+      "vi": "Dùng mặt phẳng dọc để đối chiếu nhãn tủy với ống sống. Đường viền hiển thị là nhãn phân đoạn.",
+      "en": "Use a sagittal view to compare the cord label with the canal. The outline is a segmentation."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "ts2"
+    ]
+  },
+  {
+    "id": 22,
+    "dataset": "thorax",
+    "vi": "Các đốt sống ngực",
+    "en": "Thoracic vertebrae",
+    "latin": "Vertebrae thoracicae",
+    "ta": 1058,
+    "part": 2,
+    "page": 143,
+    "group": "bone",
+    "color": "#ded4bf",
+    "description": {
+      "vi": "Các đốt sống ngực khớp với xương sườn ở phía sau lồng ngực.",
+      "en": "Thoracic vertebrae articulate with the ribs at the back of the thorax."
+    },
+    "clinical": {
+      "vi": "Dùng cửa sổ xương và đối chiếu chiều cao các thân đốt trên lát dọc.",
+      "en": "Review vertebral body height on sagittal bone windows."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "ts2",
+      "blind"
+    ]
+  },
+  {
+    "id": 23,
+    "dataset": "thorax",
+    "vi": "Xương ức",
+    "en": "Sternum",
+    "latin": "Sternum",
+    "ta": 1129,
+    "part": 2,
+    "page": 141,
+    "group": "bone",
+    "color": "#e2d7c0",
+    "description": {
+      "vi": "Xương dẹt ở trước lồng ngực, gồm cán ức, thân ức và mũi ức.",
+      "en": "A flat bone at the front of the thorax comprising the manubrium, body and xiphoid process."
+    },
+    "clinical": {
+      "vi": "Trên lát dọc, rà lại đường viền xương ức từ trên xuống dưới.",
+      "en": "On sagittal bone windows, follow the contour of the sternum from top to bottom."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "ts2",
+      "blind"
+    ]
+  },
+  {
+    "id": 24,
+    "dataset": "thorax",
+    "vi": "Các xương sườn phải",
+    "en": "Right ribs",
+    "latin": "Costae",
+    "ta": 1105,
+    "part": 2,
+    "page": 141,
+    "group": "bone",
+    "color": "#e0d5c0",
+    "description": {
+      "vi": "Các cung xương dẹt, cong ở bên phải lồng ngực. Nhiều xương sườn được gộp chung một nhãn.",
+      "en": "Curved, flat bones of the right chest wall. Several ribs share one label."
+    },
+    "clinical": {
+      "vi": "Theo từng cung ra trước và đối chiếu bên trái trên cửa sổ xương.",
+      "en": "Trace the arches forward and compare with the left side using bone windows."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "ts2",
+      "blind"
+    ]
+  },
+  {
+    "id": 25,
+    "dataset": "thorax",
+    "vi": "Các xương sườn trái",
+    "en": "Left ribs",
+    "latin": "Costae",
+    "ta": 1105,
+    "part": 2,
+    "page": 141,
+    "group": "bone",
+    "color": "#e0d5c0",
+    "description": {
+      "vi": "Các cung xương dẹt, cong ở bên trái lồng ngực. Nhiều xương sườn được gộp chung một nhãn.",
+      "en": "Curved, flat bones of the left chest wall. Several ribs share one label."
+    },
+    "clinical": {
+      "vi": "Đối chiếu hai bên qua nhiều lát, chú ý các cung sau và vùng cạnh cột sống.",
+      "en": "Compare both sides over multiple slices, including the posterior arcs near the spine."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "ts2",
+      "blind"
+    ]
+  },
+  {
+    "id": 26,
+    "dataset": "thorax",
+    "vi": "Sụn sườn",
+    "en": "Costal cartilages",
+    "latin": "Cartilagines costales",
+    "ta": 1139,
+    "part": 2,
+    "page": 141,
+    "group": "bone",
+    "color": "#b9bfb5",
+    "description": {
+      "vi": "Các sụn nối đầu trước của những xương sườn thật với xương ức.",
+      "en": "Cartilages connecting the anterior ends of the true ribs to the sternum."
+    },
+    "clinical": {
+      "vi": "Xem vùng chuyển tiếp giữa xương và sụn ở thành ngực trước.",
+      "en": "Inspect the transition from bone to cartilage along the anterior chest wall."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "ts2"
+    ]
+  },
+  {
+    "id": 27,
+    "dataset": "thorax",
+    "vi": "Xương vai phải",
+    "en": "Right scapula",
+    "latin": "Scapula",
+    "ta": 1143,
+    "part": 2,
+    "page": 149,
+    "group": "bone",
+    "color": "#dfd4c2",
+    "description": {
+      "vi": "Xương dẹt hình tam giác nằm phía sau trên của thành ngực phải.",
+      "en": "A flat triangular bone on the right upper posterior chest wall."
+    },
+    "clinical": {
+      "vi": "So sánh bờ xương vai hai bên trên cửa sổ xương.",
+      "en": "Compare the scapular margins on both sides using bone windows."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "ts2",
+      "blind"
+    ]
+  },
+  {
+    "id": 28,
+    "dataset": "thorax",
+    "vi": "Xương vai trái",
+    "en": "Left scapula",
+    "latin": "Scapula",
+    "ta": 1143,
+    "part": 2,
+    "page": 149,
+    "group": "bone",
+    "color": "#dfd4c2",
+    "description": {
+      "vi": "Xương dẹt hình tam giác nằm phía sau trên của thành ngực trái.",
+      "en": "A flat triangular bone on the left upper posterior chest wall."
+    },
+    "clinical": {
+      "vi": "Kiểm tra phần xương vai thuộc trường chụp và đối chiếu với bên phải.",
+      "en": "Review the included scapula and compare it with the right side."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "ts2",
+      "blind"
+    ]
+  },
+  {
+    "id": 29,
+    "dataset": "thorax",
+    "vi": "Xương đòn phải",
+    "en": "Right clavicle",
+    "latin": "Clavicula",
+    "ta": 1168,
+    "part": 2,
+    "page": 149,
+    "group": "bone",
+    "color": "#eadfc9",
+    "description": {
+      "vi": "Xương dài hình chữ S ở trước trên lồng ngực phải, đầu trong khớp với xương ức.",
+      "en": "An S-shaped bone in the right upper anterior thorax. Its medial end articulates with the sternum."
+    },
+    "clinical": {
+      "vi": "Tìm khớp ức đòn phải rồi theo thân xương ra ngoài.",
+      "en": "Locate the right sternoclavicular joint and track the shaft laterally."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "ts2",
+      "blind"
+    ]
+  },
+  {
+    "id": 30,
+    "dataset": "thorax",
+    "vi": "Xương đòn trái",
+    "en": "Left clavicle",
+    "latin": "Clavicula",
+    "ta": 1168,
+    "part": 2,
+    "page": 149,
+    "group": "bone",
+    "color": "#eadfc9",
+    "description": {
+      "vi": "Xương dài hình chữ S ở trước trên lồng ngực trái, đầu trong khớp với xương ức.",
+      "en": "An S-shaped bone in the left upper anterior thorax. Its medial end articulates with the sternum."
+    },
+    "clinical": {
+      "vi": "Đối chiếu hai khớp ức đòn ở phần trên lồng ngực.",
+      "en": "Compare the sternoclavicular joints in the upper chest."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "ts2",
+      "blind"
+    ]
+  }
+]

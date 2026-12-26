@@ -1,0 +1,102 @@
+import {lazy,Suspense,useEffect,useState, Component} from 'react'
+import type {ReactNode} from 'react'
+import {ShieldCheck, RefreshCcw} from 'lucide-react'
+import {change, get, useStudy, useText} from './stores/study'
+import {updated,disclaimer} from './lib/catalog'
+import {voxelToWorld} from './lib/space'
+import {openAtlas,upgrade} from './lib/volume'
+import type {Volume} from './lib/volume'
+import {Head,Toolbar,Transport,useKeys} from './components/Toolbar'
+import {Button,Brand,Modal} from './components/ui'
+import InfoPanel from './components/InfoPanel'
+import StructureTree from './components/StructureTree'
+const Viewer3D=lazy(()=>import('./components/Viewer3D'))
+
+class SafeViewer extends Component<{children:ReactNode},{error:boolean}> {
+  state={error:false}
+  static getDerivedStateFromError(){return {error:true}}
+  render(){
+    return this.state.error?<div role="alert" className="empty">WebGL 2: Không mở được khung xem. / Unable to render.
+      <button onClick={()=>location.reload()}>Tải lại / Reload</button></div>:this.props.children
+  }
+}
+function Workbench({v}:{v:Volume}){
+  const left=useStudy(s=>s.left),right=useStudy(s=>s.right)
+  return <main>
+    {left&&<StructureTree/>}
+    <div className="workspace">
+      <div className="panes">
+        <SafeViewer><Suspense fallback={<div className="skeleton"/>}><Viewer3D v={v}/></Suspense></SafeViewer>
+      </div>
+      <Transport v={v}/>
+    </div>
+    {right&&<InfoPanel/>}
+  </main>
+}
+function QuickGuide(){
+  const t=useText(),lang=useStudy(s=>s.lang)
+  return <Modal title={t('Hướng dẫn nhanh','Quick guide')} small>
+    <ol className="steps">
+      <li>{t('Kéo mô hình để xoay, chuột phải để dịch, cuộn để phóng.','Drag to orbit, right-drag to pan and scroll to zoom.')}</li>
+      <li>{t('Kéo tay nắm giữa viền để chuyển lát. Kéo hai nút tròn để nghiêng.','Drag the grip on the plane to scroll. Use the round handles to tilt.')}</li>
+      <li>{t('Đổi mặt phẳng bằng 1, 2, 3. Dùng ↑ ↓ để chuyển từng lát.','Switch planes with 1, 2, 3. Use ↑ ↓ to step through slices.')}</li>
+      <li>{t('Chọn cấu trúc hoặc tìm bằng Ctrl+K. Phím L ẩn nhãn, R đặt lại.','Choose a structure or search with Ctrl+K. L hides labels, R resets.')}</li>
+    </ol>
+    <p className="notice">{disclaimer[lang]}</p>
+    <Button className="primary" label={t('Tiếp tục','Continue')} onClick={()=>change({modal:'none'})}>{t('Tiếp tục','Continue')}</Button>
+  </Modal>
+}
+export default function App(){
+  const t=useText(),lang=useStudy(s=>s.lang),v=useStudy(s=>s.volume),d=useStudy(s=>s.dataset)
+  const [progress,setProgress]=useState(0),[full,setFull]=useState(0),[error,fail]=useState(false)
+  const [retry,again]=useState(0),ready=useStudy(s=>s.ready),modal=useStudy(s=>s.modal)
+  const local=useStudy(s=>s.isLocal)
+  useKeys()
+  useEffect(()=>{document.documentElement.lang=lang},[lang])
+  useEffect(()=>{
+    if(local)return
+    const controller=new AbortController(),signal=controller.signal
+    const start=performance.now()
+    fail(false);setProgress(0);setFull(0)
+    ;(async()=>{
+      try{
+        const preview=await openAtlas(d,signal,setProgress)
+        if(signal.aborted)return
+        change({volume:preview,point:voxelToWorld(d.initialPoint,preview),firstMs:performance.now()-start})
+        setProgress(100)
+        const max=await upgrade(preview,signal,setFull)
+        if(!signal.aborted&&get().volume===preview){
+          change({volume:max,fullMs:performance.now()-start})
+          setFull(100)
+        }
+      }catch(err){
+        if(!signal.aborted){fail(true);console.error(err)}
+      }
+    })()
+    return ()=>controller.abort()
+  },[d,local,retry])
+  const warning=t('Chỉ dùng học tập, không thay thế chẩn đoán lâm sàng.','For study only, not a substitute for clinical diagnosis.')
+  return <div className="app" data-ready={v&&ready?'yes':'no'} data-quality={v?.quality}>
+    <Head/>
+    <Toolbar/>
+    {v?<Workbench v={v}/>:<main className="loading">
+      <div className="skeleton"/><div className="skeleton"/>
+      <div className="loading-box" role="status"><Brand/>
+        {error?<><p>{t('Không thể mở dữ liệu. Kiểm tra kết nối rồi thử lại.','Failed to load. Check your connection and retry.')}</p>
+          <Button icon={RefreshCcw} label={t('Thử lại','Retry')} onClick={()=>again(retry+1)}>{t('Thử lại','Retry')}</Button></>:<>
+          <p>{t('Đang tải mô hình và ảnh CT','Loading 3D model and CT')} · {progress}%</p>
+          <progress max="100" value={progress}/></>}
+        <p className="notice">{disclaimer[lang]}<br/>{warning} · {updated}</p>
+      </div>
+    </main>}
+    <footer>
+      <span className="validation"><ShieldCheck size={14}/>{warning}</span>
+      <div className="footer-status">
+        {v?.quality==='low'&&!local&&<span>{error?t('Chỉ có bản xem nhanh','Preview only'):t('Đang tải','Loading')+' '+full+'%'}</span>}
+        {v&&<span className="num">{v.modality} · {v.dims.join(' × ')} · {v.spacing[2].toFixed(1)} mm</span>}
+        <span>{t('Cập nhật','Updated')} {updated}</span>
+      </div>
+    </footer>
+    {modal==='guide'&&<QuickGuide/>}
+  </div>
+}

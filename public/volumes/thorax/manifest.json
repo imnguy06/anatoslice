@@ -939,17 +939,23 @@
   "ct": {
     "url": "volumes/thorax/ct.0fd9707726.nii.gz",
     "sha256": "0fd970772689411f6a3bcfd650f3f874ebdf7022f0ca7515cc3b67210355d52e",
-    "bytes": 12425067
+    "bytes": 12425067,
+    "rawBytes": 19103026,
+    "rawSha256": "c745196058ca2bf1ac712b97a40418ed7dd874c30f6ae934a3889f88f66fbcd8"
   },
   "preview": {
     "url": "volumes/thorax/preview.9da6c0453f.nii.gz",
     "sha256": "9da6c0453f8c7453e4b06d658697e3d60614812b53a17cb8eb41ab8eb613e161",
-    "bytes": 1633450
+    "bytes": 1633450,
+    "rawBytes": 2422240,
+    "rawSha256": "c70b1929de4c43373f2f9bb47a483947c140203358ba23838d64cff6a1cde6c0"
   },
   "labels": {
     "url": "volumes/thorax/labels.54f3d0f00e.nii.gz",
     "sha256": "54f3d0f00eb08670576cdaa1ea0effbdd367bbaf2c0d1c7650d911d6383203f0",
-    "bytes": 349139
+    "bytes": 349139,
+    "rawBytes": 9551689,
+    "rawSha256": "ade8f2caf970cfc79963cdc6b13618f1e267ae1ed518da79a9c49509079e1928"
   },
   "model": {
     "url": "models/thorax/mesh.93cb44484c.glb",

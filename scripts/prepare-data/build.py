@@ -5,6 +5,7 @@ The output origin is the centre of the first voxel, not an outer corner.
 """
 from pathlib import Path
 import hashlib
+import gzip
 import json
 import sys
 
@@ -34,7 +35,9 @@ def file_info(path):
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     hashed = path.with_name(path.name.replace('.', '.'+digest[:10]+'.', 1))
     path.replace(hashed)
-    return {'url': hashed.relative_to(PUBLIC).as_posix(), 'sha256': digest, 'bytes': hashed.stat().st_size}
+    raw = gzip.decompress(hashed.read_bytes())
+    return {'url': hashed.relative_to(PUBLIC).as_posix(), 'sha256': digest, 'bytes': hashed.stat().st_size,
+            'rawBytes': len(raw), 'rawSha256': hashlib.sha256(raw).hexdigest()}
 
 
 def save_vol(array, spacing, out):

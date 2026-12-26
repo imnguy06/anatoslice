@@ -1,1 +1,62 @@
-[]
+[
+  {
+    "id": "lung",
+    "vi": "Phổi",
+    "en": "Lung",
+    "width": 1500,
+    "level": -600,
+    "referenceId": [
+      "wl-chest"
+    ]
+  },
+  {
+    "id": "mediastinum",
+    "vi": "Trung thất",
+    "en": "Mediastinum",
+    "width": 400,
+    "level": 40,
+    "referenceId": [
+      "wl-chest"
+    ]
+  },
+  {
+    "id": "bone",
+    "vi": "Xương",
+    "en": "Bone",
+    "width": 2800,
+    "level": 600,
+    "referenceId": [
+      "wl-other"
+    ]
+  },
+  {
+    "id": "soft",
+    "vi": "Mô mềm",
+    "en": "Soft tissue",
+    "width": 350,
+    "level": 50,
+    "referenceId": [
+      "wl-other"
+    ]
+  },
+  {
+    "id": "brain",
+    "vi": "Não",
+    "en": "Brain",
+    "width": 80,
+    "level": 40,
+    "referenceId": [
+      "wl-other"
+    ]
+  },
+  {
+    "id": "liver",
+    "vi": "Gan",
+    "en": "Liver",
+    "width": 100,
+    "level": 70,
+    "referenceId": [
+      "wl-liver"
+    ]
+  }
+]

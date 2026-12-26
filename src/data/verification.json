@@ -1,6 +1,6 @@
 {
   "ts2": {
-    "checked": "2026-12-26T17:08:26.956Z",
+    "checked": "2026-12-26T17:12:45.209Z",
     "fingerprint": "0d0b8d852a79e35a593247daa25f006005b6bd2e32277f8c4276bf349e8e75d5",
     "url": "https://zenodo.org/records/10047292",
     "crossref": {
@@ -16,7 +16,7 @@
     "title": "Dataset with segmentations of 117 important anatomical structures in 1228 CT images"
   },
   "ts-paper": {
-    "checked": "2026-12-26T17:08:27.552Z",
+    "checked": "2026-12-26T17:12:46.793Z",
     "fingerprint": "b3777087e405908540bfaaf8d87f37dc10a507cbca82813b7bde95f2836a70b7",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10546353/",
     "crossref": {
@@ -30,6 +30,109 @@
       "pmid": "37795137",
       "title": "TotalSegmentator: Robust Segmentation of 104 Anatomic Structures in CT Images.",
       "doi": "10.1148/ryai.230024"
+    }
+  },
+  "ta2": {
+    "checked": "2026-12-26T17:12:47.373Z",
+    "fingerprint": "93973b6396455ed6060c01601f7b26e06f3520d58a85eba99ef562b78a89ccb8",
+    "url": "https://ta2viewer.openanatomy.org/",
+    "web": {
+      "bytes": 3397,
+      "sha256": "1f168b0615778fd10cf4011df5c560cbc284165dc689744eac0998742dae6ccc"
+    }
+  },
+  "yhn": {
+    "checked": "2026-12-26T17:12:47.596Z",
+    "fingerprint": "81022fb23469684ceb82274262258896eb950037d2cea0ef5654b18068b99ab2",
+    "url": "https://yhn.edu.vn/portals/0/tailieu/chung/cautaocothe/files/basic-html/page1.html",
+    "web": {
+      "bytes": 8273,
+      "sha256": "da954afc4bcf516255364fdb9ac05e37487ec95d87426729986e53f76a792b8d"
+    }
+  },
+  "blind": {
+    "checked": "2026-12-26T17:12:50.791Z",
+    "fingerprint": "6370b213e84ab9457c53ef47d4e254051f3176160fecf449a1bac407e30708ff",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11740042/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.21037/jtd-24-1125",
+      "status": 200
+    },
+    "doi": "10.21037/jtd-24-1125",
+    "title": "The blind spots on chest computed tomography: what do we miss",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=39831206&retmode=json",
+      "pmid": "39831206",
+      "title": "The blind spots on chest computed tomography: what do we miss.",
+      "doi": "10.21037/jtd-24-1125"
+    }
+  },
+  "fleischner": {
+    "checked": "2026-12-26T17:12:52.468Z",
+    "fingerprint": "784583c8ceaccc64cb7d67781a730bd9e91598f7fa2dd40aaeda440d1557a853",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10902601/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.1148/radiol.232558",
+      "status": 200
+    },
+    "doi": "10.1148/radiol.232558",
+    "title": "Fleischner Society: Glossary of Terms for Thoracic Imaging",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=38411514&retmode=json",
+      "pmid": "38411514",
+      "title": "Fleischner Society: Glossary of Terms for Thoracic Imaging.",
+      "doi": "10.1148/radiol.232558"
+    }
+  },
+  "wl-chest": {
+    "checked": "2026-12-26T17:12:53.055Z",
+    "fingerprint": "e54b1542c3d3a2008ba505e62b8effeeab6692f034c5b5f57cbbd1375a5c9c4f",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12278964/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.2147/CMAR.S516235",
+      "status": 200
+    },
+    "doi": "10.2147/cmar.s516235",
+    "title": "Clinical Value of Low-Dose Spiral CT Combined with Serum CEA in the Differential Diagnosis of Early Lung Cancer",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=40692946&retmode=json",
+      "pmid": "40692946",
+      "title": "Clinical Value of Low-Dose Spiral CT Combined with Serum CEA in the Differential Diagnosis of Early Lung Cancer.",
+      "doi": "10.2147/CMAR.S516235"
+    }
+  },
+  "wl-other": {
+    "checked": "2026-12-26T17:12:53.645Z",
+    "fingerprint": "c3abdf69d7d3ceb429ffce7e6f71168e225e4bb309c397cc6a4440a4d962233e",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13564819/table/diagnostics-16-02776-t001/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.3390/diagnostics16172776",
+      "status": 200
+    },
+    "doi": "10.3390/diagnostics16172776",
+    "title": "A Resource-Efficient Hybrid Deep Learning Framework with External Validation for Intracranial Hemorrhage Detection in CT Scans",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=42739206&retmode=json",
+      "pmid": "42739206",
+      "title": "A Resource-Efficient Hybrid Deep Learning Framework with External Validation for Intracranial Hemorrhage Detection in CT Scans.",
+      "doi": "10.3390/diagnostics16172776"
+    }
+  },
+  "wl-liver": {
+    "checked": "2026-12-26T17:12:55.237Z",
+    "fingerprint": "2ef92fd2a2664ee0d7238e06675abe462e9cc7bcc1c4492a3fb807f413373952",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11614272/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.1371/journal.pone.0312105",
+      "status": 200
+    },
+    "doi": "10.1371/journal.pone.0312105",
+    "title": "Liver tumor segmentation method combining multi-axis attention and conditional generative adversarial networks",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=39625955&retmode=json",
+      "pmid": "39625955",
+      "title": "Liver tumor segmentation method combining multi-axis attention and conditional generative adversarial networks.",
+      "doi": "10.1371/journal.pone.0312105"
     }
   }
 }

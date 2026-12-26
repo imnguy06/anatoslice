@@ -1,0 +1,95 @@
+import {asset} from './catalog'
+import type {FileInfo,Manifest,Dataset} from './catalog'
+import type {Grid,V} from './space'
+import {linearIndex} from './space'
+
+export type SourceVolume=Grid & { values:Int16Array|Float32Array }
+export type Volume=Grid & {
+  image:SourceVolume; labels:Uint8Array; meta?:Manifest; model?:ArrayBuffer;
+  quality:'low'|'full'; modality:string; hu:boolean; key:string
+}
+export const scalar=(v:Volume,p:V)=>v.image.values[linearIndex(p,v.image)]
+export const labelAt=(v:Volume,p:V)=>v.labels[linearIndex(p,v)]||0
+export async function gunzip(buffer:ArrayBuffer,max=430_000_000):Promise<ArrayBuffer> {
+  if(new Uint8Array(buffer,0,1)[0]!==31) return buffer
+  const stream = new Blob([buffer]).stream().pipeThrough(new DecompressionStream('gzip'))
+  const reader=stream.getReader()
+  const chunks:Uint8Array<ArrayBuffer>[]=[]
+  let bytes=0
+  for(;;){
+    const {value,done}=await reader.read()
+    if(done) break
+    bytes+=value.byteLength
+    if(bytes>max){await reader.cancel();throw Error('Volume is too large')}
+    chunks.push(value as Uint8Array<ArrayBuffer>)
+  }
+  return new Blob(chunks).arrayBuffer()
+}
+/** NVImage provides NIfTI decoding, scaling metadata and orientation. Hand
+ * the native grid to the reslicer, keeping physical extent at preview LOD. */
+export async function nifti(buffer:ArrayBuffer,local=false):Promise<SourceVolume>{
+  const [{NVImage},raw]=await Promise.all([import('@niivue/niivue'),gunzip(buffer)])
+  const im=await NVImage.loadFromUrl({url:raw,name:'volume.nii',percentileFrac:0})
+  const h=im.hdr
+  if(!h||!im.img||!im.dimsRAS||!im.pixDimsRAS||!im.matRAS)throw Error('Missing NIfTI grid')
+  if(local && (!(h.sform_code||h.qform_code)||h.dims[4]>1)) throw Error('Need an oriented 3D NIfTI')
+  const dims=Array.from(im.dimsRAS.slice(1,4)) as V
+  const spacing=Array.from(im.pixDimsRAS.slice(1,4)).map(Math.abs) as V
+  if(local) {
+    const mmUnit=h.xyzt_units & 7
+    if(mmUnit!==2 && mmUnit!==0)throw Error('Use millimetres')
+    for(let i=0;i<3;i++) for(let j=0;j<3;j++) if(i!==j&&Math.abs(im.matRAS[4*i+j])>.0001)throw Error('Oblique acquisition')
+  }
+  const count=dims.reduce((a,b)=>a*b,1)
+  if(dims.some(n=>n<1||n>2048)||spacing.some(n=>!(n>0))||count>110e6) throw Error('Unsupported voxel grid')
+  const data=im.img2RAS()
+  if(data.length!==count)throw Error('Only scalar 3D images are supported')
+  const slope=h.scl_slope||1, intercept=h.scl_inter||0
+  const values=data instanceof Int16Array&&slope===1&&intercept===0?data:Float32Array.from(data,n=>n*slope+intercept)
+  return {dims,spacing,values}
+}
+export async function download(file:FileInfo,signal:AbortSignal,onBytes:(delta:number)=>void){
+  const response=await fetch(asset(file.url),{signal})
+  if(!response.ok||!response.body)throw Error(file.url+' HTTP '+response.status)
+  const decoded=file.rawBytes&&response.headers.get('content-encoding')==='gzip'
+  const size=decoded?file.rawBytes!:file.bytes
+  const reader=response.body.getReader(), data=new Uint8Array(size)
+  let offset=0
+  for(;;){
+    const next=await reader.read()
+    if(next.done)break
+    data.set(next.value,offset)
+    offset+=next.value.byteLength
+    onBytes(next.value.byteLength*file.bytes/size)
+  }
+  if(offset!==size) throw Error('Incomplete '+file.url)
+  if(crypto.subtle){
+    const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data.buffer)),v=>v.toString(16).padStart(2,'0')).join('')
+    if(sha!==(decoded?file.rawSha256:file.sha256))throw Error('Digest mismatch: '+file.url)
+  }
+  return data.buffer
+}
+export async function openAtlas(d:Dataset,signal:AbortSignal,progress:(n:number)=>void):Promise<Volume>{
+  const response=await fetch(asset(d.manifest),{signal})
+  if(!response.ok) throw Error('Manifest '+response.status)
+  const m:Manifest=await response.json()
+  if(m.convention!=='RAS'||d.id!==m.id)throw Error('Invalid atlas convention')
+  let loaded=0
+  const bytes=m.model.bytes+m.labels.bytes+m.preview.bytes
+  const tick=(n:number)=>{loaded+=n;progress(Math.floor(loaded/bytes*98))}
+  const [image,mask,model]=await Promise.all([
+    download(m.preview,signal,tick).then(b=>nifti(b)),
+    download(m.labels,signal,tick).then(b=>gunzip(b)),
+    download(m.model,signal,tick),
+  ])
+  const labels=new Uint8Array(mask,352)
+  if(labels.length!==m.dims.reduce((a,b)=>a*b,1)||m.dims.some((n,k)=>Math.abs((image.dims[k]-1)*image.spacing[k]-(n-1)*m.spacing[k])>.01))throw Error('Inconsistent grid')
+  return {meta:m,dims:m.dims,spacing:m.spacing,labels,image,model,quality:'low',modality:d.modality,hu:d.modality==='CT',key:m.id}
+}
+export async function upgrade(v:Volume,signal:AbortSignal,tick:(p:number)=>void):Promise<Volume>{
+  const m=v.meta!
+  let n=0
+  const image=await nifti(await download(m.ct,signal,k=>{n+=k;tick(Math.floor(98*n/m.ct.bytes))}))
+  if(m.dims.some((d,i)=>d!==image.dims[i]||Math.abs(m.spacing[i]-image.spacing[i])>.001))throw Error('Wrong CT grid')
+  return {...v,image,quality:'full'}
+}

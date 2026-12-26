@@ -1,0 +1,83 @@
+import {useEffect,useState} from 'react'
+import {Compass,ChevronLeft,ChevronRight,Tags,Tag,PanelLeft,PanelRight,RotateCcw,ChevronsUpDown,Box,CircleHelp,Layers} from 'lucide-react'
+import {get,change,step,useStudy,useText} from '../stores/study'
+import {axNames,datasets} from '../lib/catalog'
+import {plane,axes} from '../lib/space'
+import type {Volume} from '../lib/volume'
+import {Brand,Button,Pop,Split} from './ui'
+export function Head(){
+  const lang=useStudy(s=>s.lang),t=useText()
+  return <header className="top">
+    <Brand/>
+    <nav>
+      <Button icon={Compass} label={t('Khám phá','Explore')} active onClick={()=>change({mode:'explore'})}>{t('Khám phá','Explore')}</Button>
+    </nav>
+    <div className="end-tools">
+      <Button label={t('Hướng dẫn nhanh','Quick guide')} icon={CircleHelp} onClick={()=>change({modal:'guide'})}/>
+      <Split/><Button label={t('English','Tiếng Việt')} className="lang" onClick={()=>change({lang:lang==='vi'?'en':'vi'})}>{lang==='vi'?'VI':'EN'}</Button>
+    </div>
+  </header>
+}
+export function Toolbar(){
+  const t=useText(),left=useStudy(s=>s.left),right=useStudy(s=>s.right),labels=useStudy(s=>s.labels)
+  const d=useStudy(s=>s.dataset),lang=useStudy(s=>s.lang)
+  return <div className="tools">
+    {!left&&<Button label={t('Mở cấu trúc','Open structures')} icon={PanelLeft} onClick={()=>change({left:true})}/>}
+    <Pop label={t('Bộ dữ liệu','Dataset')} text={d.name[lang]} icon={Layers}>
+      {datasets.map(ds=><Button key={ds.id} active={d.id===ds.id} label={ds.name[lang]} onClick={()=>{if(ds!==d)get().chooseDataset(ds)}}>{ds.modality} · {ds.name[lang]}</Button>)}
+    </Pop>
+    <Split/><Box size={17}/>3D
+    <div className="ml-auto flex items-center gap-1">
+      <Button label={t('Nhãn','Labels')+' (L)'} icon={labels?Tags:Tag} active={labels} onClick={()=>change({labels:!labels})}>{t('Nhãn','Labels')}</Button>
+      <Button label={t('Đặt lại','Reset')+' (R)'} icon={RotateCcw} onClick={()=>get().reset()}/>
+      {!right&&<Button label={t('Mở thông tin','Open information')} icon={PanelRight} onClick={()=>change({right:true})}/>}
+    </div>
+  </div>
+}
+export function Transport({v}:{v:Volume}){
+  const axis=useStudy(s=>s.axis),tilt=useStudy(s=>s.tilt),p=useStudy(s=>s.point),lang=useStudy(s=>s.lang),t=useText()
+  const b=plane(v,p,axis,tilt)
+  return <div className="transport">
+    <div className="segmented">
+      {axes.map((key,i)=><Button key={key} id={'axis-'+key} label={axNames[key][lang]+' ('+(i+1)+')'} active={axis===key} onClick={()=>get().setAxis(key)}>
+        {axNames[key][lang]}
+      </Button>)}
+    </div>
+    <Pop label={t('Nghiêng mặt cắt','Oblique plane')} icon={ChevronsUpDown} side="up">
+      {tilt.map((val,i)=><div key={i} className="opacity">
+        <label>{t('Nghiêng','Tilt')} {'UV'[i]} <span>{val}°</span></label>
+        <input aria-label={'UV'[i]} type="range" min="-80" max="80" value={val} onChange={e=>change({tilt:i?[tilt[0],+e.target.value]:[+e.target.value,tilt[1]]})}/>
+      </div>)}
+      <Button icon={RotateCcw} label={t('Đặt lại góc','Reset angle')} onClick={()=>change({tilt:[0,0]})}>{t('Đặt lại góc','Reset angle')}</Button>
+    </Pop>
+    <Split/>
+    <Button icon={ChevronLeft} label={t('Lát trước','Previous slice')+' (↓)'} disabled={b.index===0} onClick={()=>step(-1)}/>
+    <input id="slice" aria-label={t('Lát cắt','Slice')} type="range" min="1" max={b.count} value={b.index+1} onChange={e=>get().setSlice(+e.target.value-1)}
+      style={{backgroundSize:b.index/(b.count-1)*100+'% 100%'}}/>
+    <Button icon={ChevronRight} label={t('Lát sau','Next slice')+' (↑)'} disabled={b.index===b.count-1} onClick={()=>step(1)}/>
+    <output className="num" htmlFor="slice"><b>{b.index+1}</b> / {b.count}</output>
+  </div>
+}
+export function useKeys(){
+  const [activating,set]=useState(0)
+  useEffect(()=>{if(activating)document.getElementById('search')?.focus()},[activating])
+  useEffect(()=>{
+    const handle=(e:KeyboardEvent)=>{
+      const s=get(),key=e.key.toLowerCase()
+      if(s.modal!=='none')return
+      if((e.ctrlKey||e.metaKey)&&key==='k'){e.preventDefault();change({left:true});set(x=>x+1);return}
+      if(e.ctrlKey||e.altKey||e.metaKey||(e.target as Element)?.matches('input,textarea,select,[contenteditable]'))return
+      if(key==='escape'){change({max:'',tool:'select'});return}
+      if(key==='r')s.reset()
+      else if(key==='l')change({labels:!s.labels})
+      else if(key==='d')change({debug:!s.debug})
+      else if(['1','2','3'].includes(key))s.setAxis(axes[+key-1])
+      else if(['arrowup','arrowright','pagedown'].includes(key))step(key==='pagedown'?10:1)
+      else if(['arrowdown','arrowleft','pageup'].includes(key))step(key==='pageup'?-10:-1)
+      else return
+      e.preventDefault()
+    }
+    window.addEventListener('keydown',handle)
+    return ()=>window.removeEventListener('keydown',handle)
+  },[])
+}
