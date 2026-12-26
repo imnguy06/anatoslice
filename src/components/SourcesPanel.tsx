@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { BookOpen, ChevronDown, Download, Search, ExternalLink, ArrowLeft, Check } from 'lucide-react'
 import { useText, useStudy, change } from '../stores/study'
-import { getGroups, datasets, disclaimer, updated } from '../lib/catalog'
+import { getGroups, datasets, disclaimer, updated, asset } from '../lib/catalog'
 import type { Structure } from '../lib/catalog'
 import { refs, refNumber, byId, bibtex, ris, filterRefs, downloadBlob } from '../lib/references'
 import type { Ref } from '../lib/references'
@@ -313,7 +313,12 @@ export function Credits() {
         <h3>{t('Mã nguồn và thiết kế', 'Software and design')}</h3>
         <p>
           AnatoSlice · MIT. React, Three.js, NiiVue, dicom-parser, Lucide. Inter &amp; IBM Plex Mono · SIL
-          Open Font License.
+          Open Font License.{' '}
+          {import.meta.env.PROD && (
+            <a {...ext} href={asset('third-party.txt')}>
+              {t('Toàn văn giấy phép', 'Full license text')}
+            </a>
+          )}
         </p>
         <p>
           {t('Quy trình thiết kế có điều chỉnh từ', 'Design process adapted from')}{' '}

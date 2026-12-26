@@ -1,4 +1,4 @@
-import { copyFile, readdir, stat, readFile, writeFile } from 'node:fs/promises'
+import { appendFile, copyFile, readdir, stat, readFile, writeFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import path from 'node:path'
 const policy =
@@ -9,6 +9,17 @@ await writeFile(
   html.replace('<head>', '<head>\n    <meta http-equiv="Content-Security-Policy" content="' + policy + '">'),
 )
 await copyFile('dist/index.html', 'dist/404.html')
+// The JS bundle license report does not include every font or packages
+// that omit the upstream copyright text from their npm tarball.
+for (const path of [
+  'LICENSE',
+  'NOTICE.md',
+  ...'Inter IBM-Plex-Mono NiiVue react-three-fiber maath Apache-2.0'
+    .split(' ')
+    .map((id) => 'licenses/' + id + '.txt'),
+]) {
+  await appendFile('dist/third-party.txt', '\n\n## ' + path + '\n\n' + (await readFile(path, 'utf8')))
+}
 const files = (await readdir('dist', { recursive: true })).sort()
 let total = 0
 const core = [],
