@@ -49,6 +49,17 @@ try {
     '3. Trong trình xem, chọn **Đạt** hoặc **Cần sửa**, ghi vị trí, đề xuất và tài liệu đối chiếu. Dùng **Chưa duyệt** cạnh nút Về mốc để bỏ qua các mục đã làm. Có thể điền trực tiếp vào bản sao tệp này nếu không dùng trình xem.',
     '4. Chọn **Xuất nhận xét** để lấy một bản Markdown có tất cả trạng thái và liên kết. Trình duyệt lưu nhận xét cục bộ, không gửi cho bất kỳ ai. Xuất trước khi đổi thiết bị hoặc xóa dữ liệu trang. Không ghi thông tin nhận dạng bệnh nhân.',
   )
+  const site = new URL(root)
+  const owner = site.hostname.match(/^([a-z0-9-]+)\.github\.io$/i)?.[1]
+  const project = site.pathname.match(/^\/([a-zA-Z0-9_.-]+)\/$/)?.[1]
+  if (owner && project)
+    p(
+      '[Xem 18 ảnh đối chiếu mô hình và mặt cắt](https://github.com/' +
+        owner +
+        '/' +
+        project +
+        '/blob/main/docs/ALIGNMENT.md). Mỗi bộ ảnh có ba hướng và số lát để kiểm tra hình học, không phải kết quả duyệt y khoa.',
+    )
   p('Người rà soát: ____________________ · Chuyên môn: ____________________ · Ngày: __________')
   p('## Chỉ mục')
   p(
@@ -190,7 +201,7 @@ try {
     p(r.apa.replace(link, '[' + (r.doi ? 'DOI ' + r.doi : 'Tài liệu gốc') + '](' + link + ')'))
     p(
       'Vị trí: ' +
-        r.location +
+        r.location.replace(/\.$/, '') +
         '. [Mở tài liệu](' +
         r.url +
         ')' +

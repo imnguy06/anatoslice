@@ -1,22 +1,22 @@
 {
   "root": "https://imnguy06.github.io/anatoslice/",
-  "checkedUTC": "2026-12-26T18:01:22.618Z",
-  "count": 48,
-  "bytes": 47890097,
-  "largest": 12425067,
+  "checkedUTC": "2026-12-26T19:26:16.523Z",
+  "count": 70,
+  "bytes": 109850063,
+  "largest": 14658108,
   "issues": [],
   "responses": [
     {
       "route": "./",
       "status": 200,
       "decoded": false,
-      "sha256": "77262502d2ac6dce68994bbfcd5ee5e8dbf4d0727a7404ac877080ae400c30c8"
+      "sha256": "93b115904620e538e6e37058e9e590911c6331535353db2c9c3efd688a7f614a"
     },
     {
       "route": "404.html",
       "status": 200,
       "decoded": false,
-      "sha256": "77262502d2ac6dce68994bbfcd5ee5e8dbf4d0727a7404ac877080ae400c30c8"
+      "sha256": "93b115904620e538e6e37058e9e590911c6331535353db2c9c3efd688a7f614a"
     },
     {
       "route": "app-192.png",
@@ -37,16 +37,16 @@
       "sha256": "9b12f4cc404ab59431d0c143f78f25e912df286b8dcc83bb8c881660455e1437"
     },
     {
+      "route": "assets/charlswasm_decode-CEN7ucFR.wasm",
+      "status": 200,
+      "decoded": false,
+      "sha256": "7e3696ecffee534d7c188ff91790812710c0a267fcbf78620b19da6bc78979f4"
+    },
+    {
       "route": "assets/chunk-INHXZS53-DAOLzMPX.js",
       "status": 200,
       "decoded": false,
       "sha256": "aba197d984315ac87373cda899f22bf79abe2705e1adaa158d9bf0c8ed204cd6"
-    },
-    {
-      "route": "assets/dicom-DunjAo5C.js",
-      "status": 200,
-      "decoded": false,
-      "sha256": "ea62ff4966727b099bc5b1ab3ae6efa713ec3cc9cba0938331b7efd983f69c7d"
     },
     {
       "route": "assets/ibm-plex-mono-cyrillic-400-normal-Dr9Flf8X.woff2",
@@ -91,16 +91,16 @@
       "sha256": "9efb7a12c1198dfb0d1348f0f4e73bf4c72770c22d236b3bfe20900476a5f9f0"
     },
     {
-      "route": "assets/index-DjC93Rj4.js",
+      "route": "assets/index-B7gR1v7O.js",
       "status": 200,
       "decoded": false,
-      "sha256": "600c67d5f1c25b9214eadcd3850b6c3700c8d667ae941e0d2866acbafe6e1986"
+      "sha256": "c920e93028e21cbd0c59b45d7046b3f93a9e58c07a988069d658d1271381ec83"
     },
     {
-      "route": "assets/index-JU6s63_-.css",
+      "route": "assets/index-kj-mY9_S.css",
       "status": 200,
       "decoded": false,
-      "sha256": "6746c27b9d79818f2a6dbdc98ce41cc632b0f83432d26b34ff2b8cc91a9462d4"
+      "sha256": "535faf2da3805a63f22d6da31634cfe9fd3c4e63ea2d1e05b92f85aa290bae79"
     },
     {
       "route": "assets/inter-cyrillic-ext-wght-normal-BG0jYTdU.woff2",
@@ -151,10 +151,22 @@
       "sha256": "eee01ddd86492d5b424c871c66fd08971ac511ab9db412c1b8a87a9d266dd180"
     },
     {
-      "route": "assets/local-DwdkevUe.js",
+      "route": "assets/libjpegturbowasm_decode-_5_Q5Tc9.wasm",
       "status": 200,
       "decoded": false,
-      "sha256": "e4e20a43dbcd1a939d2da7c463cfbb9e2d00851cca105e690b0cd81769e50ef2"
+      "sha256": "a8d104602540b9e7aeefeaac23af7380f40c5a3460291d40246a26783929a696"
+    },
+    {
+      "route": "assets/local-DIoIzVGR.js",
+      "status": 200,
+      "decoded": false,
+      "sha256": "8d6fc790e906f5d3a75c4fde55eaba57db2afeda9589f254ef7b73c20303369e"
+    },
+    {
+      "route": "assets/local.worker-C9LkaKmv.js",
+      "status": 200,
+      "decoded": false,
+      "sha256": "b8d66b4a819f76af37240044433e48c65dc15f7f7a9f33741df5ac358b755a87"
     },
     {
       "route": "assets/lz4-BNg2AEuB.js",
@@ -163,16 +175,28 @@
       "sha256": "9a2a547b81626947c2f0d477cf36accdc2669d8153cf1db5b60711cadc0bf588"
     },
     {
-      "route": "assets/niivue-Ombjzsfn.js",
+      "route": "assets/niivue-B6ZbFNWq.js",
       "status": 200,
       "decoded": false,
-      "sha256": "8a3143478fc50b940c8a8ceb4cce5c6b186082119121bc8075eadaca7a7d454e"
+      "sha256": "f7d676347f5a8832404664fedbef15288e908304dafdb584d1fc3a1e352f71df"
     },
     {
-      "route": "assets/Viewer3D-uMcsF4hW.js",
+      "route": "assets/openjpegwasm_decode-BP3l1OXH.wasm",
       "status": 200,
       "decoded": false,
-      "sha256": "552f67ef3a36a81ac93230e3661cd5fc539f604f44f8142ecee968dea8cb1a50"
+      "sha256": "5aff4e65444480a402898fe7369a9d2bc77e8181f858fc0d10150b2dabf07dee"
+    },
+    {
+      "route": "assets/projection.worker-BeRCG6RY.js",
+      "status": 200,
+      "decoded": false,
+      "sha256": "81b7e5b8a38b43e5808c86a4df20915fab3d1c6fc600791d5f9c6286ec6778f7"
+    },
+    {
+      "route": "assets/Viewer3D-TzaTm0pz.js",
+      "status": 200,
+      "decoded": false,
+      "sha256": "27b17f48e86884dd6110c367b780f16e428343026399e5554ef2543f99187fad"
     },
     {
       "route": "assets/zstd-BE6vVklR.js",
@@ -190,13 +214,31 @@
       "route": "index.html",
       "status": 200,
       "decoded": false,
-      "sha256": "77262502d2ac6dce68994bbfcd5ee5e8dbf4d0727a7404ac877080ae400c30c8"
+      "sha256": "93b115904620e538e6e37058e9e590911c6331535353db2c9c3efd688a7f614a"
     },
     {
       "route": "manifest.webmanifest",
       "status": 200,
       "decoded": false,
-      "sha256": "58de2fe5ddc37fb1998bdbd495e903dc4d44220a7e139d283669363db661592e"
+      "sha256": "35b5277e63c505a405cd5d64a82fdd042ed63814784098cc844353d57a74c292"
+    },
+    {
+      "route": "MNI-COPYING.txt",
+      "status": 200,
+      "decoded": false,
+      "sha256": "5915d16f84d99c3cedc8290b09da72f6f92e5dde1ba1c9859ee186aa952b66a4"
+    },
+    {
+      "route": "models/abdomen/mesh.05f9c24197.glb",
+      "status": 200,
+      "decoded": false,
+      "sha256": "05f9c241975dbc7e4c7ba9dfcb6afa49f36cfcc9d8472fa4ca903b7c13256da6"
+    },
+    {
+      "route": "models/brain/mesh.f3d656cfbc.glb",
+      "status": 200,
+      "decoded": false,
+      "sha256": "f3d656cfbce83d4e57bf04dbb6fd5837519ab0fddd2a7d99ef00630cde4c2c29"
     },
     {
       "route": "models/pericardial/mesh.3832058e3c.glb",
@@ -211,6 +253,12 @@
       "sha256": "838a1b9bd7b3f6749226d24dcd26360a26f5bc208245b81d6561412f122d81bf"
     },
     {
+      "route": "models/renal/mesh.eaa8e07307.glb",
+      "status": 200,
+      "decoded": false,
+      "sha256": "eaa8e07307db3505404aedcb3844e4f92755a5533f002024642d9dff0fe9b4cd"
+    },
+    {
       "route": "models/thorax/mesh.93cb44484c.glb",
       "status": 200,
       "decoded": false,
@@ -220,13 +268,73 @@
       "route": "sw.js",
       "status": 200,
       "decoded": false,
-      "sha256": "7f9f31f8fee7772c3d1a84ef991df72ac2b11b18b163a75bf7a752d7f542085a"
+      "sha256": "07e39c84f38315cc24bb9d810263cb65bd1181c1ab7ecf614b6f18f78c7e2b3e"
     },
     {
       "route": "third-party.txt",
       "status": 200,
       "decoded": false,
-      "sha256": "cbaa6100bf0617ad0cfeaf6fb6f61189222c9161b3a00816fa4013ee04e6ae9b"
+      "sha256": "c721173ee9bfec8616809b745ee19b19ae68597901abed54e36cf5f7db94413a"
+    },
+    {
+      "route": "volumes/abdomen/ct.4a3cec3426.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "4a3cec3426dbf2a1b49ea3398a6eeaee92406ea49fe86847bcb8137513bc26d9"
+    },
+    {
+      "route": "volumes/abdomen/labels.5897f84bb3.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "5897f84bb386648f2c79f1e8e4dbd4abb861d1238448ecd67bb4700f057ed28e"
+    },
+    {
+      "route": "volumes/abdomen/manifest.json",
+      "status": 200,
+      "decoded": false,
+      "sha256": "7a804c77e7631b2c5362e4bdde6fbdd58549fa367b6704b305ce7ae9a5952441"
+    },
+    {
+      "route": "volumes/abdomen/preview.b0fa88d85b.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "b0fa88d85b2acf2ab9589070d08911ea5202897f7c0bf3b2b1f7d1c7980c8601"
+    },
+    {
+      "route": "volumes/brain/labels.c72491ebb9.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "c72491ebb9b48aca3b45d159b0dc44b6cea407d9b7aa6cc61699b0adcdcf4984"
+    },
+    {
+      "route": "volumes/brain/manifest.json",
+      "status": 200,
+      "decoded": false,
+      "sha256": "d263e9f16d45a6441e9ba5755997ff27291cc132909e9a8fb5284adefadef9a1"
+    },
+    {
+      "route": "volumes/brain/T1-preview.0e320e312d.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "0e320e312d3dc26a7edea853fc851c78844eb47377cefb0fe97998336b3a2b03"
+    },
+    {
+      "route": "volumes/brain/T1.9a63150831.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "9a631508314b716eb4bc3fd59878bfed4ed43c2c0175914fecd10e5a4a97e0db"
+    },
+    {
+      "route": "volumes/brain/T2-preview.c9f2e9ee66.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "c9f2e9ee6661e17677378557aaf73018dae4622b4a5dad88ec509781f5848c0c"
+    },
+    {
+      "route": "volumes/brain/T2.ed0a167fb5.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "ed0a167fb58e31e9dde374e003097deca7e02b543e3779f64b0e094e90b650a6"
     },
     {
       "route": "volumes/pericardial/ct.d829eed1af.nii.gz",
@@ -275,6 +383,30 @@
       "status": 200,
       "decoded": false,
       "sha256": "fa95e5dfe236b3f4589f7a4ec3c390a3248a9874ec6aeea19ed374b5720d9b06"
+    },
+    {
+      "route": "volumes/renal/ct.9c8f13690a.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "9c8f13690a17c0a54290696c48cf2ad58bbe953d75cedfbeed25a1d308cd456a"
+    },
+    {
+      "route": "volumes/renal/labels.5178ee1b94.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "5178ee1b94a1ee231fcb0746ee3d73d03f091f3d46e55190fc09ca6f4a791fec"
+    },
+    {
+      "route": "volumes/renal/manifest.json",
+      "status": 200,
+      "decoded": false,
+      "sha256": "94a09276764ee507bdb0bb5a69191879d846401755d8a4ba0c14c12c4e0aef69"
+    },
+    {
+      "route": "volumes/renal/preview.b2c5c49f3b.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "b2c5c49f3bcd96e179c97210f6cc63b648f335fdcb6d2075742a0f54032ce5ad"
     },
     {
       "route": "volumes/thorax/ct.0fd9707726.nii.gz",

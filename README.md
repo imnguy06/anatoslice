@@ -8,6 +8,8 @@ Kéo mặt phẳng trên mô hình 3D để xem ngay lát CT hoặc MRI tương 
 
 ![Kiểm tra cấu trúc não trên mô hình 3D và MRI](docs/milestones/i.png)
 
+[Đối chiếu mô hình với ảnh gốc](docs/ALIGNMENT.md) theo ba hướng trên sáu bộ ảnh. Các đường xanh ngọc trên 18 hình là giao tuyến sau khi đọc lại mô hình nén, không phải kết luận lâm sàng.
+
 | Vùng | Ảnh học | Cấu trúc | Câu hỏi | Bước đọc | Bài tập tìm tổn thương |
 | --- | --- | ---: | ---: | ---: | --- |
 | Lồng ngực | CT, hình chiếu DRR | 30 | 30 | 11 | Dịch màng phổi, dịch màng ngoài tim |
@@ -76,6 +78,7 @@ npm run smoke
 npm run smoke -- --webgl
 npm run check:access
 npm run check:review
+npm run check:tablet
 npm run bench -- --native --strict
 npm run bench -- --native --strict --dataset=abdomen
 npm run bench -- --native --strict --dataset=brain
@@ -83,6 +86,7 @@ npm run bench -- --native --strict --dataset=brain --t2
 ```
 
 - **Chức năng**: các script Playwright chạy trên bản preview, không phải máy chủ HMR. `smoke` kiểm tra dựng ảnh, ca, tệp riêng, học, ngoại tuyến và rà soát. `--webgl` buộc dựng WebGL 2 qua SwiftShader để kiểm tra tính năng, không đo GPU thật. `check:access` dùng axe-core và các thao tác bàn phím. `check:review` lần theo từng URL của phiếu, kiểm tra lát đã vẽ, nhãn, nguồn, đáp án, góc chiếu và đối chiếu khi có.
+- **Cảm ứng**: `check:tablet` mô phỏng màn hình 1080 × 810 và 810 × 1080. Thử chạm đổi lát, MPR, hình chiếu nghiêng, đổi T1/T2, xoay màn hình khi phiếu đang mở và quay lại mốc. Chromium thử thêm kéo tay nắm, xoay một ngón và phóng hai ngón. Để chạy bản WebKit, cài thêm bằng `npx playwright install webkit` cùng các thư viện hệ thống mà Playwright yêu cầu rồi chạy `npm run check:tablet -- --webkit`. Đây không phải kiểm tra trên iPad thật.
 - **Thời gian**: chạy riêng từng lệnh đo. `--native` giữ cấu hình Chromium mặc định; bỏ cờ này để tắt GPU hoặc dùng `--swiftshader` để ép ghép hình phần mềm. `--strict` chỉ kiểm tra ngưỡng P95 dưới 50 ms ở cả kéo và cuộn. [Phương pháp](docs/MILESTONES.md#thời-gian-đồng-bộ) tính tới rAF kế tiếp, không đo màn hình vật lý.
 - **Sau triển khai**: đợi Pages xanh rồi kiểm tra với cùng bản dựng. Có thể thêm `--save` ở cuối các lệnh để ghi báo cáo vào `docs/qa/`. `check:pages` dùng curl so sánh nội dung trang gốc và từng tệp với dist, kể cả 404.html, Service Worker và các bộ tùy chọn.
 
@@ -91,10 +95,17 @@ SITE=https://imnguy06.github.io/anatoslice/
 npm run check:pages -- "$SITE"
 npm run check:review -- "$SITE"
 npm run check:access -- "$SITE"
+npm run check:tablet -- "$SITE"
+npm run check:tablet -- "$SITE" --webkit
 npm run smoke -- "$SITE"
 npm run smoke -- "$SITE" --webgl
 npm run bench -- "$SITE" --native --strict
+npm run bench -- "$SITE" --native --strict --dataset=abdomen
+npm run bench -- "$SITE" --native --strict --dataset=brain
+npm run bench -- "$SITE" --native --strict --dataset=brain --t2
 ```
+
+Để kiểm tra lại [11 mốc A đến K](docs/qa/milestones.json), dùng bản sao Git có đủ lịch sử và đã chạy `npm ci`. Từ thư mục gốc, chạy `node scripts/replay-milestones.mjs`. Chỉ dùng trong kho tin cậy vì lệnh thực thi mã của từng commit trong thư mục tạm. Mỗi mốc chạy Vitest và kiểm tra nguồn; mốc A kiểm tra trang hình học qua HTTP, các mốc còn lại dựng ứng dụng. Thêm `--save` nếu muốn cập nhật nhật ký. Không chạy đồng thời với phép đo thời gian.
 
 ## Dữ liệu, tọa độ và giới hạn
 

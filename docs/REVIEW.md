@@ -11,6 +11,8 @@ Bản nội dung 27/12/2026 · 236 mục · 39 tài liệu. [Mở trình xem](ht
 3. Trong trình xem, chọn **Đạt** hoặc **Cần sửa**, ghi vị trí, đề xuất và tài liệu đối chiếu. Dùng **Chưa duyệt** cạnh nút Về mốc để bỏ qua các mục đã làm. Có thể điền trực tiếp vào bản sao tệp này nếu không dùng trình xem.
 4. Chọn **Xuất nhận xét** để lấy một bản Markdown có tất cả trạng thái và liên kết. Trình duyệt lưu nhận xét cục bộ, không gửi cho bất kỳ ai. Xuất trước khi đổi thiết bị hoặc xóa dữ liệu trang. Không ghi thông tin nhận dạng bệnh nhân.
 
+[Xem 18 ảnh đối chiếu mô hình và mặt cắt](https://github.com/imnguy06/anatoslice/blob/main/docs/ALIGNMENT.md). Mỗi bộ ảnh có ba hướng và số lát để kiểm tra hình học, không phải kết quả duyệt y khoa.
+
 Người rà soát: ____________________ · Chuyên môn: ____________________ · Ngày: __________
 
 ## Chỉ mục
@@ -2253,7 +2255,7 @@ Vị trí: Download · ICBM 2009c Nonlinear Symmetric · T1w, T2w, 1 mm · COPYI
 
 Manera, A., Dadar, M., Fonov, V., & Collins, D. L. (2020). CerebrA: Accurate registration and manual label correction of the Mindboggle-101 atlas for the MNI-ICBM152 template [Data set]. G-Node. [DOI 10.12751/g-node.be5e62](https://doi.org/10.12751/g-node.be5e62)
 
-Vị trí: CerebrA_LabelDetails.csv · RH Label / LH Labels · MNI-ICBM 2009c sym.. [Mở tài liệu](https://doi.gin.g-node.org/10.12751/g-node.be5e62/) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0) · Truy cập 2026-12-27.
+Vị trí: CerebrA_LabelDetails.csv · RH Label / LH Labels · MNI-ICBM 2009c sym. [Mở tài liệu](https://doi.gin.g-node.org/10.12751/g-node.be5e62/) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0) · Truy cập 2026-12-27.
 
 ### 18 · cerebra-paper
 
@@ -2313,7 +2315,7 @@ Vị trí: Parallel-beam techniques · line integral · limitations. [Mở tài 
 
 Yepes-Velasco, A. F., Solano, A., Hernandez, J., Mora-Salamanca, A. F., & Moreno-Araque, J. L. (2026). From image to clinical judgment: a randomized near-peer teaching trial on systematic chest radiograph interpretation. BMC Medical Education, 26(1), 611. [DOI 10.1186/s12909-026-08971-9](https://doi.org/10.1186/s12909-026-08971-9)
 
-Vị trí: Methods · checklist, ABCDE mnemonic. Chỉ tham khảo cách tổ chức bài tập.. [Mở tài liệu](https://pmc.ncbi.nlm.nih.gov/articles/PMC13081502/) · [PMID 41792727](https://pubmed.ncbi.nlm.nih.gov/41792727/) · Truy cập 2026-12-27.
+Vị trí: Methods · checklist, ABCDE mnemonic. Chỉ tham khảo cách tổ chức bài tập. [Mở tài liệu](https://pmc.ncbi.nlm.nih.gov/articles/PMC13081502/) · [PMID 41792727](https://pubmed.ncbi.nlm.nih.gov/41792727/) · Truy cập 2026-12-27.
 
 ### 28 · dcm-multi
 
@@ -2385,4 +2387,4 @@ Vị trí: ESC · §11.7.3 Diagnosis (pericardial effusion) · §11.8.2 Aetiolog
 
 Vũ, H. T., & Vũ, L. (2022). Kén hồi hải mã bẩm sinh trên chụp cộng hưởng từ. Tạp chí Điện quang & Y học hạt nhân Việt Nam, (7), 198–200. [DOI 10.55046/vjrnm.7.261.2012](https://doi.org/10.55046/vjrnm.7.261.2012)
 
-Vị trí: Chỉ đối chiếu thuật ngữ Việt: tên bài, Summary và mục 3, tr. 198–199. Bản in số 7 (03/2012); năm xuất bản trực tuyến theo tạp chí và Crossref: 2022.. [Mở tài liệu](https://vjrnm.edu.vn/index.php/vjrnm/article/view/261) · Truy cập 2026-12-27.
+Vị trí: Chỉ đối chiếu thuật ngữ Việt: tên bài, Summary và mục 3, tr. 198–199. Bản in số 7 (03/2012); năm xuất bản trực tuyến theo tạp chí và Crossref: 2022. [Mở tài liệu](https://vjrnm.edu.vn/index.php/vjrnm/article/view/261) · Truy cập 2026-12-27.

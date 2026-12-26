@@ -2,13 +2,15 @@
 
 Ngày 27/12/2026 · [Mở AnatoSlice](https://imnguy06.github.io/anatoslice/) · [Mã nguồn và cách chạy](https://github.com/imnguy06/anatoslice) · [Trạng thái triển khai](https://github.com/imnguy06/anatoslice/actions/workflows/deploy.yml)
 
-[Mở chế độ rà soát](https://imnguy06.github.io/anatoslice/#review) · [Phiếu 236 mục và 39 tài liệu](REVIEW.md) · [Kiểm tra lại DOI và PMID](qa/online-identifiers.json)
+[Mở chế độ rà soát](https://imnguy06.github.io/anatoslice/#review) · [Phiếu 236 mục và 39 tài liệu](REVIEW.md) · [18 ảnh đối chiếu mô hình](ALIGNMENT.md) · [Kiểm tra lại DOI và PMID](qa/online-identifiers.json)
 
 Từng ảnh được chụp từ bản chạy ở mốc tương ứng. Ứng dụng nội suy CT và MRI trực tiếp từ volume, không dùng ảnh chụp để tạo lát cắt. **Chỉ dùng học tập, không thay thế chẩn đoán lâm sàng.** Các kết quả hình học, tốc độ và kiểm tra nguồn không phải thẩm định lâm sàng.
 
 ## Kết quả theo phiên bản
 
-Đã chạy lại `npm test` và `npm run check:refs` trên các commit A đến F và H đến J trong bản sao tách biệt. Mốc G chạy cả hai trong GitHub Actions. K kiểm tra thêm sự tương ứng giữa phiếu và giao diện. Số mục là số hàng dữ liệu học, không tính bản ghi cấu hình atlas. Cột cuối đếm các bản ghi mới trong thư mục tài liệu, không đếm lại nguồn đã dùng.
+Đã chạy lại `npm test` và `npm run check:refs` trên từng commit A đến K trong thư mục tạm riêng. [Nhật ký 11 mốc](qa/milestones.json) ghi mã phiên bản, số kiểm thử, kết quả kiểm tra nguồn và danh sách ID kèm URL mới ở mỗi mốc. Cột cuối chỉ đếm lần đầu một nguồn xuất hiện trong danh mục. Số mục không tính bản ghi cấu hình atlas.
+
+[Chương trình chạy lại](../scripts/replay-milestones.mjs) dùng Node.js 20.20.2 trong lần kiểm tra này. Mốc A chưa có trình xem nên kiểm tra HTTP 200 và định dạng của trang hình học cùng năm tài nguyên. B đến K đều qua `npm run build`. Các lần dựng lại dùng chung bộ phụ thuộc sau khi kiểm tra phiên bản và mã toàn vẹn trong từng lockfile. Số byte trong nhật ký là của bản dựng tạm, không phải số byte phục vụ từ Pages. Xem [kết quả bản công khai](#kiểm-tra-bản-mở-rộng-trên-github-pages) để đánh giá phiên bản hiện tại.
 
 | Mốc và commit | Ảnh | Vitest | check:refs | Nguồn y khoa mới |
 | --- | --- | ---: | --- | ---: |
@@ -22,7 +24,7 @@ Từng ảnh được chụp từ bản chạy ở mốc tương ứng. Ứng d�
 | [H · Não, bụng và ca thận](https://github.com/imnguy06/anatoslice/commit/67874133ed4a8626f22e5e90b5570fe6e0ce2e1a) | [MRI và nhãn](milestones/h.png) | 44/44 | Đạt, 15 nguồn, 76 mục | 0 (bổ sung ở I) |
 | [I · Đa phương thức](https://github.com/imnguy06/anatoslice/commit/6a4864147978eb925b04d6164b381102cf3c9bf7) | [T1 và T2](milestones/i-compare.png) | 57/57 | Đạt, 30 nguồn, 233 mục | 15 |
 | [J · Phim riêng](https://github.com/imnguy06/anatoslice/commit/c0f24135f98a9295a08715e7d07a1ffd99216067) | [Hai chuỗi thử](milestones/j.png) | 73/73 | Đạt, 37 nguồn, 236 mục | 7 |
-| K · Rà soát chuyên môn | [Phiếu trên MRI](milestones/k.png) | 82/82 | Đạt, 39 nguồn, 236 mục | 2 |
+| [K · Rà soát chuyên môn](https://github.com/imnguy06/anatoslice/commit/8536cd912490b955c0ee42c9329af2ab4e59d8d4) | [Phiếu trên MRI](milestones/k.png) | 82/82 | Đạt, 39 nguồn, 236 mục | 2 |
 
 ## A. Dữ liệu và hệ tọa độ
 
@@ -135,6 +137,30 @@ Mốc 50 ms đạt ở hai cấu hình đầu, không đạt khi ép SwiftShader
 - **Kiểm tra tại máy**: lint, 82/82 Vitest, `check:refs`, `worksheet -- --check` và build đạt. CI chặn phiếu lệch nội dung. [Kiểm thử phiếu](../tests/faculty.test.ts) đọc nhãn từ thể tích ở các mốc. [Kiểm thử trình duyệt](qa/review.json) lần theo 236 đường dẫn, bao gồm hướng, vị trí, nhãn, nguồn, đáp án, ca và các góc chiếu tương ứng.
 - **Khả năng tiếp cận**: [axe-core và bàn phím](qa/access.json) kiểm tra 16 trạng thái và 5 chuỗi phím sau khi sửa tên truy cập và gạch chân liên kết. Không phát hiện vi phạm tự động. Các trường hợp `reviewManually` về độ tương phản, nội dung canvas và trình đọc màn hình vẫn cần người kiểm tra.
 - **Tốc độ cục bộ**: Chromium mặc định 1366 × 768 dùng CPU. P95 kéo / cuộn qua rAF lần lượt là [22,9 / 17,0 ms cho CT ngực](qa/bench-native.json), [16,8 / 18,5 ms cho CT bụng](qa/bench-native-abdomen.json), [23,2 / 18,3 ms cho T1](qa/bench-native-brain.json) và [29,6 / 17,2 ms cho T2](qa/bench-native-brain-t2.json). Không có lượt nào trong 640 lượt đạt hoặc vượt 50 ms. Cùng phương pháp như F.
+
+## Kiểm tra bản mở rộng trên GitHub Pages
+
+[Trình xem trên máy tính](milestones/k-live.png) · [Phiếu trên WebKit dọc](milestones/k-live-tablet.png) · [Lần triển khai mã ứng dụng đã đo](https://github.com/imnguy06/anatoslice/actions/runs/51996754724). Hai job kiểm tra và phát hành đều thành công. Phiên bản này giữ phiếu mở khi xoay màn hình và sửa dòng chữ bị cắt trong ô chọn của WebKit. Không thêm nguồn y khoa so với K.
+
+- **Bản dựng**: 109.850.063 byte (109,85 MB), tệp lớn nhất 14.658.108 byte, GLB lớn nhất 2.105.868 byte. [Trang gốc và 70 tệp](qa/live-assets.json) trả HTTP 200 và khớp bản dựng. Service Worker `3d3b6a3b8196d5106683` lưu 41 tệp ban đầu và có 27 tệp tùy chọn. Dùng **Cài đặt → Lưu mọi bộ ảnh** trước khi học ngoại tuyến ở vùng khác.
+- **Thao tác trên Pages**: [Chromium dùng CPU](qa/live.json) qua 17 nhóm trên 70 URL, [WebGL 2 qua SwiftShader](qa/live-webgl.json) qua 13 nhóm trên 65 URL. Đã thử kéo và cuộn hai chiều, MPR, nghiêng, chọn cấu trúc từ hai phía, W/L, đo, xuất ảnh, DRR, đổi vùng, so T1/T2, tệp riêng tổng hợp và xuất nhận xét. Luồng CPU còn kiểm tra tải lại không mạng, kéo thả và màn hình nhỏ. Không ghi nhận lỗi HTTP, lỗi trang, yêu cầu bên thứ ba hay tải dữ liệu lên trong các luồng đã thử.
+- **Đối chiếu hình học**: [18 ảnh cắt theo ba hướng](ALIGNMENT.md) có số lát kèm theo để kiểm tra lại. Mã SHA-256 của 6 GLB khớp với báo cáo tương ứng. Trên 1.310.940 điểm đo, P95 của từng bộ nằm trong khoảng 0,1916 đến 0,5025 mm, lớn nhất toàn bộ 0,9312 mm. Mốc so sánh là biên của nhãn nội suy, không phải giải phẫu được chuyên gia xác nhận.
+- **Phiếu chuyên môn**: [236/236 liên kết](qa/live-review.json) mở đúng mục và khớp với danh sách của [phiếu song ngữ](REVIEW.md). Phép thử kiểm tra cả dữ liệu hiển thị, chẳng hạn số lát, mã nhãn, nguồn, đáp án hoặc góc chiếu theo loại mục. Mỗi mục vẫn ở trạng thái **Chưa duyệt** trên một trình duyệt mới.
+- **Cảm ứng**: [Chromium](qa/live-tablet-chromium.json) qua 7 nhóm, [WebKit](qa/live-tablet-webkit.json) qua 5 nhóm trên Linux, mô phỏng 1080 × 810 và 810 × 1080. Cả hai giữ mục đang xem qua lần xoay, đổi lát, MPR, DRR và T1/T2. Chỉ Chromium đã thử thêm kéo tay nắm, xoay một ngón và phóng hai ngón. Khi thử nhanh, một cú chạm ngay sau thao tác vuốt có thể không được nhận; lần kiểm tra dùng điểm dừng ổn định trước khi thả tay. Chưa thử trên iPad vật lý.
+- **Khả năng tiếp cận**: [16 trạng thái và 5 chuỗi phím](qa/live-access.json) không có vi phạm do axe-core tự động phát hiện. Có 11 trạng thái cần xem lại độ tương phản. Theo [công thức W3C](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum) và [các màu CSS](../src/index.css), chữ chú thích nguồn trên nền bảng đạt 9,82:1, chữ của dòng đang chọn đạt 7,06:1 và ba ký hiệu RAS trên nền trống đạt 12,13:1. Chưa thể suy rộng sang chữ trên nền ảnh thay đổi, nội dung bị che, các thao tác phóng lớn hoặc trình đọc màn hình.
+
+### Tốc độ trên bản công khai
+
+[Chương trình đo](../scripts/bench.mjs) chạy tuần tự trên [GitHub Pages](https://imnguy06.github.io/anatoslice/) bằng Chromium 159.0.8154.6 mặc định, khung 1366 × 768, trình dựng CPU và Canvas 2D. Dùng chế độ hai khung, ảnh đầy đủ, lát ngang. Mỗi loại thao tác có 8 lần làm nóng, sau đó đếm 80 lần cập nhật ảnh, tay nắm, thanh lát và lớp 3D đồng bộ đến lần gọi `requestAnimationFrame` kế tiếp. P95 là thời gian mà ít nhất 95% lượt trong nhóm không vượt quá. Thời gian tải ban đầu không tính vào phép đo thao tác.
+
+| Bộ ảnh và nhật ký | P95 kéo | P95 cuộn | Lâu nhất khi kéo / cuộn | Lượt ≥ 50 ms |
+| --- | ---: | ---: | ---: | ---: |
+| [CT lồng ngực](qa/bench-live-native.json) | 19,3 ms | 17,5 ms | 47,3 / 28,4 ms | 0/160 |
+| [CT bụng và chậu](qa/bench-live-native-abdomen.json) | 17,4 ms | 16,8 ms | 33,0 / 20,3 ms | 0/160 |
+| [MRI não T1](qa/bench-live-native-brain.json) | 22,1 ms | 18,5 ms | 33,3 / 43,5 ms | 0/160 |
+| [MRI não T2](qa/bench-live-native-brain-t2.json) | 22,2 ms | 18,3 ms | 33,1 / 42,7 ms | 0/160 |
+
+Cả 640 lượt dưới 50 ms ở cấu hình này. Đây là phép đo tự động ở trình duyệt sau khi tải xong, không phải độ trễ từ ngón tay đến màn hình vật lý. [Phép thử ép SwiftShader ở mốc F](#thời-gian-đồng-bộ) từng vượt ngưỡng; việc WebGL 2 qua kiểm tra chức năng không có nghĩa là mọi cấu hình đều đạt tốc độ đó. Chưa có số đo trên GPU vật lý, iPad hay các tệp riêng kích thước lớn.
 
 ## Rà soát giao diện
 

@@ -1,0 +1,239 @@
+{
+  "root": "https://imnguy06.github.io/anatoslice/",
+  "checkedUTC": "2026-12-26T19:27:14.385Z",
+  "browser": "159.0.8154.6",
+  "axe": "4.14.1",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "scope": "Automated DOM checks. Incomplete rules and rendered canvas content require human inspection.",
+  "keyboard": [
+    "Ctrl+K, filter by typing, Tab to visible focus",
+    "3D grip receives arrow keys, synchronized CT slice advances and returns",
+    "Enter opens the dataset chooser, Escape restores trigger focus",
+    "Open and dismiss five dialogs with focus return",
+    "Editing feedback suppresses viewer shortcuts, Tab reaches export"
+  ],
+  "states": [
+    {
+      "label": "Thorax",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 26,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 9
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 15,
+      "reviewManually": [],
+      "violations": []
+    },
+    {
+      "label": "settings",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 18,
+      "reviewManually": [],
+      "violations": []
+    },
+    {
+      "label": "files",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 17,
+      "reviewManually": [],
+      "violations": []
+    },
+    {
+      "label": "library",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 18,
+      "reviewManually": [],
+      "violations": []
+    },
+    {
+      "label": "credits",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 15,
+      "reviewManually": [],
+      "violations": []
+    },
+    {
+      "label": "mpr",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 26,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 9
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "xray",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 26,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 11
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "check",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 26,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 11
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "quiz",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 25,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 5
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "Quiz feedback",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 26,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 7
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "Abdomen source locators",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 30,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 11
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "Case review",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 28,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 12
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "Faculty answer key",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 30,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 11
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "MRI comparison",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 27,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 4
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "English review on phone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "passedRules": 28,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 13
+        }
+      ],
+      "violations": []
+    }
+  ],
+  "issues": []
+}

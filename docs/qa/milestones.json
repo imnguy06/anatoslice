@@ -1,0 +1,277 @@
+{
+  "startUTC": "2026-12-26T19:30:24.744Z",
+  "completedUTC": "2026-12-26T19:33:30.903Z",
+  "node": "v20.20.2",
+  "method": "git archive; reuse npm ci with matching locked versions and integrity; npm test and npm run check:refs; Vite HTTP checks at A and npm run build at B through K. Historical builds, not the current public deployment.",
+  "stages": [
+    {
+      "stage": "A",
+      "sha": "2942c93ee3fee22b45ed6076e9ca08038d558955",
+      "vitest": 17,
+      "checkRefs": "References OK: 2 verified; 0 items; 1 atlas dataset(s); no duplicates or orphans.",
+      "added": [
+        {
+          "id": "ts2",
+          "url": "https://zenodo.org/records/10047292"
+        },
+        {
+          "id": "ts-paper",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10546353/"
+        }
+      ],
+      "entry": "docs/qa/",
+      "http200": [
+        "docs/qa/",
+        "docs/qa/qa0.png",
+        "docs/qa/qa1.png",
+        "docs/qa/qa2.png",
+        "docs/qa/thorax.json",
+        "volumes/thorax/manifest.json"
+      ]
+    },
+    {
+      "stage": "B",
+      "sha": "b4a6a1d4e5237d05000bb98c46646aa595e8f402",
+      "vitest": 17,
+      "checkRefs": "References OK: 9 verified; 36 items; 1 atlas dataset(s); no duplicates or orphans.",
+      "added": [
+        {
+          "id": "ta2",
+          "url": "https://ta2viewer.openanatomy.org/"
+        },
+        {
+          "id": "yhn",
+          "url": "https://yhn.edu.vn/portals/0/tailieu/chung/cautaocothe/files/basic-html/page1.html"
+        },
+        {
+          "id": "blind",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11740042/"
+        },
+        {
+          "id": "fleischner",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10902601/"
+        },
+        {
+          "id": "wl-chest",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12278964/"
+        },
+        {
+          "id": "wl-other",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13564819/table/diagnostics-16-02776-t001/"
+        },
+        {
+          "id": "wl-liver",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11614272/"
+        }
+      ],
+      "entry": "index.html",
+      "buildBytes": 19968284
+    },
+    {
+      "stage": "C",
+      "sha": "6afbd18a5a6ec7798b39aca6041a5a6af8cf878a",
+      "vitest": 22,
+      "checkRefs": "References OK: 9 verified; 36 items; 1 atlas dataset(s); no duplicates or orphans.",
+      "added": [],
+      "entry": "index.html",
+      "buildBytes": 19986032
+    },
+    {
+      "stage": "D",
+      "sha": "b28e8bab29b932cef483f75ee705f8c741384575",
+      "vitest": 28,
+      "checkRefs": "References OK: 11 verified; 38 items; 1 atlas dataset(s); no duplicates or orphans.",
+      "added": [
+        {
+          "id": "dcm-plane",
+          "url": "https://dicom.nema.org/MEDICAL/DICOM/current/output/chtml/part03/sect_C.7.6.2.html"
+        },
+        {
+          "id": "dcm-hu",
+          "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.8.2.html"
+        }
+      ],
+      "entry": "index.html",
+      "buildBytes": 20038410
+    },
+    {
+      "stage": "E",
+      "sha": "6fdd824706ada39352f28076d3b16064c6e65b53",
+      "vitest": 34,
+      "checkRefs": "References OK: 15 verified; 76 items; 1 atlas dataset(s); no duplicates or orphans.",
+      "added": [
+        {
+          "id": "effusions",
+          "url": "https://zenodo.org/records/20272295"
+        },
+        {
+          "id": "pericardium",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12515519/"
+        },
+        {
+          "id": "amini",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12585927/"
+        },
+        {
+          "id": "sundberg",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9979900/"
+        }
+      ],
+      "entry": "index.html",
+      "buildBytes": 48115457
+    },
+    {
+      "stage": "F",
+      "sha": "b677955e002da17850173f8b108691a8604242d1",
+      "vitest": 44,
+      "checkRefs": "References OK: 15 verified; 76 items; 1 atlas dataset(s); no duplicates or orphans.",
+      "added": [],
+      "entry": "index.html",
+      "buildBytes": 48194561
+    },
+    {
+      "stage": "G",
+      "sha": "49736c4e2fb5c4cb429c7368d8464b8a72643bb3",
+      "vitest": 44,
+      "checkRefs": "References OK: 15 verified; 76 items; 1 atlas dataset(s); no duplicates or orphans.",
+      "added": [],
+      "entry": "index.html",
+      "buildBytes": 48253187
+    },
+    {
+      "stage": "H",
+      "sha": "67874133ed4a8626f22e5e90b5570fe6e0ce2e1a",
+      "vitest": 44,
+      "checkRefs": "References OK: 15 verified; 76 items; 1 atlas dataset(s); no duplicates or orphans.",
+      "added": [],
+      "entry": "index.html",
+      "buildBytes": 109200279
+    },
+    {
+      "stage": "I",
+      "sha": "6a4864147978eb925b04d6164b381102cf3c9bf7",
+      "vitest": 57,
+      "checkRefs": "References OK: 30 verified; 233 items; 3 atlas dataset(s); no duplicates or orphans.",
+      "added": [
+        {
+          "id": "icbm",
+          "url": "https://www.bic.mni.mcgill.ca/ServicesAtlases/ICBM152NLin2009"
+        },
+        {
+          "id": "cerebra",
+          "url": "https://doi.gin.g-node.org/10.12751/g-node.be5e62/"
+        },
+        {
+          "id": "cerebra-paper",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7363886/"
+        },
+        {
+          "id": "mr-signal",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11308535/table/t1/"
+        },
+        {
+          "id": "deep",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4202840/"
+        },
+        {
+          "id": "temporal",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6122279/"
+        },
+        {
+          "id": "hue",
+          "url": "https://bomonnoiydhue.edu.vn/storage/files/ctnao.pdf"
+        },
+        {
+          "id": "abd-pelvis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4584112/"
+        },
+        {
+          "id": "kobayashi",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8889350/"
+        },
+        {
+          "id": "drr",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3532107/"
+        },
+        {
+          "id": "drr-chest",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12572527/"
+        },
+        {
+          "id": "cxr-study",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13081502/"
+        },
+        {
+          "id": "dcm-multi",
+          "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.7.6.16.html"
+        },
+        {
+          "id": "dcm-codec",
+          "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part05/sect_8.2.html"
+        },
+        {
+          "id": "dcm-lut",
+          "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.11.html"
+        }
+      ],
+      "entry": "index.html",
+      "buildBytes": 109308609
+    },
+    {
+      "stage": "J",
+      "sha": "c0f24135f98a9295a08715e7d07a1ffd99216067",
+      "vitest": 73,
+      "checkRefs": "References OK: 37 verified; 236 items; 3 atlas dataset(s); no duplicates or orphans.",
+      "added": [
+        {
+          "id": "dcm-frame",
+          "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.7.4.html"
+        },
+        {
+          "id": "dcm-segments",
+          "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part05/sect_G.2.html"
+        },
+        {
+          "id": "dcm-rle",
+          "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part05/sect_G.3.2.html"
+        },
+        {
+          "id": "dcm-offset",
+          "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part05/sect_G.5.html"
+        },
+        {
+          "id": "nifti-space",
+          "url": "https://nifti.nimh.nih.gov/nifti-1/documentation/nifti1fields/nifti1fields_pages/qsform.html"
+        },
+        {
+          "id": "nifti-faq",
+          "url": "https://nifti.nimh.nih.gov/nifti-1/documentation/faq/"
+        },
+        {
+          "id": "nifti-two",
+          "url": "https://nifti.nimh.nih.gov/nifti-2/"
+        }
+      ],
+      "entry": "index.html",
+      "buildBytes": 110194682
+    },
+    {
+      "stage": "K",
+      "sha": "8536cd912490b955c0ee42c9329af2ab4e59d8d4",
+      "vitest": 82,
+      "checkRefs": "References OK: 39 verified; 236 items; 3 atlas dataset(s); no duplicates or orphans.",
+      "added": [
+        {
+          "id": "esc-pericardial",
+          "url": "https://academic.oup.com/eurheartj/article/46/40/3952/8234483"
+        },
+        {
+          "id": "hippocampus-vi",
+          "url": "https://vjrnm.edu.vn/index.php/vjrnm/article/view/261"
+        }
+      ],
+      "entry": "index.html",
+      "buildBytes": 110221311
+    }
+  ]
+}

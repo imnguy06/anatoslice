@@ -1,0 +1,1425 @@
+{
+  "root": "https://imnguy06.github.io/anatoslice/",
+  "checkedUTC": "2026-12-26T19:29:48.288Z",
+  "browser": "159.0.8154.6",
+  "count": 236,
+  "issues": [],
+  "checked": [
+    {
+      "key": "structure/thorax/1",
+      "label": 1,
+      "view": "CT Ngang 160",
+      "sources": 5
+    },
+    {
+      "key": "structure/thorax/2",
+      "label": 2,
+      "view": "CT Ngang 95",
+      "sources": 5
+    },
+    {
+      "key": "structure/thorax/3",
+      "label": 3,
+      "view": "CT Ngang 84",
+      "sources": 5
+    },
+    {
+      "key": "structure/thorax/4",
+      "label": 4,
+      "view": "CT Ngang 153",
+      "sources": 5
+    },
+    {
+      "key": "structure/thorax/5",
+      "label": 5,
+      "view": "CT Ngang 75",
+      "sources": 5
+    },
+    {
+      "key": "structure/thorax/6",
+      "label": 6,
+      "view": "CT Ngang 165",
+      "sources": 4
+    },
+    {
+      "key": "structure/thorax/7",
+      "label": 7,
+      "view": "CT Ngang 92",
+      "sources": 4
+    },
+    {
+      "key": "structure/thorax/8",
+      "label": 8,
+      "view": "CT Ngang 115",
+      "sources": 4
+    },
+    {
+      "key": "structure/thorax/9",
+      "label": 9,
+      "view": "CT Ngang 113",
+      "sources": 4
+    },
+    {
+      "key": "structure/thorax/10",
+      "label": 10,
+      "view": "CT Ngang 129",
+      "sources": 4
+    },
+    {
+      "key": "structure/thorax/11",
+      "label": 11,
+      "view": "CT Ngang 81",
+      "sources": 4
+    },
+    {
+      "key": "structure/thorax/12",
+      "label": 12,
+      "view": "CT Ngang 120",
+      "sources": 4
+    },
+    {
+      "key": "structure/thorax/13",
+      "label": 13,
+      "view": "CT Ngang 159",
+      "sources": 4
+    },
+    {
+      "key": "structure/thorax/14",
+      "label": 14,
+      "view": "CT Ngang 179",
+      "sources": 4
+    },
+    {
+      "key": "structure/thorax/15",
+      "label": 15,
+      "view": "CT Ngang 163",
+      "sources": 4
+    },
+    {
+      "key": "structure/thorax/16",
+      "label": 16,
+      "view": "CT Ngang 210",
+      "sources": 4
+    },
+    {
+      "key": "structure/thorax/17",
+      "label": 17,
+      "view": "CT Ngang 159",
+      "sources": 4
+    },
+    {
+      "key": "structure/thorax/18",
+      "label": 18,
+      "view": "CT Ngang 166",
+      "sources": 4
+    },
+    {
+      "key": "structure/thorax/19",
+      "label": 19,
+      "view": "CT Ngang 171",
+      "sources": 4
+    },
+    {
+      "key": "structure/thorax/20",
+      "label": 20,
+      "view": "CT Ngang 69",
+      "sources": 3
+    },
+    {
+      "key": "structure/thorax/21",
+      "label": 21,
+      "view": "CT Ngang 13",
+      "sources": 3
+    },
+    {
+      "key": "structure/thorax/22",
+      "label": 22,
+      "view": "CT Ngang 28",
+      "sources": 4
+    },
+    {
+      "key": "structure/thorax/23",
+      "label": 23,
+      "view": "CT Ngang 165",
+      "sources": 4
+    },
+    {
+      "key": "structure/thorax/24",
+      "label": 24,
+      "view": "CT Ngang 194",
+      "sources": 4
+    },
+    {
+      "key": "structure/thorax/25",
+      "label": 25,
+      "view": "CT Ngang 69",
+      "sources": 4
+    },
+    {
+      "key": "structure/thorax/26",
+      "label": 26,
+      "view": "CT Ngang 77",
+      "sources": 3
+    },
+    {
+      "key": "structure/thorax/27",
+      "label": 27,
+      "view": "CT Ngang 190",
+      "sources": 4
+    },
+    {
+      "key": "structure/thorax/28",
+      "label": 28,
+      "view": "CT Ngang 189",
+      "sources": 4
+    },
+    {
+      "key": "structure/thorax/29",
+      "label": 29,
+      "view": "CT Ngang 177",
+      "sources": 4
+    },
+    {
+      "key": "structure/thorax/30",
+      "label": 30,
+      "view": "CT Ngang 177",
+      "sources": 4
+    },
+    {
+      "key": "structure/abdomen/1",
+      "label": 1,
+      "view": "CT Ngang 224",
+      "sources": 6
+    },
+    {
+      "key": "structure/abdomen/2",
+      "label": 2,
+      "view": "CT Ngang 184",
+      "sources": 4
+    },
+    {
+      "key": "structure/abdomen/3",
+      "label": 3,
+      "view": "CT Ngang 218",
+      "sources": 4
+    },
+    {
+      "key": "structure/abdomen/4",
+      "label": 4,
+      "view": "CT Ngang 179",
+      "sources": 4
+    },
+    {
+      "key": "structure/abdomen/5",
+      "label": 5,
+      "view": "CT Ngang 218",
+      "sources": 4
+    },
+    {
+      "key": "structure/abdomen/6",
+      "label": 6,
+      "view": "CT Ngang 139",
+      "sources": 4
+    },
+    {
+      "key": "structure/abdomen/7",
+      "label": 7,
+      "view": "CT Ngang 115",
+      "sources": 4
+    },
+    {
+      "key": "structure/abdomen/8",
+      "label": 8,
+      "view": "CT Ngang 48",
+      "sources": 4
+    },
+    {
+      "key": "structure/abdomen/9",
+      "label": 9,
+      "view": "CT Ngang 156",
+      "sources": 4
+    },
+    {
+      "key": "structure/abdomen/10",
+      "label": 10,
+      "view": "CT Ngang 163",
+      "sources": 4
+    },
+    {
+      "key": "structure/abdomen/11",
+      "label": 11,
+      "view": "CT Ngang 209",
+      "sources": 4
+    },
+    {
+      "key": "structure/abdomen/12",
+      "label": 12,
+      "view": "CT Ngang 204",
+      "sources": 4
+    },
+    {
+      "key": "structure/abdomen/13",
+      "label": 13,
+      "view": "CT Ngang 36",
+      "sources": 4
+    },
+    {
+      "key": "structure/abdomen/14",
+      "label": 14,
+      "view": "CT Ngang 27",
+      "sources": 4
+    },
+    {
+      "key": "structure/abdomen/15",
+      "label": 15,
+      "view": "CT Ngang 216",
+      "sources": 4
+    },
+    {
+      "key": "structure/abdomen/16",
+      "label": 16,
+      "view": "CT Ngang 219",
+      "sources": 4
+    },
+    {
+      "key": "structure/abdomen/17",
+      "label": 17,
+      "view": "CT Ngang 193",
+      "sources": 5
+    },
+    {
+      "key": "structure/abdomen/18",
+      "label": 18,
+      "view": "CT Ngang 94",
+      "sources": 5
+    },
+    {
+      "key": "structure/abdomen/19",
+      "label": 19,
+      "view": "CT Ngang 59",
+      "sources": 5
+    },
+    {
+      "key": "structure/abdomen/20",
+      "label": 20,
+      "view": "CT Ngang 59",
+      "sources": 5
+    },
+    {
+      "key": "structure/abdomen/21",
+      "label": 21,
+      "view": "CT Ngang 32",
+      "sources": 5
+    },
+    {
+      "key": "structure/abdomen/22",
+      "label": 22,
+      "view": "CT Ngang 33",
+      "sources": 5
+    },
+    {
+      "key": "structure/abdomen/23",
+      "label": 23,
+      "view": "CT Ngang 145",
+      "sources": 5
+    },
+    {
+      "key": "structure/abdomen/24",
+      "label": 24,
+      "view": "CT Ngang 79",
+      "sources": 5
+    },
+    {
+      "key": "structure/abdomen/25",
+      "label": 25,
+      "view": "CT Ngang 58",
+      "sources": 5
+    },
+    {
+      "key": "structure/abdomen/26",
+      "label": 26,
+      "view": "CT Ngang 54",
+      "sources": 5
+    },
+    {
+      "key": "structure/abdomen/27",
+      "label": 27,
+      "view": "CT Ngang 62",
+      "sources": 5
+    },
+    {
+      "key": "structure/abdomen/28",
+      "label": 28,
+      "view": "CT Ngang 58",
+      "sources": 5
+    },
+    {
+      "key": "structure/brain/1",
+      "label": 1,
+      "view": "MRI T1 Ngang 86",
+      "sources": 7
+    },
+    {
+      "key": "structure/brain/2",
+      "label": 2,
+      "view": "MRI T1 Ngang 86",
+      "sources": 7
+    },
+    {
+      "key": "structure/brain/3",
+      "label": 3,
+      "view": "MRI T1 Ngang 85",
+      "sources": 7
+    },
+    {
+      "key": "structure/brain/4",
+      "label": 4,
+      "view": "MRI T1 Ngang 85",
+      "sources": 7
+    },
+    {
+      "key": "structure/brain/5",
+      "label": 5,
+      "view": "MRI T1 Ngang 76",
+      "sources": 7
+    },
+    {
+      "key": "structure/brain/6",
+      "label": 6,
+      "view": "MRI T1 Ngang 76",
+      "sources": 7
+    },
+    {
+      "key": "structure/brain/7",
+      "label": 7,
+      "view": "MRI T1 Ngang 77",
+      "sources": 7
+    },
+    {
+      "key": "structure/brain/8",
+      "label": 8,
+      "view": "MRI T1 Ngang 77",
+      "sources": 7
+    },
+    {
+      "key": "structure/brain/9",
+      "label": 9,
+      "view": "MRI T1 Ngang 62",
+      "sources": 7
+    },
+    {
+      "key": "structure/brain/10",
+      "label": 10,
+      "view": "MRI T1 Ngang 62",
+      "sources": 7
+    },
+    {
+      "key": "structure/brain/11",
+      "label": 11,
+      "view": "MRI T1 Ngang 58",
+      "sources": 7
+    },
+    {
+      "key": "structure/brain/12",
+      "label": 12,
+      "view": "MRI T1 Ngang 58",
+      "sources": 7
+    },
+    {
+      "key": "structure/brain/13",
+      "label": 13,
+      "view": "MRI T1 Ngang 95",
+      "sources": 6
+    },
+    {
+      "key": "structure/brain/14",
+      "label": 14,
+      "view": "MRI T1 Ngang 95",
+      "sources": 6
+    },
+    {
+      "key": "structure/brain/15",
+      "label": 15,
+      "view": "MRI T1 Ngang 80",
+      "sources": 6
+    },
+    {
+      "key": "structure/brain/16",
+      "label": 16,
+      "view": "MRI T1 Ngang 48",
+      "sources": 6
+    },
+    {
+      "key": "structure/brain/17",
+      "label": 17,
+      "view": "MRI T1 Ngang 46",
+      "sources": 7
+    },
+    {
+      "key": "structure/brain/18",
+      "label": 18,
+      "view": "MRI T1 Ngang 44",
+      "sources": 6
+    },
+    {
+      "key": "structure/brain/19",
+      "label": 19,
+      "view": "MRI T1 Ngang 39",
+      "sources": 6
+    },
+    {
+      "key": "structure/brain/20",
+      "label": 20,
+      "view": "MRI T1 Ngang 68",
+      "sources": 6
+    },
+    {
+      "key": "structure/brain/21",
+      "label": 21,
+      "view": "MRI T1 Ngang 119",
+      "sources": 6
+    },
+    {
+      "key": "structure/brain/22",
+      "label": 22,
+      "view": "MRI T1 Ngang 119",
+      "sources": 6
+    },
+    {
+      "key": "structure/brain/23",
+      "label": 23,
+      "view": "MRI T1 Ngang 133",
+      "sources": 6
+    },
+    {
+      "key": "structure/brain/24",
+      "label": 24,
+      "view": "MRI T1 Ngang 99",
+      "sources": 6
+    },
+    {
+      "key": "structure/brain/25",
+      "label": 25,
+      "view": "MRI T1 Ngang 79",
+      "sources": 6
+    },
+    {
+      "key": "structure/brain/26",
+      "label": 26,
+      "view": "MRI T1 Ngang 79",
+      "sources": 6
+    },
+    {
+      "key": "structure/brain/27",
+      "label": 27,
+      "view": "MRI T1 Ngang 67",
+      "sources": 6
+    },
+    {
+      "key": "structure/brain/28",
+      "label": 28,
+      "view": "MRI T1 Ngang 75",
+      "sources": 6
+    },
+    {
+      "key": "structure/brain/29",
+      "label": 29,
+      "view": "MRI T1 Ngang 120",
+      "sources": 6
+    },
+    {
+      "key": "structure/brain/30",
+      "label": 30,
+      "view": "MRI T1 Ngang 120",
+      "sources": 6
+    },
+    {
+      "key": "structure/brain/31",
+      "label": 31,
+      "view": "MRI T1 Ngang 96",
+      "sources": 6
+    },
+    {
+      "key": "structure/brain/32",
+      "label": 32,
+      "view": "MRI T1 Ngang 96",
+      "sources": 6
+    },
+    {
+      "key": "structure/brain/33",
+      "label": 33,
+      "view": "MRI T1 Ngang 79",
+      "sources": 6
+    },
+    {
+      "key": "structure/brain/34",
+      "label": 34,
+      "view": "MRI T1 Ngang 82",
+      "sources": 6
+    },
+    {
+      "key": "structure/brain/35",
+      "label": 35,
+      "view": "MRI T1 Ngang 65",
+      "sources": 6
+    },
+    {
+      "key": "structure/brain/36",
+      "label": 36,
+      "view": "MRI T1 Ngang 65",
+      "sources": 6
+    },
+    {
+      "key": "structure/brain/37",
+      "label": 37,
+      "view": "MRI T1 Ngang 146",
+      "sources": 6
+    },
+    {
+      "key": "structure/brain/38",
+      "label": 38,
+      "view": "MRI T1 Ngang 146",
+      "sources": 6
+    },
+    {
+      "key": "structure/brain/39",
+      "label": 39,
+      "view": "MRI T1 Ngang 93",
+      "sources": 6
+    },
+    {
+      "key": "structure/brain/40",
+      "label": 40,
+      "view": "MRI T1 Ngang 93",
+      "sources": 6
+    },
+    {
+      "key": "quiz/thorax-1",
+      "label": 1,
+      "view": "CT Ngang 160",
+      "sources": 5
+    },
+    {
+      "key": "quiz/thorax-2",
+      "label": 2,
+      "view": "CT Ngang 95",
+      "sources": 5
+    },
+    {
+      "key": "quiz/thorax-3",
+      "label": 3,
+      "view": "CT Ngang 84",
+      "sources": 5
+    },
+    {
+      "key": "quiz/thorax-4",
+      "label": 4,
+      "view": "CT Ngang 153",
+      "sources": 5
+    },
+    {
+      "key": "quiz/thorax-5",
+      "label": 5,
+      "view": "CT Ngang 75",
+      "sources": 5
+    },
+    {
+      "key": "quiz/thorax-6",
+      "label": 6,
+      "view": "CT Ngang 165",
+      "sources": 4
+    },
+    {
+      "key": "quiz/thorax-7",
+      "label": 7,
+      "view": "CT Ngang 92",
+      "sources": 4
+    },
+    {
+      "key": "quiz/thorax-8",
+      "label": 8,
+      "view": "CT Ngang 115",
+      "sources": 4
+    },
+    {
+      "key": "quiz/thorax-9",
+      "label": 9,
+      "view": "CT Ngang 113",
+      "sources": 4
+    },
+    {
+      "key": "quiz/thorax-10",
+      "label": 10,
+      "view": "CT Ngang 129",
+      "sources": 4
+    },
+    {
+      "key": "quiz/thorax-11",
+      "label": 11,
+      "view": "CT Ngang 81",
+      "sources": 4
+    },
+    {
+      "key": "quiz/thorax-12",
+      "label": 12,
+      "view": "CT Ngang 120",
+      "sources": 4
+    },
+    {
+      "key": "quiz/thorax-13",
+      "label": 13,
+      "view": "CT Ngang 159",
+      "sources": 4
+    },
+    {
+      "key": "quiz/thorax-14",
+      "label": 14,
+      "view": "CT Ngang 179",
+      "sources": 4
+    },
+    {
+      "key": "quiz/thorax-15",
+      "label": 15,
+      "view": "CT Ngang 163",
+      "sources": 4
+    },
+    {
+      "key": "quiz/thorax-16",
+      "label": 16,
+      "view": "CT Ngang 210",
+      "sources": 4
+    },
+    {
+      "key": "quiz/thorax-17",
+      "label": 17,
+      "view": "CT Ngang 159",
+      "sources": 4
+    },
+    {
+      "key": "quiz/thorax-18",
+      "label": 18,
+      "view": "CT Ngang 166",
+      "sources": 4
+    },
+    {
+      "key": "quiz/thorax-19",
+      "label": 19,
+      "view": "CT Ngang 171",
+      "sources": 4
+    },
+    {
+      "key": "quiz/thorax-20",
+      "label": 20,
+      "view": "CT Ngang 69",
+      "sources": 3
+    },
+    {
+      "key": "quiz/thorax-21",
+      "label": 21,
+      "view": "CT Ngang 13",
+      "sources": 3
+    },
+    {
+      "key": "quiz/thorax-22",
+      "label": 22,
+      "view": "CT Ngang 28",
+      "sources": 4
+    },
+    {
+      "key": "quiz/thorax-23",
+      "label": 23,
+      "view": "CT Ngang 165",
+      "sources": 4
+    },
+    {
+      "key": "quiz/thorax-24",
+      "label": 24,
+      "view": "CT Ngang 194",
+      "sources": 4
+    },
+    {
+      "key": "quiz/thorax-25",
+      "label": 25,
+      "view": "CT Ngang 69",
+      "sources": 4
+    },
+    {
+      "key": "quiz/thorax-26",
+      "label": 26,
+      "view": "CT Ngang 77",
+      "sources": 3
+    },
+    {
+      "key": "quiz/thorax-27",
+      "label": 27,
+      "view": "CT Ngang 190",
+      "sources": 4
+    },
+    {
+      "key": "quiz/thorax-28",
+      "label": 28,
+      "view": "CT Ngang 189",
+      "sources": 4
+    },
+    {
+      "key": "quiz/thorax-29",
+      "label": 29,
+      "view": "CT Ngang 177",
+      "sources": 4
+    },
+    {
+      "key": "quiz/thorax-30",
+      "label": 30,
+      "view": "CT Ngang 177",
+      "sources": 4
+    },
+    {
+      "key": "quiz/abdomen-1",
+      "label": 1,
+      "view": "CT Ngang 224",
+      "sources": 6
+    },
+    {
+      "key": "quiz/abdomen-2",
+      "label": 2,
+      "view": "CT Ngang 184",
+      "sources": 4
+    },
+    {
+      "key": "quiz/abdomen-3",
+      "label": 3,
+      "view": "CT Ngang 218",
+      "sources": 4
+    },
+    {
+      "key": "quiz/abdomen-4",
+      "label": 4,
+      "view": "CT Ngang 179",
+      "sources": 4
+    },
+    {
+      "key": "quiz/abdomen-5",
+      "label": 5,
+      "view": "CT Ngang 218",
+      "sources": 4
+    },
+    {
+      "key": "quiz/abdomen-6",
+      "label": 6,
+      "view": "CT Ngang 139",
+      "sources": 4
+    },
+    {
+      "key": "quiz/abdomen-7",
+      "label": 7,
+      "view": "CT Ngang 115",
+      "sources": 4
+    },
+    {
+      "key": "quiz/abdomen-8",
+      "label": 8,
+      "view": "CT Ngang 48",
+      "sources": 4
+    },
+    {
+      "key": "quiz/abdomen-9",
+      "label": 9,
+      "view": "CT Ngang 156",
+      "sources": 4
+    },
+    {
+      "key": "quiz/abdomen-10",
+      "label": 10,
+      "view": "CT Ngang 163",
+      "sources": 4
+    },
+    {
+      "key": "quiz/abdomen-11",
+      "label": 11,
+      "view": "CT Ngang 209",
+      "sources": 4
+    },
+    {
+      "key": "quiz/abdomen-12",
+      "label": 12,
+      "view": "CT Ngang 204",
+      "sources": 4
+    },
+    {
+      "key": "quiz/abdomen-13",
+      "label": 13,
+      "view": "CT Ngang 36",
+      "sources": 4
+    },
+    {
+      "key": "quiz/abdomen-14",
+      "label": 14,
+      "view": "CT Ngang 27",
+      "sources": 4
+    },
+    {
+      "key": "quiz/abdomen-15",
+      "label": 15,
+      "view": "CT Ngang 216",
+      "sources": 4
+    },
+    {
+      "key": "quiz/abdomen-16",
+      "label": 16,
+      "view": "CT Ngang 219",
+      "sources": 4
+    },
+    {
+      "key": "quiz/abdomen-17",
+      "label": 17,
+      "view": "CT Ngang 193",
+      "sources": 5
+    },
+    {
+      "key": "quiz/abdomen-18",
+      "label": 18,
+      "view": "CT Ngang 94",
+      "sources": 5
+    },
+    {
+      "key": "quiz/abdomen-19",
+      "label": 19,
+      "view": "CT Ngang 59",
+      "sources": 5
+    },
+    {
+      "key": "quiz/abdomen-20",
+      "label": 20,
+      "view": "CT Ngang 59",
+      "sources": 5
+    },
+    {
+      "key": "quiz/abdomen-21",
+      "label": 21,
+      "view": "CT Ngang 32",
+      "sources": 5
+    },
+    {
+      "key": "quiz/abdomen-22",
+      "label": 22,
+      "view": "CT Ngang 33",
+      "sources": 5
+    },
+    {
+      "key": "quiz/abdomen-23",
+      "label": 23,
+      "view": "CT Ngang 145",
+      "sources": 5
+    },
+    {
+      "key": "quiz/abdomen-24",
+      "label": 24,
+      "view": "CT Ngang 79",
+      "sources": 5
+    },
+    {
+      "key": "quiz/abdomen-25",
+      "label": 25,
+      "view": "CT Ngang 58",
+      "sources": 5
+    },
+    {
+      "key": "quiz/abdomen-26",
+      "label": 26,
+      "view": "CT Ngang 54",
+      "sources": 5
+    },
+    {
+      "key": "quiz/abdomen-27",
+      "label": 27,
+      "view": "CT Ngang 62",
+      "sources": 5
+    },
+    {
+      "key": "quiz/abdomen-28",
+      "label": 28,
+      "view": "CT Ngang 58",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-1",
+      "label": 1,
+      "view": "MRI T1 Ngang 86",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-2",
+      "label": 2,
+      "view": "MRI T1 Ngang 86",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-3",
+      "label": 3,
+      "view": "MRI T1 Ngang 85",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-4",
+      "label": 4,
+      "view": "MRI T1 Ngang 85",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-5",
+      "label": 5,
+      "view": "MRI T1 Ngang 76",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-6",
+      "label": 6,
+      "view": "MRI T1 Ngang 76",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-7",
+      "label": 7,
+      "view": "MRI T1 Ngang 77",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-8",
+      "label": 8,
+      "view": "MRI T1 Ngang 77",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-9",
+      "label": 9,
+      "view": "MRI T1 Ngang 62",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-10",
+      "label": 10,
+      "view": "MRI T1 Ngang 62",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-11",
+      "label": 11,
+      "view": "MRI T1 Ngang 58",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-12",
+      "label": 12,
+      "view": "MRI T1 Ngang 58",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-13",
+      "label": 13,
+      "view": "MRI T1 Ngang 95",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-14",
+      "label": 14,
+      "view": "MRI T1 Ngang 95",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-15",
+      "label": 15,
+      "view": "MRI T1 Ngang 80",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-16",
+      "label": 16,
+      "view": "MRI T1 Ngang 48",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-17",
+      "label": 17,
+      "view": "MRI T1 Ngang 46",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-18",
+      "label": 18,
+      "view": "MRI T1 Ngang 44",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-19",
+      "label": 19,
+      "view": "MRI T1 Ngang 39",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-20",
+      "label": 20,
+      "view": "MRI T1 Ngang 68",
+      "sources": 4
+    },
+    {
+      "key": "quiz/brain-21",
+      "label": 21,
+      "view": "MRI T1 Ngang 119",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-22",
+      "label": 22,
+      "view": "MRI T1 Ngang 119",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-23",
+      "label": 23,
+      "view": "MRI T1 Ngang 133",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-24",
+      "label": 24,
+      "view": "MRI T1 Ngang 99",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-25",
+      "label": 25,
+      "view": "MRI T1 Ngang 79",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-26",
+      "label": 26,
+      "view": "MRI T1 Ngang 79",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-27",
+      "label": 27,
+      "view": "MRI T1 Ngang 67",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-28",
+      "label": 28,
+      "view": "MRI T1 Ngang 75",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-29",
+      "label": 29,
+      "view": "MRI T1 Ngang 120",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-30",
+      "label": 30,
+      "view": "MRI T1 Ngang 120",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-31",
+      "label": 31,
+      "view": "MRI T1 Ngang 96",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-32",
+      "label": 32,
+      "view": "MRI T1 Ngang 96",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-33",
+      "label": 33,
+      "view": "MRI T1 Ngang 79",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-34",
+      "label": 34,
+      "view": "MRI T1 Ngang 82",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-35",
+      "label": 35,
+      "view": "MRI T1 Ngang 65",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-36",
+      "label": 36,
+      "view": "MRI T1 Ngang 65",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-37",
+      "label": 37,
+      "view": "MRI T1 Ngang 146",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-38",
+      "label": 38,
+      "view": "MRI T1 Ngang 146",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-39",
+      "label": 39,
+      "view": "MRI T1 Ngang 93",
+      "sources": 5
+    },
+    {
+      "key": "quiz/brain-40",
+      "label": 40,
+      "view": "MRI T1 Ngang 93",
+      "sources": 5
+    },
+    {
+      "key": "case/pleural",
+      "label": 2,
+      "view": "CT Ngang 50",
+      "sources": 4
+    },
+    {
+      "key": "case/pericardial",
+      "label": 2,
+      "view": "CT Ngang 32",
+      "sources": 5
+    },
+    {
+      "key": "case/renal",
+      "label": 2,
+      "view": "CT Ngang 99",
+      "sources": 4
+    },
+    {
+      "key": "step/thorax/airway",
+      "label": 6,
+      "view": "CT Trán 94",
+      "sources": 3
+    },
+    {
+      "key": "step/thorax/lungs",
+      "label": 1,
+      "view": "CT Ngang 160",
+      "sources": 3
+    },
+    {
+      "key": "step/thorax/pleura",
+      "label": 5,
+      "view": "CT Trán 64",
+      "sources": 4
+    },
+    {
+      "key": "step/thorax/heart",
+      "label": 7,
+      "view": "CT Ngang 92",
+      "sources": 4
+    },
+    {
+      "key": "step/thorax/vessels",
+      "label": 8,
+      "view": "CT Ngang 115",
+      "sources": 3
+    },
+    {
+      "key": "step/thorax/bones",
+      "label": 22,
+      "view": "CT Dọc 124",
+      "sources": 3
+    },
+    {
+      "key": "step/thorax/drr-airway",
+      "label": 6,
+      "view": "DRR 0°",
+      "sources": 5
+    },
+    {
+      "key": "step/thorax/drr-lungs",
+      "label": 3,
+      "view": "DRR 0°",
+      "sources": 5
+    },
+    {
+      "key": "step/thorax/drr-heart",
+      "label": 7,
+      "view": "DRR 90°",
+      "sources": 5
+    },
+    {
+      "key": "step/thorax/drr-bases",
+      "label": 5,
+      "view": "DRR 0°",
+      "sources": 5
+    },
+    {
+      "key": "step/thorax/drr-ribs",
+      "label": 24,
+      "view": "DRR 30°",
+      "sources": 5
+    },
+    {
+      "key": "step/abdomen/upper",
+      "label": 1,
+      "view": "CT Trán 72",
+      "sources": 4
+    },
+    {
+      "key": "step/abdomen/pancreas",
+      "label": 4,
+      "view": "CT Ngang 179",
+      "sources": 4
+    },
+    {
+      "key": "step/abdomen/renal",
+      "label": 9,
+      "view": "CT Trán 86",
+      "sources": 4
+    },
+    {
+      "key": "step/abdomen/vessels",
+      "label": 15,
+      "view": "CT Ngang 216",
+      "sources": 3
+    },
+    {
+      "key": "step/abdomen/bowel",
+      "label": 6,
+      "view": "CT Trán 114",
+      "sources": 4
+    },
+    {
+      "key": "step/abdomen/bladder",
+      "label": 13,
+      "view": "CT Dọc 126",
+      "sources": 4
+    },
+    {
+      "key": "step/abdomen/skeleton",
+      "label": 18,
+      "view": "CT Trán 50",
+      "sources": 3
+    },
+    {
+      "key": "step/brain/orientation",
+      "label": 16,
+      "view": "MRI T1 Dọc 97",
+      "sources": 4
+    },
+    {
+      "key": "step/brain/ventricles",
+      "label": 13,
+      "view": "MRI T2 Ngang 95",
+      "sources": 3
+    },
+    {
+      "key": "step/brain/thalamus",
+      "label": 15,
+      "view": "MRI T2 Trán 110",
+      "sources": 4
+    },
+    {
+      "key": "step/brain/nuclei",
+      "label": 5,
+      "view": "MRI T1 Ngang 76",
+      "sources": 4
+    },
+    {
+      "key": "step/brain/temporal",
+      "label": 9,
+      "view": "MRI T1 Trán 114",
+      "sources": 4
+    },
+    {
+      "key": "step/brain/central",
+      "label": 21,
+      "view": "MRI T1 Dọc 152",
+      "sources": 3
+    },
+    {
+      "key": "preset/lung",
+      "label": 1,
+      "view": "CT Ngang 160",
+      "sources": 1
+    },
+    {
+      "key": "preset/mediastinum",
+      "label": 7,
+      "view": "CT Ngang 92",
+      "sources": 1
+    },
+    {
+      "key": "preset/bone",
+      "label": 22,
+      "view": "CT Ngang 28",
+      "sources": 1
+    },
+    {
+      "key": "preset/soft",
+      "label": 4,
+      "view": "CT Ngang 179",
+      "sources": 1
+    },
+    {
+      "key": "preset/brain",
+      "label": 8,
+      "view": "CT Ngang 115",
+      "sources": 1
+    },
+    {
+      "key": "preset/liver",
+      "label": 1,
+      "view": "CT Ngang 224",
+      "sources": 1
+    },
+    {
+      "key": "note/dicom",
+      "label": 8,
+      "view": "CT Ngang 115",
+      "sources": 5
+    },
+    {
+      "key": "note/rle",
+      "label": 8,
+      "view": "CT Ngang 115",
+      "sources": 3
+    },
+    {
+      "key": "note/nifti",
+      "label": 8,
+      "view": "CT Ngang 115",
+      "sources": 3
+    },
+    {
+      "key": "note/alignment",
+      "label": 8,
+      "view": "CT Ngang 115",
+      "sources": 3
+    },
+    {
+      "key": "note/atlas-sample",
+      "label": 8,
+      "view": "CT Ngang 115",
+      "sources": 2
+    },
+    {
+      "key": "note/mri",
+      "label": 13,
+      "view": "MRI T1 Ngang 95",
+      "sources": 4
+    },
+    {
+      "key": "note/drr",
+      "label": 8,
+      "view": "DRR 0°",
+      "sources": 2
+    }
+  ]
+}
