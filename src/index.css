@@ -1318,7 +1318,10 @@ select {
   color: var(--text);
   border: 1px solid #3b454c;
   font-size: 13px;
-  padding: 6px 8px;
+  /* Native WebKit menus already inset the selected line vertically. */
+  line-height: normal;
+  min-height: 32px;
+  padding: 0 8px;
   border-radius: 5px;
 }
 .refmeta {
@@ -1431,7 +1434,6 @@ sup {
   text-overflow: ellipsis;
   background: var(--base);
   min-width: 0;
-  height: 32px;
 }
 .review-links {
   flex-wrap: wrap;

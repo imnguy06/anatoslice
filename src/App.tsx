@@ -28,10 +28,12 @@ function Workbench({ v }: { v: Volume }) {
     const narrow = matchMedia('(max-width: 960px)'),
       small = matchMedia('(max-width: 1150px)')
     const adapt = () => {
-      if (!get().isLocal)
+      const s = get()
+      if (!s.isLocal)
         change({
-          left: !small.matches && !get().reviewKey && get().mode === 'explore',
-          right: !narrow.matches,
+          left: !small.matches && !s.reviewKey && s.mode === 'explore',
+          // Preserve an open review (including the active note field) on rotation.
+          right: !narrow.matches || (!!s.reviewKey && s.right),
         })
     }
     narrow.addEventListener('change', adapt)

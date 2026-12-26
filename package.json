@@ -15,6 +15,7 @@
     "check:pages": "node scripts/check-pages.mjs",
     "check:access": "node scripts/check-access.mjs",
     "check:review": "node scripts/check-review.mjs",
+    "check:tablet": "node scripts/check-tablet.mjs",
     "worksheet": "node scripts/worksheet.mjs",
     "verify:refs": "node scripts/check-refs.mjs --online",
     "lint": "tsc --noEmit && eslint src tests --max-warnings 0",
