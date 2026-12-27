@@ -1,0 +1,54 @@
+{
+  "root": "https://imnguy06.github.io/anatoslice/",
+  "dataset": "thorax",
+  "area": "anatomy",
+  "modality": "CT",
+  "mode": "native",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "browser": "159.0.8154.6",
+  "measuredUTC": "2026-12-27T04:11:42.109Z",
+  "homeToFullMs": 1781,
+  "renderer": "CPU depth + Canvas 2D",
+  "loadToFullMs": 1781,
+  "wheel": {
+    "synchronizedUpdates": 80,
+    "slicesPerUpdate": 1,
+    "commitMs": {
+      "median": 8.8,
+      "p95": 14.7,
+      "max": 34.4,
+      "atLeast50ms": 0
+    },
+    "throughNextRafMs": {
+      "median": 16.6,
+      "p95": 17.6,
+      "max": 41.1,
+      "atLeast50ms": 0
+    },
+    "updatesPerSecond": 58.75,
+    "minIndex": 114,
+    "maxIndex": 134
+  },
+  "drag": {
+    "synchronizedUpdates": 80,
+    "slicesPerUpdate": 1,
+    "commitMs": {
+      "median": 8.2,
+      "p95": 9,
+      "max": 29.7,
+      "atLeast50ms": 0
+    },
+    "throughNextRafMs": {
+      "median": 16.6,
+      "p95": 16.8,
+      "max": 34.8,
+      "atLeast50ms": 0
+    },
+    "updatesPerSecond": 59.59,
+    "minIndex": 114,
+    "maxIndex": 134
+  }
+}

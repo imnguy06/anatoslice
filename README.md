@@ -2,6 +2,8 @@
 
 [Mở ứng dụng](https://imnguy06.github.io/anatoslice/) · [Biên bản và ảnh theo mốc](docs/MILESTONES.md) · [GitHub Actions](https://github.com/imnguy06/anatoslice/actions/workflows/deploy.yml) · [Giấy phép](NOTICE.md) · [Bệnh học hình ảnh](docs/PATHOLOGY.md)
 
+[Tra tài liệu theo từng dấu hiệu, cấu trúc và bước đọc phim](docs/SOURCES.md) · [BibTeX](docs/qa/anatoslice.bib) · [RIS](docs/qa/anatoslice.ris)
+
 Kéo mặt phẳng trên mô hình 3D để xem ngay lát CT hoặc MRI tương ứng. Cuộn trên phim để dịch mặt phẳng ngược lại. Ở các ca có volume, mô hình tổn thương dùng nhãn cùng lưới. Mọi phép dựng ảnh, cắt lát, chấm bài và lưu tiến độ chạy trong trình duyệt.
 
 AnatoSlice phục vụ học tập cá nhân, phi thương mại. Không tài khoản, quảng cáo, thu phí, phân tích hành vi hay tải phim riêng lên máy chủ. Chỉ dùng GitHub Pages để phân phối tệp tĩnh; các liên kết y văn mở trang của nhà xuất bản khi bạn bấm.

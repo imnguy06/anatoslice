@@ -1,6 +1,6 @@
 # AnatoSlice | Bệnh học hình ảnh
 
-[Mở ứng dụng](https://imnguy06.github.io/anatoslice/) · [Hồ sơ chung](MILESTONES.md) · [27 ảnh giao tuyến](ALIGNMENT.md) · [Tác giả, quyền sử dụng và thay đổi](../NOTICE.md)
+[Mở ứng dụng](https://imnguy06.github.io/anatoslice/) · [Hồ sơ chung](MILESTONES.md) · [Nguồn theo từng dấu hiệu và bước đọc](SOURCES.md) · [27 ảnh giao tuyến](ALIGNMENT.md) · [Tác giả, quyền sử dụng và thay đổi](../NOTICE.md)
 
 Chọn **Bệnh học hình ảnh** ngay cạnh **Giải phẫu**. Tám bài học chia đều cho thần kinh, ngực, bụng và chậu, cơ xương khớp. Có sáu ca CT/MRI với mặt nạ tổn thương của chính ca và hai X-quang thật dạng ảnh đơn. **Ca minh họa phục vụ học tập, không dùng chẩn đoán.** Cập nhật ngày 27/12/2026.
 

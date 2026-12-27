@@ -1,0 +1,54 @@
+{
+  "root": "https://imnguy06.github.io/anatoslice/",
+  "dataset": "glioma",
+  "area": "pathology",
+  "modality": "MRI T1+C",
+  "mode": "native",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "browser": "159.0.8154.6",
+  "measuredUTC": "2026-12-27T04:12:26.461Z",
+  "homeToFullMs": 1659,
+  "renderer": "CPU depth + Canvas 2D",
+  "switchToFullMs": 1473,
+  "wheel": {
+    "synchronizedUpdates": 80,
+    "slicesPerUpdate": 1,
+    "commitMs": {
+      "median": 7.6,
+      "p95": 8.1,
+      "max": 8.3,
+      "atLeast50ms": 0
+    },
+    "throughNextRafMs": {
+      "median": 16.6,
+      "p95": 16.7,
+      "max": 16.7,
+      "atLeast50ms": 0
+    },
+    "updatesPerSecond": 60.15,
+    "minIndex": 113,
+    "maxIndex": 133
+  },
+  "drag": {
+    "synchronizedUpdates": 80,
+    "slicesPerUpdate": 1,
+    "commitMs": {
+      "median": 7.8,
+      "p95": 8.4,
+      "max": 9,
+      "atLeast50ms": 0
+    },
+    "throughNextRafMs": {
+      "median": 16.6,
+      "p95": 16.7,
+      "max": 17,
+      "atLeast50ms": 0
+    },
+    "updatesPerSecond": 60.16,
+    "minIndex": 113,
+    "maxIndex": 133
+  }
+}

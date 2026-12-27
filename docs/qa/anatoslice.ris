@@ -1,0 +1,1085 @@
+TY  - DATA
+TI  - Dataset with segmentations of 117 important anatomical structures in 1228 CT images
+PY  - 2023
+AU  - Wasserthal, J.
+PB  - Zenodo
+DO  - 10.5281/zenodo.10047292
+UR  - https://zenodo.org/records/10047292
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - TotalSegmentator: Robust Segmentation of 104 Anatomic Structures in CT Images
+PY  - 2023
+AU  - Wasserthal, J.
+AU  - Breit, H.-C.
+AU  - Meyer, M. T.
+AU  - Pradella, M.
+AU  - Hinck, D.
+AU  - Sauter, A. W.
+AU  - Heye, T.
+AU  - Boll, D. T.
+AU  - Cyriac, J.
+AU  - Yang, S.
+AU  - Bach, M.
+AU  - Segeroth, M.
+JO  - Radiology: Artificial Intelligence
+VL  - 5
+IS  - 5
+SP  - e230024
+DO  - 10.1148/ryai.230024
+AN  - 37795137
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC10546353/
+Y2  - 2026-12-27
+ER  -
+
+TY  - BOOK
+TI  - Terminologia Anatomica
+PY  - 2019
+AU  - Federative International Programme for Anatomical Terminology
+PB  - FIPAT
+ET  - 2 (2.07)
+UR  - https://ta2viewer.openanatomy.org/
+Y2  - 2026-12-27
+ER  -
+
+TY  - BOOK
+TI  - Giáo trình môn học: Cấu tạo và chức năng của cơ thể
+PY  - 2020
+AU  - Phạm, V. T. (Chủ biên)
+PB  - Trường Cao đẳng Y tế Hà Nội
+ET  - 2020
+UR  - https://yhn.edu.vn/portals/0/tailieu/chung/cautaocothe/files/basic-html/page1.html
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - The blind spots on chest computed tomography: what do we miss
+PY  - 2024
+AU  - Zhang, L.
+AU  - Wen, X.
+AU  - Ma, J.-W.
+AU  - Wang, J.-W.
+AU  - Huang, Y.
+AU  - Wu, N.
+AU  - Li, M.
+JO  - Journal of Thoracic Disease
+VL  - 16
+IS  - 12
+SP  - 8782
+EP  - 8795
+DO  - 10.21037/jtd-24-1125
+AN  - 39831206
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC11740042/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - Fleischner Society: Glossary of Terms for Thoracic Imaging
+PY  - 2024
+AU  - Bankier, A. A.
+AU  - MacMahon, H.
+AU  - Colby, T.
+AU  - Gevenois, P. A.
+AU  - Goo, J. M.
+AU  - Leung, A. N. C.
+AU  - Lynch, D. A.
+AU  - Schaefer-Prokop, C. M.
+AU  - Tomiyama, N.
+AU  - Travis, W. D.
+AU  - Verschakelen, J. A.
+AU  - White, C. S.
+AU  - Naidich, D. P.
+JO  - Radiology
+VL  - 310
+IS  - 2
+SP  - e232558
+DO  - 10.1148/radiol.232558
+AN  - 38411514
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC10902601/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - Clinical Value of Low-Dose Spiral CT Combined with Serum CEA in the Differential Diagnosis of Early Lung Cancer
+PY  - 2025
+AU  - Jin, J.
+AU  - Wu, L.
+JO  - Cancer Management and Research
+VL  - 17
+SP  - 1421
+EP  - 1432
+DO  - 10.2147/CMAR.S516235
+AN  - 40692946
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC12278964/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - A Resource-Efficient Hybrid Deep Learning Framework with External Validation for Intracranial Hemorrhage Detection in CT Scans
+PY  - 2026
+AU  - Peña Gutiérrez, J. R.
+AU  - Bustacara Medina, C. J.
+JO  - Diagnostics
+VL  - 16
+IS  - 17
+SP  - 2776
+DO  - 10.3390/diagnostics16172776
+AN  - 42739206
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC13564819/table/diagnostics-16-02776-t001/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - Liver tumor segmentation method combining multi-axis attention and conditional generative adversarial networks
+PY  - 2024
+AU  - Liao, J.
+AU  - Wang, H.
+AU  - Gu, H.
+AU  - Cai, Y.
+JO  - PLOS ONE
+VL  - 19
+IS  - 12
+SP  - e0312105
+DO  - 10.1371/journal.pone.0312105
+AN  - 39625955
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC11614272/
+Y2  - 2026-12-27
+ER  -
+
+TY  - STD
+TI  - C.7.6.2 Image Plane Module
+PY  - 2026
+AU  - National Electrical Manufacturers Association
+PB  - DICOM
+UR  - https://dicom.nema.org/MEDICAL/DICOM/current/output/chtml/part03/sect_C.7.6.2.html
+Y2  - 2026-12-27
+ER  -
+
+TY  - STD
+TI  - C.8.2 CT Modules
+PY  - 2026
+AU  - National Electrical Manufacturers Association
+PB  - DICOM
+UR  - https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.8.2.html
+Y2  - 2026-12-27
+ER  -
+
+TY  - DATA
+TI  - Training dataset for TotalSegmentator task "pleural_pericard_effusion"
+PY  - 2026
+AU  - Wasserthal, J.
+PB  - Zenodo
+DO  - 10.5281/zenodo.20272295
+UR  - https://zenodo.org/records/20272295
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - Pericardial Effusion: Overview of Aetiology, Pathophysiology, Diagnosis, and Management
+PY  - 2025
+AU  - Shanker, D. A.
+AU  - Gaur, A.
+AU  - Warriner, D.
+JO  - Cureus
+VL  - 17
+IS  - 9
+SP  - e92177
+DO  - 10.7759/cureus.92177
+AN  - 41084698
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC12515519/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - Isolated Unilateral Pleural Effusion Associated With Hypothyroidism: A Case Report and Review of the Literature
+PY  - 2025
+AU  - Amini, H.
+AU  - Attaran, F.
+AU  - Soltanmohammadi, S.
+JO  - Respirology Case Reports
+VL  - 13
+IS  - 11
+SP  - e70397
+DO  - 10.1002/rcr2.70397
+AN  - 41195303
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC12585927/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - A Brisk and Life-Saving Diagnosis of Pericardial Effusion as the Cause for Recurrent Dyspnea
+PY  - 2022
+AU  - Sundberg, J. E.
+AU  - Mehta, A.
+JO  - POCUS Journal
+VL  - 7
+IS  - 1
+SP  - 124
+EP  - 126
+DO  - 10.24908/pocus.v7i1.15162
+AN  - 36896275
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC9979900/
+Y2  - 2026-12-27
+ER  -
+
+TY  - DATA
+TI  - ICBM 152 Nonlinear atlases version 2009
+PY  - n.d.
+AU  - McConnell Brain Imaging Centre
+PB  - McGill University
+UR  - https://www.bic.mni.mcgill.ca/ServicesAtlases/ICBM152NLin2009
+Y2  - 2026-12-27
+ER  -
+
+TY  - DATA
+TI  - CerebrA: Accurate registration and manual label correction of the Mindboggle-101 atlas for the MNI-ICBM152 template
+PY  - 2020
+AU  - Manera, A.
+AU  - Dadar, M.
+AU  - Fonov, V.
+AU  - Collins, D. L.
+PB  - G-Node
+DO  - 10.12751/g-node.be5e62
+UR  - https://doi.gin.g-node.org/10.12751/g-node.be5e62/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - CerebrA, registration and manual label correction of Mindboggle-101 atlas for MNI-ICBM152 template
+PY  - 2020
+AU  - Manera, A. L.
+AU  - Dadar, M.
+AU  - Fonov, V.
+AU  - Collins, D. L.
+JO  - Scientific Data
+VL  - 7
+IS  - 1
+SP  - 237
+DO  - 10.1038/s41597-020-0557-9
+AN  - 32669554
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7363886/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - Guess What Is in My Brain
+PY  - 2024
+AU  - Joseph, C.
+JO  - Journal of the Advanced Practitioner in Oncology
+VL  - 15
+IS  - 1
+SP  - 60
+EP  - 64
+DO  - 10.6004/jadpro.2024.15.1.7
+AN  - 39119082
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC11308535/table/t1/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - MR Anatomy of Deep Brain Nuclei with Special Reference to Specific Diseases and Deep Brain Stimulation Localization
+PY  - 2014
+AU  - Telford, R.
+AU  - Vattoth, S.
+JO  - The Neuroradiology Journal
+VL  - 27
+IS  - 1
+SP  - 29
+EP  - 43
+DO  - 10.15274/NRJ-2014-10004
+AN  - 24571832
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC4202840/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - External cortical landmarks for localization of the hippocampus: Application for temporal lobectomy and amygdalohippocampectomy
+PY  - 2018
+AU  - Tubbs, R. S.
+AU  - Loukas, M.
+AU  - Barbaro, N. M.
+AU  - Shah, K. J.
+AU  - Cohen-Gadol, A. A.
+JO  - Surgical Neurology International
+VL  - 9
+SP  - 171
+DO  - 10.4103/sni.sni_446_17
+AN  - 30210904
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC6122279/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - Interpreting head computed tomography scans
+PY  - 2013
+AU  - Marcus, A.
+AU  - Marcus, H.
+AU  - Kirollos, R.
+JO  - Student BMJ
+VL  - 21
+SP  - f871
+DO  - 10.1136/sbmj.f871
+UR  - https://bomonnoiydhue.edu.vn/storage/files/ctnao.pdf
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - The subperitoneal space and peritoneal cavity: basic concepts
+PY  - 2015
+AU  - Pannu, H. K.
+AU  - Oliphant, M.
+JO  - Abdominal Imaging
+VL  - 40
+IS  - 7
+SP  - 2710
+EP  - 2722
+DO  - 10.1007/s00261-015-0429-5
+AN  - 26006061
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC4584112/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - A case involving laparoscopic decortication of a large simple renal cyst using conventional monopolar device
+PY  - 2022
+AU  - Kobayashi, K.
+AU  - Yoneyama, S.
+AU  - Iwasa, E.
+AU  - Karibe, J.
+AU  - Yamashita, D.
+AU  - Takizawa, A.
+JO  - International Journal of Surgery Case Reports
+VL  - 92
+SP  - 106866
+DO  - 10.1016/j.ijscr.2022.106866
+AN  - 35240486
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC8889350/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - A digitally reconstructed radiograph algorithm calculated from first principles
+PY  - 2013
+AU  - Staub, D.
+AU  - Murphy, M. J.
+JO  - Medical Physics
+VL  - 40
+IS  - 1
+SP  - 011902
+DO  - 10.1118/1.4769413
+AN  - 23298093
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC3532107/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - Assessing the Image Quality of Digitally Reconstructed Radiographs from Chest CT
+PY  - 2025
+AU  - Paalvast, O. T.
+AU  - Hertgers, O.
+AU  - Sevenster, M.
+AU  - Lamb, H. J.
+JO  - Journal of Imaging Informatics in Medicine
+VL  - 38
+IS  - 5
+SP  - 3263
+EP  - 3270
+DO  - 10.1007/s10278-025-01406-9
+AN  - 39871039
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC12572527/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - From image to clinical judgment: a randomized near-peer teaching trial on systematic chest radiograph interpretation
+PY  - 2026
+AU  - Yepes-Velasco, A. F.
+AU  - Solano, A.
+AU  - Hernandez, J.
+AU  - Mora-Salamanca, A. F.
+AU  - Moreno-Araque, J. L.
+JO  - BMC Medical Education
+VL  - 26
+IS  - 1
+SP  - 611
+DO  - 10.1186/s12909-026-08971-9
+AN  - 41792727
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC13081502/
+Y2  - 2026-12-27
+ER  -
+
+TY  - STD
+TI  - C.7.6.16 Multi-frame Functional Groups Module
+PY  - 2025
+AU  - National Electrical Manufacturers Association
+PB  - DICOM
+UR  - https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.7.6.16.html
+Y2  - 2026-12-27
+ER  -
+
+TY  - STD
+TI  - 8.2 Native or Encapsulated Format Encoding
+PY  - 2026
+AU  - National Electrical Manufacturers Association
+PB  - DICOM
+UR  - https://dicom.nema.org/medical/dicom/current/output/chtml/part05/sect_8.2.html
+Y2  - 2026-12-27
+ER  -
+
+TY  - STD
+TI  - C.11 Look Up Tables and Presentation States
+PY  - 2026
+AU  - National Electrical Manufacturers Association
+PB  - DICOM
+UR  - https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.11.html
+Y2  - 2026-12-27
+ER  -
+
+TY  - STD
+TI  - C.7.4 Common Frame of Reference Information Entity Modules
+PY  - 2026
+AU  - National Electrical Manufacturers Association
+PB  - DICOM
+UR  - https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.7.4.html
+Y2  - 2026-12-27
+ER  -
+
+TY  - STD
+TI  - G.2 Byte Segments
+PY  - 2026
+AU  - National Electrical Manufacturers Association
+PB  - DICOM
+UR  - https://dicom.nema.org/medical/dicom/current/output/chtml/part05/sect_G.2.html
+Y2  - 2026-12-27
+ER  -
+
+TY  - STD
+TI  - G.3.2 The RLE Decoder
+PY  - 2026
+AU  - National Electrical Manufacturers Association
+PB  - DICOM
+UR  - https://dicom.nema.org/medical/dicom/current/output/chtml/part05/sect_G.3.2.html
+Y2  - 2026-12-27
+ER  -
+
+TY  - STD
+TI  - G.5 RLE Header Format
+PY  - 2026
+AU  - National Electrical Manufacturers Association
+PB  - DICOM
+UR  - https://dicom.nema.org/medical/dicom/current/output/chtml/part05/sect_G.5.html
+Y2  - 2026-12-27
+ER  -
+
+TY  - STD
+TI  - Docs on qform and sform
+PY  - 2018
+AU  - Neuroimaging Informatics Technology Initiative
+PB  - Neuroimaging Informatics Technology Initiative
+UR  - https://nifti.nimh.nih.gov/nifti-1/documentation/nifti1fields/nifti1fields_pages/qsform.html
+Y2  - 2026-12-27
+ER  -
+
+TY  - STD
+TI  - NIfTI-1 FAQ
+PY  - 2007
+AU  - Data Format Working Group
+PB  - Neuroimaging Informatics Technology Initiative
+UR  - https://nifti.nimh.nih.gov/nifti-1/documentation/faq/
+Y2  - 2026-12-27
+ER  -
+
+TY  - STD
+TI  - NIfTI-2 Data Format
+PY  - 2020
+AU  - Reynolds, R.
+PB  - Neuroimaging Informatics Technology Initiative
+UR  - https://nifti.nimh.nih.gov/nifti-2/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - 2025 ESC Guidelines for the management of myocarditis and pericarditis
+PY  - 2025
+AU  - Schulz-Menger, J.
+AU  - Collini, V.
+AU  - Gröschel, J.
+AU  - Adler, Y.
+AU  - Brucato, A.
+AU  - Christian, V.
+AU  - Ferreira, V. M.
+AU  - Gandjbakhch, E.
+AU  - Heidecker, B.
+AU  - Kerneis, M.
+AU  - Klein, A. L.
+AU  - Klingel, K.
+AU  - Lazaros, G.
+AU  - Lorusso, R.
+AU  - Nesukay, E. G.
+AU  - Rahimi, K.
+AU  - Ristić, A. D.
+AU  - Rucinski, M.
+AU  - Sade, L. E.
+AU  - Schaubroeck, H.
+AU  - Semb, A. G.
+AU  - Sinagra, G.
+AU  - Thune, J. J.
+AU  - Imazio, M.
+AU  - ESC Scientific Document Group
+JO  - European Heart Journal
+VL  - 46
+IS  - 40
+SP  - 3952
+EP  - 4041
+DO  - 10.1093/eurheartj/ehaf192
+AN  - 40878297
+UR  - https://academic.oup.com/eurheartj/article/46/40/3952/8234483
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - Kén hồi hải mã bẩm sinh trên chụp cộng hưởng từ
+PY  - 2022
+AU  - Vũ, H. T.
+AU  - Vũ, L.
+JO  - Tạp chí Điện quang & Y học hạt nhân Việt Nam
+IS  - 7
+SP  - 198
+EP  - 200
+DO  - 10.55046/vjrnm.7.261.2012
+UR  - https://vjrnm.edu.vn/index.php/vjrnm/article/view/261
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - Imaging of pleural disease
+PY  - 2024
+AU  - Hassan, M.
+AU  - Touman, A. A.
+AU  - Grabczak, E. M.
+AU  - Skaarup, S. H.
+AU  - Faber, K.
+AU  - Blyth, K. G.
+AU  - Pochepnia, S.
+JO  - Breathe
+VL  - 20
+IS  - 1
+SP  - 230172
+DO  - 10.1183/20734735.0172-2023
+AN  - 38482187
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC10928554/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - Efficacy of Computed Tomography (CT) Attenuation Values and CT Findings in the Differentiation of Pleural Effusion
+PY  - 2017
+AU  - Yalçin-Şafak, K.
+AU  - Umarusman-Tanju, N.
+AU  - Ayyıldız, M.
+AU  - Yücel, N.
+AU  - Baysal, T.
+JO  - Polish Journal of Radiology
+VL  - 82
+SP  - 100
+EP  - 105
+DO  - 10.12659/PJR.898963
+AN  - 28289482
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC5330209/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - Pericardial Recess: Computed Tomography Findings of Varying Disorders
+PY  - 2020
+AU  - Seo, J.
+AU  - Kim, Y.
+AU  - Jou, S.
+AU  - Park, C.
+JO  - Taehan Yongsang Uihakhoe Chi
+VL  - 81
+IS  - 6
+SP  - 1364
+EP  - 1376
+DO  - 10.3348/jksr.2019.0172
+AN  - 36237707
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC9431844/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - CT and MR imaging of cystic renal lesions
+PY  - 2020
+AU  - Agnello, F.
+AU  - Albano, D.
+AU  - Micci, G.
+AU  - Di Buono, G.
+AU  - Agrusa, A.
+AU  - Salvaggio, G.
+AU  - Pardo, S.
+AU  - Sparacia, G.
+AU  - Bartolotta, T. V.
+AU  - Midiri, M.
+AU  - Lagalla, R.
+AU  - Galia, M.
+JO  - Insights into Imaging
+VL  - 11
+IS  - 1
+SP  - 5
+DO  - 10.1186/s13244-019-0826-3
+AN  - 31900669
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC6942066/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - Bosniak classification of cystic renal masses, version 2019: interpretation pitfalls and recommendations to avoid misclassification
+PY  - 2021
+AU  - Edney, E.
+AU  - Davenport, M. S.
+AU  - Curci, N.
+AU  - Schieda, N.
+AU  - Krishna, S.
+AU  - Hindman, N.
+AU  - Silverman, S. G.
+AU  - Pedrosa, I.
+JO  - Abdominal Radiology
+VL  - 46
+IS  - 6
+SP  - 2699
+EP  - 2711
+DO  - 10.1007/s00261-020-02906-8
+AN  - 33484283
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC8751648/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - Pancreas Ductal Adenocarcinoma and its Mimics: Review of Cross-sectional Imaging Findings for Differential Diagnosis
+PY  - 2018
+AU  - Kim, S. S.
+AU  - Choi, G. C.
+AU  - Jou, S. S.
+JO  - Journal of the Belgian Society of Radiology
+VL  - 102
+IS  - 1
+SP  - 71
+DO  - 10.5334/jbsr.1644
+AN  - 30386851
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC6208287/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - Imaging diagnosis and staging of pancreatic ductal adenocarcinoma: a comprehensive review
+PY  - 2020
+AU  - Elbanna, K. Y.
+AU  - Jang, H. J.
+AU  - Kim, T. K.
+JO  - Insights into Imaging
+VL  - 11
+IS  - 1
+SP  - 58
+DO  - 10.1186/s13244-020-00861-y
+AN  - 32335790
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7183518/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - Pancreatic Cancer Heralded by Worsening Glycemic Control: A Report of Two Cases
+PY  - 2017
+AU  - Desai, D.
+AU  - Rao, D.
+AU  - Sukrithan, V.
+AU  - Weinstein, E.
+AU  - Goyal, A.
+AU  - Schubart, U.
+JO  - Journal of Investigative Medicine High Impact Case Reports
+VL  - 5
+IS  - 2
+SP  - 2324709617714286
+DO  - 10.1177/2324709617714286
+AN  - 28634594
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC5468763/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - Magnetic resonance imaging of arterial stroke mimics: a pictorial review
+PY  - 2018
+AU  - Adam, G.
+AU  - Ferrier, M.
+AU  - Patsoura, S.
+AU  - Gramada, R.
+AU  - Meluchova, Z.
+AU  - Cazzola, V.
+AU  - Darcourt, J.
+AU  - Cognard, C.
+AU  - Viguier, A.
+AU  - Bonneville, F.
+JO  - Insights into Imaging
+VL  - 9
+IS  - 5
+SP  - 815
+EP  - 831
+DO  - 10.1007/s13244-018-0637-y
+AN  - 29934921
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC6206386/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - Neuroimaging Modalities Used for Ischemic Stroke Diagnosis and Monitoring
+PY  - 2023
+AU  - Nukovic, J. J.
+AU  - Opancina, V.
+AU  - Ciceri, E.
+AU  - Muto, M.
+AU  - Zdravkovic, N.
+AU  - Altin, A.
+AU  - Altaysoy, P.
+AU  - Kastelic, R.
+AU  - Velazquez Mendivil, D. M.
+AU  - Nukovic, J. A.
+AU  - Markovic, N. V.
+AU  - Opancina, M.
+AU  - Prodanovic, T.
+AU  - Nukovic, M.
+AU  - Kostic, J.
+AU  - Prodanovic, N.
+JO  - Medicina
+VL  - 59
+IS  - 11
+SP  - 1908
+DO  - 10.3390/medicina59111908
+AN  - 38003957
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC10673396/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - Hyperacute ischemic stroke missed by diffusion-weighted imaging
+PY  - 1999
+AU  - Lefkowitz, D.
+AU  - LaBenz, M.
+AU  - Nudo, S. R.
+AU  - Steg, R. E.
+AU  - Bertoni, J. M.
+JO  - American Journal of Neuroradiology
+VL  - 20
+IS  - 10
+SP  - 1871
+EP  - 1875
+AN  - 10588111
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7657789/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - Gliomas in adults: Guidance on investigations, diagnosis, treatment and surveillance
+PY  - 2024
+AU  - Lerner, A.
+AU  - Palmer, K.
+AU  - Campion, T.
+AU  - Millner, T. O.
+AU  - Scott, E.
+AU  - Lorimer, C.
+AU  - Paraskevopoulos, D.
+AU  - McKenna, G.
+AU  - Marino, S.
+AU  - Lewis, R.
+AU  - Plowman, N.
+JO  - Clinical Medicine
+VL  - 24
+IS  - 5
+SP  - 100240
+DO  - 10.1016/j.clinme.2024.100240
+AN  - 39233205
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC11418107/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - The 2021 World Health Organization Central Nervous System Tumor Classification: The Spectrum of Diffuse Gliomas
+PY  - 2024
+AU  - Gue, R.
+AU  - Lakhani, D. A.
+JO  - Biomedicines
+VL  - 12
+IS  - 6
+SP  - 1349
+DO  - 10.3390/biomedicines12061349
+AN  - 38927556
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC11202067/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - Presenting clinical and radiographic features of diffuse glioma molecular subtypes in accordance with the 2021 CNS5 WHO classification
+PY  - 2025
+AU  - Jo, J.
+AU  - Mondia, M. W. L.
+AU  - Arewa, J.
+AU  - How, A.
+AU  - Patrie, J.
+AU  - Dueck, N.
+AU  - Gilbow, R.
+AU  - Goschka, A.
+AU  - Joyner, D.
+AU  - Patel, S. H.
+AU  - Lopes, M. B.
+AU  - Schiff, D.
+JO  - Neuro-Oncology Practice
+VL  - 12
+IS  - 6
+SP  - 1030
+EP  - 1039
+DO  - 10.1093/nop/npaf067
+AN  - 41458936
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC12741841/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - Current Clinical Brain Tumor Imaging
+PY  - 2017
+AU  - Villanueva-Meyer, J. E.
+AU  - Mabray, M. C.
+AU  - Cha, S.
+JO  - Neurosurgery
+VL  - 81
+IS  - 3
+SP  - 397
+EP  - 415
+DO  - 10.1093/neuros/nyx103
+AN  - 28486641
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC5581219/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - Classifications in Brief: Garden Classification of Femoral Neck Fractures
+PY  - 2018
+AU  - Kazley, J. M.
+AU  - Banerjee, S.
+AU  - Abousayed, M. M.
+AU  - Rosenbaum, A. J.
+JO  - Clinical Orthopaedics and Related Research
+VL  - 476
+IS  - 2
+SP  - 441
+EP  - 445
+DO  - 10.1007/s11999.0000000000000066
+AN  - 29389800
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC6259691/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - Delayed diagnosis of femoral neck fracture: A case report and literature review
+PY  - 2025
+AU  - Singh, R.
+AU  - Yadav, H. S.
+AU  - Mishra, A. R.
+AU  - Gupta, S.
+JO  - International Journal of Surgery Case Reports
+VL  - 136
+SP  - 111979
+DO  - 10.1016/j.ijscr.2025.111979
+AN  - 41005130
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC12508903/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - The pelvic radiograph: lines, arcs and stripes
+PY  - 2021
+AU  - Yeap, P. M.
+AU  - Budak, M. J.
+JO  - Singapore Medical Journal
+VL  - 62
+IS  - 7
+SP  - 333
+EP  - 340
+DO  - 10.11622/smedj.2021091
+AN  - 34409477
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC8801847/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - Osteoarthritis of the hip: is radiography still needed?
+PY  - 2023
+AU  - Mourad, C.
+AU  - Vande Berg, B.
+JO  - Skeletal Radiology
+VL  - 52
+IS  - 11
+SP  - 2259
+EP  - 2270
+DO  - 10.1007/s00256-022-04270-8
+AN  - 36538067
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC10509135/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - Hip Osteoarthritis: A Primer
+PY  - 2018
+AU  - Lespasio, M. J.
+AU  - Sultan, A. A.
+AU  - Piuzzi, N. S.
+AU  - Khlopas, A.
+AU  - Husni, M. E.
+AU  - Muschler, G. F.
+AU  - Mont, M. A.
+JO  - The Permanente Journal
+VL  - 22
+SP  - 17-084
+DO  - 10.7812/TPP/17-084
+AN  - 29309269
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC5760056/
+Y2  - 2026-12-27
+ER  -
+
+TY  - JOUR
+TI  - Plain Radiography of the Hip: A Review of Radiographic Techniques and Image Features
+PY  - 2015
+AU  - Lim, S. J.
+AU  - Park, Y. S.
+JO  - Hip & Pelvis
+VL  - 27
+IS  - 3
+SP  - 125
+EP  - 134
+DO  - 10.5371/hp.2015.27.3.125
+AN  - 27536615
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC4972716/
+Y2  - 2026-12-27
+ER  -
+
+TY  - DATA
+TI  - ISLES 2022: A multi-center magnetic resonance imaging stroke lesion segmentation dataset
+PY  - 2022
+AU  - Hernandez Petzsche, M. R.
+AU  - de la Rosa, E.
+AU  - Wiest, R.
+AU  - Hanning, U.
+AU  - Wiestler, B.
+AU  - Kirschke, J. S.
+PB  - Zenodo
+DO  - 10.5281/zenodo.7960856
+UR  - https://zenodo.org/records/7960856
+Y2  - 2026-12-27
+ER  -
+
+TY  - DATA
+TI  - Multiparametric MRI, manual segmentations, radiomics and molecular profiles of diffuse gliomas
+PY  - 2026
+AU  - Bartnik, K.
+AU  - Węgrzyn, P.
+AU  - Maj, E.
+AU  - Tsevegmed, B.
+AU  - Piwko, K.
+AU  - Wojtczak, Z.
+AU  - Sterlinski, I.
+AU  - Kaczmarek, W.
+AU  - Kunert, P.
+AU  - Koczyk, K.
+AU  - Machnicki, M.
+AU  - Stokłosa, T.
+AU  - Grajkowska, W.
+AU  - Calabrese, E.
+AU  - Guilherme de Almeida, J.
+AU  - Calado, A.
+AU  - Papanikolaou, N.
+AU  - Biecek, P.
+PB  - Zenodo
+DO  - 10.5281/zenodo.22205631
+UR  - https://zenodo.org/records/22205631
+Y2  - 2026-12-27
+ER  -
+
+TY  - DATA
+TI  - Pancreas cancer segmentation on portal-venous phase CTs
+PY  - 2021
+AU  - Suman, G.
+AU  - Patra, A.
+AU  - Korfiatis, P.
+AU  - Majumder, S.
+AU  - Chari, S.
+AU  - Truty, M.
+AU  - Fletcher, J.
+AU  - Goenka, A.
+PB  - Zenodo
+DO  - 10.5281/zenodo.5510650
+UR  - https://zenodo.org/records/5510650
+Y2  - 2026-12-27
+ER  -
+
+TY  - DATA
+TI  - The Clinical Proteomic Tumor Analysis Consortium Pancreatic Ductal Adenocarcinoma Collection (CPTAC-PDA)
+PY  - 2018
+AU  - National Cancer Institute Clinical Proteomic Tumor Analysis Consortium (CPTAC)
+PB  - The Cancer Imaging Archive
+DO  - 10.7937/k9/tcia.2018.sc20fo18
+UR  - https://www.cancerimagingarchive.net/collection/cptac-pda/
+Y2  - 2026-12-27
+ER  -
+
+TY  - DATA
+TI  - Skull-Stripped ICBM MNI152 Brain Templates (2006 & 2009a, T1w & T2w)
+PY  - 2025
+AU  - Koutsouvelis, P.
+PB  - Zenodo
+DO  - 10.5281/zenodo.15470657
+UR  - https://zenodo.org/records/15470657
+Y2  - 2026-12-27
+ER  -
+
+TY  - STD
+TI  - ICD 10 – Tập 1: Hướng dẫn sử dụng bảng phân loại thống kê Quốc tế về bệnh tật và các vấn đề sức khỏe có liên quan phiên bản lần thứ 10
+PY  - 2015
+AU  - Bộ Y tế
+PB  - Bộ Y tế
+UR  - https://soyte.laichau.gov.vn/upload/20762/20191121/ICD-10--tap-1_b55f6.pdf
+Y2  - 2026-12-27
+ER  -
+
+TY  - STD
+TI  - Međunarodna statistička klasifikacija bolesti i srodnih zdravstvenih problema: Deseta revizija, Knjiga 1, Tabelarna lista
+PY  - 2010
+AU  - Institut za javno zdravlje Srbije „Dr Milan Jovanović Batut”
+PB  - Institut za javno zdravlje Srbije „Dr Milan Jovanović Batut”
+UR  - https://batut.org.rs/download/MKB102010Knjiga1.pdf
+Y2  - 2026-12-27
+ER  -
+
+TY  - DATA
+TI  - Mediale Schenkelhalsfraktur links 83W - CR ap - 001.jpg
+PY  - 2021
+AU  - Hellerhoff
+PB  - Wikimedia Commons
+UR  - https://commons.wikimedia.org/wiki/File:Mediale_Schenkelhalsfraktur_links_83W_-_CR_ap_-_001.jpg
+Y2  - 2026-12-27
+ER  -
+
+TY  - DATA
+TI  - Severe (Tönnis grade 3) osteoarthritis of the hip.jpg
+PY  - 2017
+AU  - Häggström, M.
+PB  - Wikimedia Commons
+UR  - https://commons.wikimedia.org/wiki/File:Severe_(T%C3%B6nnis_grade_3)_osteoarthritis_of_the_hip.jpg
+Y2  - 2026-12-27
+ER  -
+
+TY  - DATA
+TI  - X-ray of the pelvis of an 18 year old male - case 3 - anteroposterior.jpg
+PY  - 2019
+AU  - Staff at the Department of Radiology, UC San Diego Health
+PB  - Wikimedia Commons
+UR  - https://commons.wikimedia.org/wiki/File:X-ray_of_the_pelvis_of_an_18_year_old_male_-_case_3_-_anteroposterior.jpg
+Y2  - 2026-12-27
+ER  -

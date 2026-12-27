@@ -1,0 +1,33 @@
+{
+  "root": "https://imnguy06.github.io/anatoslice/",
+  "checkedUTC": "2026-12-27T04:05:02.882Z",
+  "engine": "chromium",
+  "version": "159.0.8154.6",
+  "renderer": "CPU",
+  "scope": "Playwright, Linux. Emulated viewports with touch input; not iPad hardware or an iOS performance result.",
+  "landscape": {
+    "width": 1080,
+    "height": 810
+  },
+  "portrait": {
+    "width": 810,
+    "height": 1080
+  },
+  "deviceScaleFactor": 2,
+  "events": {
+    "touchstarts": 27,
+    "touchends": 27,
+    "touchPointers": 27,
+    "clicks": 24
+  },
+  "checks": [
+    "Landscape: touch Next, CT and grip change together",
+    "Touch drag on 3D grip changes CT and slice counter",
+    "Tap MPR, return to paired view, switch to lateral DRR",
+    "Matched MRI T1/T2 advance and swap while retaining slice",
+    "MRI fits portrait after rotation",
+    "One finger rotates the camera, two fingers zoom, MRI slice stays fixed",
+    "Pathology on touch: switch DWI / ADC, hide lesion, mark, select diagnosis and score"
+  ],
+  "issues": []
+}

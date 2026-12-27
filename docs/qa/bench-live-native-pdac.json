@@ -1,0 +1,54 @@
+{
+  "root": "https://imnguy06.github.io/anatoslice/",
+  "dataset": "pdac",
+  "area": "pathology",
+  "modality": "CT",
+  "mode": "native",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "browser": "159.0.8154.6",
+  "measuredUTC": "2026-12-27T04:14:28.492Z",
+  "homeToFullMs": 1800,
+  "renderer": "CPU depth + Canvas 2D",
+  "switchToFullMs": 2106,
+  "wheel": {
+    "synchronizedUpdates": 80,
+    "slicesPerUpdate": 1,
+    "commitMs": {
+      "median": 7.1,
+      "p95": 10.1,
+      "max": 11.7,
+      "atLeast50ms": 0
+    },
+    "throughNextRafMs": {
+      "median": 16.6,
+      "p95": 17.5,
+      "max": 20.6,
+      "atLeast50ms": 0
+    },
+    "updatesPerSecond": 61.87,
+    "minIndex": 61,
+    "maxIndex": 81
+  },
+  "drag": {
+    "synchronizedUpdates": 80,
+    "slicesPerUpdate": 1,
+    "commitMs": {
+      "median": 8.5,
+      "p95": 18.3,
+      "max": 24.3,
+      "atLeast50ms": 0
+    },
+    "throughNextRafMs": {
+      "median": 16.6,
+      "p95": 27.8,
+      "max": 33.4,
+      "atLeast50ms": 0
+    },
+    "updatesPerSecond": 57.28,
+    "minIndex": 61,
+    "maxIndex": 81
+  }
+}

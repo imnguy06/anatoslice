@@ -1,0 +1,54 @@
+{
+  "root": "https://imnguy06.github.io/anatoslice/",
+  "dataset": "stroke",
+  "area": "pathology",
+  "modality": "MRI DWI",
+  "mode": "native",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "browser": "159.0.8154.6",
+  "measuredUTC": "2026-12-27T04:12:11.194Z",
+  "homeToFullMs": 1535,
+  "renderer": "CPU depth + Canvas 2D",
+  "switchToFullMs": 2088,
+  "wheel": {
+    "synchronizedUpdates": 80,
+    "slicesPerUpdate": 1,
+    "commitMs": {
+      "median": 8.6,
+      "p95": 10.4,
+      "max": 28,
+      "atLeast50ms": 0
+    },
+    "throughNextRafMs": {
+      "median": 15.4,
+      "p95": 18.9,
+      "max": 47.5,
+      "atLeast50ms": 0
+    },
+    "updatesPerSecond": 62.39,
+    "minIndex": 49,
+    "maxIndex": 69
+  },
+  "drag": {
+    "synchronizedUpdates": 80,
+    "slicesPerUpdate": 1,
+    "commitMs": {
+      "median": 9.7,
+      "p95": 12.9,
+      "max": 24.9,
+      "atLeast50ms": 0
+    },
+    "throughNextRafMs": {
+      "median": 16.6,
+      "p95": 16.9,
+      "max": 33,
+      "atLeast50ms": 0
+    },
+    "updatesPerSecond": 59.55,
+    "minIndex": 49,
+    "maxIndex": 69
+  }
+}

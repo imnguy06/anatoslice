@@ -1,0 +1,610 @@
+{
+  "root": "https://imnguy06.github.io/anatoslice/",
+  "checkedUTC": "2026-12-27T04:03:50.731Z",
+  "count": 99,
+  "bytes": 127603458,
+  "largest": 15934266,
+  "issues": [],
+  "responses": [
+    {
+      "route": "./",
+      "status": 200,
+      "decoded": false,
+      "sha256": "74d52d4bfd96190017bb23c869f067f4038097ee76c3f7ba9d24c9ded02dd93c"
+    },
+    {
+      "route": "404.html",
+      "status": 200,
+      "decoded": false,
+      "sha256": "74d52d4bfd96190017bb23c869f067f4038097ee76c3f7ba9d24c9ded02dd93c"
+    },
+    {
+      "route": "app-192.png",
+      "status": 200,
+      "decoded": false,
+      "sha256": "de20343414c91829f3d08e69bd7ca4c1527f8bb34fc91221c68baf5790c3bb04"
+    },
+    {
+      "route": "app-512.png",
+      "status": 200,
+      "decoded": false,
+      "sha256": "9ce345fb5f4c4bb4f3d0d6588b475847121d0e761b2c6a5981727d9c74fe7459"
+    },
+    {
+      "route": "assets/blosc-BXsv-kgW.js",
+      "status": 200,
+      "decoded": false,
+      "sha256": "9b12f4cc404ab59431d0c143f78f25e912df286b8dcc83bb8c881660455e1437"
+    },
+    {
+      "route": "assets/charlswasm_decode-CEN7ucFR.wasm",
+      "status": 200,
+      "decoded": false,
+      "sha256": "7e3696ecffee534d7c188ff91790812710c0a267fcbf78620b19da6bc78979f4"
+    },
+    {
+      "route": "assets/chunk-INHXZS53-DAOLzMPX.js",
+      "status": 200,
+      "decoded": false,
+      "sha256": "aba197d984315ac87373cda899f22bf79abe2705e1adaa158d9bf0c8ed204cd6"
+    },
+    {
+      "route": "assets/ibm-plex-mono-cyrillic-400-normal-Dr9Flf8X.woff2",
+      "status": 200,
+      "decoded": false,
+      "sha256": "d1b96e1f3b6986db4666ab5eecf3d0f31958b57b3ee049e9b6d24f87d1029e63"
+    },
+    {
+      "route": "assets/ibm-plex-mono-cyrillic-ext-400-normal-D3cSlaqY.woff2",
+      "status": 200,
+      "decoded": false,
+      "sha256": "7d9be6eb666020275f19ffaede292afac93a572493b3403c1f73b4d70d106486"
+    },
+    {
+      "route": "assets/ibm-plex-mono-extra-400-normal-CxmUuivM.woff2",
+      "status": 200,
+      "decoded": false,
+      "sha256": "55f8ab1df25bc301f1ab90359ff6bd02b3ccb5b57386eadad1710541c2531002"
+    },
+    {
+      "route": "assets/ibm-plex-mono-latin-400-normal-pQfRb10J.woff2",
+      "status": 200,
+      "decoded": false,
+      "sha256": "b398bb9ac5851a7f30984dc501741f90fe57ee6d33280d5c9d7ee9bc63ca11c8"
+    },
+    {
+      "route": "assets/ibm-plex-mono-latin-ext-400-normal-DNGzVuFP.woff2",
+      "status": 200,
+      "decoded": false,
+      "sha256": "551db3bf9d398498cede7159f1e25bba04d9cc545a17cf07aba07e635533a89f"
+    },
+    {
+      "route": "assets/ibm-plex-mono-symbols2-400-normal-Dl9Kjps0.woff2",
+      "status": 200,
+      "decoded": false,
+      "sha256": "dc1d1648ee563e94f038187d71043a3d87e813f846762d45286b30d8a48664b8"
+    },
+    {
+      "route": "assets/ibm-plex-mono-vietnamese-400-normal-C25O_gUR.woff2",
+      "status": 200,
+      "decoded": false,
+      "sha256": "9efb7a12c1198dfb0d1348f0f4e73bf4c72770c22d236b3bfe20900476a5f9f0"
+    },
+    {
+      "route": "assets/index-B8DQUR0w.css",
+      "status": 200,
+      "decoded": false,
+      "sha256": "c592f24d719cfb27e7e6c354830e849223974f4dcc1a3f13187b8f7e021b81fb"
+    },
+    {
+      "route": "assets/index-BFzdEgT9.js",
+      "status": 200,
+      "decoded": false,
+      "sha256": "0cc5a0184e827880a1eecb07b4d1e35b7f9c7f76b1dab6d7d5b7dd2dd0579871"
+    },
+    {
+      "route": "assets/inter-cyrillic-ext-wght-normal-BG0jYTdU.woff2",
+      "status": 200,
+      "decoded": false,
+      "sha256": "72df9828b1f4f9188360171a63a4d799c4bbb90c9bb4aa0783ec0f639f48a578"
+    },
+    {
+      "route": "assets/inter-cyrillic-wght-normal-D0yUc97B.woff2",
+      "status": 200,
+      "decoded": false,
+      "sha256": "0d5174e53fd0f68a521bda9803aaf8a0ad223f3093c2c7a7fc3c9e261b2f47e9"
+    },
+    {
+      "route": "assets/inter-extra-wght-normal-CwWlnjR_.woff2",
+      "status": 200,
+      "decoded": false,
+      "sha256": "c60bec5394d4b43b221bb24728962b1d261e90bf8b69ed483726d44d1a09e11a"
+    },
+    {
+      "route": "assets/inter-greek-ext-wght-normal-C3crNfvN.woff2",
+      "status": 200,
+      "decoded": false,
+      "sha256": "c6fe6df2ee08bcd8c79e2c50db965f03dcf12a63a49233402a2a8a6bdfce4f57"
+    },
+    {
+      "route": "assets/inter-greek-wght-normal-BtSaepdR.woff2",
+      "status": 200,
+      "decoded": false,
+      "sha256": "82e58a8dd5ed367f44a68d569ca5b1dbf8829881a6f2caf945961eedd59213c1"
+    },
+    {
+      "route": "assets/inter-latin-ext-wght-normal-DZcvxkTI.woff2",
+      "status": 200,
+      "decoded": false,
+      "sha256": "94a98d06adb9dec204fdd3e93b5f4358959297d6757c6643a48b780ee71ffe4b"
+    },
+    {
+      "route": "assets/inter-latin-wght-normal-CPo4TwZS.woff2",
+      "status": 200,
+      "decoded": false,
+      "sha256": "a2e46a1e7f9840d0f73f82010cb9acc0dd4e625de19e29b5b0ecf7ad14d27750"
+    },
+    {
+      "route": "assets/inter-vietnamese-wght-normal-DKY3fCyw.woff2",
+      "status": 200,
+      "decoded": false,
+      "sha256": "eee01ddd86492d5b424c871c66fd08971ac511ab9db412c1b8a87a9d266dd180"
+    },
+    {
+      "route": "assets/libjpegturbowasm_decode-_5_Q5Tc9.wasm",
+      "status": 200,
+      "decoded": false,
+      "sha256": "a8d104602540b9e7aeefeaac23af7380f40c5a3460291d40246a26783929a696"
+    },
+    {
+      "route": "assets/local-CF7GYdw0.js",
+      "status": 200,
+      "decoded": false,
+      "sha256": "2b6b768c9ef309579cecc3158332808cabf061c2a0d80e6d9212bf7e00ce7277"
+    },
+    {
+      "route": "assets/local.worker-C9LkaKmv.js",
+      "status": 200,
+      "decoded": false,
+      "sha256": "b8d66b4a819f76af37240044433e48c65dc15f7f7a9f33741df5ac358b755a87"
+    },
+    {
+      "route": "assets/lz4-BNg2AEuB.js",
+      "status": 200,
+      "decoded": false,
+      "sha256": "9a2a547b81626947c2f0d477cf36accdc2669d8153cf1db5b60711cadc0bf588"
+    },
+    {
+      "route": "assets/niivue-CpDzcMtF.js",
+      "status": 200,
+      "decoded": false,
+      "sha256": "dd955ba44e0a5143ec46dd038f18e7eb9f9d999e4f454d89b5143528f75fd7a9"
+    },
+    {
+      "route": "assets/openjpegwasm_decode-BP3l1OXH.wasm",
+      "status": 200,
+      "decoded": false,
+      "sha256": "5aff4e65444480a402898fe7369a9d2bc77e8181f858fc0d10150b2dabf07dee"
+    },
+    {
+      "route": "assets/projection.worker-BeRCG6RY.js",
+      "status": 200,
+      "decoded": false,
+      "sha256": "81b7e5b8a38b43e5808c86a4df20915fab3d1c6fc600791d5f9c6286ec6778f7"
+    },
+    {
+      "route": "assets/Viewer3D-CeOfKfrF.js",
+      "status": 200,
+      "decoded": false,
+      "sha256": "5a9496e6d43f54438c07707ae65977ee17e2486e318577007523740b7f9f3324"
+    },
+    {
+      "route": "assets/zstd-BE6vVklR.js",
+      "status": 200,
+      "decoded": false,
+      "sha256": "ec4db5037ba5ac03f0b13b3b825ed2d048d04280ece151377712b85388e74222"
+    },
+    {
+      "route": "cases/cox/labels.5816598640.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "581659864081cc8f7fb09910c20dec76a12bb920a1e6c35c9b8bd64ca6cd9e43"
+    },
+    {
+      "route": "cases/cox/manifest.json",
+      "status": 200,
+      "decoded": false,
+      "sha256": "355a0bf9949997d88cc67e84757f3b2992e684f21d0b880743c1f08ac10a41c9"
+    },
+    {
+      "route": "cases/cox/mesh.d5d01f0e82.glb",
+      "status": 200,
+      "decoded": false,
+      "sha256": "d5d01f0e82d243d59d42694d6eb04074a441cb973ef02b0f63fbbb3f7815f64e"
+    },
+    {
+      "route": "cases/glioma/flair-preview.a182b7e781.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "a182b7e781f8a82a5681a9347109f68d3248ba54754a8c9425cbe37bfabae2bf"
+    },
+    {
+      "route": "cases/glioma/flair.37fe85e092.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "37fe85e092b2915d38e4c0ec3c8dcbad4544a427f1a5f04df1e05b171bb708cf"
+    },
+    {
+      "route": "cases/glioma/labels.49626719fa.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "49626719fa4dab8da6c6b0f205e46f89947acb670e0a71b85567dd8961034e01"
+    },
+    {
+      "route": "cases/glioma/manifest.json",
+      "status": 200,
+      "decoded": false,
+      "sha256": "9ad59c5354427817311722c0e65549c6234c89613c2713632c9aa240ec9d74b4"
+    },
+    {
+      "route": "cases/glioma/mesh.409202b69c.glb",
+      "status": 200,
+      "decoded": false,
+      "sha256": "409202b69cbe10379473bca1eb18e27160efd734be7edf3bbfb275c323e0d707"
+    },
+    {
+      "route": "cases/glioma/t1_c-preview.63dd712e5f.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "63dd712e5ff26811ef6e69e5d01b9f1accc0ef0b91e478ee5a3406d9072ccec2"
+    },
+    {
+      "route": "cases/glioma/t1_c.2e83be9f55.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "2e83be9f55ebcd895528fde42e1480a007e6d98fff40e8a5deab063884d87a6e"
+    },
+    {
+      "route": "cases/neck/labels.47017e46df.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "47017e46df92e851078067ba6bf0c9ca98a8fd10c58844f073ef4cba0791a54e"
+    },
+    {
+      "route": "cases/neck/manifest.json",
+      "status": 200,
+      "decoded": false,
+      "sha256": "de8ca568bb580375799b88db5b49366e6eb1e8e8577f0afb3d52d532873cfeda"
+    },
+    {
+      "route": "cases/neck/mesh.1521cbb810.glb",
+      "status": 200,
+      "decoded": false,
+      "sha256": "1521cbb810fd8ba053287abb5da3f9e001e720adcfbea53a4147c23c10a27d20"
+    },
+    {
+      "route": "cases/pdac/ct-preview.4cb2d258a3.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "4cb2d258a3b3dd18743b8961223533f944c8684e22ba66a41222eaa133aec422"
+    },
+    {
+      "route": "cases/pdac/ct.34e2c5a23b.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "34e2c5a23bcbcd1ef772470ead63e887f49e7e824393e73c3c9307cf568f8389"
+    },
+    {
+      "route": "cases/pdac/labels.8ddbf099b0.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "8ddbf099b0c1a0f2a42cb055e968620de678d9363fd7fff0ea7715dfa030f403"
+    },
+    {
+      "route": "cases/pdac/manifest.json",
+      "status": 200,
+      "decoded": false,
+      "sha256": "1608487b586277af3f81a5b9cdd6c2b557abb2a7647ee96bbc17d58656587514"
+    },
+    {
+      "route": "cases/pdac/mesh.81d7302209.glb",
+      "status": 200,
+      "decoded": false,
+      "sha256": "81d730220905070d50a00bb8f06f4b01d33b34e19ca8af172e31289c9a5700a5"
+    },
+    {
+      "route": "cases/stroke/adc-preview.c6df8f82ac.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "c6df8f82acf0163cab627ecc5cbf08c6a400b17e1e36372cc88ae37860a634d6"
+    },
+    {
+      "route": "cases/stroke/adc.b41901227f.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "b41901227f68cf6ed0876456a5d58100cd8902b302bc8b81396e3f01b85b15fe"
+    },
+    {
+      "route": "cases/stroke/dwi-preview.4425c225b6.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "4425c225b62621277f84091c402b5cd6bba963303d5116b0e46c1e17a657a51d"
+    },
+    {
+      "route": "cases/stroke/dwi.2ebdd0c320.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "2ebdd0c32065924b0c4ffe12e0afd69e9999469bd51ad0dde64219c59d6e4157"
+    },
+    {
+      "route": "cases/stroke/labels.46893c213c.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "46893c213cd2f38b9b0afe9cc9a251ba8d77d6c4d8687f0d5358ceb7a8abb68d"
+    },
+    {
+      "route": "cases/stroke/manifest.json",
+      "status": 200,
+      "decoded": false,
+      "sha256": "d8c2b73c5a29d44c4f1ecc28f0a22bcfe49d0f0472b5013e033a322177e7299f"
+    },
+    {
+      "route": "cases/stroke/mesh.cd628d4ae9.glb",
+      "status": 200,
+      "decoded": false,
+      "sha256": "cd628d4ae991fb74e09ccad3c2b287832d000440db4a740c6dce357d1d4c8b22"
+    },
+    {
+      "route": "cases/xray/cox.fd8cb2108d.webp",
+      "status": 200,
+      "decoded": false,
+      "sha256": "fd8cb2108dcbdb5291571a0e914e9ab2325aa60fc47396c9778064b2549d0aa5"
+    },
+    {
+      "route": "cases/xray/neck.81ad96026b.webp",
+      "status": 200,
+      "decoded": false,
+      "sha256": "81ad96026bccc24c577f6da009be08ddae4f3a814df3b82f158323699e0d4985"
+    },
+    {
+      "route": "cases/xray/normal-ap.e5e444b4cb.webp",
+      "status": 200,
+      "decoded": false,
+      "sha256": "e5e444b4cbff70320e85f95b7899cc3c3715dc61da8dbbedfcaa3d8a891d72b6"
+    },
+    {
+      "route": "cases/xray/normal-hip.7477f0462b.webp",
+      "status": 200,
+      "decoded": false,
+      "sha256": "7477f0462bb63aaa1315c5c6e8389dbab0c19a946f0b0e3ae341cea776e9adf9"
+    },
+    {
+      "route": "icon.svg",
+      "status": 200,
+      "decoded": false,
+      "sha256": "e9c5755f8b99915ee489eda9931ebcf7a39bd3c5d6ef3f70ba40b74f072a079e"
+    },
+    {
+      "route": "index.html",
+      "status": 200,
+      "decoded": false,
+      "sha256": "74d52d4bfd96190017bb23c869f067f4038097ee76c3f7ba9d24c9ded02dd93c"
+    },
+    {
+      "route": "manifest.webmanifest",
+      "status": 200,
+      "decoded": false,
+      "sha256": "35b5277e63c505a405cd5d64a82fdd042ed63814784098cc844353d57a74c292"
+    },
+    {
+      "route": "MNI-COPYING.txt",
+      "status": 200,
+      "decoded": false,
+      "sha256": "5915d16f84d99c3cedc8290b09da72f6f92e5dde1ba1c9859ee186aa952b66a4"
+    },
+    {
+      "route": "models/abdomen/mesh.05f9c24197.glb",
+      "status": 200,
+      "decoded": false,
+      "sha256": "05f9c241975dbc7e4c7ba9dfcb6afa49f36cfcc9d8472fa4ca903b7c13256da6"
+    },
+    {
+      "route": "models/brain/mesh.f3d656cfbc.glb",
+      "status": 200,
+      "decoded": false,
+      "sha256": "f3d656cfbce83d4e57bf04dbb6fd5837519ab0fddd2a7d99ef00630cde4c2c29"
+    },
+    {
+      "route": "models/pericardial/mesh.3832058e3c.glb",
+      "status": 200,
+      "decoded": false,
+      "sha256": "3832058e3cf1e24362c8dfb576b0c80650aa34b3b7b0485c0b4dd0f0479832a9"
+    },
+    {
+      "route": "models/pleural/mesh.838a1b9bd7.glb",
+      "status": 200,
+      "decoded": false,
+      "sha256": "838a1b9bd7b3f6749226d24dcd26360a26f5bc208245b81d6561412f122d81bf"
+    },
+    {
+      "route": "models/renal/mesh.eaa8e07307.glb",
+      "status": 200,
+      "decoded": false,
+      "sha256": "eaa8e07307db3505404aedcb3844e4f92755a5533f002024642d9dff0fe9b4cd"
+    },
+    {
+      "route": "models/thorax/mesh.93cb44484c.glb",
+      "status": 200,
+      "decoded": false,
+      "sha256": "93cb44484cdf44b6b15b05490aeaa7537eb7e43c7f99caa9a663f58d3b717f55"
+    },
+    {
+      "route": "sw.js",
+      "status": 200,
+      "decoded": false,
+      "sha256": "9a804cb15c7536d34b0469902f96eeb11069eef428ea96b1cfea449c2efbe1ce"
+    },
+    {
+      "route": "third-party.txt",
+      "status": 200,
+      "decoded": false,
+      "sha256": "4daf3d66b3e72018bf3b85bbcc401615656a2b5665e388459ebcce5abef1e2fd"
+    },
+    {
+      "route": "volumes/abdomen/ct.4a3cec3426.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "4a3cec3426dbf2a1b49ea3398a6eeaee92406ea49fe86847bcb8137513bc26d9"
+    },
+    {
+      "route": "volumes/abdomen/labels.5897f84bb3.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "5897f84bb386648f2c79f1e8e4dbd4abb861d1238448ecd67bb4700f057ed28e"
+    },
+    {
+      "route": "volumes/abdomen/manifest.json",
+      "status": 200,
+      "decoded": false,
+      "sha256": "7a804c77e7631b2c5362e4bdde6fbdd58549fa367b6704b305ce7ae9a5952441"
+    },
+    {
+      "route": "volumes/abdomen/preview.b0fa88d85b.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "b0fa88d85b2acf2ab9589070d08911ea5202897f7c0bf3b2b1f7d1c7980c8601"
+    },
+    {
+      "route": "volumes/brain/labels.c72491ebb9.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "c72491ebb9b48aca3b45d159b0dc44b6cea407d9b7aa6cc61699b0adcdcf4984"
+    },
+    {
+      "route": "volumes/brain/manifest.json",
+      "status": 200,
+      "decoded": false,
+      "sha256": "90b4ab2cf7bf5386c52deccdf92883343e073e93508302d92b93fb569b8d91b8"
+    },
+    {
+      "route": "volumes/brain/T1-preview.8373a5fb8b.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "8373a5fb8b88414b4951fd96f4d873d3df0490cf7d74b82e9e6f04242a966523"
+    },
+    {
+      "route": "volumes/brain/T1.e2a9770a8f.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "e2a9770a8f100f24c9288604446b8d119590f4335f691169d3263af5efefc3a3"
+    },
+    {
+      "route": "volumes/brain/T2-preview.2a47af2d50.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "2a47af2d50b4e3b5bc9804d1b04095e5d31dc51abc7c2d897120295d4b8dcd5f"
+    },
+    {
+      "route": "volumes/brain/T2.8805d1b7ef.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "8805d1b7ef1326be83c62c2895f27970750eaddd8c33cd1d3a686f5849037d2b"
+    },
+    {
+      "route": "volumes/pericardial/ct.d829eed1af.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "d829eed1afc72f607f39ab1c94dd842fcd57782a8319a15e7ffad9b6a1345b33"
+    },
+    {
+      "route": "volumes/pericardial/labels.3976f303b6.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "3976f303b6a29f7ad415f1fe064d2e0913e7e467a6f60a596faa8033abfdf80f"
+    },
+    {
+      "route": "volumes/pericardial/manifest.json",
+      "status": 200,
+      "decoded": false,
+      "sha256": "a1f6f5a29123525c54b3a0e74c9e27ae8e1b3bbe0fff65aeded1552e0bf06fc0"
+    },
+    {
+      "route": "volumes/pericardial/preview.3ed73cd8a8.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "3ed73cd8a8850ac3c79436918ddb16a442ba5b0fe6ac3ec0a257a8ccb97fa939"
+    },
+    {
+      "route": "volumes/pleural/ct.78ca786b69.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "78ca786b691eeae07eb2cc816eef8d1f31a1e9f3bed0cc37863166bb86550174"
+    },
+    {
+      "route": "volumes/pleural/labels.c82a4a2f3d.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "c82a4a2f3dcd1bfdb5404c6133d0e79f94fa7a304328cef60305f96f34d6e526"
+    },
+    {
+      "route": "volumes/pleural/manifest.json",
+      "status": 200,
+      "decoded": false,
+      "sha256": "202c41e067ed560fe0bc4f23d0dee809717d71861334ab1347b5fefe0616db7a"
+    },
+    {
+      "route": "volumes/pleural/preview.fa95e5dfe2.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "fa95e5dfe236b3f4589f7a4ec3c390a3248a9874ec6aeea19ed374b5720d9b06"
+    },
+    {
+      "route": "volumes/renal/ct.9c8f13690a.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "9c8f13690a17c0a54290696c48cf2ad58bbe953d75cedfbeed25a1d308cd456a"
+    },
+    {
+      "route": "volumes/renal/labels.5178ee1b94.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "5178ee1b94a1ee231fcb0746ee3d73d03f091f3d46e55190fc09ca6f4a791fec"
+    },
+    {
+      "route": "volumes/renal/manifest.json",
+      "status": 200,
+      "decoded": false,
+      "sha256": "94a09276764ee507bdb0bb5a69191879d846401755d8a4ba0c14c12c4e0aef69"
+    },
+    {
+      "route": "volumes/renal/preview.b2c5c49f3b.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "b2c5c49f3bcd96e179c97210f6cc63b648f335fdcb6d2075742a0f54032ce5ad"
+    },
+    {
+      "route": "volumes/thorax/ct.0fd9707726.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "0fd970772689411f6a3bcfd650f3f874ebdf7022f0ca7515cc3b67210355d52e"
+    },
+    {
+      "route": "volumes/thorax/labels.54f3d0f00e.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "54f3d0f00eb08670576cdaa1ea0effbdd367bbaf2c0d1c7650d911d6383203f0"
+    },
+    {
+      "route": "volumes/thorax/manifest.json",
+      "status": 200,
+      "decoded": false,
+      "sha256": "3c9b26756a86ca7b03bdc0dcd28e9bdc7da58db2be7927448dae353fd861227f"
+    },
+    {
+      "route": "volumes/thorax/preview.9da6c0453f.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "9da6c0453f8c7453e4b06d658697e3d60614812b53a17cb8eb41ab8eb613e161"
+    }
+  ]
+}

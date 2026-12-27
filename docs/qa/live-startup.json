@@ -1,0 +1,22 @@
+{
+  "root": "https://imnguy06.github.io/anatoslice/",
+  "dateUTC": "2026-12-27",
+  "appRevision": "f0a74241efabb7328cb8bcae143707173b8c6e05",
+  "browser": "Chromium 159.0.8154.6",
+  "viewport": { "width": 1366, "height": 768 },
+  "reason": "During the first run of --case=glioma --second the initial thorax viewer did not become ready within the selector deadline. No case switch or latency sample was reached. Root cause not established.",
+  "initialAttempt": {
+    "selector": ".app[data-ready=yes][data-quality=full] [data-handle=slide]",
+    "error": "page.waitForSelector: Timeout 90000ms exceeded.",
+    "source": "scripts/bench.mjs:57-58",
+    "samples": 0
+  },
+  "sameCommandRetry": "bench-live-native-glioma-flair.json",
+  "method": "Four sequential, fresh Playwright contexts with default Chromium. Navigate to root, wait for the full-quality handle, read performance.now() and .scan data-drawn, then wait for data-offline=atlas or all. Errors include page errors and same-site HTTP failures and failed requests excluding net::ERR_ABORTED. These follow-ups were not pooled into the 1920 interaction samples. Browser contexts do not clear infrastructure caches.",
+  "followUp": [
+    { "pass": 1, "errors": [], "http": 200, "homeToFullMs": 1908, "drawn": "114", "offlineReady": true },
+    { "pass": 2, "errors": [], "http": 200, "homeToFullMs": 1725, "drawn": "114", "offlineReady": true },
+    { "pass": 3, "errors": [], "http": 200, "homeToFullMs": 1424, "drawn": "114", "offlineReady": true },
+    { "pass": 4, "errors": [], "http": 200, "homeToFullMs": 1731, "drawn": "114", "offlineReady": true }
+  ]
+}

@@ -1,0 +1,310 @@
+{
+  "root": "https://imnguy06.github.io/anatoslice/",
+  "checkedUTC": "2026-12-27T04:04:47.000Z",
+  "browser": "159.0.8154.6",
+  "axe": "4.14.1",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "scope": "Automated DOM checks. Incomplete rules and rendered canvas content require human inspection.",
+  "keyboard": [
+    "Ctrl+K, filter by typing, Tab to visible focus",
+    "3D grip receives arrow keys, synchronized CT slice advances and returns",
+    "Enter opens the dataset chooser, Escape restores trigger focus",
+    "Open and dismiss five dialogs with focus return",
+    "Blind MRI: mark with arrows and Enter, choose diagnosis with Space, reveal with Enter",
+    "Blind radiograph: arrow places a mark without pointer input"
+  ],
+  "states": [
+    {
+      "label": "Thorax",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 26,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 9
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "guide",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 15,
+      "reviewManually": [],
+      "violations": []
+    },
+    {
+      "label": "settings",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 18,
+      "reviewManually": [],
+      "violations": []
+    },
+    {
+      "label": "files",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 17,
+      "reviewManually": [],
+      "violations": []
+    },
+    {
+      "label": "library",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 18,
+      "reviewManually": [],
+      "violations": []
+    },
+    {
+      "label": "credits",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 16,
+      "reviewManually": [],
+      "violations": []
+    },
+    {
+      "label": "mpr",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 26,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 9
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "xray",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 26,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 11
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "check",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 26,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 11
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "quiz",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 25,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 5
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "Quiz feedback",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 26,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 7
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "Pathology CT",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 28,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 17
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "Two subjects",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 28,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 13
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "Pathology checklist",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 30,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 11
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "Pathology MRI",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 28,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 15
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "Blind MRI",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 23,
+      "reviewManually": [],
+      "violations": []
+    },
+    {
+      "label": "MRI score and explanation",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 26,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 13
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "Illustrative film and 3D",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 28,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 18
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "Blind radiograph",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 23,
+      "reviewManually": [],
+      "violations": []
+    },
+    {
+      "label": "Self-read on phone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "passedRules": 23,
+      "reviewManually": [],
+      "violations": []
+    },
+    {
+      "label": "Mobile diagnosis drawer",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "passedRules": 23,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 7
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "English guide on phone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "passedRules": 14,
+      "reviewManually": [],
+      "violations": []
+    }
+  ],
+  "issues": []
+}

@@ -1,0 +1,54 @@
+{
+  "root": "https://imnguy06.github.io/anatoslice/",
+  "dataset": "brain",
+  "area": "anatomy",
+  "modality": "MRI T1",
+  "mode": "native",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "browser": "159.0.8154.6",
+  "measuredUTC": "2026-12-27T04:11:55.808Z",
+  "homeToFullMs": 1674,
+  "renderer": "CPU depth + Canvas 2D",
+  "switchToFullMs": 1809,
+  "wheel": {
+    "synchronizedUpdates": 80,
+    "slicesPerUpdate": 1,
+    "commitMs": {
+      "median": 9.5,
+      "p95": 16.1,
+      "max": 16.3,
+      "atLeast50ms": 0
+    },
+    "throughNextRafMs": {
+      "median": 15.7,
+      "p95": 19,
+      "max": 19.7,
+      "atLeast50ms": 0
+    },
+    "updatesPerSecond": 62.94,
+    "minIndex": 85,
+    "maxIndex": 105
+  },
+  "drag": {
+    "synchronizedUpdates": 80,
+    "slicesPerUpdate": 1,
+    "commitMs": {
+      "median": 9.4,
+      "p95": 12.2,
+      "max": 25.6,
+      "atLeast50ms": 0
+    },
+    "throughNextRafMs": {
+      "median": 16.6,
+      "p95": 18.6,
+      "max": 32.9,
+      "atLeast50ms": 0
+    },
+    "updatesPerSecond": 58.95,
+    "minIndex": 85,
+    "maxIndex": 105
+  }
+}
