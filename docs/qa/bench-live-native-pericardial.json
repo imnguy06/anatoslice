@@ -3,32 +3,34 @@
   "dataset": "pericardial",
   "area": "pathology",
   "modality": "CT",
+  "axis": "axial",
+  "labels": false,
   "mode": "native",
   "viewport": {
     "width": 1366,
     "height": 768
   },
   "browser": "159.0.8154.6",
-  "measuredUTC": "2026-12-27T04:14:12.319Z",
-  "homeToFullMs": 1747,
+  "measuredUTC": "2026-12-27T05:46:14.964Z",
+  "homeToFullMs": 1730,
   "renderer": "CPU depth + Canvas 2D",
-  "switchToFullMs": 2344,
+  "switchToFullMs": 2251,
   "wheel": {
     "synchronizedUpdates": 80,
     "slicesPerUpdate": 1,
     "commitMs": {
       "median": 7,
       "p95": 7.9,
-      "max": 10.7,
+      "max": 31.9,
       "atLeast50ms": 0
     },
     "throughNextRafMs": {
       "median": 16.6,
-      "p95": 16.9,
-      "max": 18.6,
+      "p95": 16.8,
+      "max": 36.4,
       "atLeast50ms": 0
     },
-    "updatesPerSecond": 60.22,
+    "updatesPerSecond": 58.36,
     "minIndex": 31,
     "maxIndex": 51
   },
@@ -36,18 +38,18 @@
     "synchronizedUpdates": 80,
     "slicesPerUpdate": 1,
     "commitMs": {
-      "median": 8.5,
-      "p95": 12.2,
-      "max": 13.8,
+      "median": 7.3,
+      "p95": 8.3,
+      "max": 10.1,
       "atLeast50ms": 0
     },
     "throughNextRafMs": {
       "median": 16.6,
-      "p95": 16.7,
-      "max": 17,
+      "p95": 16.9,
+      "max": 17.1,
       "atLeast50ms": 0
     },
-    "updatesPerSecond": 60.7,
+    "updatesPerSecond": 60.2,
     "minIndex": 31,
     "maxIndex": 51
   }

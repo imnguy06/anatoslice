@@ -2,7 +2,7 @@
 
 [Mở ứng dụng](https://imnguy06.github.io/anatoslice/) · [Biên bản và ảnh theo mốc](docs/MILESTONES.md) · [GitHub Actions](https://github.com/imnguy06/anatoslice/actions/workflows/deploy.yml) · [Giấy phép](NOTICE.md) · [Bệnh học hình ảnh](docs/PATHOLOGY.md)
 
-[Học ngay trên lát cắt](docs/DIRECT.md) · [Tra tài liệu theo từng dấu hiệu, cấu trúc và bước đọc phim](docs/SOURCES.md) · [BibTeX](docs/qa/anatoslice.bib) · [RIS](docs/qa/anatoslice.ris)
+[Học ngay trên lát cắt](docs/DIRECT.md) · [Kiểm tra 168 điểm chọn trên Pages](docs/qa/live-anchors.json) · [Tra tài liệu theo từng dấu hiệu, cấu trúc và bước đọc phim](docs/SOURCES.md) · [BibTeX](docs/qa/anatoslice.bib) · [RIS](docs/qa/anatoslice.ris)
 
 Kéo mặt phẳng trên mô hình 3D để xem ngay lát CT hoặc MRI tương ứng. Cuộn trên phim để dịch mặt phẳng ngược lại. Ở các ca có volume, mô hình tổn thương dùng nhãn cùng lưới. Mọi phép dựng ảnh, cắt lát, chấm bài và lưu tiến độ chạy trong trình duyệt.
 
@@ -103,6 +103,7 @@ npm run smoke
 npm run smoke -- --webgl
 npm run check:atlas -- --record
 npm run check:atlas -- --webgl
+node scripts/check-anchors.mjs
 npm run check:pathology -- --shots --save
 npm run check:access
 npm run check:tablet
@@ -118,6 +119,7 @@ npm run bench -- --native --strict --case=stroke --second
 ```
 
 - **Chức năng**: các script Playwright chạy trên bản preview, không phải máy chủ HMR. `smoke` kiểm tra dựng ảnh, ca, tệp riêng, học và ngoại tuyến. `--webgl` buộc dựng WebGL 2 qua SwiftShader để kiểm tra tính năng, không đo GPU thật. `check:access` dùng axe-core và các thao tác bàn phím. `check:pathology` kiểm tra cả 8 ca, lớp màu, đối chiếu, phóng ảnh tĩnh, chấm đúng/sai, lưu, tải lại và ôn ngoại tuyến. Truyền `--case=stroke|glioma|pleural|pericardial|renal|pdac` cho `bench` (chọn một tên); `--second` chọn ADC hoặc FLAIR.
+- **Từng cấu trúc**: [check-anchors.mjs](scripts/check-anchors.mjs) giải nén riêng tệp nhãn, kiểm tra điểm trong mặt nạ và so toàn bộ mã của lát với danh sách trên trang. Sau đó bỏ khóa, rê và bấm trên phim để kiểm tra tên Việt, Anh, Latin, nhóm, mã, thông tin, nguồn và tên trên mô hình. [Kết quả trên Pages](docs/qa/live-anchors.json) chỉ đánh giá phần mềm, không xác nhận ranh giới hoặc chẩn đoán.
 - **Cảm ứng**: `check:tablet` mô phỏng màn hình 1080 × 810 và 810 × 1080. Thử chạm đổi lát, MPR, hình chiếu nghiêng, đổi T1/T2, xoay màn hình. Chromium thử thêm kéo tay nắm, xoay một ngón và phóng hai ngón. Để chạy bản WebKit, cài thêm bằng `npx playwright install webkit` cùng các thư viện hệ thống mà Playwright yêu cầu rồi chạy `npm run check:tablet -- --webkit`. Đây không phải kiểm tra trên iPad thật.
 - **Thời gian**: chạy riêng từng lệnh đo. `--native` giữ cấu hình Chromium mặc định; bỏ cờ này để tắt GPU hoặc dùng `--swiftshader` để ép ghép hình phần mềm. `--strict` chỉ kiểm tra ngưỡng P95 dưới 50 ms ở cả kéo và cuộn. [Phương pháp](docs/MILESTONES.md#thời-gian-đồng-bộ) tính tới rAF kế tiếp, không đo màn hình vật lý.
 - **Sau triển khai**: đợi Pages xanh rồi kiểm tra với cùng bản dựng. Có thể thêm `--save` ở cuối các lệnh để ghi báo cáo vào `docs/qa/`. `check:pages` dùng curl so sánh nội dung trang gốc và từng tệp với dist, kể cả 404.html, Service Worker và các bộ tùy chọn.
@@ -126,8 +128,10 @@ npm run bench -- --native --strict --case=stroke --second
 SITE=https://imnguy06.github.io/anatoslice/
 npm run check:pages -- "$SITE"
 npm run check:atlas -- "$SITE" --record
+node scripts/check-anchors.mjs "$SITE" --save
 npm run check:access -- "$SITE"
 npm run check:pathology -- "$SITE" --save --shots
+npm run check:pathology -- "$SITE" --webgl --save
 npm run check:tablet -- "$SITE"
 npm run check:tablet -- "$SITE" --webkit
 npm run smoke -- "$SITE"
@@ -139,6 +143,12 @@ npm run bench -- "$SITE" --native --strict --dataset=knee
 npm run bench -- "$SITE" --native --strict --dataset=abdomen
 npm run bench -- "$SITE" --native --strict --dataset=brain
 npm run bench -- "$SITE" --native --strict --dataset=brain --t2
+for id in stroke glioma pleural pericardial renal pdac; do
+  npm run bench -- "$SITE" --native --strict --case="$id"
+done
+for id in stroke glioma; do
+  npm run bench -- "$SITE" --native --strict --case="$id" --second
+done
 ```
 
 Để kiểm tra lại [10 mốc A đến J](docs/qa/milestones.json), dùng bản sao Git có đủ lịch sử và đã chạy `npm ci`. Từ thư mục gốc, chạy `node scripts/replay-milestones.mjs`. Chỉ dùng trong kho tin cậy vì lệnh thực thi mã của từng commit trong thư mục tạm. Mỗi mốc chạy Vitest và kiểm tra nguồn; mốc A kiểm tra trang hình học qua HTTP, các mốc còn lại dựng ứng dụng. Thêm `--save` nếu muốn cập nhật nhật ký. Không chạy đồng thời với phép đo thời gian.

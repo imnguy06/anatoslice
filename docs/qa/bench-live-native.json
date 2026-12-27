@@ -3,32 +3,34 @@
   "dataset": "thorax",
   "area": "anatomy",
   "modality": "CT",
+  "axis": "axial",
+  "labels": false,
   "mode": "native",
   "viewport": {
     "width": 1366,
     "height": 768
   },
   "browser": "159.0.8154.6",
-  "measuredUTC": "2026-12-27T04:11:42.109Z",
-  "homeToFullMs": 1781,
+  "measuredUTC": "2026-12-27T05:44:45.341Z",
+  "homeToFullMs": 1864,
   "renderer": "CPU depth + Canvas 2D",
-  "loadToFullMs": 1781,
+  "loadToFullMs": 1864,
   "wheel": {
     "synchronizedUpdates": 80,
     "slicesPerUpdate": 1,
     "commitMs": {
-      "median": 8.8,
-      "p95": 14.7,
-      "max": 34.4,
+      "median": 10.1,
+      "p95": 16,
+      "max": 27.9,
       "atLeast50ms": 0
     },
     "throughNextRafMs": {
       "median": 16.6,
-      "p95": 17.6,
-      "max": 41.1,
+      "p95": 19.2,
+      "max": 30.2,
       "atLeast50ms": 0
     },
-    "updatesPerSecond": 58.75,
+    "updatesPerSecond": 59.21,
     "minIndex": 114,
     "maxIndex": 134
   },
@@ -36,18 +38,18 @@
     "synchronizedUpdates": 80,
     "slicesPerUpdate": 1,
     "commitMs": {
-      "median": 8.2,
-      "p95": 9,
-      "max": 29.7,
+      "median": 11.4,
+      "p95": 26.3,
+      "max": 33.7,
       "atLeast50ms": 0
     },
     "throughNextRafMs": {
       "median": 16.6,
-      "p95": 16.8,
-      "max": 34.8,
+      "p95": 32.9,
+      "max": 38.5,
       "atLeast50ms": 0
     },
-    "updatesPerSecond": 59.59,
+    "updatesPerSecond": 55.48,
     "minIndex": 114,
     "maxIndex": 134
   }

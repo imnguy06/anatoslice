@@ -1,8 +1,8 @@
 {
   "root": "https://imnguy06.github.io/anatoslice/",
-  "checkedUTC": "2026-12-27T04:03:50.731Z",
-  "count": 99,
-  "bytes": 127603458,
+  "checkedUTC": "2026-12-27T05:31:25.152Z",
+  "count": 110,
+  "bytes": 134933882,
   "largest": 15934266,
   "issues": [],
   "responses": [
@@ -10,13 +10,13 @@
       "route": "./",
       "status": 200,
       "decoded": false,
-      "sha256": "74d52d4bfd96190017bb23c869f067f4038097ee76c3f7ba9d24c9ded02dd93c"
+      "sha256": "51925e9c9ad770d7f1fc68c8d59477a02e97e93cb86b6f2bee68afe96b77519d"
     },
     {
       "route": "404.html",
       "status": 200,
       "decoded": false,
-      "sha256": "74d52d4bfd96190017bb23c869f067f4038097ee76c3f7ba9d24c9ded02dd93c"
+      "sha256": "51925e9c9ad770d7f1fc68c8d59477a02e97e93cb86b6f2bee68afe96b77519d"
     },
     {
       "route": "app-192.png",
@@ -91,16 +91,16 @@
       "sha256": "9efb7a12c1198dfb0d1348f0f4e73bf4c72770c22d236b3bfe20900476a5f9f0"
     },
     {
-      "route": "assets/index-B8DQUR0w.css",
+      "route": "assets/index-CvlX-cHg.js",
       "status": 200,
       "decoded": false,
-      "sha256": "c592f24d719cfb27e7e6c354830e849223974f4dcc1a3f13187b8f7e021b81fb"
+      "sha256": "c2899d665760bf4b4a36d01f5ab47eb815abcc61c734b8f05a114a1dd82b487d"
     },
     {
-      "route": "assets/index-BFzdEgT9.js",
+      "route": "assets/index-DEy_TxG4.css",
       "status": 200,
       "decoded": false,
-      "sha256": "0cc5a0184e827880a1eecb07b4d1e35b7f9c7f76b1dab6d7d5b7dd2dd0579871"
+      "sha256": "0bb18b10c17d9bcfb2279c9330ed45a11a1702b7b23c51670c921acb4b2893e3"
     },
     {
       "route": "assets/inter-cyrillic-ext-wght-normal-BG0jYTdU.woff2",
@@ -157,10 +157,10 @@
       "sha256": "a8d104602540b9e7aeefeaac23af7380f40c5a3460291d40246a26783929a696"
     },
     {
-      "route": "assets/local-CF7GYdw0.js",
+      "route": "assets/local-DzRMGWLt.js",
       "status": 200,
       "decoded": false,
-      "sha256": "2b6b768c9ef309579cecc3158332808cabf061c2a0d80e6d9212bf7e00ce7277"
+      "sha256": "2f79798f9eed81cd13bc371f245fb9e514ec18565d13218a031c8f262c251e5d"
     },
     {
       "route": "assets/local.worker-C9LkaKmv.js",
@@ -175,10 +175,10 @@
       "sha256": "9a2a547b81626947c2f0d477cf36accdc2669d8153cf1db5b60711cadc0bf588"
     },
     {
-      "route": "assets/niivue-CpDzcMtF.js",
+      "route": "assets/niivue-DYpqVZ9E.js",
       "status": 200,
       "decoded": false,
-      "sha256": "dd955ba44e0a5143ec46dd038f18e7eb9f9d999e4f454d89b5143528f75fd7a9"
+      "sha256": "ffc7414e5d81f7010ade1adcd22a58c0ec9b82f9a1cce77b85813af5dc60481f"
     },
     {
       "route": "assets/openjpegwasm_decode-BP3l1OXH.wasm",
@@ -193,10 +193,10 @@
       "sha256": "81b7e5b8a38b43e5808c86a4df20915fab3d1c6fc600791d5f9c6286ec6778f7"
     },
     {
-      "route": "assets/Viewer3D-CeOfKfrF.js",
+      "route": "assets/Viewer3D-BQcp6VHe.js",
       "status": 200,
       "decoded": false,
-      "sha256": "5a9496e6d43f54438c07707ae65977ee17e2486e318577007523740b7f9f3324"
+      "sha256": "1c1ff27ff9d3fe7b738bfa2403102f094c8437f7f891bca882351b21825810ca"
     },
     {
       "route": "assets/zstd-BE6vVklR.js",
@@ -379,6 +379,12 @@
       "sha256": "7477f0462bb63aaa1315c5c6e8389dbab0c19a946f0b0e3ae341cea776e9adf9"
     },
     {
+      "route": "cases/xray/pa.168e2cb751.webp",
+      "status": 200,
+      "decoded": false,
+      "sha256": "168e2cb751a3c8e55cda36ce748de08e30ddc03f58c81626ac88bfb8a219121f"
+    },
+    {
       "route": "icon.svg",
       "status": 200,
       "decoded": false,
@@ -388,7 +394,7 @@
       "route": "index.html",
       "status": 200,
       "decoded": false,
-      "sha256": "74d52d4bfd96190017bb23c869f067f4038097ee76c3f7ba9d24c9ded02dd93c"
+      "sha256": "51925e9c9ad770d7f1fc68c8d59477a02e97e93cb86b6f2bee68afe96b77519d"
     },
     {
       "route": "manifest.webmanifest",
@@ -403,16 +409,28 @@
       "sha256": "5915d16f84d99c3cedc8290b09da72f6f92e5dde1ba1c9859ee186aa952b66a4"
     },
     {
-      "route": "models/abdomen/mesh.05f9c24197.glb",
+      "route": "models/abdomen/mesh.0719c8832b.glb",
       "status": 200,
       "decoded": false,
-      "sha256": "05f9c241975dbc7e4c7ba9dfcb6afa49f36cfcc9d8472fa4ca903b7c13256da6"
+      "sha256": "0719c8832b051b842a6e8cb9e7ec1d548d3e2efa39f728c0d9b1288447bafda2"
     },
     {
       "route": "models/brain/mesh.f3d656cfbc.glb",
       "status": 200,
       "decoded": false,
       "sha256": "f3d656cfbce83d4e57bf04dbb6fd5837519ab0fddd2a7d99ef00630cde4c2c29"
+    },
+    {
+      "route": "models/cervical/mesh.3867267888.glb",
+      "status": 200,
+      "decoded": false,
+      "sha256": "3867267888f813aa3375335957b36f2b11c25b78be2b3704c6a12ad9cd3e4bc9"
+    },
+    {
+      "route": "models/knee/mesh.2ea75018ed.glb",
+      "status": 200,
+      "decoded": false,
+      "sha256": "2ea75018ed6f0da1e701e20cf454d0ea2b0aacb90db4b22ba659662bd19413e6"
     },
     {
       "route": "models/pericardial/mesh.3832058e3c.glb",
@@ -433,22 +451,22 @@
       "sha256": "eaa8e07307db3505404aedcb3844e4f92755a5533f002024642d9dff0fe9b4cd"
     },
     {
-      "route": "models/thorax/mesh.93cb44484c.glb",
+      "route": "models/thorax/mesh.f71299f563.glb",
       "status": 200,
       "decoded": false,
-      "sha256": "93cb44484cdf44b6b15b05490aeaa7537eb7e43c7f99caa9a663f58d3b717f55"
+      "sha256": "f71299f5637847688562f586c517d5cf117d8d82af4c156d756f073fba586b56"
     },
     {
       "route": "sw.js",
       "status": 200,
       "decoded": false,
-      "sha256": "9a804cb15c7536d34b0469902f96eeb11069eef428ea96b1cfea449c2efbe1ce"
+      "sha256": "75ca88ee49c251ff1784abcfbdc194a22bdedb7dac45f7770d6e6b4edf953441"
     },
     {
       "route": "third-party.txt",
       "status": 200,
       "decoded": false,
-      "sha256": "4daf3d66b3e72018bf3b85bbcc401615656a2b5665e388459ebcce5abef1e2fd"
+      "sha256": "0d98047c61ded44d1c9245eb41ad721dffca5f6761d7fe2aef655c10cbb237a6"
     },
     {
       "route": "volumes/abdomen/ct.4a3cec3426.nii.gz",
@@ -457,16 +475,16 @@
       "sha256": "4a3cec3426dbf2a1b49ea3398a6eeaee92406ea49fe86847bcb8137513bc26d9"
     },
     {
-      "route": "volumes/abdomen/labels.5897f84bb3.nii.gz",
+      "route": "volumes/abdomen/labels.74c1766f2d.nii.gz",
       "status": 200,
       "decoded": false,
-      "sha256": "5897f84bb386648f2c79f1e8e4dbd4abb861d1238448ecd67bb4700f057ed28e"
+      "sha256": "74c1766f2d63bf87d42f56600ccdc79cf83b868d475396ebeaae5813865c30c0"
     },
     {
       "route": "volumes/abdomen/manifest.json",
       "status": 200,
       "decoded": false,
-      "sha256": "7a804c77e7631b2c5362e4bdde6fbdd58549fa367b6704b305ce7ae9a5952441"
+      "sha256": "135239da0c80ecbb3d88e14ec1c9a136de1a9de3ae06acb35e921e2b560c33d9"
     },
     {
       "route": "volumes/abdomen/preview.b0fa88d85b.nii.gz",
@@ -509,6 +527,54 @@
       "status": 200,
       "decoded": false,
       "sha256": "8805d1b7ef1326be83c62c2895f27970750eaddd8c33cd1d3a686f5849037d2b"
+    },
+    {
+      "route": "volumes/cervical/ct.35abe205f9.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "35abe205f9f67391321e41c8075f44c2f60ac5e4491437719cca0b49764db2ab"
+    },
+    {
+      "route": "volumes/cervical/labels.0c30f428f1.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "0c30f428f10849a1e120b4e6977bc82ecac1c66b34dfb884b98f6044342d35b9"
+    },
+    {
+      "route": "volumes/cervical/manifest.json",
+      "status": 200,
+      "decoded": false,
+      "sha256": "7468c13410f106e15e27d8c7c25fa8fcf4b2995df41e0f57d5849e91ae916cc7"
+    },
+    {
+      "route": "volumes/cervical/preview.f97c754a7f.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "f97c754a7f237fd47266f65d2948d33f68e13b51f10ed52f7a783d355dee7f5d"
+    },
+    {
+      "route": "volumes/knee/labels.f2f26a43bb.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "f2f26a43bb27b4f031b0cb17fe8ddd825995f8943b785e5a5a3ddb558bab57d5"
+    },
+    {
+      "route": "volumes/knee/manifest.json",
+      "status": 200,
+      "decoded": false,
+      "sha256": "dc583fa89a09ed2c7ace6c38a22a62fb80f8c09142b9640e10c2f4fca225b704"
+    },
+    {
+      "route": "volumes/knee/T1-FS-preview.687deede9b.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "687deede9b5eb010faab916fb5fcd32e5db9f4e6b691a943c2540ceea96f0ca8"
+    },
+    {
+      "route": "volumes/knee/T1-FS.5011d2ae34.nii.gz",
+      "status": 200,
+      "decoded": false,
+      "sha256": "5011d2ae340599dc2090ea15c3a01e2399bbdaffb67942e1328450b3fd135fa0"
     },
     {
       "route": "volumes/pericardial/ct.d829eed1af.nii.gz",
@@ -589,16 +655,16 @@
       "sha256": "0fd970772689411f6a3bcfd650f3f874ebdf7022f0ca7515cc3b67210355d52e"
     },
     {
-      "route": "volumes/thorax/labels.54f3d0f00e.nii.gz",
+      "route": "volumes/thorax/labels.325f8d0cc5.nii.gz",
       "status": 200,
       "decoded": false,
-      "sha256": "54f3d0f00eb08670576cdaa1ea0effbdd367bbaf2c0d1c7650d911d6383203f0"
+      "sha256": "325f8d0cc5ce53ba4cb94d0a3087f1bfc823c1075020e6f2b193aa3691cfa3a4"
     },
     {
       "route": "volumes/thorax/manifest.json",
       "status": 200,
       "decoded": false,
-      "sha256": "3c9b26756a86ca7b03bdc0dcd28e9bdc7da58db2be7927448dae353fd861227f"
+      "sha256": "601b205cdf8085b27188ac4fe722b9018c30a31fbfc631da83b2c01027c95b9f"
     },
     {
       "route": "volumes/thorax/preview.9da6c0453f.nii.gz",

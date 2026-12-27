@@ -3,32 +3,34 @@
   "dataset": "glioma",
   "area": "pathology",
   "modality": "MRI T1+C",
+  "axis": "axial",
+  "labels": false,
   "mode": "native",
   "viewport": {
     "width": 1366,
     "height": 768
   },
   "browser": "159.0.8154.6",
-  "measuredUTC": "2026-12-27T04:12:26.461Z",
-  "homeToFullMs": 1659,
+  "measuredUTC": "2026-12-27T05:45:52.180Z",
+  "homeToFullMs": 1870,
   "renderer": "CPU depth + Canvas 2D",
-  "switchToFullMs": 1473,
+  "switchToFullMs": 1403,
   "wheel": {
     "synchronizedUpdates": 80,
     "slicesPerUpdate": 1,
     "commitMs": {
-      "median": 7.6,
-      "p95": 8.1,
-      "max": 8.3,
+      "median": 8.1,
+      "p95": 11.5,
+      "max": 23.7,
       "atLeast50ms": 0
     },
     "throughNextRafMs": {
       "median": 16.6,
-      "p95": 16.7,
-      "max": 16.7,
+      "p95": 17.2,
+      "max": 37,
       "atLeast50ms": 0
     },
-    "updatesPerSecond": 60.15,
+    "updatesPerSecond": 60.07,
     "minIndex": 113,
     "maxIndex": 133
   },
@@ -36,18 +38,18 @@
     "synchronizedUpdates": 80,
     "slicesPerUpdate": 1,
     "commitMs": {
-      "median": 7.8,
-      "p95": 8.4,
-      "max": 9,
+      "median": 8,
+      "p95": 8.6,
+      "max": 8.9,
       "atLeast50ms": 0
     },
     "throughNextRafMs": {
       "median": 16.6,
       "p95": 16.7,
-      "max": 17,
+      "max": 17.1,
       "atLeast50ms": 0
     },
-    "updatesPerSecond": 60.16,
+    "updatesPerSecond": 60.18,
     "minIndex": 113,
     "maxIndex": 133
   }

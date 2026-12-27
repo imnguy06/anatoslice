@@ -3,32 +3,34 @@
   "dataset": "brain",
   "area": "anatomy",
   "modality": "MRI T2",
+  "axis": "axial",
+  "labels": false,
   "mode": "native",
   "viewport": {
     "width": 1366,
     "height": 768
   },
   "browser": "159.0.8154.6",
-  "measuredUTC": "2026-12-27T04:12:03.528Z",
-  "homeToFullMs": 1667,
+  "measuredUTC": "2026-12-27T05:45:28.346Z",
+  "homeToFullMs": 1896,
   "renderer": "CPU depth + Canvas 2D",
-  "switchToFullMs": 1603,
+  "switchToFullMs": 1559,
   "wheel": {
     "synchronizedUpdates": 80,
     "slicesPerUpdate": 1,
     "commitMs": {
-      "median": 9.3,
-      "p95": 9.7,
-      "max": 11.9,
-      "atLeast50ms": 0
+      "median": 9.6,
+      "p95": 11.6,
+      "max": 68.3,
+      "atLeast50ms": 1
     },
     "throughNextRafMs": {
-      "median": 16.6,
-      "p95": 16.9,
-      "max": 17.4,
-      "atLeast50ms": 0
+      "median": 15.6,
+      "p95": 17.3,
+      "max": 73.1,
+      "atLeast50ms": 1
     },
-    "updatesPerSecond": 60.26,
+    "updatesPerSecond": 61.22,
     "minIndex": 85,
     "maxIndex": 105
   },
@@ -36,18 +38,18 @@
     "synchronizedUpdates": 80,
     "slicesPerUpdate": 1,
     "commitMs": {
-      "median": 10.4,
-      "p95": 12.7,
-      "max": 29.5,
+      "median": 10.7,
+      "p95": 12.6,
+      "max": 13.2,
       "atLeast50ms": 0
     },
     "throughNextRafMs": {
       "median": 16.6,
-      "p95": 17,
-      "max": 38.8,
+      "p95": 16.9,
+      "max": 17.1,
       "atLeast50ms": 0
     },
-    "updatesPerSecond": 58.11,
+    "updatesPerSecond": 60.28,
     "minIndex": 85,
     "maxIndex": 105
   }

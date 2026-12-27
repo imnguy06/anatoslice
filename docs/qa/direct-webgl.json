@@ -1,0 +1,91 @@
+{
+  "root": "http://127.0.0.1:4173/anatoslice/",
+  "engine": "webgl",
+  "chromium": "159.0.8154.6",
+  "from": 1,
+  "through": 3,
+  "recorded": "2026-12-27T05:39:23.180Z",
+  "refs": "References OK: 83 verified; 412 items; 5 atlas dataset(s); no duplicates or orphans. 8 pathology cases. Credits, privacy, assets and lesion anchors OK.",
+  "checks": [
+    {
+      "stage": 1,
+      "test": "Film hover (VI / Latin / system), lock, release, interior slice anchor, 3D name, physical scroll and slice-specific list"
+    },
+    {
+      "stage": 1,
+      "test": "Three overlay modes, opacity, groups, organ branch, no callouts while names are hidden"
+    },
+    {
+      "stage": 1,
+      "test": "Projected detector rays, multi-structure pick and CT-derived DRR labels"
+    },
+    {
+      "stage": 2,
+      "test": "Four chambers, angled short axis, inline VI link, active mask diagram and section-specific referenced prompts"
+    },
+    {
+      "stage": 2,
+      "test": "Three projected surface markers, sternal plane and unlabelled space between two rib anchors"
+    },
+    {
+      "stage": 2,
+      "test": "Hepatic hilum, cervical spine, partial medial meniscus and basal ganglia: actual preset navigation and matching ID"
+    },
+    {
+      "stage": 2,
+      "test": "T1/T2 linked scroll; no T2 mask until explicit label transfer with a warning and both credits"
+    },
+    {
+      "stage": 3,
+      "test": "Unaided self-read at the aorta, accent-free answer, 3D and references after reveal, unlabelled pixel not graded"
+    },
+    {
+      "stage": 3,
+      "test": "Ask me: name outlined region, point at the correct structure, miss on background, see correction and review schedule"
+    },
+    {
+      "stage": 3,
+      "test": "Randomized exam over all five studies, masks scored by native ID, reload/resume, inspect a result, retry only misses"
+    },
+    {
+      "stage": 3,
+      "test": "Exam expiration closes the attempt, unsubmitted items reappear after ten minutes with exactly one additional trial"
+    },
+    {
+      "stage": 3,
+      "test": "CT physical distance and slice isolation; attributed PA, transverse CTR, drag, keyboard and endpoint correction"
+    },
+    {
+      "stage": 3,
+      "test": "Native PNG download with references, labels, arrow and note; annotations persist but stay hidden during practice"
+    },
+    {
+      "stage": 3,
+      "test": "Phone self-read, preserve guess while picking a point, return to scored answer; PA dialog bounds at 320 to 1366 CSS pixels"
+    }
+  ],
+  "captures": [
+    "m1-labels.png",
+    "m1-filters.png",
+    "m1-projection.png",
+    "m2-heart.png",
+    "m2-map.png",
+    "m2-landmarks.png",
+    "m2-abdomen.png",
+    "m2-cervical.png",
+    "m2-knee.png",
+    "m2-brain.png",
+    "m2-compare.png",
+    "m3-self.png",
+    "m3-reveal.png",
+    "m3-ask.png",
+    "m3-exam.png",
+    "m3-result.png",
+    "m3-measure.png",
+    "m3-pa.png",
+    "m3-annotated.png",
+    "m3-export.png",
+    "m3-phone.png"
+  ],
+  "errors": []
+}

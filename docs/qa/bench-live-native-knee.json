@@ -1,0 +1,56 @@
+{
+  "root": "https://imnguy06.github.io/anatoslice/",
+  "dataset": "knee",
+  "area": "anatomy",
+  "modality": "MRI T1 FS",
+  "axis": "sagittal",
+  "labels": false,
+  "mode": "native",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "browser": "159.0.8154.6",
+  "measuredUTC": "2026-12-27T05:45:12.525Z",
+  "homeToFullMs": 1940,
+  "renderer": "CPU depth + Canvas 2D",
+  "switchToFullMs": 1267,
+  "wheel": {
+    "synchronizedUpdates": 80,
+    "slicesPerUpdate": 1,
+    "commitMs": {
+      "median": 9.6,
+      "p95": 14.5,
+      "max": 28,
+      "atLeast50ms": 0
+    },
+    "throughNextRafMs": {
+      "median": 15.8,
+      "p95": 20.2,
+      "max": 30.5,
+      "atLeast50ms": 0
+    },
+    "updatesPerSecond": 61.46,
+    "minIndex": 30,
+    "maxIndex": 50
+  },
+  "drag": {
+    "synchronizedUpdates": 80,
+    "slicesPerUpdate": 1,
+    "commitMs": {
+      "median": 10.5,
+      "p95": 13.1,
+      "max": 66,
+      "atLeast50ms": 1
+    },
+    "throughNextRafMs": {
+      "median": 16.6,
+      "p95": 17,
+      "max": 72,
+      "atLeast50ms": 1
+    },
+    "updatesPerSecond": 57.56,
+    "minIndex": 30,
+    "maxIndex": 50
+  }
+}

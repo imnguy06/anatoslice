@@ -10,7 +10,9 @@ CT s0372 và mặt nạ của Wasserthal, [TotalSegmentator v2.0.1](https://zeno
 
 ## Ba mốc, một bản tích hợp
 
-Cả ba nhóm chạy trên cùng một bản, không phải ba lần phát hành khác nhau. [Nhật ký trình duyệt CPU](qa/direct-cpu.json) chia rõ từng phép thử theo trường `stage`. Mỗi lần chạy [check:atlas](../scripts/check-atlas.mjs) đều chạy kiểm tra nguồn trước khi nạp phim. [126 bài Vitest trong 12 tệp](qa/direct-unit.json) kiểm tra chung, không cộng lặp giữa các mốc.
+Cả ba nhóm chạy trên cùng một bản, không phải ba lần phát hành khác nhau. [Nhật ký trên GitHub Pages](qa/direct-live-cpu.json) và [bản dựng tại máy](qa/direct-cpu.json) đều đạt 14 nhóm trên CPU. Trường `stage` tách từng mốc. Mỗi lần chạy [check:atlas](../scripts/check-atlas.mjs) đều kiểm tra nguồn trước khi nạp phim. [126 bài Vitest trong 12 tệp](qa/direct-unit.json) kiểm tra chung, không cộng lặp giữa các mốc.
+
+[Kiểm tra WebGL 2 trên bản dựng tại máy](qa/direct-webgl.json) cũng đạt đúng 14 nhóm, kể cả chuyển từ cửa sổ máy tính sang điện thoại khi đang nhập đáp án. Bài thử này dùng SwiftShader, tức triển khai WebGL bằng phần mềm. Không lấy thời gian chạy nó để dự báo tốc độ trên phần cứng của người học.
 
 | Mốc | Ảnh và thao tác có thể thử lại | Kết quả trình duyệt trên bản dựng | Kết quả `check:refs` trên cùng bản |
 | --- | --- | --- | --- |
@@ -18,7 +20,17 @@ Cả ba nhóm chạy trên cùng một bản, không phải ba lần phát hành
 | M2 · Điều hướng và đối chiếu | [Bốn buồng](milestones/direct/m2-heart.png), [trục ngắn và sơ đồ](milestones/direct/m2-map.png), [mốc bề mặt](milestones/direct/m2-landmarks.png), [rốn gan](milestones/direct/m2-abdomen.png), [C4](milestones/direct/m2-cervical.png), [sụn chêm](milestones/direct/m2-knee.png), [hạch nền](milestones/direct/m2-brain.png), [T1 và T2](milestones/direct/m2-compare.png) | 4/4 nhóm. Kiểm tra góc, ID trong mặt nạ, liên kết trong đoạn văn, SVG và nguồn từng dòng. Cuộn cặp MRI và kiểm tra hai ghi công khi người dùng bật chiếu nhãn. | Đạt, kiểm thêm 20 mặt cắt và 3 mốc có tọa độ, nguồn và điểm neo. |
 | M3 · Học, đo và xuất | [Tự đọc](milestones/direct/m3-self.png), [đáp án](milestones/direct/m3-reveal.png), [Hỏi tôi](milestones/direct/m3-ask.png), [Thi](milestones/direct/m3-exam.png), [điểm và ôn](milestones/direct/m3-result.png), [thước trên CT](milestones/direct/m3-measure.png), [tỷ số trên PA](milestones/direct/m3-pa.png), [ghi chú](milestones/direct/m3-annotated.png), [PNG đã tải xuống](milestones/direct/m3-export.png), [điện thoại](milestones/direct/m3-phone.png) | 7/7 nhóm. Kiểm tra ẩn gợi ý, cho điểm, hết giờ, lưu và tiếp tục, làm lại câu sai, kéo và dùng bàn phím để đo, tải PNG thật và xem lại ghi chú. | Đạt, mỗi câu nhận diện, bước đọc và cả hai phép đo đều có tài liệu. |
 
-Trong 21 hình minh chứng có 20 ảnh chụp giao diện và một tệp tải trực tiếp bằng nút xuất PNG. Ảnh thi đến từ bộ đề ngẫu nhiên nên thứ tự ở lần chạy sau có thể khác. Các ảnh dùng dữ liệu của từng dòng ở bảng bên dưới, không lấy hình trong bài báo hoặc hình tạo sinh thay cho phim.
+Trong 21 hình minh chứng có 20 ảnh chụp giao diện và một tệp tải trực tiếp bằng nút xuất PNG từ [bản chạy trên GitHub Pages](https://github.com/imnguy06/anatoslice/actions/runs/52063002868). Ảnh thi đến từ bộ đề ngẫu nhiên nên thứ tự ở lần chạy sau có thể khác. Các ảnh dùng dữ liệu của từng dòng ở bảng bên dưới, không lấy hình trong bài báo hoặc hình tạo sinh thay cho phim.
+
+### Kiểm tra từng điểm trên phim công khai
+
+Trên [trang học](https://imnguy06.github.io/anatoslice/), [bài thử độc lập](../scripts/check-anchors.mjs) đạt [168/168 điểm chọn](qa/live-anchors.json) ở khung 1.680 × 990 px: ngực 69, bụng và chậu 37, não 40, cổ 18, gối 4. Mỗi hàng báo cáo có mã, tọa độ voxel, tên Việt và Latin, nhóm, số nhãn trên lát và số tài liệu được đối chiếu. Tổng 886 lượt kiểm tra tiêu đề nguồn cho nhãn có tính lặp, không phải 886 tài liệu khác nhau.
+
+1. Đọc tệp nhãn NIfTI đóng gói, xác nhận mã tại điểm neo. Quét toàn bộ mặt cắt ở chỉ số đó rồi so tập mã khác 0 với danh sách trong lát của ứng dụng.
+2. Dùng tìm kiếm để đến lát tương ứng, sau đó bỏ khóa và xác nhận không có mục nào đang được chọn. Tính tọa độ trên ảnh từ kích thước, khoảng cách voxel, hướng và khung hiển thị, không gọi mã lấy mẫu của ứng dụng.
+3. Đưa chuột tới điểm và kiểm tra chú giải. Bấm vào phim, đối chiếu mã, tên ở cả ba ngôn ngữ, tên trên mô hình và tiêu đề của từng nguồn. Số trích dẫn trong tiêu đề được kiểm tra riêng với danh mục.
+
+Đây là kiểm tra đường đi của dữ liệu từ tệp đến giao diện ở một vị trí cho mỗi nhãn. Nếu mặt nạ sai trong dữ liệu gốc, phần mềm vẫn có thể hiển thị nhất quán vùng sai đó. Bài thử không thay cho đọc phim từng lát.
 
 ## Dữ liệu và phạm vi của nhãn
 
@@ -110,6 +122,7 @@ npm run check:atlas -- --through=1
 npm run check:atlas -- --through=2
 npm run check:atlas -- --record
 npm run check:atlas -- --webgl --record
+node scripts/check-anchors.mjs https://imnguy06.github.io/anatoslice/ --save
 npm run bench -- --native --strict --labels
 ```
 

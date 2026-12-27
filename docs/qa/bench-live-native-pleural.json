@@ -3,32 +3,34 @@
   "dataset": "pleural",
   "area": "pathology",
   "modality": "CT",
+  "axis": "axial",
+  "labels": false,
   "mode": "native",
   "viewport": {
     "width": 1366,
     "height": 768
   },
   "browser": "159.0.8154.6",
-  "measuredUTC": "2026-12-27T04:14:04.986Z",
-  "homeToFullMs": 1914,
+  "measuredUTC": "2026-12-27T05:46:07.824Z",
+  "homeToFullMs": 1794,
   "renderer": "CPU depth + Canvas 2D",
-  "switchToFullMs": 1093,
+  "switchToFullMs": 1134,
   "wheel": {
     "synchronizedUpdates": 80,
     "slicesPerUpdate": 1,
     "commitMs": {
       "median": 8.2,
-      "p95": 12.9,
-      "max": 15.4,
+      "p95": 10.5,
+      "max": 12.1,
       "atLeast50ms": 0
     },
     "throughNextRafMs": {
-      "median": 15.9,
-      "p95": 16.9,
-      "max": 19.9,
+      "median": 16.6,
+      "p95": 16.8,
+      "max": 17.5,
       "atLeast50ms": 0
     },
-    "updatesPerSecond": 63.52,
+    "updatesPerSecond": 62.97,
     "minIndex": 49,
     "maxIndex": 69
   },
@@ -36,18 +38,18 @@
     "synchronizedUpdates": 80,
     "slicesPerUpdate": 1,
     "commitMs": {
-      "median": 7.4,
-      "p95": 8.3,
-      "max": 24.7,
+      "median": 7.3,
+      "p95": 10.2,
+      "max": 34.7,
       "atLeast50ms": 0
     },
     "throughNextRafMs": {
       "median": 16.6,
       "p95": 16.8,
-      "max": 33.3,
-      "atLeast50ms": 0
+      "max": 59.1,
+      "atLeast50ms": 1
     },
-    "updatesPerSecond": 59.49,
+    "updatesPerSecond": 57.33,
     "minIndex": 49,
     "maxIndex": 69
   }

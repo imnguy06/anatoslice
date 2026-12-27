@@ -26,6 +26,16 @@ Các dòng B8a–f là sáu nhóm chức năng của cùng bản tích hợp. Kh
 
 Ảnh chụp là bằng chứng giao diện, không dùng để tái tạo lát cắt. Các phần hình trong ảnh chụp giữ nguyên điều khoản của ảnh gốc. B8a dùng [Wasserthal, Dataset315](https://zenodo.org/records/20272295); B8b dùng [Suman và cộng sự](https://zenodo.org/records/5510650) và [Wasserthal, s0193](https://zenodo.org/records/10047292); B8c dùng [Bartnik và cộng sự](https://zenodo.org/records/22205631); B8d, điện thoại và máy tính bảng dùng [Hernandez Petzsche và cộng sự](https://zenodo.org/records/7960856) hoặc [Wasserthal, s0150](https://zenodo.org/records/10047292) cho bảng kiểm. Các phần này giữ [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). B8e dùng [Hellerhoff, 98752965](https://commons.wikimedia.org/wiki/File:Mediale_Schenkelhalsfraktur_links_83W_-_CR_ap_-_001.jpg) và giữ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) cho phần phim, với xương 3D độc lập từ s0193. Chi tiết đầy đủ, gồm ngày truy cập và thay đổi, ghi trong [NOTICE](../NOTICE.md).
 
+### Thử trực tiếp trên GitHub Pages
+
+[Báo cáo trình duyệt CPU](qa/live-pathology.json) ghi 13 nhóm đạt trên 8 ca, không có lỗi được ghi nhận. Bài thử bao gồm 11 kích thước cửa sổ, đọc lại CT, MRI và X-quang khi ngắt mạng, điểm của ca sai, lịch ôn sau 10 phút và tải lại. Ảnh lấy từ [lần triển khai M1–M3](https://github.com/imnguy06/anatoslice/actions/runs/52063002868) giữ quyền của từng đầu vào nêu ở trên.
+
+[Bài thử WebGL 2 bằng SwiftShader](qa/live-pathology-webgl.json) đạt 12 nhóm trên cùng tám ca ở 1.440 × 900 px. Lượt này kiểm tra mặt phẳng và ảnh, bật tắt tổn thương, đối chiếu, ghi công, chấm điểm và ôn ca sai. Kích thước cửa sổ khác và chế độ ngắt mạng được kiểm tra riêng ở lượt CPU.
+
+- **Khám phá**: [Tràn dịch](milestones/b8-live-a.png), [hai CT đối chiếu](milestones/b8-live-b.png), [MRI có mô hình](milestones/b8-live-c.png), [X-quang thật](milestones/b8-live-e.png).
+- **Tự đọc**: [Đánh dấu](milestones/b8-live-d.png), [phản hồi](milestones/b8-live-d-result.png), [trình tự đọc](milestones/b8-live-d-checklist.png).
+- **Thiết bị và nguồn**: [Điện thoại](milestones/b8-live-mobile.png), [máy tính bảng](milestones/b8-live-tablet.png), [ghi công](milestones/b8-live-f.png).
+
 ## Đối chiếu theo từng bệnh
 
 Các số là số trích dẫn trong ứng dụng và là liên kết gốc. Cột y văn chỉ tính bài báo và hướng dẫn cho dấu hiệu, vị trí, phân loại, bẫy và phân biệt. Không dùng nguồn ảnh, thuật ngữ hoặc một mẩu bệnh sử để làm đủ hai nguồn. Mỗi hồ sơ chứa trích dẫn tới từng khối, xem [dữ liệu bệnh](../src/data/pathology.json) và [danh mục đầy đủ](../src/data/references.json).

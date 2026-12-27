@@ -3,32 +3,34 @@
   "dataset": "stroke",
   "area": "pathology",
   "modality": "MRI ADC",
+  "axis": "axial",
+  "labels": false,
   "mode": "native",
   "viewport": {
     "width": 1366,
     "height": 768
   },
   "browser": "159.0.8154.6",
-  "measuredUTC": "2026-12-27T04:12:19.014Z",
-  "homeToFullMs": 1565,
+  "measuredUTC": "2026-12-27T05:45:44.373Z",
+  "homeToFullMs": 1819,
   "renderer": "CPU depth + Canvas 2D",
-  "switchToFullMs": 1526,
+  "switchToFullMs": 1636,
   "wheel": {
     "synchronizedUpdates": 80,
     "slicesPerUpdate": 1,
     "commitMs": {
-      "median": 8.3,
-      "p95": 9.7,
-      "max": 15,
+      "median": 9,
+      "p95": 11.7,
+      "max": 20.9,
       "atLeast50ms": 0
     },
     "throughNextRafMs": {
-      "median": 16,
-      "p95": 18.3,
-      "max": 77.2,
-      "atLeast50ms": 1
+      "median": 16.6,
+      "p95": 18.8,
+      "max": 31.5,
+      "atLeast50ms": 0
     },
-    "updatesPerSecond": 59.8,
+    "updatesPerSecond": 59.57,
     "minIndex": 49,
     "maxIndex": 69
   },
@@ -36,9 +38,9 @@
     "synchronizedUpdates": 80,
     "slicesPerUpdate": 1,
     "commitMs": {
-      "median": 9.6,
-      "p95": 11.4,
-      "max": 11.8,
+      "median": 10.1,
+      "p95": 12.1,
+      "max": 12.6,
       "atLeast50ms": 0
     },
     "throughNextRafMs": {
@@ -47,7 +49,7 @@
       "max": 17,
       "atLeast50ms": 0
     },
-    "updatesPerSecond": 60.24,
+    "updatesPerSecond": 60.5,
     "minIndex": 49,
     "maxIndex": 69
   }

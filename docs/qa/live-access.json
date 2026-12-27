@@ -1,6 +1,6 @@
 {
   "root": "https://imnguy06.github.io/anatoslice/",
-  "checkedUTC": "2026-12-27T04:04:47.000Z",
+  "checkedUTC": "2026-12-27T05:35:05.206Z",
   "browser": "159.0.8154.6",
   "axe": "4.14.1",
   "tags": [
@@ -16,6 +16,9 @@
     "3D grip receives arrow keys, synchronized CT slice advances and returns",
     "Enter opens the dataset chooser, Escape restores trigger focus",
     "Open and dismiss five dialogs with focus return",
+    "Callouts, opacity, group filter, standard oblique and SVG legend with Enter, arrows, Space and Escape",
+    "PA: two horizontal calipers with Enter and Shift+arrows, Escape returns to trigger",
+    "Atlas: keyboard pin and reveal, start an exam, skip ten questions and inspect the review queue",
     "Blind MRI: mark with arrows and Enter, choose diagnosis with Space, reveal with Enter",
     "Blind radiograph: arrow places a mark without pointer input"
   ],
@@ -30,7 +33,7 @@
       "reviewManually": [
         {
           "id": "color-contrast",
-          "nodes": 9
+          "nodes": 6
         }
       ],
       "violations": []
@@ -41,7 +44,7 @@
         "width": 1440,
         "height": 900
       },
-      "passedRules": 15,
+      "passedRules": 14,
       "reviewManually": [],
       "violations": []
     },
@@ -51,7 +54,7 @@
         "width": 1440,
         "height": 900
       },
-      "passedRules": 18,
+      "passedRules": 17,
       "reviewManually": [],
       "violations": []
     },
@@ -61,7 +64,7 @@
         "width": 1440,
         "height": 900
       },
-      "passedRules": 17,
+      "passedRules": 16,
       "reviewManually": [],
       "violations": []
     },
@@ -81,62 +84,17 @@
         "width": 1440,
         "height": 900
       },
-      "passedRules": 16,
+      "passedRules": 15,
       "reviewManually": [],
       "violations": []
     },
     {
-      "label": "mpr",
+      "label": "Slice-only structure list",
       "viewport": {
         "width": 1440,
         "height": 900
       },
       "passedRules": 26,
-      "reviewManually": [
-        {
-          "id": "color-contrast",
-          "nodes": 9
-        }
-      ],
-      "violations": []
-    },
-    {
-      "label": "xray",
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "passedRules": 26,
-      "reviewManually": [
-        {
-          "id": "color-contrast",
-          "nodes": 11
-        }
-      ],
-      "violations": []
-    },
-    {
-      "label": "check",
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "passedRules": 26,
-      "reviewManually": [
-        {
-          "id": "color-contrast",
-          "nodes": 11
-        }
-      ],
-      "violations": []
-    },
-    {
-      "label": "quiz",
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "passedRules": 25,
       "reviewManually": [
         {
           "id": "color-contrast",
@@ -146,7 +104,52 @@
       "violations": []
     },
     {
-      "label": "Quiz feedback",
+      "label": "Overlay and filters",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 27,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 5
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "Section presets and surface anchors",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 26,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 10
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "Active slice diagram and reading prompts",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 27,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 9
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "Vessel measurement instructions",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -161,6 +164,166 @@
       "violations": []
     },
     {
+      "label": "PA film and four measurement endpoints",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 19,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "mpr",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 26,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 6
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "xray",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 26,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 6
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "check",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 26,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 6
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "quiz",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 25,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 4
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "Quiz feedback",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 26,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 5
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "Point-at-structure question",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 25,
+      "reviewManually": [],
+      "violations": []
+    },
+    {
+      "label": "Unaided anatomy self-read",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 26,
+      "reviewManually": [],
+      "violations": []
+    },
+    {
+      "label": "Anatomy reveal",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 25,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 4
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "Exam setup",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 25,
+      "reviewManually": [],
+      "violations": []
+    },
+    {
+      "label": "Timed exam",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 25,
+      "reviewManually": [],
+      "violations": []
+    },
+    {
+      "label": "Score and missed-item queue",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 26,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "violations": []
+    },
+    {
       "label": "Pathology CT",
       "viewport": {
         "width": 1440,
@@ -170,7 +333,7 @@
       "reviewManually": [
         {
           "id": "color-contrast",
-          "nodes": 17
+          "nodes": 6
         }
       ],
       "violations": []
@@ -185,7 +348,7 @@
       "reviewManually": [
         {
           "id": "color-contrast",
-          "nodes": 13
+          "nodes": 2
         }
       ],
       "violations": []
@@ -197,12 +360,7 @@
         "height": 900
       },
       "passedRules": 30,
-      "reviewManually": [
-        {
-          "id": "color-contrast",
-          "nodes": 11
-        }
-      ],
+      "reviewManually": [],
       "violations": []
     },
     {
@@ -215,7 +373,7 @@
       "reviewManually": [
         {
           "id": "color-contrast",
-          "nodes": 15
+          "nodes": 5
         }
       ],
       "violations": []
@@ -240,7 +398,7 @@
       "reviewManually": [
         {
           "id": "color-contrast",
-          "nodes": 13
+          "nodes": 5
         }
       ],
       "violations": []
@@ -255,7 +413,7 @@
       "reviewManually": [
         {
           "id": "color-contrast",
-          "nodes": 18
+          "nodes": 5
         }
       ],
       "violations": []

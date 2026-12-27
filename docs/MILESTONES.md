@@ -15,16 +15,58 @@ Bản tích hợp cắt CT và MRI ngay trong trình duyệt, đồng bộ mô h
 - **Hình học**: đã khớp mã SHA-256 của 11 tệp GLB với báo cáo, đối chiếu [1.640.669 mẫu và 33 ảnh giao tuyến](ALIGNMENT.md). Hai mô hình háng minh họa không đưa vào thống kê. Khoảng cách tới mặt nạ không chứng minh độ chính xác giải phẫu của mặt nạ.
 - **Lịch sử**: [hồ sơ bản B8 trước khi bổ sung M1–M3](https://github.com/imnguy06/anatoslice/blob/2ae551d452879254b46707d1377db1a486edb7d3/docs/MILESTONES.md) đi kèm [lần triển khai B8](https://github.com/imnguy06/anatoslice/actions/runs/52055572093). Kết quả từ A tới J được giữ ở phần lịch sử, không phải kết quả đo của bản hiện tại.
 
+### Bản công khai trên GitHub Pages
+
+[Mở ứng dụng](https://imnguy06.github.io/anatoslice/) · [Ảnh khi mở](milestones/anatomy-live.png) · [Mã bản chạy c713370](https://github.com/imnguy06/anatoslice/commit/c713370f7b2847e4ce6d1b25a44dacbdb8390230) · [Kết quả GitHub Actions](https://github.com/imnguy06/anatoslice/actions/runs/52063002868) · [Cấu hình triển khai](../.github/workflows/deploy.yml)
+
+GitHub Actions đã kiểm tra kiểu, lint, chạy 126 bài kiểm thử, đối chiếu nguồn và tệp xuất, dựng trang rồi triển khai thành công. GitHub Pages phân phối tệp tĩnh; không dùng máy chủ xử lý ảnh. [Đối chiếu trang gốc và 110 tệp](qa/live-assets.json) cho 111 phản hồi HTTP 200, nội dung trùng bản dựng, không có tệp lỗi. Trong đó có 404.html, Service Worker, phông, bộ giải mã, các khối ảnh tùy chọn và mô hình.
+
+| Hạng mục | Kết quả trên trang công khai | Bằng chứng |
+| --- | --- | --- |
+| Dung lượng | 134.933.882 byte (134,93 MB), tệp lớn nhất 15.934.266 byte. Có 13 mô hình GLB, lớn nhất 2.105.868 byte. | [Kết quả tải từng đường dẫn](qa/live-assets.json) · [GLB lớn nhất](../public/volumes/brain/manifest.json) |
+| Nhãn, điều hướng và học tập | 3/3 nhóm M1, 4/4 M2, 7/7 M3. Tải PNG thật, kiểm tra hết giờ và trở lại câu hỏi trên điện thoại. | [Nhật ký](qa/direct-live-cpu.json) · [Ảnh minh chứng](DIRECT.md#ba-mốc-một-bản-tích-hợp) |
+| Chọn từng nhãn | 168/168 điểm từ 5 bộ ảnh. So khớp danh sách trên lát với mặt nạ, bỏ chọn, rê và bấm lại trên phim. Đối chiếu tên ở bảng thông tin và trên mô hình. | [Từng điểm](qa/live-anchors.json) · [Cách kiểm tra](DIRECT.md#kiểm-tra-từng-điểm-trên-phim-công-khai) |
+| Thao tác và ngoại tuyến | 14 nhóm kiểm tra hồi quy, 110 URL trong phiên thử. Có MPR, cắt xiên, chọn hai chiều, tệp thử cá nhân và tải lại khi mất mạng. Không ghi nhận yêu cầu bên thứ ba hoặc gửi tệp trong các luồng này. | [Nhật ký Chromium](qa/live.json) |
+| Bệnh học | 13 nhóm đạt trên 8 ca, gồm điểm đúng/sai, ôn lại, đổi chuỗi, ảnh tĩnh, ghi công, 11 kích thước cửa sổ và đọc ngoại tuyến. | [Nhật ký](qa/live-pathology.json) · [10 ảnh chụp](PATHOLOGY.md#thử-trực-tiếp-trên-github-pages) |
+| WebGL 2 trên Pages | 11 nhóm tương tác chung và 12 nhóm bệnh học đạt, không ghi nhận lỗi trong hai lượt. Thử riêng trên Chromium với trình kết xuất phần mềm SwiftShader. Không cộng lặp với nhóm CPU hoặc dùng làm số đo tốc độ GPU. | [Giải phẫu và tệp riêng](qa/live-webgl.json) · [Cả 8 ca bệnh](qa/live-pathology-webgl.json) |
+| Cảm ứng mô phỏng | 7 nhóm đạt trên Chromium và 5 trên WebKit, ở 1080 × 810 và 810 × 1080. | [Chromium](qa/live-tablet-chromium.json) · [WebKit](qa/live-tablet-webkit.json) |
+| Bàn phím và hỗ trợ tiếp cận | 9 luồng bàn phím đạt. axe-core không báo vi phạm tự động ở 34 trạng thái. Đây không phải chứng nhận WCAG. | [Kết quả và các mục còn phải xem thủ công](qa/live-access.json) |
+
+Service Worker phiên bản `f0f6080ef7da5e4efa51` có 41 tệp lõi và 67 tệp tải theo nhu cầu. [Chương trình dựng](../scripts/post-build.mjs) không đưa chính sw.js và 404.html vào hai nhóm này. Để học toàn bộ khi ngoại tuyến, vào **Cài đặt → Lưu mọi bộ ảnh** khi còn mạng và đợi ứng dụng xác nhận. Nếu thấy bản cũ, đóng các thẻ AnatoSlice rồi mở lại; không cần xóa dữ liệu học.
+
 ### Kiểm tra tương tác tại máy
 
 - **Nhãn và học tập**: [14 nhóm trên CPU](qa/direct-cpu.json), gồm 3 nhóm M1, 4 nhóm M2 và 7 nhóm M3. [Bảng kiểm](DIRECT.md#ba-mốc-một-bản-tích-hợp) liên kết từng thao tác, hình đầu ra và kết quả kiểm tra nguồn. Mẫu [PNG xuất trực tiếp](milestones/direct/m3-export.png) có đường dẫn, ghi chú và ghi công; CT s0372 của Wasserthal [v2](https://zenodo.org/records/10047292) và [v1](https://zenodo.org/records/6802614), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), truy cập 27/12/2026, cắt vùng, đổi cửa sổ và thêm chú thích.
-- **Chức năng**: Giải phẫu đạt [14 nhóm kiểm tra hồi quy](qa/smoke.json). Bệnh học đạt [13 nhóm](qa/pathology.json) gồm 8 ca, thao tác chấm và tải lại khi ngoại tuyến. Đây là phép thử khác với 14 nhóm chuyên về nhãn ở dòng trên.
+- **WebGL 2**: [14/14 nhóm M1–M3](qa/direct-webgl.json) đều đạt trên Chromium với SwiftShader. Trong đó có phép thử đổi từ cửa sổ máy tính sang điện thoại giữa lúc nhập đáp án, rồi trở về câu hỏi để chấm. Dùng kết quả này để kiểm tra chức năng, không suy ra tốc độ GPU vật lý.
+- **Chức năng**: Giải phẫu đạt [14 nhóm kiểm tra hồi quy](qa/smoke.json). Bệnh học đạt [13 nhóm](qa/pathology.json) gồm 8 ca, thao tác chấm và tải lại khi ngoại tuyến. Đây là phép thử khác với 14 nhóm chuyên về nhãn ở trên.
 - **Cảm ứng**: [7 nhóm trên Chromium](qa/tablet-chromium.json) và [5 nhóm trên WebKit](qa/tablet-webkit.json) với màn hình 1080 × 810 và 810 × 1080 mô phỏng. Không thay cho thử nghiệm iPad thật.
 - **Khả năng tiếp cận**: [axe-core và phím tắt](qa/access.json) không báo vi phạm tự động ở 34 trạng thái và 9 luồng bàn phím đạt. Canvas, quy tắc chưa kết luận và trải nghiệm với trình đọc màn hình vẫn cần kiểm tra riêng, chưa thể coi đây là chứng nhận WCAG AA.
 
 ### Thời gian đồng bộ
 
 Thử trên Chromium 159.0.8154.6, khung 1366 × 768, trình duyệt mặc định tự chọn CPU. Chạy tuần tự từng cấu hình trên bản tối ưu. Mỗi thao tác làm nóng 8 lượt rồi đo 80 lượt, từng lượt đúng một lát. [Mã đo](../scripts/bench.mjs) đợi ảnh, tay nắm, thanh lát và mô hình cập nhật, sau đó đợi khung hình kế tiếp. Các số tính bằng ms, không tính tải dữ liệu, không phải độ trễ của màn hình vật lý hoặc phép đo trên GPU thật.
+
+**Trên GitHub Pages**: 2.397 trong 2.400 lượt đổi lát dưới 50 ms, gồm 1.198/1.200 lượt kéo và 1.199/1.200 lượt cuộn. Cả 15 cấu hình đạt tiêu chí P95 dưới 50 ms ở cả hai thao tác. P95 cao nhất trong các cấu hình là 32,9 ms khi kéo và 20,2 ms khi cuộn. Đây không phải P95 gộp của toàn bộ dữ liệu.
+
+Ba lượt chưa đạt mục tiêu từng lát là kéo trên MRI gối (72 ms), cuộn MRI não T2 (73,1 ms) và kéo trên CT tràn dịch màng phổi (59,1 ms). Cả hai cấu hình của CT ngực trong atlas, có và không có đường chú thích, đều không ghi nhận lượt nào từ 50 ms trở lên. Chưa có bằng chứng để quy nguyên nhân cho dữ liệu hay thiết bị. Mỗi dòng dẫn tới nhật ký có thời gian đo UTC, trục cắt và thống kê `throughNextRafMs` của [bản triển khai c713370](https://github.com/imnguy06/anatoslice/actions/runs/52063002868).
+
+| Cấu hình trên GitHub Pages | P95 kéo | P95 cuộn | Kéo lâu nhất | Cuộn lâu nhất | Lượt ≥ 50 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [CT ngực](qa/bench-live-native.json) | 32,9 | 19,2 | 38,5 | 30,2 | 0 |
+| [CT ngực, bật Chú thích](qa/bench-live-native-labels.json) | 19,8 | 18,7 | 49,5 | 30,3 | 0 |
+| [CT bụng và chậu](qa/bench-live-native-abdomen.json) | 27,5 | 17,3 | 35,2 | 20,9 | 0 |
+| [CT cổ](qa/bench-live-native-cervical.json) | 19,2 | 16,7 | 33,6 | 19 | 0 |
+| [MRI gối, T1 xóa mỡ, mặt dọc](qa/bench-live-native-knee.json) | 17 | 20,2 | 72 | 30,5 | 1 |
+| [MRI não T1](qa/bench-live-native-brain.json) | 19,5 | 17,4 | 32,9 | 38,3 | 0 |
+| [MRI não T2](qa/bench-live-native-brain-t2.json) | 16,9 | 17,3 | 17,1 | 73,1 | 1 |
+| [Nhồi máu não, DWI](qa/bench-live-native-stroke.json) | 16,9 | 16,7 | 34,8 | 16,8 | 0 |
+| [Nhồi máu não, ADC](qa/bench-live-native-stroke-adc.json) | 16,9 | 18,8 | 17 | 31,5 | 0 |
+| [U thần kinh đệm, T1 sau tiêm](qa/bench-live-native-glioma.json) | 16,7 | 17,2 | 17,1 | 37 | 0 |
+| [U thần kinh đệm, FLAIR](qa/bench-live-native-glioma-flair.json) | 16,9 | 16,9 | 28,3 | 17,2 | 0 |
+| [CT tràn dịch màng phổi](qa/bench-live-native-pleural.json) | 16,8 | 16,8 | 59,1 | 17,5 | 1 |
+| [CT tràn dịch màng ngoài tim](qa/bench-live-native-pericardial.json) | 16,9 | 16,8 | 17,1 | 36,4 | 0 |
+| [CT nang thận trái](qa/bench-live-native-renal.json) | 16,7 | 16,7 | 16,9 | 17,4 | 0 |
+| [CT ung thư biểu mô tuyến ống tụy](qa/bench-live-native-pdac.json) | 18,3 | 16,9 | 33,2 | 18,9 | 0 |
 
 **Bản tại máy**: cả 7 cấu hình có P95 kéo và cuộn dưới 50 ms. Trong 1.120 lượt, có một lần kéo đạt 57 ms. Không thể cam kết mọi lần đổi lát hoặc mọi thiết bị đều đạt ngưỡng. Đây là lần đo trước điều chỉnh ghi công T1 khi chiếu lên T2, không phải đo mạng công khai.
 
