@@ -1,0 +1,18 @@
+{
+  "id": "head",
+  "study": "s0152",
+  "crop": [[51, 176], [71, 228], [59, 224]],
+  "rightLeftPairs": [],
+  "skullConsensus": {
+    "labelId": 1,
+    "support": "head:skull",
+    "limitFrom": ["head:teeth_upper", "head:teeth_lower"]
+  },
+  "labels": {
+    "1": ["skull", "!head:teeth_lower", "!head:teeth_upper"],
+    "2": ["brain"],
+    "3": ["head:mandible"],
+    "4": ["head:sinus_maxillary"],
+    "5": ["head:sinus_frontal"]
+  }
+}

@@ -28,6 +28,7 @@ import {
   Settings2,
 } from 'lucide-react'
 import { setLayout, switchMode } from '../stores/modes'
+import { filmQuiz, filmScope, startFilmQuiz, resetView, undoFilmNote } from '../stores/film'
 import type { Mode } from '../stores/study'
 import { questions, cases, checklist } from '../lib/learning'
 import PACS from './PACS'
@@ -120,7 +121,9 @@ export function Head() {
                   className="anatomy-mode"
                   active={mode === id}
                   disabled={!loaded}
-                  onClick={() => switchMode(id)}
+                  onClick={() => {
+                    if (id !== 'quiz' || !startFilmQuiz()) switchMode(id)
+                  }}
                 >
                   <span>{label}</span>
                 </Button>
@@ -309,7 +312,7 @@ export function Toolbar() {
       <div className="pacs">{layout === 'projection' ? <ProjectionTools /> : <PACS />}</div>
       <div className="tool-end ml-auto flex items-center gap-1">
         {!study && !local && <LabelControls />}
-        <Button label={t('Đặt lại', 'Reset') + ' (R)'} icon={RotateCcw} onClick={() => get().reset()} />
+        <Button label={t('Đặt lại', 'Reset') + ' (R)'} icon={RotateCcw} onClick={resetView} />
         {!right && !local && (
           <Button
             id="open-right"
@@ -425,7 +428,8 @@ export function useKeys() {
         !(e.target as Element)?.matches('input,textarea,[contenteditable]')
       ) {
         e.preventDefault()
-        if (!isBlind(s) && s.mode !== 'quiz') undoMark()
+        if (filmScope(s)) undoFilmNote()
+        else if (!isBlind(s) && s.mode !== 'quiz') undoMark()
         return
       }
       if (
@@ -439,7 +443,8 @@ export function useKeys() {
         change({ max: '', tool: 'select' })
         return
       }
-      if (key === 'r') s.reset()
+      if (key === 'r') resetView()
+      else if (filmQuiz(s)) return
       else if (key === 'l' && !isBlind(s) && s.mode !== 'quiz') change({ labels: !s.labels })
       else if (key === 'd') change({ debug: !s.debug })
       else if (s.volume?.meta?.illustration) {

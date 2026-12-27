@@ -94,7 +94,12 @@ describe('Mask-based practice', () => {
       expect(e.until).toBe(300100)
       expect(validExam(e)).toBe(true)
       expect(new Set(e.ids).size).toBe(10)
-      for (const d of datasets) expect(e.ids.filter((id) => quizById(id)?.dataset === d.id)).toHaveLength(2)
+      const share = e.ids.length / datasets.length
+      for (const d of datasets) {
+        const count = e.ids.filter((id) => quizById(id)?.dataset === d.id).length
+        expect(count).toBeGreaterThanOrEqual(Math.floor(share))
+        expect(count).toBeLessThanOrEqual(Math.ceil(share))
+      }
       seen.add(e.ids.join(':'))
     }
     expect(seen.size).toBeGreaterThan(1)

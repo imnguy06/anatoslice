@@ -1,0 +1,315 @@
+{
+  "id": "head",
+  "study": "s0152",
+  "inputs": {
+    "ct.nii.gz": "da3c5c90bf2c670f878d7d35849fbd4bdda5fffb22b2439474ed3143c24b43e9",
+    "skull.nii.gz": "cf28cf1c466c2b223a8e6dd4bcff88bc157fd769361090946630cc221639ba30",
+    "brain.nii.gz": "4a864698eb7cab90d4b7fff54310f9caf393b4f9863593dda8527028d76f03b4"
+  },
+  "inference": {
+    "head": {
+      "study": "s0152",
+      "weights": 115,
+      "sha256": "a9f4a7bd92e093fc0bb5a06450989429df2da1cc4e470d54373b2f3a3175eab9",
+      "roi": [
+        [
+          56,
+          170
+        ],
+        [
+          118,
+          229
+        ],
+        [
+          57,
+          192
+        ]
+      ],
+      "spacing": [
+        0.82,
+        0.86,
+        0.85
+      ],
+      "tile": [
+        112,
+        160,
+        128
+      ],
+      "counts": {
+        "mandible": 20361,
+        "teeth_lower": 2816,
+        "skull": 125932,
+        "head": 883383,
+        "sinus_maxillary": 14580,
+        "sinus_frontal": 5075,
+        "teeth_upper": 4251
+      },
+      "classes": {
+        "background": 0,
+        "mandible": 1,
+        "teeth_lower": 2,
+        "skull": 3,
+        "head": 4,
+        "sinus_maxillary": 5,
+        "sinus_frontal": 6,
+        "teeth_upper": 7
+      },
+      "inputSha256": "da3c5c90bf2c670f878d7d35849fbd4bdda5fffb22b2439474ed3143c24b43e9",
+      "maskSha256": "65e77d5abac6fa0c602039b62f06ab640ea02fe5fbb648122a9356100bd18527"
+    }
+  },
+  "resolution": [
+    {
+      "id": 1,
+      "sources": [
+        "skull",
+        "!head:teeth_lower",
+        "!head:teeth_upper"
+      ],
+      "inputCounts": [
+        247227,
+        3235309,
+        3233874
+      ],
+      "before": 240212,
+      "rule": "intersection (! = complement; exclude model dentition from skull)",
+      "retained": 240212,
+      "replaces": 0
+    },
+    {
+      "id": 2,
+      "sources": [
+        "brain"
+      ],
+      "inputCounts": [
+        388266
+      ],
+      "before": 388266,
+      "rule": "source; largest component",
+      "retained": 388266,
+      "replaces": 7584
+    },
+    {
+      "id": 3,
+      "sources": [
+        "head:mandible"
+      ],
+      "inputCounts": [
+        20361
+      ],
+      "before": 20361,
+      "rule": "source; largest component",
+      "retained": 20361,
+      "replaces": 19845
+    },
+    {
+      "id": 4,
+      "sources": [
+        "head:sinus_maxillary"
+      ],
+      "inputCounts": [
+        14580
+      ],
+      "before": 14580,
+      "rule": "source; retain components >=25 voxels",
+      "retained": 14580,
+      "replaces": 326
+    },
+    {
+      "id": 5,
+      "sources": [
+        "head:sinus_frontal"
+      ],
+      "inputCounts": [
+        5075
+      ],
+      "before": 5075,
+      "rule": "source; retain components >=25 voxels",
+      "retained": 5075,
+      "replaces": 525
+    }
+  ],
+  "skullConsensus": {
+    "labelId": 1,
+    "support": "head:skull",
+    "limitFrom": [
+      "head:teeth_upper",
+      "head:teeth_lower"
+    ],
+    "rule": "after overlap resolution, intersect up to top dental level; keep largest 26-connected component",
+    "zoneThroughZInclusive": 57,
+    "before": 211932,
+    "excludedNoSupport": 15556,
+    "disconnected": 37,
+    "retained": 196339,
+    "firstSupportedSkullZ": 44,
+    "removedByZ": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      21,
+      64,
+      25,
+      13,
+      7,
+      4,
+      7,
+      6,
+      8,
+      4,
+      10,
+      13,
+      22,
+      34,
+      46,
+      64,
+      95,
+      137,
+      185,
+      262,
+      328,
+      392,
+      486,
+      611,
+      681,
+      772,
+      840,
+      893,
+      962,
+      953,
+      927,
+      915,
+      854,
+      788,
+      743,
+      693,
+      601,
+      531,
+      410,
+      297,
+      207,
+      136,
+      77,
+      51,
+      40,
+      52,
+      64,
+      95,
+      130,
+      9,
+      5,
+      2,
+      3,
+      5,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      9,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "removedMaskSha256": "ece6df085224c148684c9c3b17fb8248d6a977fc269c3a46b0ad93c648e07c4f"
+  }
+}

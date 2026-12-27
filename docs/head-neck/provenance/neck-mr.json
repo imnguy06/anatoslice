@@ -1,0 +1,140 @@
+{
+  "id": "neck-mr",
+  "study": "s0417",
+  "inputs": {
+    "mri.nii.gz": "9e339ca4ab46d861f61085c80e8ddb407b673569a14966d71588aab2eae7b60e",
+    "vertebrae.nii.gz": "73c8eea30f1e6deb0ee7d2df88cb81c85eda94c9b8d3e425d7b8fb4ea4556949",
+    "spinal_cord.nii.gz": "5edba78d723d55003361f9698837bf517153aec9f20f4dc741d545b6bc2be360",
+    "intervertebral_discs.nii.gz": "9431c788d41ec733590ff02dfe21447883d221fb4e07718611aa1a83a5147cb9"
+  },
+  "inference": {},
+  "resolution": [
+    {
+      "id": 1,
+      "sources": [
+        "vertebrae:component-1"
+      ],
+      "inputCounts": [
+        4622
+      ],
+      "before": 4622,
+      "rule": "source",
+      "retained": 4622,
+      "replaces": 0
+    },
+    {
+      "id": 2,
+      "sources": [
+        "vertebrae:component-2"
+      ],
+      "inputCounts": [
+        2558
+      ],
+      "before": 2558,
+      "rule": "source",
+      "retained": 2558,
+      "replaces": 0
+    },
+    {
+      "id": 3,
+      "sources": [
+        "vertebrae:component-3"
+      ],
+      "inputCounts": [
+        2658
+      ],
+      "before": 2658,
+      "rule": "source",
+      "retained": 2658,
+      "replaces": 0
+    },
+    {
+      "id": 4,
+      "sources": [
+        "vertebrae:component-4"
+      ],
+      "inputCounts": [
+        2988
+      ],
+      "before": 2988,
+      "rule": "source",
+      "retained": 2988,
+      "replaces": 0
+    },
+    {
+      "id": 5,
+      "sources": [
+        "vertebrae:component-5"
+      ],
+      "inputCounts": [
+        3052
+      ],
+      "before": 3052,
+      "rule": "source",
+      "retained": 3052,
+      "replaces": 0
+    },
+    {
+      "id": 6,
+      "sources": [
+        "vertebrae:component-6"
+      ],
+      "inputCounts": [
+        3864
+      ],
+      "before": 3864,
+      "rule": "source",
+      "retained": 3864,
+      "replaces": 0
+    },
+    {
+      "id": 7,
+      "sources": [
+        "spinal_cord"
+      ],
+      "inputCounts": [
+        17011
+      ],
+      "before": 17011,
+      "rule": "source",
+      "retained": 17011,
+      "replaces": 0
+    },
+    {
+      "id": 8,
+      "sources": [
+        "intervertebral_discs:components-1-5"
+      ],
+      "inputCounts": [
+        4723
+      ],
+      "before": 4723,
+      "rule": "source",
+      "retained": 4723,
+      "replaces": 0
+    }
+  ],
+  "resampling": {
+    "nativeSpacing": [
+      3.6000003814697266,
+      0.5729166865348816,
+      0.5729166865348816
+    ],
+    "nativeShape": [
+      13,
+      217,
+      241
+    ],
+    "outputShape": [
+      37,
+      217,
+      241
+    ],
+    "axis": "R",
+    "stride": 3,
+    "image": "linear",
+    "labels": "nearest",
+    "originalCentresChecked": 679861,
+    "additionalImageDetail": false
+  }
+}

@@ -1,0 +1,630 @@
+{
+  "id": "face",
+  "study": "s1107",
+  "inputs": {
+    "ct.nii.gz": "da904a2b652fbb9c9fb3999508b9a9297833b0822683f11537a7a54036ff7a6c",
+    "skull.nii.gz": "e529bddc18fdd5042492191ddfecccbcc3cb225313993c02ff905fe1870a446d",
+    "vertebrae_C1.nii.gz": "47b689dd25c201aabf8a8c1be7e5978e9916732de04b2e1b1d1894b31cecff3a",
+    "vertebrae_C2.nii.gz": "b8d6a0208f6cf7f6032291bd27766929062382e3edc11a206845a4d71d2ce4c3",
+    "vertebrae_C3.nii.gz": "1d543ec3d8e227a72133716c21f47fa477868914c67aa58e01adb12e6326af4d",
+    "vertebrae_C4.nii.gz": "50ede581dbf046759f8438350274f2e2e14f0cdbf9b95e3ec2c98f46a2374550",
+    "vertebrae_C5.nii.gz": "e96637d39fcf62862b76c0f917ddd8ccdd918d7dc7d27baf40aede8731d108fe",
+    "vertebrae_C6.nii.gz": "67ff6406e0b3039fae57673e922a1e7570f1888d867381ffa39d2d0d81440458",
+    "vertebrae_C7.nii.gz": "86ac6f948f17dbb8b0e2fdcb254fc631d445de0fcbbfd0b3cfcd24fa50f4fe18"
+  },
+  "inference": {
+    "face": {
+      "study": "s1107",
+      "weights": 115,
+      "sha256": "a9f4a7bd92e093fc0bb5a06450989429df2da1cc4e470d54373b2f3a3175eab9",
+      "roi": [
+        [
+          55,
+          178
+        ],
+        [
+          122,
+          218
+        ],
+        [
+          77,
+          199
+        ]
+      ],
+      "spacing": [
+        0.86,
+        0.9,
+        0.84
+      ],
+      "tile": [
+        112,
+        160,
+        128
+      ],
+      "counts": {
+        "mandible": 32483,
+        "teeth_lower": 3546,
+        "skull": 113648,
+        "head": 648002,
+        "sinus_maxillary": 17933,
+        "sinus_frontal": 3391,
+        "teeth_upper": 4956
+      },
+      "classes": {
+        "background": 0,
+        "mandible": 1,
+        "teeth_lower": 2,
+        "skull": 3,
+        "head": 4,
+        "sinus_maxillary": 5,
+        "sinus_frontal": 6,
+        "teeth_upper": 7
+      },
+      "inputSha256": "da904a2b652fbb9c9fb3999508b9a9297833b0822683f11537a7a54036ff7a6c",
+      "maskSha256": "bbe846973e9306a717aa19539a77d6d5f618f9b6156fba980b0eccff0d3c4730"
+    },
+    "jaw": {
+      "study": "s1107",
+      "weights": 113,
+      "sha256": "cf28693eec49b7a8448e2ebf0a372da41855a099a26d52d1cffe15a3c7e4b740",
+      "roi": [
+        [
+          82,
+          151
+        ],
+        [
+          154,
+          214
+        ],
+        [
+          105,
+          153
+        ]
+      ],
+      "spacing": [
+        0.49,
+        0.5,
+        0.49
+      ],
+      "tile": [
+        64,
+        160,
+        160
+      ],
+      "counts": {
+        "lower_jawbone": 12449,
+        "upper_jawbone": 6368,
+        "left_inferior_alveolar_canal": 66,
+        "right_inferior_alveolar_canal": 31,
+        "left_maxillary_sinus": 665,
+        "right_maxillary_sinus": 504,
+        "pharynx": 1668,
+        "bridge": 0,
+        "crown": 58,
+        "implant": 0,
+        "upper_right_central_incisor_fdi11": 182,
+        "upper_right_lateral_incisor_fdi12": 137,
+        "upper_right_canine_fdi13": 223,
+        "upper_right_first_premolar_fdi14": 194,
+        "upper_right_second_premolar_fdi15": 202,
+        "upper_right_first_molar_fdi16": 387,
+        "upper_right_second_molar_fdi17": 380,
+        "upper_right_third_molar_fdi18": 25,
+        "upper_left_central_incisor_fdi21": 171,
+        "upper_left_lateral_incisor_fdi22": 124,
+        "upper_left_canine_fdi23": 230,
+        "upper_left_first_premolar_fdi24": 194,
+        "upper_left_second_premolar_fdi25": 215,
+        "upper_left_first_molar_fdi26": 426,
+        "upper_left_second_molar_fdi27": 388,
+        "upper_left_third_molar_fdi28": 0,
+        "lower_left_central_incisor_fdi31": 85,
+        "lower_left_lateral_incisor_fdi32": 108,
+        "lower_left_canine_fdi33": 156,
+        "lower_left_first_premolar_fdi34": 161,
+        "lower_left_second_premolar_fdi35": 195,
+        "lower_left_first_molar_fdi36": 357,
+        "lower_left_second_molar_fdi37": 346,
+        "lower_left_third_molar_fdi38": 0,
+        "lower_right_central_incisor_fdi41": 99,
+        "lower_right_lateral_incisor_fdi42": 113,
+        "lower_right_canine_fdi43": 189,
+        "lower_right_first_premolar_fdi44": 171,
+        "lower_right_second_premolar_fdi45": 204,
+        "lower_right_first_molar_fdi46": 353,
+        "lower_right_second_molar_fdi47": 351,
+        "lower_right_third_molar_fdi48": 0,
+        "left_mandibular_incisive_canal_fdi103": 0,
+        "right_mandibular_incisive_canal_fdi104": 0,
+        "lingual_canal": 0,
+        "upper_right_central_incisor_pulp_fdi111": 0,
+        "upper_right_lateral_incisor_pulp_fdi112": 0,
+        "upper_right_canine_pulp_fdi113": 0,
+        "upper_right_first_premolar_pulp_fdi114": 0,
+        "upper_right_second_premolar_pulp_fdi115": 0,
+        "upper_right_first_molar_pulp_fdi116": 10,
+        "upper_right_second_molar_pulp_fdi117": 13,
+        "upper_right_third_molar_pulp_fdi118": 0,
+        "upper_left_central_incisor_pulp_fdi121": 0,
+        "upper_left_lateral_incisor_pulp_fdi122": 0,
+        "upper_left_canine_pulp_fdi123": 0,
+        "upper_left_first_premolar_pulp_fdi124": 0,
+        "upper_left_second_premolar_pulp_fdi125": 0,
+        "upper_left_first_molar_pulp_fdi126": 16,
+        "upper_left_second_molar_pulp_fdi127": 16,
+        "upper_left_third_molar_pulp_fdi128": 0,
+        "lower_left_central_incisor_pulp_fdi131": 4,
+        "lower_left_lateral_incisor_pulp_fdi132": 4,
+        "lower_left_canine_pulp_fdi133": 15,
+        "lower_left_first_premolar_pulp_fdi134": 9,
+        "lower_left_second_premolar_pulp_fdi135": 6,
+        "lower_left_first_molar_pulp_fdi136": 16,
+        "lower_left_second_molar_pulp_fdi137": 21,
+        "lower_left_third_molar_pulp_fdi138": 0,
+        "lower_right_central_incisor_pulp_fdi141": 3,
+        "lower_right_lateral_incisor_pulp_fdi142": 7,
+        "lower_right_canine_pulp_fdi143": 15,
+        "lower_right_first_premolar_pulp_fdi144": 5,
+        "lower_right_second_premolar_pulp_fdi145": 18,
+        "lower_right_first_molar_pulp_fdi146": 18,
+        "lower_right_second_molar_pulp_fdi147": 25,
+        "lower_right_third_molar_pulp_fdi148": 0
+      },
+      "classes": {
+        "background": 0,
+        "lower_jawbone": 1,
+        "upper_jawbone": 2,
+        "left_inferior_alveolar_canal": 3,
+        "right_inferior_alveolar_canal": 4,
+        "left_maxillary_sinus": 5,
+        "right_maxillary_sinus": 6,
+        "pharynx": 7,
+        "bridge": 8,
+        "crown": 9,
+        "implant": 10,
+        "upper_right_central_incisor_fdi11": 11,
+        "upper_right_lateral_incisor_fdi12": 12,
+        "upper_right_canine_fdi13": 13,
+        "upper_right_first_premolar_fdi14": 14,
+        "upper_right_second_premolar_fdi15": 15,
+        "upper_right_first_molar_fdi16": 16,
+        "upper_right_second_molar_fdi17": 17,
+        "upper_right_third_molar_fdi18": 18,
+        "upper_left_central_incisor_fdi21": 19,
+        "upper_left_lateral_incisor_fdi22": 20,
+        "upper_left_canine_fdi23": 21,
+        "upper_left_first_premolar_fdi24": 22,
+        "upper_left_second_premolar_fdi25": 23,
+        "upper_left_first_molar_fdi26": 24,
+        "upper_left_second_molar_fdi27": 25,
+        "upper_left_third_molar_fdi28": 26,
+        "lower_left_central_incisor_fdi31": 27,
+        "lower_left_lateral_incisor_fdi32": 28,
+        "lower_left_canine_fdi33": 29,
+        "lower_left_first_premolar_fdi34": 30,
+        "lower_left_second_premolar_fdi35": 31,
+        "lower_left_first_molar_fdi36": 32,
+        "lower_left_second_molar_fdi37": 33,
+        "lower_left_third_molar_fdi38": 34,
+        "lower_right_central_incisor_fdi41": 35,
+        "lower_right_lateral_incisor_fdi42": 36,
+        "lower_right_canine_fdi43": 37,
+        "lower_right_first_premolar_fdi44": 38,
+        "lower_right_second_premolar_fdi45": 39,
+        "lower_right_first_molar_fdi46": 40,
+        "lower_right_second_molar_fdi47": 41,
+        "lower_right_third_molar_fdi48": 42,
+        "left_mandibular_incisive_canal_fdi103": 43,
+        "right_mandibular_incisive_canal_fdi104": 44,
+        "lingual_canal": 45,
+        "upper_right_central_incisor_pulp_fdi111": 46,
+        "upper_right_lateral_incisor_pulp_fdi112": 47,
+        "upper_right_canine_pulp_fdi113": 48,
+        "upper_right_first_premolar_pulp_fdi114": 49,
+        "upper_right_second_premolar_pulp_fdi115": 50,
+        "upper_right_first_molar_pulp_fdi116": 51,
+        "upper_right_second_molar_pulp_fdi117": 52,
+        "upper_right_third_molar_pulp_fdi118": 53,
+        "upper_left_central_incisor_pulp_fdi121": 54,
+        "upper_left_lateral_incisor_pulp_fdi122": 55,
+        "upper_left_canine_pulp_fdi123": 56,
+        "upper_left_first_premolar_pulp_fdi124": 57,
+        "upper_left_second_premolar_pulp_fdi125": 58,
+        "upper_left_first_molar_pulp_fdi126": 59,
+        "upper_left_second_molar_pulp_fdi127": 60,
+        "upper_left_third_molar_pulp_fdi128": 61,
+        "lower_left_central_incisor_pulp_fdi131": 62,
+        "lower_left_lateral_incisor_pulp_fdi132": 63,
+        "lower_left_canine_pulp_fdi133": 64,
+        "lower_left_first_premolar_pulp_fdi134": 65,
+        "lower_left_second_premolar_pulp_fdi135": 66,
+        "lower_left_first_molar_pulp_fdi136": 67,
+        "lower_left_second_molar_pulp_fdi137": 68,
+        "lower_left_third_molar_pulp_fdi138": 69,
+        "lower_right_central_incisor_pulp_fdi141": 70,
+        "lower_right_lateral_incisor_pulp_fdi142": 71,
+        "lower_right_canine_pulp_fdi143": 72,
+        "lower_right_first_premolar_pulp_fdi144": 73,
+        "lower_right_second_premolar_pulp_fdi145": 74,
+        "lower_right_first_molar_pulp_fdi146": 75,
+        "lower_right_second_molar_pulp_fdi147": 76,
+        "lower_right_third_molar_pulp_fdi148": 77
+      },
+      "inputSha256": "da904a2b652fbb9c9fb3999508b9a9297833b0822683f11537a7a54036ff7a6c",
+      "maskSha256": "3b854a8537d62a16132a59c1256c326a59fc67461ce39584f1a8ff240aaa6ee5"
+    },
+    "larynx": {
+      "study": "s1107",
+      "weights": 776,
+      "sha256": "51b759944ea33abc0c8aa83d9766a7dbc650ec76a923ace58bef0364002989da",
+      "roi": [
+        [
+          71,
+          166
+        ],
+        [
+          89,
+          185
+        ],
+        [
+          45,
+          153
+        ]
+      ],
+      "spacing": [
+        0.81,
+        0.83,
+        1.0
+      ],
+      "tile": [
+        96,
+        160,
+        160
+      ],
+      "counts": {
+        "larynx_air": 2896,
+        "thyroid_cartilage": 3111,
+        "hyoid": 807,
+        "cricoid_cartilage": 1322,
+        "zygomatic_arch_right": 145,
+        "zygomatic_arch_left": 124,
+        "styloid_process_right": 44,
+        "styloid_process_left": 31,
+        "internal_carotid_artery_right": 343,
+        "internal_carotid_artery_left": 466,
+        "internal_jugular_vein_right": 362,
+        "internal_jugular_vein_left": 177
+      },
+      "classes": {
+        "background": 0,
+        "larynx_air": 1,
+        "thyroid_cartilage": 2,
+        "hyoid": 3,
+        "cricoid_cartilage": 4,
+        "zygomatic_arch_right": 5,
+        "zygomatic_arch_left": 6,
+        "styloid_process_right": 7,
+        "styloid_process_left": 8,
+        "internal_carotid_artery_right": 9,
+        "internal_carotid_artery_left": 10,
+        "internal_jugular_vein_right": 11,
+        "internal_jugular_vein_left": 12
+      },
+      "inputSha256": "da904a2b652fbb9c9fb3999508b9a9297833b0822683f11537a7a54036ff7a6c",
+      "maskSha256": "16cd78fe5f07857b5c0a8b652b0d72f7acee9cd4eabf243a0b0f2f55cf2a0fd9"
+    },
+    "vessels": {
+      "study": "s1107",
+      "weights": 776,
+      "sha256": "51b759944ea33abc0c8aa83d9766a7dbc650ec76a923ace58bef0364002989da",
+      "roi": [
+        [
+          77,
+          160
+        ],
+        [
+          112,
+          170
+        ],
+        [
+          54,
+          155
+        ]
+      ],
+      "spacing": [
+        0.54,
+        0.5625,
+        0.9875
+      ],
+      "tile": [
+        96,
+        160,
+        160
+      ],
+      "counts": {
+        "larynx_air": 3005,
+        "thyroid_cartilage": 2717,
+        "hyoid": 759,
+        "cricoid_cartilage": 1204,
+        "zygomatic_arch_right": 0,
+        "zygomatic_arch_left": 0,
+        "styloid_process_right": 25,
+        "styloid_process_left": 29,
+        "internal_carotid_artery_right": 399,
+        "internal_carotid_artery_left": 441,
+        "internal_jugular_vein_right": 443,
+        "internal_jugular_vein_left": 17
+      },
+      "classes": {
+        "background": 0,
+        "larynx_air": 1,
+        "thyroid_cartilage": 2,
+        "hyoid": 3,
+        "cricoid_cartilage": 4,
+        "zygomatic_arch_right": 5,
+        "zygomatic_arch_left": 6,
+        "styloid_process_right": 7,
+        "styloid_process_left": 8,
+        "internal_carotid_artery_right": 9,
+        "internal_carotid_artery_left": 10,
+        "internal_jugular_vein_right": 11,
+        "internal_jugular_vein_left": 12
+      },
+      "inputSha256": "da904a2b652fbb9c9fb3999508b9a9297833b0822683f11537a7a54036ff7a6c",
+      "maskSha256": "c322654f58ca04efab10719c85d21a32adfb038e49aad92ce960db16b5b0adae"
+    }
+  },
+  "resolution": [
+    {
+      "id": 1,
+      "sources": [
+        "face:mandible"
+      ],
+      "inputCounts": [
+        32483
+      ],
+      "before": 32483,
+      "rule": "source; largest component",
+      "retained": 32483,
+      "replaces": 0
+    },
+    {
+      "id": 2,
+      "sources": [
+        "jaw:upper_jawbone",
+        "face:skull",
+        "skull"
+      ],
+      "inputCounts": [
+        6368,
+        113648,
+        214999
+      ],
+      "before": 4891,
+      "rule": "intersection; retain components >=25 voxels",
+      "retained": 4888,
+      "replaces": 0
+    },
+    {
+      "id": 3,
+      "sources": [
+        "face:teeth_lower"
+      ],
+      "inputCounts": [
+        3546
+      ],
+      "before": 3546,
+      "rule": "source; retain components >=25 voxels",
+      "retained": 3537,
+      "replaces": 0
+    },
+    {
+      "id": 4,
+      "sources": [
+        "face:teeth_upper"
+      ],
+      "inputCounts": [
+        4956
+      ],
+      "before": 4956,
+      "rule": "source; retain components >=25 voxels",
+      "retained": 4956,
+      "replaces": 0
+    },
+    {
+      "id": 5,
+      "sources": [
+        "face:sinus_maxillary"
+      ],
+      "inputCounts": [
+        17933
+      ],
+      "before": 17933,
+      "rule": "source; retain components >=25 voxels",
+      "retained": 17933,
+      "replaces": 0
+    },
+    {
+      "id": 6,
+      "sources": [
+        "face:sinus_frontal"
+      ],
+      "inputCounts": [
+        3391
+      ],
+      "before": 3391,
+      "rule": "source; retain components >=25 voxels",
+      "retained": 3391,
+      "replaces": 0
+    },
+    {
+      "id": 7,
+      "sources": [
+        "larynx:larynx_air"
+      ],
+      "inputCounts": [
+        2896
+      ],
+      "before": 2896,
+      "rule": "source; largest component",
+      "retained": 2896,
+      "replaces": 0
+    },
+    {
+      "id": 8,
+      "sources": [
+        "larynx:hyoid"
+      ],
+      "inputCounts": [
+        807
+      ],
+      "before": 807,
+      "rule": "source; largest component",
+      "retained": 807,
+      "replaces": 0
+    },
+    {
+      "id": 9,
+      "sources": [
+        "larynx:thyroid_cartilage"
+      ],
+      "inputCounts": [
+        3111
+      ],
+      "before": 3111,
+      "rule": "source; largest component",
+      "retained": 3111,
+      "replaces": 0
+    },
+    {
+      "id": 10,
+      "sources": [
+        "vessels:internal_carotid_artery_right"
+      ],
+      "inputCounts": [
+        399
+      ],
+      "before": 399,
+      "rule": "source; largest component",
+      "retained": 399,
+      "replaces": 0
+    },
+    {
+      "id": 11,
+      "sources": [
+        "vessels:internal_carotid_artery_left"
+      ],
+      "inputCounts": [
+        441
+      ],
+      "before": 441,
+      "rule": "source; largest component",
+      "retained": 441,
+      "replaces": 0
+    },
+    {
+      "id": 12,
+      "sources": [
+        "vessels:internal_jugular_vein_right"
+      ],
+      "inputCounts": [
+        443
+      ],
+      "before": 443,
+      "rule": "source; largest component",
+      "retained": 307,
+      "replaces": 0
+    },
+    {
+      "id": 13,
+      "sources": [
+        "vertebrae_C1"
+      ],
+      "inputCounts": [
+        5351
+      ],
+      "before": 5351,
+      "rule": "source; largest component",
+      "retained": 5299,
+      "replaces": 0
+    },
+    {
+      "id": 14,
+      "sources": [
+        "vertebrae_C2"
+      ],
+      "inputCounts": [
+        6545
+      ],
+      "before": 6545,
+      "rule": "source; largest component",
+      "retained": 6545,
+      "replaces": 0
+    },
+    {
+      "id": 15,
+      "sources": [
+        "vertebrae_C3"
+      ],
+      "inputCounts": [
+        4561
+      ],
+      "before": 4561,
+      "rule": "source; largest component",
+      "retained": 4561,
+      "replaces": 0
+    },
+    {
+      "id": 16,
+      "sources": [
+        "vertebrae_C4"
+      ],
+      "inputCounts": [
+        4680
+      ],
+      "before": 4680,
+      "rule": "source; largest component",
+      "retained": 4678,
+      "replaces": 0
+    },
+    {
+      "id": 17,
+      "sources": [
+        "vertebrae_C5"
+      ],
+      "inputCounts": [
+        5264
+      ],
+      "before": 5264,
+      "rule": "source; largest component",
+      "retained": 5264,
+      "replaces": 0
+    },
+    {
+      "id": 18,
+      "sources": [
+        "vertebrae_C6"
+      ],
+      "inputCounts": [
+        5936
+      ],
+      "before": 5936,
+      "rule": "source; largest component",
+      "retained": 5936,
+      "replaces": 0
+    },
+    {
+      "id": 19,
+      "sources": [
+        "vertebrae_C7"
+      ],
+      "inputCounts": [
+        7388
+      ],
+      "before": 7388,
+      "rule": "source; largest component",
+      "retained": 7387,
+      "replaces": 0
+    }
+  ]
+}

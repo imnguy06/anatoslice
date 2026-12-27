@@ -1,0 +1,17 @@
+{
+  "id": "neck-mr",
+  "study": "s0417",
+  "crop": [[0, 13], [56, 273], [64, 305]],
+  "sequence": "SE 3500-106",
+  "rightLeftPairs": [],
+  "labels": {
+    "1": ["vertebrae:component-1"],
+    "2": ["vertebrae:component-2"],
+    "3": ["vertebrae:component-3"],
+    "4": ["vertebrae:component-4"],
+    "5": ["vertebrae:component-5"],
+    "6": ["vertebrae:component-6"],
+    "7": ["spinal_cord"],
+    "8": ["intervertebral_discs:components-1-5"]
+  }
+}

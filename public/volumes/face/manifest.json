@@ -1,0 +1,615 @@
+{
+  "id": "face",
+  "study": "s1107",
+  "convention": "RAS",
+  "sourceShape": [
+    229,
+    229,
+    253
+  ],
+  "crop": [
+    [
+      53,
+      182
+    ],
+    [
+      76,
+      219
+    ],
+    [
+      49,
+      204
+    ]
+  ],
+  "dims": [
+    129,
+    143,
+    155
+  ],
+  "spacing": [
+    1.5,
+    1.5,
+    1.5
+  ],
+  "objects": [
+    {
+      "id": 1,
+      "point": [
+        70,
+        115,
+        48
+      ],
+      "bbox": [
+        [
+          22,
+          108
+        ],
+        [
+          60,
+          123
+        ],
+        [
+          42,
+          111
+        ]
+      ],
+      "voxels": 32483,
+      "faces": 10736,
+      "rawFaces": 35790,
+      "sources": [
+        "face:mandible"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 2,
+      "point": [
+        66,
+        119,
+        86
+      ],
+      "bbox": [
+        [
+          44,
+          91
+        ],
+        [
+          85,
+          128
+        ],
+        [
+          78,
+          101
+        ]
+      ],
+      "voxels": 4888,
+      "faces": 4920,
+      "rawFaces": 16412,
+      "sources": [
+        "jaw:upper_jawbone",
+        "face:skull",
+        "skull"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 3,
+      "point": [
+        87,
+        96,
+        71
+      ],
+      "bbox": [
+        [
+          47,
+          90
+        ],
+        [
+          91,
+          124
+        ],
+        [
+          54,
+          75
+        ]
+      ],
+      "voxels": 3537,
+      "faces": 2400,
+      "rawFaces": 8002,
+      "sources": [
+        "face:teeth_lower"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 4,
+      "point": [
+        52,
+        106,
+        77
+      ],
+      "bbox": [
+        [
+          46,
+          90
+        ],
+        [
+          95,
+          129
+        ],
+        [
+          72,
+          89
+        ]
+      ],
+      "voxels": 4956,
+      "faces": 2712,
+      "rawFaces": 9046,
+      "sources": [
+        "face:teeth_upper"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 5,
+      "point": [
+        50,
+        104,
+        105
+      ],
+      "bbox": [
+        [
+          35,
+          96
+        ],
+        [
+          90,
+          122
+        ],
+        [
+          85,
+          117
+        ]
+      ],
+      "voxels": 17933,
+      "faces": 4410,
+      "rawFaces": 14704,
+      "sources": [
+        "face:sinus_maxillary"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 6,
+      "point": [
+        59,
+        125,
+        133
+      ],
+      "bbox": [
+        [
+          44,
+          90
+        ],
+        [
+          115,
+          130
+        ],
+        [
+          128,
+          144
+        ]
+      ],
+      "voxels": 3391,
+      "faces": 1682,
+      "rawFaces": 5608,
+      "sources": [
+        "face:sinus_frontal"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 7,
+      "point": [
+        66,
+        69,
+        11
+      ],
+      "bbox": [
+        [
+          60,
+          73
+        ],
+        [
+          60,
+          81
+        ],
+        [
+          6,
+          47
+        ]
+      ],
+      "voxels": 2896,
+      "faces": 1312,
+      "rawFaces": 4376,
+      "sources": [
+        "larynx:larynx_air"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 8,
+      "point": [
+        56,
+        80,
+        40
+      ],
+      "bbox": [
+        [
+          51,
+          82
+        ],
+        [
+          68,
+          88
+        ],
+        [
+          35,
+          52
+        ]
+      ],
+      "voxels": 807,
+      "faces": 684,
+      "rawFaces": 2280,
+      "sources": [
+        "larynx:hyoid"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 9,
+      "point": [
+        58,
+        74,
+        19
+      ],
+      "bbox": [
+        [
+          52,
+          82
+        ],
+        [
+          61,
+          91
+        ],
+        [
+          11,
+          44
+        ]
+      ],
+      "voxels": 3111,
+      "faces": 2426,
+      "rawFaces": 8092,
+      "sources": [
+        "larynx:thyroid_cartilage"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 10,
+      "point": [
+        89,
+        66,
+        49
+      ],
+      "bbox": [
+        [
+          82,
+          91
+        ],
+        [
+          59,
+          68
+        ],
+        [
+          46,
+          104
+        ]
+      ],
+      "voxels": 399,
+      "faces": 458,
+      "rawFaces": 1528,
+      "sources": [
+        "vessels:internal_carotid_artery_right"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 11,
+      "point": [
+        43,
+        65,
+        47
+      ],
+      "bbox": [
+        [
+          41,
+          48
+        ],
+        [
+          59,
+          67
+        ],
+        [
+          45,
+          103
+        ]
+      ],
+      "voxels": 441,
+      "faces": 492,
+      "rawFaces": 1640,
+      "sources": [
+        "vessels:internal_carotid_artery_left"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 12,
+      "point": [
+        91,
+        63,
+        19
+      ],
+      "bbox": [
+        [
+          89,
+          95
+        ],
+        [
+          58,
+          66
+        ],
+        [
+          12,
+          52
+        ]
+      ],
+      "voxels": 307,
+      "faces": 368,
+      "rawFaces": 1232,
+      "sources": [
+        "vessels:internal_jugular_vein_right"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 13,
+      "point": [
+        78,
+        55,
+        88
+      ],
+      "bbox": [
+        [
+          37,
+          91
+        ],
+        [
+          34,
+          66
+        ],
+        [
+          81,
+          98
+        ]
+      ],
+      "voxels": 5299,
+      "faces": 2656,
+      "rawFaces": 8858,
+      "sources": [
+        "vertebrae_C1"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 14,
+      "point": [
+        65,
+        60,
+        74
+      ],
+      "bbox": [
+        [
+          47,
+          85
+        ],
+        [
+          28,
+          66
+        ],
+        [
+          62,
+          95
+        ]
+      ],
+      "voxels": 6545,
+      "faces": 2816,
+      "rawFaces": 9392,
+      "sources": [
+        "vertebrae_C2"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 15,
+      "point": [
+        66,
+        61,
+        61
+      ],
+      "bbox": [
+        [
+          47,
+          85
+        ],
+        [
+          31,
+          66
+        ],
+        [
+          52,
+          71
+        ]
+      ],
+      "voxels": 4561,
+      "faces": 2352,
+      "rawFaces": 7844,
+      "sources": [
+        "vertebrae_C3"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 16,
+      "point": [
+        64,
+        59,
+        49
+      ],
+      "bbox": [
+        [
+          47,
+          86
+        ],
+        [
+          33,
+          65
+        ],
+        [
+          41,
+          60
+        ]
+      ],
+      "voxels": 4678,
+      "faces": 2496,
+      "rawFaces": 8324,
+      "sources": [
+        "vertebrae_C4"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 17,
+      "point": [
+        65,
+        58,
+        36
+      ],
+      "bbox": [
+        [
+          45,
+          87
+        ],
+        [
+          30,
+          63
+        ],
+        [
+          29,
+          49
+        ]
+      ],
+      "voxels": 5264,
+      "faces": 2830,
+      "rawFaces": 9438,
+      "sources": [
+        "vertebrae_C5"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 18,
+      "point": [
+        62,
+        53,
+        25
+      ],
+      "bbox": [
+        [
+          44,
+          88
+        ],
+        [
+          22,
+          60
+        ],
+        [
+          16,
+          39
+        ]
+      ],
+      "voxels": 5936,
+      "faces": 3008,
+      "rawFaces": 10030,
+      "sources": [
+        "vertebrae_C6"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 19,
+      "point": [
+        61,
+        45,
+        14
+      ],
+      "bbox": [
+        [
+          40,
+          90
+        ],
+        [
+          10,
+          53
+        ],
+        [
+          5,
+          32
+        ]
+      ],
+      "voxels": 7387,
+      "faces": 3356,
+      "rawFaces": 11190,
+      "sources": [
+        "vertebrae_C7"
+      ],
+      "overlap": 0
+    }
+  ],
+  "labels": {
+    "url": "volumes/face/labels.cde4133098.nii.gz",
+    "sha256": "cde41330984cc957419e7702aab39ba51f48f72983dd2b697f9afc56d535b6d7",
+    "bytes": 66262,
+    "rawBytes": 2859637,
+    "rawSha256": "651d2d7c893a74b7c5cf12559ccd44504896390226513deb4bc5c9a12fa45248"
+  },
+  "ct": {
+    "url": "volumes/face/ct.c1bbd23093.nii.gz",
+    "sha256": "c1bbd230935d01a760fb2722c33c02c00e14647e5407a180afb75aeab56140f8",
+    "bytes": 4129189,
+    "rawBytes": 5718922,
+    "rawSha256": "d7bbb11710fd3eb5ba6b430852949e644665c55ffa703d55b7c0301ef22f7b99"
+  },
+  "preview": {
+    "url": "volumes/face/preview.d8850cdf11.nii.gz",
+    "sha256": "d8850cdf113c3d4e0fab45c528fe88e54281ec1068da6fbad87b8e606fd526f8",
+    "bytes": 535538,
+    "rawBytes": 730432,
+    "rawSha256": "df3ee3ac388e107372dfb56bf593d25f07e0906c2c8244a70a4f9ca7142778e9"
+  },
+  "model": {
+    "url": "models/face/mesh.0f51875b00.glb",
+    "sha256": "0f51875b00be3b51b4f30406adc79809f47ce4cd0ad7ccd10cddf1c531b056ef",
+    "bytes": 373572
+  }
+}

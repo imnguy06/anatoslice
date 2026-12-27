@@ -1,0 +1,350 @@
+{
+  "id": "face",
+  "name": {
+    "vi": "Mặt, xoang và cổ",
+    "en": "Face, sinuses and neck"
+  },
+  "modality": "CT",
+  "manifest": "volumes/face/manifest.json",
+  "initialLabel": 5,
+  "initialPoint": [
+    48,
+    109,
+    102
+  ],
+  "defaultPreset": "bone",
+  "referenceId": [
+    "ts2",
+    "ts-paper",
+    "hn-skullmodel",
+    "hn-cbct",
+    "hn-vesselmodel",
+    "hn-tasks",
+    "ta2"
+  ],
+  "groups": [
+    {
+      "id": "cranial",
+      "vi": "Sọ và hàm",
+      "en": "Skull and jaws",
+      "opacity": 0.76
+    },
+    {
+      "id": "dental",
+      "vi": "Răng",
+      "en": "Dentition",
+      "opacity": 1
+    },
+    {
+      "id": "sinus",
+      "vi": "Xoang cạnh mũi",
+      "en": "Paranasal sinuses",
+      "opacity": 0.88
+    },
+    {
+      "id": "larynx",
+      "vi": "Vùng thanh quản",
+      "en": "Laryngeal region",
+      "opacity": 0.93
+    },
+    {
+      "id": "vessels",
+      "vi": "Mạch máu cổ",
+      "en": "Cervical vessels",
+      "opacity": 1
+    },
+    {
+      "id": "vertebrae",
+      "vi": "Cột sống cổ",
+      "en": "Cervical spine",
+      "opacity": 0.84
+    }
+  ],
+  "planes": [
+    {
+      "id": "maxillary-sinuses",
+      "anchor": 5,
+      "point": [
+        48,
+        109,
+        102
+      ],
+      "vi": "Qua xoang hàm trên",
+      "en": "Maxillary sinuses",
+      "referenceId": [
+        "hn-sinuses",
+        "hn-skullmodel",
+        "wl-other",
+        "ts2",
+        "ta2"
+      ],
+      "axis": "axial",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "bone"
+    },
+    {
+      "id": "sinuses-cor",
+      "anchor": 5,
+      "point": [
+        50,
+        104,
+        105
+      ],
+      "vi": "Xoang và sàn ổ mắt",
+      "en": "Sinuses and orbital floor",
+      "referenceId": [
+        "hn-sinuses",
+        "hn-skullmodel",
+        "wl-other",
+        "ts2",
+        "ta2"
+      ],
+      "axis": "coronal",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "bone"
+    },
+    {
+      "id": "upper-arch",
+      "anchor": 4,
+      "point": [
+        52,
+        106,
+        77
+      ],
+      "vi": "Cung răng trên",
+      "en": "Upper dental arch",
+      "referenceId": [
+        "hn-teeth",
+        "hn-skullmodel",
+        "wl-other",
+        "ts2",
+        "ta2"
+      ],
+      "axis": "axial",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "bone"
+    },
+    {
+      "id": "c1-c2",
+      "anchor": 14,
+      "point": [
+        65,
+        58,
+        89
+      ],
+      "vi": "Đốt đội và mỏm răng C2",
+      "en": "Atlas and dens of C2",
+      "referenceId": [
+        "hn-cspine",
+        "hn-joint",
+        "ts-paper",
+        "wl-other",
+        "ts2",
+        "ta2"
+      ],
+      "axis": "axial",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "bone"
+    },
+    {
+      "id": "hyoid",
+      "anchor": 8,
+      "point": [
+        65,
+        88,
+        40
+      ],
+      "vi": "Qua xương móng",
+      "en": "Hyoid bone",
+      "referenceId": [
+        "hn-hyoid",
+        "hn-vesselmodel",
+        "wl-other",
+        "ts2",
+        "ta2"
+      ],
+      "axis": "axial",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "bone"
+    },
+    {
+      "id": "laryngeal-air",
+      "anchor": 7,
+      "point": [
+        66,
+        74,
+        27
+      ],
+      "vi": "Thanh quản và sụn giáp",
+      "en": "Larynx and thyroid cartilage",
+      "referenceId": [
+        "hn-glottis",
+        "hn-vesselmodel",
+        "wl-other",
+        "ts2",
+        "ta2"
+      ],
+      "axis": "axial",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "soft"
+    },
+    {
+      "id": "carotids",
+      "anchor": 10,
+      "point": [
+        89,
+        66,
+        49
+      ],
+      "vi": "Hai động mạch cảnh trong",
+      "en": "Internal carotid arteries",
+      "referenceId": [
+        "hn-carotid",
+        "hn-vesselmodel",
+        "wl-other",
+        "ts2",
+        "ta2"
+      ],
+      "axis": "axial",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "soft"
+    }
+  ],
+  "projectionViews": [
+    {
+      "angle": 0,
+      "labels": [
+        1,
+        5
+      ],
+      "practice": [
+        1,
+        5
+      ]
+    },
+    {
+      "angle": 90,
+      "labels": [
+        1,
+        5,
+        8,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "practice": [
+        1,
+        5,
+        8,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ]
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "left-angle",
+      "anchor": 1,
+      "point": [
+        32,
+        69,
+        65
+      ],
+      "vi": "Góc hàm dưới trái",
+      "en": "Left mandibular angle",
+      "referenceId": [
+        "hn-mandible",
+        "hn-skullmodel",
+        "ts2",
+        "ta2"
+      ],
+      "ta": 861
+    },
+    {
+      "id": "hyoid",
+      "anchor": 8,
+      "point": [
+        65,
+        88,
+        40
+      ],
+      "vi": "Xương móng",
+      "en": "Hyoid bone",
+      "referenceId": [
+        "hn-hyoid",
+        "hn-vesselmodel",
+        "ts2",
+        "ta2"
+      ],
+      "ta": 876
+    },
+    {
+      "id": "thyroid-cartilage",
+      "anchor": 9,
+      "point": [
+        68,
+        89,
+        25
+      ],
+      "vi": "Sụn giáp",
+      "en": "Thyroid cartilage",
+      "referenceId": [
+        "hn-larynx",
+        "hn-glottis",
+        "hn-vesselmodel",
+        "ts2",
+        "ta2"
+      ],
+      "ta": 967
+    }
+  ],
+  "visualSamples": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ]
+}

@@ -1,0 +1,913 @@
+{
+  "utc": "2026-12-27T19:25:10.008Z",
+  "base": "http://127.0.0.1:4276/anatoslice/",
+  "files": 128,
+  "requests": 129,
+  "bytes": 151414736,
+  "rawBytesMatch": true,
+  "responses": [
+    {
+      "route": "./",
+      "status": 200,
+      "bytes": 1335,
+      "encoding": "identity",
+      "sha256": "b8e222f50f5d831f8658ecd02e0b86ee169ecafaaf6a246f892ac82c2101c73a"
+    },
+    {
+      "route": "404.html",
+      "status": 200,
+      "bytes": 1335,
+      "encoding": "identity",
+      "sha256": "b8e222f50f5d831f8658ecd02e0b86ee169ecafaaf6a246f892ac82c2101c73a"
+    },
+    {
+      "route": "MNI-COPYING.txt",
+      "status": 200,
+      "bytes": 676,
+      "encoding": "identity",
+      "sha256": "5915d16f84d99c3cedc8290b09da72f6f92e5dde1ba1c9859ee186aa952b66a4"
+    },
+    {
+      "route": "app-192.png",
+      "status": 200,
+      "bytes": 3262,
+      "encoding": "identity",
+      "sha256": "de20343414c91829f3d08e69bd7ca4c1527f8bb34fc91221c68baf5790c3bb04"
+    },
+    {
+      "route": "app-512.png",
+      "status": 200,
+      "bytes": 9478,
+      "encoding": "identity",
+      "sha256": "9ce345fb5f4c4bb4f3d0d6588b475847121d0e761b2c6a5981727d9c74fe7459"
+    },
+    {
+      "route": "assets/Viewer3D-bGkfU2gy.js",
+      "status": 200,
+      "bytes": 36492,
+      "encoding": "identity",
+      "sha256": "2fb981268e7c9f32aeb28cc3e1505f35ec427fe8a4764915801b548ba6b6fe06"
+    },
+    {
+      "route": "assets/_virtual_anatoslice-slice-proofs-DMEoFPzH.js",
+      "status": 200,
+      "bytes": 179351,
+      "encoding": "identity",
+      "sha256": "9e88762a6d3a8de391a0c697b8af1849d76dab5440b36cc248265a750cf9b232"
+    },
+    {
+      "route": "assets/blosc-BXsv-kgW.js",
+      "status": 200,
+      "bytes": 603038,
+      "encoding": "identity",
+      "sha256": "9b12f4cc404ab59431d0c143f78f25e912df286b8dcc83bb8c881660455e1437"
+    },
+    {
+      "route": "assets/charlswasm_decode-CEN7ucFR.wasm",
+      "status": 200,
+      "bytes": 145438,
+      "encoding": "identity",
+      "sha256": "7e3696ecffee534d7c188ff91790812710c0a267fcbf78620b19da6bc78979f4"
+    },
+    {
+      "route": "assets/chunk-INHXZS53-DAOLzMPX.js",
+      "status": 200,
+      "bytes": 370,
+      "encoding": "identity",
+      "sha256": "aba197d984315ac87373cda899f22bf79abe2705e1adaa158d9bf0c8ed204cd6"
+    },
+    {
+      "route": "assets/ibm-plex-mono-cyrillic-400-normal-Dr9Flf8X.woff2",
+      "status": 200,
+      "bytes": 7760,
+      "encoding": "identity",
+      "sha256": "d1b96e1f3b6986db4666ab5eecf3d0f31958b57b3ee049e9b6d24f87d1029e63"
+    },
+    {
+      "route": "assets/ibm-plex-mono-cyrillic-ext-400-normal-D3cSlaqY.woff2",
+      "status": 200,
+      "bytes": 6348,
+      "encoding": "identity",
+      "sha256": "7d9be6eb666020275f19ffaede292afac93a572493b3403c1f73b4d70d106486"
+    },
+    {
+      "route": "assets/ibm-plex-mono-extra-400-normal-CxmUuivM.woff2",
+      "status": 200,
+      "bytes": 6628,
+      "encoding": "identity",
+      "sha256": "55f8ab1df25bc301f1ab90359ff6bd02b3ccb5b57386eadad1710541c2531002"
+    },
+    {
+      "route": "assets/ibm-plex-mono-latin-400-normal-pQfRb10J.woff2",
+      "status": 200,
+      "bytes": 13948,
+      "encoding": "identity",
+      "sha256": "b398bb9ac5851a7f30984dc501741f90fe57ee6d33280d5c9d7ee9bc63ca11c8"
+    },
+    {
+      "route": "assets/ibm-plex-mono-latin-ext-400-normal-DNGzVuFP.woff2",
+      "status": 200,
+      "bytes": 12112,
+      "encoding": "identity",
+      "sha256": "551db3bf9d398498cede7159f1e25bba04d9cc545a17cf07aba07e635533a89f"
+    },
+    {
+      "route": "assets/ibm-plex-mono-symbols2-400-normal-Dl9Kjps0.woff2",
+      "status": 200,
+      "bytes": 4560,
+      "encoding": "identity",
+      "sha256": "dc1d1648ee563e94f038187d71043a3d87e813f846762d45286b30d8a48664b8"
+    },
+    {
+      "route": "assets/ibm-plex-mono-vietnamese-400-normal-C25O_gUR.woff2",
+      "status": 200,
+      "bytes": 5060,
+      "encoding": "identity",
+      "sha256": "9efb7a12c1198dfb0d1348f0f4e73bf4c72770c22d236b3bfe20900476a5f9f0"
+    },
+    {
+      "route": "assets/index-8Sx8SFgL.css",
+      "status": 200,
+      "bytes": 73950,
+      "encoding": "identity",
+      "sha256": "18180fa188ca39ac955ee40e6a6af38b4447c141e4f2cacda1b1c558e222c504"
+    },
+    {
+      "route": "assets/index-Dwh1-sAP.js",
+      "status": 200,
+      "bytes": 1165212,
+      "encoding": "identity",
+      "sha256": "083583f1946766cadc39a2794cc73d7323e0a93655a49e8f46e017c4563042d0"
+    },
+    {
+      "route": "assets/inter-cyrillic-ext-wght-normal-BG0jYTdU.woff2",
+      "status": 200,
+      "bytes": 25008,
+      "encoding": "identity",
+      "sha256": "72df9828b1f4f9188360171a63a4d799c4bbb90c9bb4aa0783ec0f639f48a578"
+    },
+    {
+      "route": "assets/inter-cyrillic-wght-normal-D0yUc97B.woff2",
+      "status": 200,
+      "bytes": 18084,
+      "encoding": "identity",
+      "sha256": "0d5174e53fd0f68a521bda9803aaf8a0ad223f3093c2c7a7fc3c9e261b2f47e9"
+    },
+    {
+      "route": "assets/inter-extra-wght-normal-CwWlnjR_.woff2",
+      "status": 200,
+      "bytes": 106084,
+      "encoding": "identity",
+      "sha256": "c60bec5394d4b43b221bb24728962b1d261e90bf8b69ed483726d44d1a09e11a"
+    },
+    {
+      "route": "assets/inter-greek-ext-wght-normal-C3crNfvN.woff2",
+      "status": 200,
+      "bytes": 10532,
+      "encoding": "identity",
+      "sha256": "c6fe6df2ee08bcd8c79e2c50db965f03dcf12a63a49233402a2a8a6bdfce4f57"
+    },
+    {
+      "route": "assets/inter-greek-wght-normal-BtSaepdR.woff2",
+      "status": 200,
+      "bytes": 18308,
+      "encoding": "identity",
+      "sha256": "82e58a8dd5ed367f44a68d569ca5b1dbf8829881a6f2caf945961eedd59213c1"
+    },
+    {
+      "route": "assets/inter-latin-ext-wght-normal-DZcvxkTI.woff2",
+      "status": 200,
+      "bytes": 81768,
+      "encoding": "identity",
+      "sha256": "94a98d06adb9dec204fdd3e93b5f4358959297d6757c6643a48b780ee71ffe4b"
+    },
+    {
+      "route": "assets/inter-latin-wght-normal-CPo4TwZS.woff2",
+      "status": 200,
+      "bytes": 46628,
+      "encoding": "identity",
+      "sha256": "a2e46a1e7f9840d0f73f82010cb9acc0dd4e625de19e29b5b0ecf7ad14d27750"
+    },
+    {
+      "route": "assets/inter-vietnamese-wght-normal-DKY3fCyw.woff2",
+      "status": 200,
+      "bytes": 9332,
+      "encoding": "identity",
+      "sha256": "eee01ddd86492d5b424c871c66fd08971ac511ab9db412c1b8a87a9d266dd180"
+    },
+    {
+      "route": "assets/libjpegturbowasm_decode-_5_Q5Tc9.wasm",
+      "status": 200,
+      "bytes": 299002,
+      "encoding": "identity",
+      "sha256": "a8d104602540b9e7aeefeaac23af7380f40c5a3460291d40246a26783929a696"
+    },
+    {
+      "route": "assets/local-DqfYJHvl.js",
+      "status": 200,
+      "bytes": 2243,
+      "encoding": "identity",
+      "sha256": "6878ae7213baa01be1c7cdb0ad6d7ca4c3e5c75395d00936232e57512afabf15"
+    },
+    {
+      "route": "assets/local.worker-C9LkaKmv.js",
+      "status": 200,
+      "bytes": 172606,
+      "encoding": "identity",
+      "sha256": "b8d66b4a819f76af37240044433e48c65dc15f7f7a9f33741df5ac358b755a87"
+    },
+    {
+      "route": "assets/lz4-BNg2AEuB.js",
+      "status": 200,
+      "bytes": 36216,
+      "encoding": "identity",
+      "sha256": "9a2a547b81626947c2f0d477cf36accdc2669d8153cf1db5b60711cadc0bf588"
+    },
+    {
+      "route": "assets/mesh-BLJr2RtC.js",
+      "status": 200,
+      "bytes": 269128,
+      "encoding": "identity",
+      "sha256": "fb7e61981266695e5c0e848bd8049d4668cdd03167295a6659e4e534d04e6eff"
+    },
+    {
+      "route": "assets/niivue-BQlPMbF0.js",
+      "status": 200,
+      "bytes": 875556,
+      "encoding": "identity",
+      "sha256": "261fc4cfe4a2a550959abbf64375fc970b439694ec8de8d629fb90fcb7cbf5a1"
+    },
+    {
+      "route": "assets/openjpegwasm_decode-BP3l1OXH.wasm",
+      "status": 200,
+      "bytes": 260334,
+      "encoding": "identity",
+      "sha256": "5aff4e65444480a402898fe7369a9d2bc77e8181f858fc0d10150b2dabf07dee"
+    },
+    {
+      "route": "assets/projection.worker-BeRCG6RY.js",
+      "status": 200,
+      "bytes": 1907,
+      "encoding": "identity",
+      "sha256": "81b7e5b8a38b43e5808c86a4df20915fab3d1c6fc600791d5f9c6286ec6778f7"
+    },
+    {
+      "route": "assets/render-C2RfMIfj.js",
+      "status": 200,
+      "bytes": 2702128,
+      "encoding": "identity",
+      "sha256": "49faa28d8465c3e6904d3e315424f581294729ba065845affcef358ede139779"
+    },
+    {
+      "route": "assets/zstd-BE6vVklR.js",
+      "status": 200,
+      "bytes": 747027,
+      "encoding": "identity",
+      "sha256": "ec4db5037ba5ac03f0b13b3b825ed2d048d04280ece151377712b85388e74222"
+    },
+    {
+      "route": "cases/cox/labels.5816598640.nii.gz",
+      "status": 200,
+      "bytes": 38534,
+      "encoding": "gzip",
+      "sha256": "581659864081cc8f7fb09910c20dec76a12bb920a1e6c35c9b8bd64ca6cd9e43"
+    },
+    {
+      "route": "cases/cox/manifest.json",
+      "status": 200,
+      "bytes": 1594,
+      "encoding": "identity",
+      "sha256": "355a0bf9949997d88cc67e84757f3b2992e684f21d0b880743c1f08ac10a41c9"
+    },
+    {
+      "route": "cases/cox/mesh.d5d01f0e82.glb",
+      "status": 200,
+      "bytes": 137732,
+      "encoding": "identity",
+      "sha256": "d5d01f0e82d243d59d42694d6eb04074a441cb973ef02b0f63fbbb3f7815f64e"
+    },
+    {
+      "route": "cases/glioma/flair-preview.a182b7e781.nii.gz",
+      "status": 200,
+      "bytes": 286778,
+      "encoding": "gzip",
+      "sha256": "a182b7e781f8a82a5681a9347109f68d3248ba54754a8c9425cbe37bfabae2bf"
+    },
+    {
+      "route": "cases/glioma/flair.37fe85e092.nii.gz",
+      "status": 200,
+      "bytes": 2166056,
+      "encoding": "gzip",
+      "sha256": "37fe85e092b2915d38e4c0ec3c8dcbad4544a427f1a5f04df1e05b171bb708cf"
+    },
+    {
+      "route": "cases/glioma/labels.49626719fa.nii.gz",
+      "status": 200,
+      "bytes": 100444,
+      "encoding": "gzip",
+      "sha256": "49626719fa4dab8da6c6b0f205e46f89947acb670e0a71b85567dd8961034e01"
+    },
+    {
+      "route": "cases/glioma/manifest.json",
+      "status": 200,
+      "bytes": 3304,
+      "encoding": "identity",
+      "sha256": "9ad59c5354427817311722c0e65549c6234c89613c2713632c9aa240ec9d74b4"
+    },
+    {
+      "route": "cases/glioma/mesh.409202b69c.glb",
+      "status": 200,
+      "bytes": 166980,
+      "encoding": "identity",
+      "sha256": "409202b69cbe10379473bca1eb18e27160efd734be7edf3bbfb275c323e0d707"
+    },
+    {
+      "route": "cases/glioma/t1_c-preview.63dd712e5f.nii.gz",
+      "status": 200,
+      "bytes": 268816,
+      "encoding": "gzip",
+      "sha256": "63dd712e5ff26811ef6e69e5d01b9f1accc0ef0b91e478ee5a3406d9072ccec2"
+    },
+    {
+      "route": "cases/glioma/t1_c.2e83be9f55.nii.gz",
+      "status": 200,
+      "bytes": 1984747,
+      "encoding": "gzip",
+      "sha256": "2e83be9f55ebcd895528fde42e1480a007e6d98fff40e8a5deab063884d87a6e"
+    },
+    {
+      "route": "cases/neck/labels.47017e46df.nii.gz",
+      "status": 200,
+      "bytes": 38541,
+      "encoding": "gzip",
+      "sha256": "47017e46df92e851078067ba6bf0c9ca98a8fd10c58844f073ef4cba0791a54e"
+    },
+    {
+      "route": "cases/neck/manifest.json",
+      "status": 200,
+      "bytes": 1598,
+      "encoding": "identity",
+      "sha256": "de8ca568bb580375799b88db5b49366e6eb1e8e8577f0afb3d52d532873cfeda"
+    },
+    {
+      "route": "cases/neck/mesh.1521cbb810.glb",
+      "status": 200,
+      "bytes": 139804,
+      "encoding": "identity",
+      "sha256": "1521cbb810fd8ba053287abb5da3f9e001e720adcfbea53a4147c23c10a27d20"
+    },
+    {
+      "route": "cases/pdac/ct-preview.4cb2d258a3.nii.gz",
+      "status": 200,
+      "bytes": 2105421,
+      "encoding": "gzip",
+      "sha256": "4cb2d258a3b3dd18743b8961223533f944c8684e22ba66a41222eaa133aec422"
+    },
+    {
+      "route": "cases/pdac/ct.34e2c5a23b.nii.gz",
+      "status": 200,
+      "bytes": 15934266,
+      "encoding": "gzip",
+      "sha256": "34e2c5a23bcbcd1ef772470ead63e887f49e7e824393e73c3c9307cf568f8389"
+    },
+    {
+      "route": "cases/pdac/labels.8ddbf099b0.nii.gz",
+      "status": 200,
+      "bytes": 65135,
+      "encoding": "gzip",
+      "sha256": "8ddbf099b0c1a0f2a42cb055e968620de678d9363fd7fff0ea7715dfa030f403"
+    },
+    {
+      "route": "cases/pdac/manifest.json",
+      "status": 200,
+      "bytes": 2389,
+      "encoding": "identity",
+      "sha256": "1608487b586277af3f81a5b9cdd6c2b557abb2a7647ee96bbc17d58656587514"
+    },
+    {
+      "route": "cases/pdac/mesh.81d7302209.glb",
+      "status": 200,
+      "bytes": 158580,
+      "encoding": "identity",
+      "sha256": "81d730220905070d50a00bb8f06f4b01d33b34e19ca8af172e31289c9a5700a5"
+    },
+    {
+      "route": "cases/stroke/adc-preview.c6df8f82ac.nii.gz",
+      "status": 200,
+      "bytes": 180425,
+      "encoding": "gzip",
+      "sha256": "c6df8f82acf0163cab627ecc5cbf08c6a400b17e1e36372cc88ae37860a634d6"
+    },
+    {
+      "route": "cases/stroke/adc.b41901227f.nii.gz",
+      "status": 200,
+      "bytes": 1377469,
+      "encoding": "gzip",
+      "sha256": "b41901227f68cf6ed0876456a5d58100cd8902b302bc8b81396e3f01b85b15fe"
+    },
+    {
+      "route": "cases/stroke/dwi-preview.4425c225b6.nii.gz",
+      "status": 200,
+      "bytes": 139603,
+      "encoding": "gzip",
+      "sha256": "4425c225b62621277f84091c402b5cd6bba963303d5116b0e46c1e17a657a51d"
+    },
+    {
+      "route": "cases/stroke/dwi.2ebdd0c320.nii.gz",
+      "status": 200,
+      "bytes": 1024910,
+      "encoding": "gzip",
+      "sha256": "2ebdd0c32065924b0c4ffe12e0afd69e9999469bd51ad0dde64219c59d6e4157"
+    },
+    {
+      "route": "cases/stroke/labels.46893c213c.nii.gz",
+      "status": 200,
+      "bytes": 64283,
+      "encoding": "gzip",
+      "sha256": "46893c213cd2f38b9b0afe9cc9a251ba8d77d6c4d8687f0d5358ceb7a8abb68d"
+    },
+    {
+      "route": "cases/stroke/manifest.json",
+      "status": 200,
+      "bytes": 3275,
+      "encoding": "identity",
+      "sha256": "d8c2b73c5a29d44c4f1ecc28f0a22bcfe49d0f0472b5013e033a322177e7299f"
+    },
+    {
+      "route": "cases/stroke/mesh.cd628d4ae9.glb",
+      "status": 200,
+      "bytes": 168188,
+      "encoding": "identity",
+      "sha256": "cd628d4ae991fb74e09ccad3c2b287832d000440db4a740c6dce357d1d4c8b22"
+    },
+    {
+      "route": "cases/xray/cox.fd8cb2108d.webp",
+      "status": 200,
+      "bytes": 104250,
+      "encoding": "identity",
+      "sha256": "fd8cb2108dcbdb5291571a0e914e9ab2325aa60fc47396c9778064b2549d0aa5"
+    },
+    {
+      "route": "cases/xray/neck.81ad96026b.webp",
+      "status": 200,
+      "bytes": 447018,
+      "encoding": "identity",
+      "sha256": "81ad96026bccc24c577f6da009be08ddae4f3a814df3b82f158323699e0d4985"
+    },
+    {
+      "route": "cases/xray/normal-ap.e5e444b4cb.webp",
+      "status": 200,
+      "bytes": 703178,
+      "encoding": "identity",
+      "sha256": "e5e444b4cbff70320e85f95b7899cc3c3715dc61da8dbbedfcaa3d8a891d72b6"
+    },
+    {
+      "route": "cases/xray/normal-hip.7477f0462b.webp",
+      "status": 200,
+      "bytes": 518810,
+      "encoding": "identity",
+      "sha256": "7477f0462bb63aaa1315c5c6e8389dbab0c19a946f0b0e3ae341cea776e9adf9"
+    },
+    {
+      "route": "cases/xray/pa.168e2cb751.webp",
+      "status": 200,
+      "bytes": 971404,
+      "encoding": "identity",
+      "sha256": "168e2cb751a3c8e55cda36ce748de08e30ddc03f58c81626ac88bfb8a219121f"
+    },
+    {
+      "route": "icon.svg",
+      "status": 200,
+      "bytes": 304,
+      "encoding": "identity",
+      "sha256": "e9c5755f8b99915ee489eda9931ebcf7a39bd3c5d6ef3f70ba40b74f072a079e"
+    },
+    {
+      "route": "index.html",
+      "status": 200,
+      "bytes": 1335,
+      "encoding": "identity",
+      "sha256": "b8e222f50f5d831f8658ecd02e0b86ee169ecafaaf6a246f892ac82c2101c73a"
+    },
+    {
+      "route": "manifest.webmanifest",
+      "status": 200,
+      "bytes": 582,
+      "encoding": "identity",
+      "sha256": "35b5277e63c505a405cd5d64a82fdd042ed63814784098cc844353d57a74c292"
+    },
+    {
+      "route": "models/abdomen/mesh.0719c8832b.glb",
+      "status": 200,
+      "bytes": 2023544,
+      "encoding": "identity",
+      "sha256": "0719c8832b051b842a6e8cb9e7ec1d548d3e2efa39f728c0d9b1288447bafda2"
+    },
+    {
+      "route": "models/brain/mesh.f3d656cfbc.glb",
+      "status": 200,
+      "bytes": 2105868,
+      "encoding": "identity",
+      "sha256": "f3d656cfbce83d4e57bf04dbb6fd5837519ab0fddd2a7d99ef00630cde4c2c29"
+    },
+    {
+      "route": "models/cervical/mesh.3867267888.glb",
+      "status": 200,
+      "bytes": 252628,
+      "encoding": "identity",
+      "sha256": "3867267888f813aa3375335957b36f2b11c25b78be2b3704c6a12ad9cd3e4bc9"
+    },
+    {
+      "route": "models/face/mesh.0f51875b00.glb",
+      "status": 200,
+      "bytes": 373572,
+      "encoding": "identity",
+      "sha256": "0f51875b00be3b51b4f30406adc79809f47ce4cd0ad7ccd10cddf1c531b056ef"
+    },
+    {
+      "route": "models/head/mesh.bcbdb21927.glb",
+      "status": 200,
+      "bytes": 724476,
+      "encoding": "identity",
+      "sha256": "bcbdb21927c23c6dcd5c76d84448d89e41efb751702de8949fcbc203c97d0860"
+    },
+    {
+      "route": "models/knee/mesh.2ea75018ed.glb",
+      "status": 200,
+      "bytes": 284340,
+      "encoding": "identity",
+      "sha256": "2ea75018ed6f0da1e701e20cf454d0ea2b0aacb90db4b22ba659662bd19413e6"
+    },
+    {
+      "route": "models/neck-mr/mesh.a9461e6d4a.glb",
+      "status": 200,
+      "bytes": 198816,
+      "encoding": "identity",
+      "sha256": "a9461e6d4a84a441281c866c0dc1ec7071818bd3b58bd1770a38f196aba2edc0"
+    },
+    {
+      "route": "models/pericardial/mesh.3832058e3c.glb",
+      "status": 200,
+      "bytes": 248912,
+      "encoding": "identity",
+      "sha256": "3832058e3cf1e24362c8dfb576b0c80650aa34b3b7b0485c0b4dd0f0479832a9"
+    },
+    {
+      "route": "models/pleural/mesh.838a1b9bd7.glb",
+      "status": 200,
+      "bytes": 332256,
+      "encoding": "identity",
+      "sha256": "838a1b9bd7b3f6749226d24dcd26360a26f5bc208245b81d6561412f122d81bf"
+    },
+    {
+      "route": "models/renal/mesh.eaa8e07307.glb",
+      "status": 200,
+      "bytes": 98692,
+      "encoding": "identity",
+      "sha256": "eaa8e07307db3505404aedcb3844e4f92755a5533f002024642d9dff0fe9b4cd"
+    },
+    {
+      "route": "models/thorax/mesh.f71299f563.glb",
+      "status": 200,
+      "bytes": 1571564,
+      "encoding": "identity",
+      "sha256": "f71299f5637847688562f586c517d5cf117d8d82af4c156d756f073fba586b56"
+    },
+    {
+      "route": "sw.js",
+      "status": 200,
+      "bytes": 11941,
+      "encoding": "identity",
+      "sha256": "27bf287f32c00eb1687186db7beb805f617eb9e544ba432485b509d30b91c96f"
+    },
+    {
+      "route": "third-party.txt",
+      "status": 200,
+      "bytes": 166774,
+      "encoding": "identity",
+      "sha256": "801a864e64a19f966b30c18a4b5643465945e4b1f89eff65aa56156644b5a56d"
+    },
+    {
+      "route": "volumes/abdomen/ct.4a3cec3426.nii.gz",
+      "status": 200,
+      "bytes": 14658108,
+      "encoding": "gzip",
+      "sha256": "4a3cec3426dbf2a1b49ea3398a6eeaee92406ea49fe86847bcb8137513bc26d9"
+    },
+    {
+      "route": "volumes/abdomen/labels.74c1766f2d.nii.gz",
+      "status": 200,
+      "bytes": 512300,
+      "encoding": "gzip",
+      "sha256": "74c1766f2d63bf87d42f56600ccdc79cf83b868d475396ebeaae5813865c30c0"
+    },
+    {
+      "route": "volumes/abdomen/manifest.json",
+      "status": 200,
+      "bytes": 16316,
+      "encoding": "identity",
+      "sha256": "135239da0c80ecbb3d88e14ec1c9a136de1a9de3ae06acb35e921e2b560c33d9"
+    },
+    {
+      "route": "volumes/abdomen/preview.b0fa88d85b.nii.gz",
+      "status": 200,
+      "bytes": 1935148,
+      "encoding": "gzip",
+      "sha256": "b0fa88d85b2acf2ab9589070d08911ea5202897f7c0bf3b2b1f7d1c7980c8601"
+    },
+    {
+      "route": "volumes/brain/T1-preview.8373a5fb8b.nii.gz",
+      "status": 200,
+      "bytes": 1725404,
+      "encoding": "gzip",
+      "sha256": "8373a5fb8b88414b4951fd96f4d873d3df0490cf7d74b82e9e6f04242a966523"
+    },
+    {
+      "route": "volumes/brain/T1.e2a9770a8f.nii.gz",
+      "status": 200,
+      "bytes": 13188086,
+      "encoding": "gzip",
+      "sha256": "e2a9770a8f100f24c9288604446b8d119590f4335f691169d3263af5efefc3a3"
+    },
+    {
+      "route": "volumes/brain/T2-preview.2a47af2d50.nii.gz",
+      "status": 200,
+      "bytes": 446021,
+      "encoding": "gzip",
+      "sha256": "2a47af2d50b4e3b5bc9804d1b04095e5d31dc51abc7c2d897120295d4b8dcd5f"
+    },
+    {
+      "route": "volumes/brain/T2.8805d1b7ef.nii.gz",
+      "status": 200,
+      "bytes": 3418130,
+      "encoding": "gzip",
+      "sha256": "8805d1b7ef1326be83c62c2895f27970750eaddd8c33cd1d3a686f5849037d2b"
+    },
+    {
+      "route": "volumes/brain/labels.c72491ebb9.nii.gz",
+      "status": 200,
+      "bytes": 268549,
+      "encoding": "gzip",
+      "sha256": "c72491ebb9b48aca3b45d159b0dc44b6cea407d9b7aa6cc61699b0adcdcf4984"
+    },
+    {
+      "route": "volumes/brain/manifest.json",
+      "status": 200,
+      "bytes": 18460,
+      "encoding": "identity",
+      "sha256": "90b4ab2cf7bf5386c52deccdf92883343e073e93508302d92b93fb569b8d91b8"
+    },
+    {
+      "route": "volumes/cervical/ct.35abe205f9.nii.gz",
+      "status": 200,
+      "bytes": 2194744,
+      "encoding": "gzip",
+      "sha256": "35abe205f9f67391321e41c8075f44c2f60ac5e4491437719cca0b49764db2ab"
+    },
+    {
+      "route": "volumes/cervical/labels.0c30f428f1.nii.gz",
+      "status": 200,
+      "bytes": 42588,
+      "encoding": "gzip",
+      "sha256": "0c30f428f10849a1e120b4e6977bc82ecac1c66b34dfb884b98f6044342d35b9"
+    },
+    {
+      "route": "volumes/cervical/manifest.json",
+      "status": 200,
+      "bytes": 8590,
+      "encoding": "identity",
+      "sha256": "7468c13410f106e15e27d8c7c25fa8fcf4b2995df41e0f57d5849e91ae916cc7"
+    },
+    {
+      "route": "volumes/cervical/preview.f97c754a7f.nii.gz",
+      "status": 200,
+      "bytes": 291800,
+      "encoding": "gzip",
+      "sha256": "f97c754a7f237fd47266f65d2948d33f68e13b51f10ed52f7a783d355dee7f5d"
+    },
+    {
+      "route": "volumes/face/ct.c1bbd23093.nii.gz",
+      "status": 200,
+      "bytes": 4129189,
+      "encoding": "gzip",
+      "sha256": "c1bbd230935d01a760fb2722c33c02c00e14647e5407a180afb75aeab56140f8"
+    },
+    {
+      "route": "volumes/face/labels.cde4133098.nii.gz",
+      "status": 200,
+      "bytes": 66262,
+      "encoding": "gzip",
+      "sha256": "cde41330984cc957419e7702aab39ba51f48f72983dd2b697f9afc56d535b6d7"
+    },
+    {
+      "route": "volumes/face/manifest.json",
+      "status": 200,
+      "bytes": 9015,
+      "encoding": "identity",
+      "sha256": "19bb6164b4def7dd74f546d40e582d118c28aa54045f5aefd2b7f3c47fc9b7b2"
+    },
+    {
+      "route": "volumes/face/preview.d8850cdf11.nii.gz",
+      "status": 200,
+      "bytes": 535538,
+      "encoding": "gzip",
+      "sha256": "d8850cdf113c3d4e0fab45c528fe88e54281ec1068da6fbad87b8e606fd526f8"
+    },
+    {
+      "route": "volumes/head/ct.398019f883.nii.gz",
+      "status": 200,
+      "bytes": 4204332,
+      "encoding": "gzip",
+      "sha256": "398019f88357c01ddab2f0f250863897454f5a20e4489c76542eaa037f8a91fe"
+    },
+    {
+      "route": "volumes/head/labels.159390f897.nii.gz",
+      "status": 200,
+      "bytes": 105562,
+      "encoding": "gzip",
+      "sha256": "159390f89717dec61435dd92e16923da7e3ef0534fb8a45459d722f5626710d3"
+    },
+    {
+      "route": "volumes/head/manifest.json",
+      "status": 200,
+      "bytes": 3414,
+      "encoding": "identity",
+      "sha256": "5d94307d083a27c7072dfa372cff58c59e4a12e5aed56549f96e83c68d8b5774"
+    },
+    {
+      "route": "volumes/head/preview.8969c86f02.nii.gz",
+      "status": 200,
+      "bytes": 550982,
+      "encoding": "gzip",
+      "sha256": "8969c86f0297fd19e38e497cc52c88431855aa9bf095aec87ea8204f6eb0e637"
+    },
+    {
+      "route": "volumes/knee/T1-FS-preview.687deede9b.nii.gz",
+      "status": 200,
+      "bytes": 278747,
+      "encoding": "gzip",
+      "sha256": "687deede9b5eb010faab916fb5fcd32e5db9f4e6b691a943c2540ceea96f0ca8"
+    },
+    {
+      "route": "volumes/knee/T1-FS.5011d2ae34.nii.gz",
+      "status": 200,
+      "bytes": 2135434,
+      "encoding": "gzip",
+      "sha256": "5011d2ae340599dc2090ea15c3a01e2399bbdaffb67942e1328450b3fd135fa0"
+    },
+    {
+      "route": "volumes/knee/labels.f2f26a43bb.nii.gz",
+      "status": 200,
+      "bytes": 59323,
+      "encoding": "gzip",
+      "sha256": "f2f26a43bb27b4f031b0cb17fe8ddd825995f8943b785e5a5a3ddb558bab57d5"
+    },
+    {
+      "route": "volumes/knee/manifest.json",
+      "status": 200,
+      "bytes": 3212,
+      "encoding": "identity",
+      "sha256": "dc583fa89a09ed2c7ace6c38a22a62fb80f8c09142b9640e10c2f4fca225b704"
+    },
+    {
+      "route": "volumes/neck-mr/labels.563fa3539d.nii.gz",
+      "status": 200,
+      "bytes": 26043,
+      "encoding": "gzip",
+      "sha256": "563fa3539d054c448ef562efb3c0738ce52b5d32142deed3a4cde8e71079aa1e"
+    },
+    {
+      "route": "volumes/neck-mr/manifest.json",
+      "status": 200,
+      "bytes": 4838,
+      "encoding": "identity",
+      "sha256": "72597c76018d37669af54e580ff1f2b1111698b59eb435e004e1cf365f11e2ac"
+    },
+    {
+      "route": "volumes/neck-mr/preview.edc006f04c.nii.gz",
+      "status": 200,
+      "bytes": 365254,
+      "encoding": "gzip",
+      "sha256": "edc006f04c164849403c65b2aa8646f46c14db030b4f30a7dcbf23a0f10b137a"
+    },
+    {
+      "route": "volumes/neck-mr/se.9631d34763.nii.gz",
+      "status": 200,
+      "bytes": 2677260,
+      "encoding": "gzip",
+      "sha256": "9631d34763163a2875e2d7a3c5dc8172ccc0ee00153c1f46ab2ceca058a4cd30"
+    },
+    {
+      "route": "volumes/pericardial/ct.d829eed1af.nii.gz",
+      "status": 200,
+      "bytes": 11712913,
+      "encoding": "gzip",
+      "sha256": "d829eed1afc72f607f39ab1c94dd842fcd57782a8319a15e7ffad9b6a1345b33"
+    },
+    {
+      "route": "volumes/pericardial/labels.3976f303b6.nii.gz",
+      "status": 200,
+      "bytes": 196529,
+      "encoding": "gzip",
+      "sha256": "3976f303b6a29f7ad415f1fe064d2e0913e7e467a6f60a596faa8033abfdf80f"
+    },
+    {
+      "route": "volumes/pericardial/manifest.json",
+      "status": 200,
+      "bytes": 2181,
+      "encoding": "identity",
+      "sha256": "a1f6f5a29123525c54b3a0e74c9e27ae8e1b3bbe0fff65aeded1552e0bf06fc0"
+    },
+    {
+      "route": "volumes/pericardial/preview.3ed73cd8a8.nii.gz",
+      "status": 200,
+      "bytes": 1566222,
+      "encoding": "gzip",
+      "sha256": "3ed73cd8a8850ac3c79436918ddb16a442ba5b0fe6ac3ec0a257a8ccb97fa939"
+    },
+    {
+      "route": "volumes/pleural/ct.78ca786b69.nii.gz",
+      "status": 200,
+      "bytes": 12117437,
+      "encoding": "gzip",
+      "sha256": "78ca786b691eeae07eb2cc816eef8d1f31a1e9f3bed0cc37863166bb86550174"
+    },
+    {
+      "route": "volumes/pleural/labels.c82a4a2f3d.nii.gz",
+      "status": 200,
+      "bytes": 240771,
+      "encoding": "gzip",
+      "sha256": "c82a4a2f3dcd1bfdb5404c6133d0e79f94fa7a304328cef60305f96f34d6e526"
+    },
+    {
+      "route": "volumes/pleural/manifest.json",
+      "status": 200,
+      "bytes": 2159,
+      "encoding": "identity",
+      "sha256": "202c41e067ed560fe0bc4f23d0dee809717d71861334ab1347b5fefe0616db7a"
+    },
+    {
+      "route": "volumes/pleural/preview.fa95e5dfe2.nii.gz",
+      "status": 200,
+      "bytes": 1602222,
+      "encoding": "gzip",
+      "sha256": "fa95e5dfe236b3f4589f7a4ec3c390a3248a9874ec6aeea19ed374b5720d9b06"
+    },
+    {
+      "route": "volumes/renal/ct.9c8f13690a.nii.gz",
+      "status": 200,
+      "bytes": 8794136,
+      "encoding": "gzip",
+      "sha256": "9c8f13690a17c0a54290696c48cf2ad58bbe953d75cedfbeed25a1d308cd456a"
+    },
+    {
+      "route": "volumes/renal/labels.5178ee1b94.nii.gz",
+      "status": 200,
+      "bytes": 59378,
+      "encoding": "gzip",
+      "sha256": "5178ee1b94a1ee231fcb0746ee3d73d03f091f3d46e55190fc09ca6f4a791fec"
+    },
+    {
+      "route": "volumes/renal/manifest.json",
+      "status": 200,
+      "bytes": 2176,
+      "encoding": "identity",
+      "sha256": "94a09276764ee507bdb0bb5a69191879d846401755d8a4ba0c14c12c4e0aef69"
+    },
+    {
+      "route": "volumes/renal/preview.b2c5c49f3b.nii.gz",
+      "status": 200,
+      "bytes": 1145820,
+      "encoding": "gzip",
+      "sha256": "b2c5c49f3bcd96e179c97210f6cc63b648f335fdcb6d2075742a0f54032ce5ad"
+    },
+    {
+      "route": "volumes/thorax/ct.0fd9707726.nii.gz",
+      "status": 200,
+      "bytes": 12425067,
+      "encoding": "gzip",
+      "sha256": "0fd970772689411f6a3bcfd650f3f874ebdf7022f0ca7515cc3b67210355d52e"
+    },
+    {
+      "route": "volumes/thorax/labels.325f8d0cc5.nii.gz",
+      "status": 200,
+      "bytes": 350037,
+      "encoding": "gzip",
+      "sha256": "325f8d0cc5ce53ba4cb94d0a3087f1bfc823c1075020e6f2b193aa3691cfa3a4"
+    },
+    {
+      "route": "volumes/thorax/manifest.json",
+      "status": 200,
+      "bytes": 29544,
+      "encoding": "identity",
+      "sha256": "601b205cdf8085b27188ac4fe722b9018c30a31fbfc631da83b2c01027c95b9f"
+    },
+    {
+      "route": "volumes/thorax/preview.9da6c0453f.nii.gz",
+      "status": 200,
+      "bytes": 1633450,
+      "encoding": "gzip",
+      "sha256": "9da6c0453f8c7453e4b06d658697e3d60614812b53a17cb8eb41ab8eb613e161"
+    }
+  ]
+}

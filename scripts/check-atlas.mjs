@@ -410,7 +410,7 @@ async function exam() {
     assert.deepEqual(e.ids, ids)
   }
   await see('#exam-result')
-  assert.equal(cases.size, 5)
+  assert.equal(cases.size, Math.min(ids.length, new Set(questions.map((q) => q.dataset)).size))
   assert.match(await loc('#exam-result').innerText(), /5 \/ 10/)
   assert.equal(await p.locator('[data-result]').count(), 10)
   const record = await review()
@@ -425,7 +425,7 @@ async function exam() {
   assert.deepEqual(new Set(retry.ids), new Set(ids.filter((_, i) => i % 2)))
   pass(
     3,
-    'Randomized exam over all five studies, masks scored by native ID, reload/resume, inspect a result, retry only misses',
+    'Randomized exam balanced by study, masks scored by native ID, reload/resume, inspect a result, retry only misses',
   )
   // Advance the clock, not application state. Timeout must grade all remaining
   // questions once, even if the user is interacting with the image.

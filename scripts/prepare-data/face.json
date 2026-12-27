@@ -1,0 +1,27 @@
+{
+  "id": "face",
+  "study": "s1107",
+  "crop": [[53, 182], [76, 219], [49, 204]],
+  "rightLeftPairs": [[10, 11]],
+  "labels": {
+    "1": ["face:mandible"],
+    "2": ["jaw:upper_jawbone", "face:skull", "skull"],
+    "3": ["face:teeth_lower"],
+    "4": ["face:teeth_upper"],
+    "5": ["face:sinus_maxillary"],
+    "6": ["face:sinus_frontal"],
+    "7": ["larynx:larynx_air"],
+    "8": ["larynx:hyoid"],
+    "9": ["larynx:thyroid_cartilage"],
+    "10": ["vessels:internal_carotid_artery_right"],
+    "11": ["vessels:internal_carotid_artery_left"],
+    "12": ["vessels:internal_jugular_vein_right"],
+    "13": ["vertebrae_C1"],
+    "14": ["vertebrae_C2"],
+    "15": ["vertebrae_C3"],
+    "16": ["vertebrae_C4"],
+    "17": ["vertebrae_C5"],
+    "18": ["vertebrae_C6"],
+    "19": ["vertebrae_C7"]
+  }
+}

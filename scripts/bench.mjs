@@ -28,6 +28,10 @@ const series =
 assert.ok(!second || series.length > 1, 'No second series in this study')
 const axis = study.initialAxis ?? 'axial'
 const startIndex = study.initialPoint[{ sagittal: 0, coronal: 1, axial: 2 }[axis]]
+// A 20-step forward sweep would overshoot the short cervical MRI grid.
+// Use --sweep=10 only there. Retain 8 warm-ups, then 80 one-slice events.
+const sweep = Number(args.find((a) => a.startsWith('--sweep='))?.slice(8) ?? 20)
+assert.ok(sweep === 10 || sweep === 20, '--sweep must be 10 or 20')
 const labels = args.includes('--labels')
 assert.ok(!labels || (!caseId && !second), 'Measure callouts on a native atlas with a mask')
 const modality = series.length ? 'MRI ' + series[Number(second)] : 'CT'
@@ -57,6 +61,7 @@ const result = {
   area: caseId ? 'pathology' : 'anatomy',
   modality,
   axis,
+  sweep,
   labels,
   mode,
   viewport,
@@ -119,7 +124,7 @@ try {
       await page.mouse.down()
     }
     const samples = await page.evaluate(
-      async ({ kind, x, y, inc }) => {
+      async ({ kind, x, y, inc, sweep }) => {
         const raf = () => new Promise((resolve) => requestAnimationFrame(() => resolve(performance.now())))
         const img = document.querySelector('.scan'),
           model = document.querySelector('.cpu-model'),
@@ -130,9 +135,9 @@ try {
         await raf()
         await raf()
         for (let i = 0; i < 88; i++) {
-          const step = i % 40,
-            delta = step < 20 ? 1 : -1,
-            offset = step < 20 ? step + 1 : 39 - step
+          const step = i % (2 * sweep),
+            delta = step < sweep ? 1 : -1,
+            offset = step < sweep ? step + 1 : 2 * sweep - 1 - step
           const previous = img.dataset.drawn,
             top = grip.style.top,
             left = grip.style.left
@@ -185,7 +190,7 @@ try {
         }
         return out
       },
-      { kind, x, y, inc },
+      { kind, x, y, inc, sweep },
     )
     if (kind === 'drag') await page.mouse.up()
     assert.equal(samples.length, 80)

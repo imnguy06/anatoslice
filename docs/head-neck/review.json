@@ -1,0 +1,1388 @@
+{
+  "date": "2026-12-28",
+  "scope": "Pairwise visual technical inspection by AI, not review by a clinician or other human. Indices are zero-based. RAS+, axial unless noted. Reproduce with scripts/prepare-data/hn_review.py.",
+  "expertConfirmed": false,
+  "instances": 62,
+  "types": 35,
+  "observations": {
+    "head": "Nhiễu trên cửa sổ não và vệt kim loại vùng răng. #1 gộp sọ mặt; yêu cầu đồng thuận với 115 ở mức răng trở xuống để loại viền sót quanh cằm, có thể thiếu xương cạnh răng. #2 không phân các khoang dịch. #4 và #5 gộp trái, phải.",
+    "face": "#2 chỉ vùng hàm trên có đồng thuận; #3/#4 gộp cung. #7 khí chứ không phải thành. #10–12 có 11/15/13 pixel ở lát neo; đã xem thêm các lát Z=18,24,30,36,42,48,52,60,72,84,96,99. #12 chỉ một đoạn nhỏ bên phải. Nhiễu nhiều ở nền cổ.",
+    "cervical": "#8 có thể gồm mô quanh tủy. Bờ cổ cao và chỗ nối với vai bị cắt trường. Các nhãn 13–18 ngoài phạm vi 35 mục, không sửa.",
+    "brain": "Dùng T1 để đối chiếu; không xem T2 là nhãn gốc. Hai bên theo quy ước RAS. Viền nhân sâu, các hồi và khe nhỏ không phải ranh giới lâm sàng.",
+    "neck-mr": "X=15,18,24 là vị trí gốc, kiểm thêm trên các mặt dọc. #1 chứa một phần mỏm răng. #1–6 không đủ cung sau. #8 gồm năm đĩa. Mặt ngang tái tạo có độ phân giải qua lát thấp."
+  },
+  "samples": [
+    {
+      "dataset": "head",
+      "labelId": 1,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        41,
+        70,
+        72
+      ],
+      "pixels": 2984,
+      "image": "head-ax-1.png",
+      "concept": "skull"
+    },
+    {
+      "dataset": "head",
+      "labelId": 2,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        58,
+        61,
+        114
+      ],
+      "pixels": 7112,
+      "image": "head-ax-1.png",
+      "concept": "brain"
+    },
+    {
+      "dataset": "head",
+      "labelId": 3,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        67,
+        118,
+        17
+      ],
+      "pixels": 471,
+      "image": "head-ax-1.png",
+      "concept": "mandible"
+    },
+    {
+      "dataset": "head",
+      "labelId": 4,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        45,
+        118,
+        65
+      ],
+      "pixels": 692,
+      "image": "head-ax-1.png",
+      "concept": "maxsinus"
+    },
+    {
+      "dataset": "head",
+      "labelId": 5,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        62,
+        136,
+        97
+      ],
+      "pixels": 291,
+      "image": "head-ax-1.png",
+      "concept": "frontal"
+    },
+    {
+      "dataset": "face",
+      "labelId": 1,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        70,
+        115,
+        48
+      ],
+      "pixels": 645,
+      "image": "face-ax-1.png",
+      "concept": "mandible"
+    },
+    {
+      "dataset": "face",
+      "labelId": 2,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        66,
+        119,
+        86
+      ],
+      "pixels": 455,
+      "image": "face-ax-1.png",
+      "concept": "maxilla"
+    },
+    {
+      "dataset": "face",
+      "labelId": 3,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        87,
+        96,
+        71
+      ],
+      "pixels": 187,
+      "image": "face-ax-1.png",
+      "concept": "lower"
+    },
+    {
+      "dataset": "face",
+      "labelId": 4,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        52,
+        106,
+        77
+      ],
+      "pixels": 502,
+      "image": "face-ax-1.png",
+      "concept": "upper"
+    },
+    {
+      "dataset": "face",
+      "labelId": 5,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        50,
+        104,
+        105
+      ],
+      "pixels": 906,
+      "image": "face-ax-1.png",
+      "concept": "maxsinus"
+    },
+    {
+      "dataset": "face",
+      "labelId": 6,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        59,
+        125,
+        133
+      ],
+      "pixels": 294,
+      "image": "face-ax-1.png",
+      "concept": "frontal"
+    },
+    {
+      "dataset": "face",
+      "labelId": 7,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        66,
+        69,
+        11
+      ],
+      "pixels": 166,
+      "image": "face-ax-1.png",
+      "concept": "larynx"
+    },
+    {
+      "dataset": "face",
+      "labelId": 8,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        56,
+        80,
+        40
+      ],
+      "pixels": 116,
+      "image": "face-ax-1.png",
+      "concept": "hyoid"
+    },
+    {
+      "dataset": "face",
+      "labelId": 9,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        58,
+        74,
+        19
+      ],
+      "pixels": 180,
+      "image": "face-ax-2.png",
+      "concept": "cartilage"
+    },
+    {
+      "dataset": "face",
+      "labelId": 10,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        89,
+        66,
+        49
+      ],
+      "pixels": 11,
+      "image": "face-ax-2.png",
+      "concept": "ica"
+    },
+    {
+      "dataset": "face",
+      "labelId": 11,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        43,
+        65,
+        47
+      ],
+      "pixels": 15,
+      "image": "face-ax-2.png",
+      "concept": "ica"
+    },
+    {
+      "dataset": "face",
+      "labelId": 12,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        91,
+        63,
+        19
+      ],
+      "pixels": 13,
+      "image": "face-ax-2.png",
+      "concept": "ijv"
+    },
+    {
+      "dataset": "face",
+      "labelId": 13,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        78,
+        55,
+        88
+      ],
+      "pixels": 518,
+      "image": "face-ax-2.png",
+      "concept": "C1"
+    },
+    {
+      "dataset": "face",
+      "labelId": 14,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        65,
+        60,
+        74
+      ],
+      "pixels": 417,
+      "image": "face-ax-2.png",
+      "concept": "C2"
+    },
+    {
+      "dataset": "face",
+      "labelId": 15,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        66,
+        61,
+        61
+      ],
+      "pixels": 414,
+      "image": "face-ax-2.png",
+      "concept": "C3"
+    },
+    {
+      "dataset": "face",
+      "labelId": 16,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        64,
+        59,
+        49
+      ],
+      "pixels": 454,
+      "image": "face-ax-2.png",
+      "concept": "C4"
+    },
+    {
+      "dataset": "face",
+      "labelId": 17,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        65,
+        58,
+        36
+      ],
+      "pixels": 328,
+      "image": "face-ax-3.png",
+      "concept": "C5"
+    },
+    {
+      "dataset": "face",
+      "labelId": 18,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        62,
+        53,
+        25
+      ],
+      "pixels": 287,
+      "image": "face-ax-3.png",
+      "concept": "C6"
+    },
+    {
+      "dataset": "face",
+      "labelId": 19,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        61,
+        45,
+        14
+      ],
+      "pixels": 279,
+      "image": "face-ax-3.png",
+      "concept": "C7"
+    },
+    {
+      "dataset": "cervical",
+      "labelId": 1,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        85,
+        65,
+        119
+      ],
+      "pixels": 574,
+      "image": "cervical-ax-1.png",
+      "concept": "C1"
+    },
+    {
+      "dataset": "cervical",
+      "labelId": 2,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        68,
+        65,
+        109
+      ],
+      "pixels": 453,
+      "image": "cervical-ax-1.png",
+      "concept": "C2"
+    },
+    {
+      "dataset": "cervical",
+      "labelId": 3,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        75,
+        66,
+        95
+      ],
+      "pixels": 570,
+      "image": "cervical-ax-1.png",
+      "concept": "C3"
+    },
+    {
+      "dataset": "cervical",
+      "labelId": 4,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        69,
+        70,
+        83
+      ],
+      "pixels": 570,
+      "image": "cervical-ax-1.png",
+      "concept": "C4"
+    },
+    {
+      "dataset": "cervical",
+      "labelId": 5,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        67,
+        68,
+        71
+      ],
+      "pixels": 622,
+      "image": "cervical-ax-1.png",
+      "concept": "C5"
+    },
+    {
+      "dataset": "cervical",
+      "labelId": 6,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        76,
+        65,
+        59
+      ],
+      "pixels": 461,
+      "image": "cervical-ax-1.png",
+      "concept": "C6"
+    },
+    {
+      "dataset": "cervical",
+      "labelId": 7,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        71,
+        62,
+        45
+      ],
+      "pixels": 357,
+      "image": "cervical-ax-1.png",
+      "concept": "C7"
+    },
+    {
+      "dataset": "cervical",
+      "labelId": 8,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        70,
+        52,
+        116
+      ],
+      "pixels": 215,
+      "image": "cervical-ax-1.png",
+      "concept": "cord"
+    },
+    {
+      "dataset": "cervical",
+      "labelId": 9,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        86,
+        79,
+        36
+      ],
+      "pixels": 252,
+      "image": "cervical-ax-2.png",
+      "concept": "thyroid"
+    },
+    {
+      "dataset": "cervical",
+      "labelId": 10,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        74,
+        69,
+        20
+      ],
+      "pixels": 241,
+      "image": "cervical-ax-2.png",
+      "concept": "trachea"
+    },
+    {
+      "dataset": "cervical",
+      "labelId": 11,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        89,
+        73,
+        20
+      ],
+      "pixels": 31,
+      "image": "cervical-ax-2.png",
+      "concept": "cca"
+    },
+    {
+      "dataset": "cervical",
+      "labelId": 12,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        59,
+        64,
+        2
+      ],
+      "pixels": 30,
+      "image": "cervical-ax-2.png",
+      "concept": "cca"
+    },
+    {
+      "dataset": "cervical",
+      "labelId": 13,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        92,
+        66,
+        20
+      ],
+      "pixels": 106,
+      "image": "cervical-ax-2.png",
+      "concept": null
+    },
+    {
+      "dataset": "cervical",
+      "labelId": 14,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        53,
+        54,
+        3
+      ],
+      "pixels": 60,
+      "image": "cervical-ax-2.png",
+      "concept": null
+    },
+    {
+      "dataset": "cervical",
+      "labelId": 15,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        94,
+        67,
+        6
+      ],
+      "pixels": 130,
+      "image": "cervical-ax-2.png",
+      "concept": null
+    },
+    {
+      "dataset": "cervical",
+      "labelId": 16,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        49,
+        64,
+        8
+      ],
+      "pixels": 81,
+      "image": "cervical-ax-2.png",
+      "concept": null
+    },
+    {
+      "dataset": "cervical",
+      "labelId": 17,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        65,
+        49,
+        4
+      ],
+      "pixels": 96,
+      "image": "cervical-ax-3.png",
+      "concept": null
+    },
+    {
+      "dataset": "cervical",
+      "labelId": 18,
+      "series": "CT",
+      "axis": "Z",
+      "point": [
+        71,
+        69,
+        3
+      ],
+      "pixels": 110,
+      "image": "cervical-ax-3.png",
+      "concept": null
+    },
+    {
+      "dataset": "brain",
+      "labelId": 1,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        108,
+        112,
+        85
+      ],
+      "pixels": 579,
+      "image": "brain-ax-1.png",
+      "concept": "thalamus"
+    },
+    {
+      "dataset": "brain",
+      "labelId": 2,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        84,
+        112,
+        85
+      ],
+      "pixels": 579,
+      "image": "brain-ax-1.png",
+      "concept": "thalamus"
+    },
+    {
+      "dataset": "brain",
+      "labelId": 3,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        108,
+        148,
+        84
+      ],
+      "pixels": 186,
+      "image": "brain-ax-1.png",
+      "concept": "caudate"
+    },
+    {
+      "dataset": "brain",
+      "labelId": 4,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        84,
+        148,
+        84
+      ],
+      "pixels": 186,
+      "image": "brain-ax-1.png",
+      "concept": "caudate"
+    },
+    {
+      "dataset": "brain",
+      "labelId": 5,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        119,
+        143,
+        75
+      ],
+      "pixels": 319,
+      "image": "brain-ax-1.png",
+      "concept": "putamen"
+    },
+    {
+      "dataset": "brain",
+      "labelId": 6,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        73,
+        143,
+        75
+      ],
+      "pixels": 319,
+      "image": "brain-ax-1.png",
+      "concept": "putamen"
+    },
+    {
+      "dataset": "brain",
+      "labelId": 7,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        113,
+        132,
+        76
+      ],
+      "pixels": 172,
+      "image": "brain-ax-1.png",
+      "concept": "pallidum"
+    },
+    {
+      "dataset": "brain",
+      "labelId": 8,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        79,
+        132,
+        76
+      ],
+      "pixels": 172,
+      "image": "brain-ax-1.png",
+      "concept": "pallidum"
+    },
+    {
+      "dataset": "brain",
+      "labelId": 9,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        127,
+        113,
+        61
+      ],
+      "pixels": 215,
+      "image": "brain-ax-2.png",
+      "concept": null
+    },
+    {
+      "dataset": "brain",
+      "labelId": 10,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        65,
+        113,
+        61
+      ],
+      "pixels": 215,
+      "image": "brain-ax-2.png",
+      "concept": null
+    },
+    {
+      "dataset": "brain",
+      "labelId": 11,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        121,
+        128,
+        57
+      ],
+      "pixels": 119,
+      "image": "brain-ax-2.png",
+      "concept": null
+    },
+    {
+      "dataset": "brain",
+      "labelId": 12,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        71,
+        128,
+        57
+      ],
+      "pixels": 119,
+      "image": "brain-ax-2.png",
+      "concept": null
+    },
+    {
+      "dataset": "brain",
+      "labelId": 13,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        116,
+        95,
+        94
+      ],
+      "pixels": 373,
+      "image": "brain-ax-2.png",
+      "concept": "lateral"
+    },
+    {
+      "dataset": "brain",
+      "labelId": 14,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        76,
+        95,
+        94
+      ],
+      "pixels": 373,
+      "image": "brain-ax-2.png",
+      "concept": "lateral"
+    },
+    {
+      "dataset": "brain",
+      "labelId": 15,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        96,
+        109,
+        79
+      ],
+      "pixels": 85,
+      "image": "brain-ax-2.png",
+      "concept": "third"
+    },
+    {
+      "dataset": "brain",
+      "labelId": 16,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        96,
+        88,
+        47
+      ],
+      "pixels": 119,
+      "image": "brain-ax-2.png",
+      "concept": "fourth"
+    },
+    {
+      "dataset": "brain",
+      "labelId": 17,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        92,
+        105,
+        45
+      ],
+      "pixels": 849,
+      "image": "brain-ax-3.png",
+      "concept": "stem"
+    },
+    {
+      "dataset": "brain",
+      "labelId": 18,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        60,
+        59,
+        43
+      ],
+      "pixels": 3544,
+      "image": "brain-ax-3.png",
+      "concept": "cerebellum"
+    },
+    {
+      "dataset": "brain",
+      "labelId": 19,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        75,
+        79,
+        38
+      ],
+      "pixels": 1332,
+      "image": "brain-ax-3.png",
+      "concept": "cerebellum"
+    },
+    {
+      "dataset": "brain",
+      "labelId": 20,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        96,
+        76,
+        67
+      ],
+      "pixels": 482,
+      "image": "brain-ax-3.png",
+      "concept": "cerebellum"
+    },
+    {
+      "dataset": "brain",
+      "labelId": 21,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        151,
+        134,
+        118
+      ],
+      "pixels": 283,
+      "image": "brain-ax-3.png",
+      "concept": null
+    },
+    {
+      "dataset": "brain",
+      "labelId": 22,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        41,
+        134,
+        118
+      ],
+      "pixels": 283,
+      "image": "brain-ax-3.png",
+      "concept": null
+    },
+    {
+      "dataset": "brain",
+      "labelId": 23,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        149,
+        111,
+        132
+      ],
+      "pixels": 305,
+      "image": "brain-ax-3.png",
+      "concept": null
+    },
+    {
+      "dataset": "brain",
+      "labelId": 24,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        30,
+        115,
+        98
+      ],
+      "pixels": 381,
+      "image": "brain-ax-3.png",
+      "concept": null
+    },
+    {
+      "dataset": "brain",
+      "labelId": 25,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        104,
+        185,
+        78
+      ],
+      "pixels": 473,
+      "image": "brain-ax-4.png",
+      "concept": null
+    },
+    {
+      "dataset": "brain",
+      "labelId": 26,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        88,
+        185,
+        78
+      ],
+      "pixels": 473,
+      "image": "brain-ax-4.png",
+      "concept": null
+    },
+    {
+      "dataset": "brain",
+      "labelId": 27,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        134,
+        145,
+        66
+      ],
+      "pixels": 221,
+      "image": "brain-ax-4.png",
+      "concept": "insula"
+    },
+    {
+      "dataset": "brain",
+      "labelId": 28,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        56,
+        125,
+        74
+      ],
+      "pixels": 347,
+      "image": "brain-ax-4.png",
+      "concept": "insula"
+    },
+    {
+      "dataset": "brain",
+      "labelId": 29,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        101,
+        59,
+        119
+      ],
+      "pixels": 555,
+      "image": "brain-ax-4.png",
+      "concept": null
+    },
+    {
+      "dataset": "brain",
+      "labelId": 30,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        91,
+        59,
+        119
+      ],
+      "pixels": 555,
+      "image": "brain-ax-4.png",
+      "concept": null
+    },
+    {
+      "dataset": "brain",
+      "labelId": 31,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        101,
+        48,
+        95
+      ],
+      "pixels": 312,
+      "image": "brain-ax-4.png",
+      "concept": null
+    },
+    {
+      "dataset": "brain",
+      "labelId": 32,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        91,
+        48,
+        95
+      ],
+      "pixels": 309,
+      "image": "brain-ax-4.png",
+      "concept": null
+    },
+    {
+      "dataset": "brain",
+      "labelId": 33,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        103,
+        63,
+        78
+      ],
+      "pixels": 394,
+      "image": "brain-ax-5.png",
+      "concept": null
+    },
+    {
+      "dataset": "brain",
+      "labelId": 34,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        86,
+        70,
+        81
+      ],
+      "pixels": 414,
+      "image": "brain-ax-5.png",
+      "concept": null
+    },
+    {
+      "dataset": "brain",
+      "labelId": 35,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        115,
+        95,
+        64
+      ],
+      "pixels": 151,
+      "image": "brain-ax-5.png",
+      "concept": null
+    },
+    {
+      "dataset": "brain",
+      "labelId": 36,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        77,
+        95,
+        64
+      ],
+      "pixels": 151,
+      "image": "brain-ax-5.png",
+      "concept": null
+    },
+    {
+      "dataset": "brain",
+      "labelId": 37,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        125,
+        77,
+        145
+      ],
+      "pixels": 448,
+      "image": "brain-ax-5.png",
+      "concept": null
+    },
+    {
+      "dataset": "brain",
+      "labelId": 38,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        66,
+        77,
+        145
+      ],
+      "pixels": 448,
+      "image": "brain-ax-5.png",
+      "concept": null
+    },
+    {
+      "dataset": "brain",
+      "labelId": 39,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        162,
+        98,
+        92
+      ],
+      "pixels": 536,
+      "image": "brain-ax-5.png",
+      "concept": null
+    },
+    {
+      "dataset": "brain",
+      "labelId": 40,
+      "series": "T1",
+      "axis": "Z",
+      "point": [
+        30,
+        98,
+        92
+      ],
+      "pixels": 536,
+      "image": "brain-ax-5.png",
+      "concept": null
+    },
+    {
+      "dataset": "neck-mr",
+      "labelId": 1,
+      "series": "SE 3500-106",
+      "axis": "Z",
+      "point": [
+        19,
+        163,
+        178
+      ],
+      "pixels": 372,
+      "image": "neck-mr-ax-1.png",
+      "concept": "C2"
+    },
+    {
+      "dataset": "neck-mr",
+      "labelId": 2,
+      "series": "SE 3500-106",
+      "axis": "Z",
+      "point": [
+        18,
+        170,
+        145
+      ],
+      "pixels": 363,
+      "image": "neck-mr-ax-1.png",
+      "concept": "C3"
+    },
+    {
+      "dataset": "neck-mr",
+      "labelId": 3,
+      "series": "SE 3500-106",
+      "axis": "Z",
+      "point": [
+        15,
+        167,
+        115
+      ],
+      "pixels": 393,
+      "image": "neck-mr-ax-1.png",
+      "concept": "C4"
+    },
+    {
+      "dataset": "neck-mr",
+      "labelId": 4,
+      "series": "SE 3500-106",
+      "axis": "Z",
+      "point": [
+        15,
+        168,
+        86
+      ],
+      "pixels": 453,
+      "image": "neck-mr-ax-1.png",
+      "concept": "C5"
+    },
+    {
+      "dataset": "neck-mr",
+      "labelId": 5,
+      "series": "SE 3500-106",
+      "axis": "Z",
+      "point": [
+        16,
+        166,
+        55
+      ],
+      "pixels": 444,
+      "image": "neck-mr-ax-1.png",
+      "concept": "C6"
+    },
+    {
+      "dataset": "neck-mr",
+      "labelId": 6,
+      "series": "SE 3500-106",
+      "axis": "Z",
+      "point": [
+        19,
+        161,
+        26
+      ],
+      "pixels": 528,
+      "image": "neck-mr-ax-1.png",
+      "concept": "C7"
+    },
+    {
+      "dataset": "neck-mr",
+      "labelId": 7,
+      "series": "SE 3500-106",
+      "axis": "Z",
+      "point": [
+        18,
+        130,
+        198
+      ],
+      "pixels": 240,
+      "image": "neck-mr-ax-1.png",
+      "concept": "cord"
+    },
+    {
+      "dataset": "neck-mr",
+      "labelId": 8,
+      "series": "SE 3500-106",
+      "axis": "Z",
+      "point": [
+        23,
+        168,
+        130
+      ],
+      "pixels": 363,
+      "image": "neck-mr-ax-1.png",
+      "concept": "disc"
+    },
+    {
+      "dataset": "neck-mr",
+      "labelId": 1,
+      "series": "SE 3500-106",
+      "axis": "X",
+      "point": [
+        18,
+        163,
+        178
+      ],
+      "pixels": 1094,
+      "image": "neck-mr-sag-1.png",
+      "concept": "C2"
+    },
+    {
+      "dataset": "neck-mr",
+      "labelId": 2,
+      "series": "SE 3500-106",
+      "axis": "X",
+      "point": [
+        18,
+        170,
+        145
+      ],
+      "pixels": 591,
+      "image": "neck-mr-sag-1.png",
+      "concept": "C3"
+    },
+    {
+      "dataset": "neck-mr",
+      "labelId": 3,
+      "series": "SE 3500-106",
+      "axis": "X",
+      "point": [
+        15,
+        167,
+        115
+      ],
+      "pixels": 625,
+      "image": "neck-mr-sag-1.png",
+      "concept": "C4"
+    },
+    {
+      "dataset": "neck-mr",
+      "labelId": 4,
+      "series": "SE 3500-106",
+      "axis": "X",
+      "point": [
+        15,
+        168,
+        86
+      ],
+      "pixels": 556,
+      "image": "neck-mr-sag-1.png",
+      "concept": "C5"
+    },
+    {
+      "dataset": "neck-mr",
+      "labelId": 5,
+      "series": "SE 3500-106",
+      "axis": "X",
+      "point": [
+        15,
+        166,
+        55
+      ],
+      "pixels": 580,
+      "image": "neck-mr-sag-1.png",
+      "concept": "C6"
+    },
+    {
+      "dataset": "neck-mr",
+      "labelId": 6,
+      "series": "SE 3500-106",
+      "axis": "X",
+      "point": [
+        18,
+        161,
+        26
+      ],
+      "pixels": 651,
+      "image": "neck-mr-sag-1.png",
+      "concept": "C7"
+    },
+    {
+      "dataset": "neck-mr",
+      "labelId": 7,
+      "series": "SE 3500-106",
+      "axis": "X",
+      "point": [
+        18,
+        130,
+        198
+      ],
+      "pixels": 4760,
+      "image": "neck-mr-sag-1.png",
+      "concept": "cord"
+    },
+    {
+      "dataset": "neck-mr",
+      "labelId": 8,
+      "series": "SE 3500-106",
+      "axis": "X",
+      "point": [
+        24,
+        168,
+        130
+      ],
+      "pixels": 894,
+      "image": "neck-mr-sag-1.png",
+      "concept": "disc"
+    }
+  ]
+}

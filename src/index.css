@@ -1088,6 +1088,33 @@ ol.steps {
 .film-notice sup {
   top: 0;
 }
+.film-guide > .btn {
+  margin-top: 12px;
+}
+.film .film-hint {
+  pointer-events: none;
+}
+.film-editor {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  width: min(320px, calc(100% - 24px));
+  padding: 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font-size: 12px;
+  color: var(--sub);
+}
+.film-editor > div {
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+}
+.film-editor input {
+  min-width: 0;
+  flex: 1;
+}
 .film-bar input {
   flex: 1;
   min-width: 64px;

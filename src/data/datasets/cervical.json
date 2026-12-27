@@ -128,6 +128,83 @@
         "ts-paper",
         "wl-other"
       ]
+    },
+    {
+      "id": "c1-c2",
+      "anchor": 2,
+      "point": [
+        71,
+        64,
+        118
+      ],
+      "vi": "Vòng C1 và mỏm răng C2",
+      "en": "C1 ring and dens of C2",
+      "referenceId": [
+        "hn-cspine",
+        "hn-joint",
+        "ts-paper",
+        "wl-other",
+        "ts2",
+        "ta2"
+      ],
+      "axis": "axial",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "bone"
     }
+  ],
+  "projectionViews": [
+    {
+      "angle": 0,
+      "labels": [
+        3,
+        4,
+        5
+      ],
+      "practice": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "angle": 90,
+      "labels": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "practice": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "visualSamples": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
   ]
 }

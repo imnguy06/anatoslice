@@ -15,6 +15,10 @@ import {
   Ruler,
 } from 'lucide-react'
 import type { Volume } from '../lib/volume'
+import { labelAt } from '../lib/volume'
+import { filmView, inDetector, readRay, type DetectorPoint } from '../lib/filmStudy'
+import { useFilm, filmQuiz, filmScope, loadFilmNotes } from '../stores/film'
+import { FilmNoteEditor, FilmNoteTools, paintFilmNotes } from './FilmNotes'
 import type { Radiograph as Plate } from '../lib/projection'
 import { includesLabel, projectPoint, renderFilm } from '../lib/projection'
 import { clamp, direction, voxelToWorld } from '../lib/space'
@@ -88,6 +92,16 @@ export function ProjectionTools() {
 export function ProjectionBar() {
   const angle = useStudy((s) => s.projectionAngle),
     t = useText()
+  const quiz = useStudy(filmQuiz)
+  if (quiz)
+    return (
+      <div className="transport film-bar">
+        <span>
+          {t('Mốc chiếu mô phỏng', 'Simulated landmarks')} · DRR {angle}°
+        </span>
+        <span>{t('Tư thế cố định khi làm bài', 'View locked during practice')}</span>
+      </div>
+    )
   return (
     <div className="transport film-bar">
       <div className="segmented">
@@ -138,6 +152,17 @@ export default function Radiograph({ v }: { v: Volume }) {
   const [page, pageTo] = useState(0)
   const leaders = useStudy((s) => s.leaders)
   const dataset = useStudy((s) => s.dataset)
+  const view = useMemo(() => filmView(dataset, angle), [dataset, angle])
+  const quiz = useStudy(filmQuiz)
+  const scope = useStudy(filmScope)
+  const { marks, pin, drawing, draft, scope: loaded } = useFilm()
+  const editing = scope && !quiz && loaded === scope && drawing
+  const canAnswer = useStudy((s) => filmQuiz(s) && !s.answered)
+  useLayoutEffect(() => {
+    if (!scope) return
+    loadFilmNotes(scope)
+    return () => loadFilmNotes()
+  }, [scope])
   const style = useMaskStyle()
   const items = useStudy((s) => s.items),
     names = useStudy(shownames)
@@ -148,15 +173,21 @@ export default function Radiograph({ v }: { v: Volume }) {
     alpha = useStudy((s) => s.alpha)
   const outline = useStudy((s) => s.projectionOutline)
   const active =
-    outline &&
-    names &&
-    style &&
-    style.mode !== 'off' &&
-    style.lut[selected * 4 + 3] &&
-    !hidden.includes(selected) &&
-    alpha[items.find((i) => i.id === selected)?.group ?? ''] !== 0
-      ? selected
-      : 0
+    view && !view.labels.includes(selected)
+      ? 0
+      : quiz
+        ? names
+          ? selected
+          : 0
+        : outline &&
+            names &&
+            style &&
+            style.mode !== 'off' &&
+            style.lut[selected * 4 + 3] &&
+            !hidden.includes(selected) &&
+            alpha[items.find((i) => i.id === selected)?.group ?? ''] !== 0
+          ? selected
+          : 0
   const contrast = useStudy((s) => s.projectionContrast),
     invert = useStudy((s) => s.invert)
   const zoom = useStudy((s) => s.zoom),
@@ -190,14 +221,23 @@ export default function Radiograph({ v }: { v: Volume }) {
   }, [v, items])
   useEffect(() => {
     mark(undefined)
+    hover(undefined)
+    if (view) change({ hovered: 0 })
     request.current(angle)
-  }, [angle, v, items])
+  }, [angle, v, items, view])
+  useEffect(() => {
+    if (quiz || editing) {
+      mark(undefined)
+      hover(undefined)
+    }
+  }, [quiz, editing])
   useEffect(() => {
     const el = host.current!
     function wheel(e: WheelEvent) {
       e.preventDefault()
       if (e.ctrlKey || e.metaKey) change({ zoom: clamp(get().zoom * Math.exp(-e.deltaY / 420), 0.5, 5) })
-      else change({ projectionAngle: clamp(get().projectionAngle + Math.sign(e.deltaY) * 3, -90, 90) })
+      else if (!filmQuiz(get()) && !useFilm.getState().drawing)
+        change({ projectionAngle: clamp(get().projectionAngle + Math.sign(e.deltaY) * 3, -90, 90) })
     }
     el.addEventListener('wheel', wheel, { passive: false })
     return () => el.removeEventListener('wheel', wheel)
@@ -212,7 +252,14 @@ export default function Radiograph({ v }: { v: Volume }) {
       .getContext('2d')!
       .putImageData(
         new ImageData(
-          renderFilm(result, active, contrast, invert, style?.opacity, style?.mode === 'fill'),
+          renderFilm(
+            result,
+            angle === result.g.angle ? active : 0,
+            contrast,
+            invert,
+            style?.opacity,
+            style?.mode === 'fill',
+          ),
           width,
           height,
         ),
@@ -220,7 +267,7 @@ export default function Radiograph({ v }: { v: Volume }) {
         0,
       )
     return surface
-  }, [result, active, contrast, invert, style])
+  }, [result, active, contrast, invert, style, angle])
   const box = useMemo(() => {
     if (!result) return
     const { width, height, du, dz } = result.g
@@ -235,6 +282,7 @@ export default function Radiograph({ v }: { v: Volume }) {
     const list: Callout[] = []
     const g = result.g
     for (const s of items) {
+      if (view && !view.labels.includes(s.id)) continue
       if (!style.lut[4 * s.id + 3]) continue
       const object = v.meta.objects.find((o) => o.id === s.id)
       if (!object) continue
@@ -248,7 +296,7 @@ export default function Radiograph({ v }: { v: Volume }) {
       list.push({ id: s.id, point: p, color: s.color, name: s[lang], target: [x, y] })
     }
     return arrangeLeaders({ w, h }, list, page)
-  }, [leaders, style, result, box, local, v, angle, items, lang, w, h, page])
+  }, [leaders, style, result, box, local, v, angle, items, lang, w, h, page, view])
   useLayoutEffect(() => {
     if (!result || !box || !pixels || !w || !h) return
     const { g } = result,
@@ -263,7 +311,12 @@ export default function Radiograph({ v }: { v: Volume }) {
     ctx.fillRect(0, 0, w, h)
     ctx.imageSmoothingQuality = 'high'
     ctx.drawImage(pixels, x, y, dw, dh)
-    if (show && v.labels.length) {
+    if (
+      show &&
+      !quiz &&
+      v.labels.length &&
+      (!view || (names && g.angle === angle && view.labels.includes(labelAt(v, point))))
+    ) {
       const [a, b] = projectPoint(g, point),
         u = x + ((a + 0.5) / g.width) * dw,
         r = y + ((b + 0.5) / g.height) * dh
@@ -294,14 +347,48 @@ export default function Radiograph({ v }: { v: Volume }) {
     write('I', w / 2, h - 12)
     write(direction([g.c, g.s, 0]), 14, h / 2)
     write(direction([-g.c, -g.s, 0]), w - 14, h / 2)
-    if (names && active && !tags.entries.length)
+    if (names && active && !tags.entries.length && angle === g.angle)
       write(items.find((i) => i.id === active)?.[lang] ?? '', 12, h - 12, 'left')
     paintLeaders(ctx, tags, selected, active)
+    if (scope && loaded === scope && angle === g.angle) {
+      paintFilmNotes(
+        ctx,
+        box,
+        w,
+        h,
+        quiz ? [] : draft ? [...marks, draft] : marks,
+        quiz ? pin?.at : undefined,
+      )
+    }
     el.dataset.angle = String(g.angle)
     el.dataset.highlight = String(active)
-  }, [result, box, pixels, w, h, show, point, v, zoom, names, active, items, lang, tags, selected])
+  }, [
+    result,
+    box,
+    pixels,
+    w,
+    h,
+    show,
+    point,
+    v,
+    zoom,
+    names,
+    active,
+    items,
+    lang,
+    tags,
+    selected,
+    scope,
+    loaded,
+    angle,
+    view,
+    quiz,
+    marks,
+    draft,
+    pin,
+  ])
   const ray = (e: PointerEvent<HTMLDivElement>): Pick | undefined => {
-    if (!result || !box || !style || local || angle !== result.g.angle) return
+    if (!result || !box || !style || local || quiz || editing || angle !== result.g.angle) return
     const rect = e.currentTarget.getBoundingClientRect(),
       x = e.clientX - rect.x,
       y = e.clientY - rect.y
@@ -311,14 +398,43 @@ export default function Radiograph({ v }: { v: Volume }) {
     const j = Math.floor(((y - box.y) / box.dh) * result.g.height)
     if (i < 0 || j < 0 || i >= result.g.width || j >= result.g.height) return
     const ids = items
-      .filter((o) => style.lut[4 * o.id + 3] && includesLabel(result, j * result.g.width + i, o.id))
+      .filter(
+        (o) =>
+          (!view || view.labels.includes(o.id)) &&
+          style.lut[4 * o.id + 3] &&
+          includesLabel(result, j * result.g.width + i, o.id),
+      )
       .map((o) => o.id)
     return ids.length ? { x, y, ids } : undefined
+  }
+  const place = (at: DetectorPoint) => {
+    if (!view || !result || !canAnswer) return
+    const choice = readRay(result, view, at)
+    if (choice) {
+      useFilm.setState({ pin: choice })
+      if (innerWidth <= 960) change({ right: true })
+    }
   }
   const choose = (e: PointerEvent<HTMLDivElement>) => {
     const gesture = start.current
     start.current = null
-    if (!gesture || gesture.moved || !result || angle !== result.g.angle || !box || local) return
+    if (!gesture || !result || angle !== result.g.angle || !box || local) return
+    const bounds = e.currentTarget.getBoundingClientRect()
+    const relative = (x: number, y: number): DetectorPoint => [
+      (x - bounds.left - box.x) / box.dw,
+      (y - bounds.top - box.y) / box.dh,
+    ]
+    const at = relative(e.clientX, e.clientY)
+    if (editing) {
+      if (!inDetector(at) || draft) return
+      const from = relative(gesture.x, gesture.y)
+      useFilm.setState({
+        draft: { at, from: gesture.moved && inDetector(from) ? from : undefined, text: '' },
+      })
+      return
+    }
+    if (gesture.moved) return
+    if (quiz) return place(at)
     const hit = ray(e)
     if (!hit) return mark(undefined)
     const { x, y, ids } = hit
@@ -345,6 +461,7 @@ export default function Radiograph({ v }: { v: Volume }) {
         'AnatoSlice · X-quang mô phỏng từ CT · Chỉ để học',
         'AnatoSlice · CT projection, not an acquired film · Study only',
       ) +
+        (view ? t(' · Mốc chiếu mô phỏng', ' · Simulated landmarks') : '') +
         ' · ' +
         updated,
       10,
@@ -384,13 +501,14 @@ export default function Radiograph({ v }: { v: Volume }) {
             </p>
           )}
         </Pop>
+        {scope && !quiz && <FilmNoteTools />}
         <Button
           icon={ImageDown}
           label={t('Xuất hình chiếu (PNG)', 'Export projection (PNG)')}
-          disabled={result?.g.angle !== angle}
+          disabled={result?.g.angle !== angle || !!draft}
           onClick={save}
         />
-        {!local && (
+        {!local && !quiz && (!view || !!view.labels.length) && (
           <>
             <Button
               icon={Blend}
@@ -421,7 +539,7 @@ export default function Radiograph({ v }: { v: Volume }) {
         }}
         onPointerMove={(e) => {
           const a = start.current
-          if (!a && e.isPrimary && !pick) {
+          if (!a && e.isPrimary && !pick && !quiz && !editing) {
             const hit = ray(e)
             const id = hit?.ids.length === 1 ? hit.ids[0] : 0
             if (get().hovered !== id) change({ hovered: id })
@@ -431,7 +549,7 @@ export default function Radiograph({ v }: { v: Volume }) {
           const dx = e.clientX - a.x,
             dy = e.clientY - a.y
           if (Math.hypot(dx, dy) > 4) a.moved = true
-          if (a.moved) change({ pan: [a.pan[0] + dx, a.pan[1] + dy] })
+          if (a.moved && !editing) change({ pan: [a.pan[0] + dx, a.pan[1] + dy] })
         }}
         onPointerUp={choose}
         onPointerLeave={() => {
@@ -444,10 +562,32 @@ export default function Radiograph({ v }: { v: Volume }) {
       >
         <canvas
           className="film-canvas"
+          tabIndex={canAnswer ? 0 : undefined}
+          onKeyDown={(e) => {
+            if (
+              !canAnswer ||
+              !result ||
+              !['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter'].includes(e.key)
+            )
+              return
+            e.preventDefault()
+            e.stopPropagation()
+            const [u, v] = pin?.at ?? [0.5, 0.5]
+            const { width, height } = result.g
+            const delta = e.shiftKey ? 5 : 1
+            const step = (x: number, n: number, offset: number) =>
+              (clamp(Math.floor(x * n) + offset * delta, 0, n - 1) + 0.5) / n
+            place([
+              step(u, width, Number(e.key === 'ArrowRight') - Number(e.key === 'ArrowLeft')),
+              step(v, height, Number(e.key === 'ArrowDown') - Number(e.key === 'ArrowUp')),
+            ])
+          }}
+          data-notes={scope && !quiz && loaded === scope ? marks.length : undefined}
           data-leaders={tags.entries.map((x) => x.id).join(',')}
           ref={canvas}
           aria-label={t('Chiếu toàn bộ CT', 'Whole CT projection') + ' ' + (result?.g.angle ?? angle) + '°'}
         />
+        {scope && !quiz && <FilmNoteEditor key={scope + Boolean(draft)} />}
         {failed ? (
           <span role="alert" className="failure">
             {t('Không thể dựng hình chiếu. Quay lại CT.', 'Could not compute the projection. Return to CT.')}
@@ -459,7 +599,7 @@ export default function Radiograph({ v }: { v: Volume }) {
             </span>
           )
         )}
-        {names && tip && !pick && result?.g.angle === angle && (
+        {names && !quiz && tip && !pick && result?.g.angle === angle && (
           <span
             role="tooltip"
             className="tip slice-tip"
@@ -508,7 +648,7 @@ export default function Radiograph({ v }: { v: Volume }) {
             <ChevronRight size={13} />
           </button>
         )}
-        {pick && names && (
+        {pick && names && !quiz && result?.g.angle === angle && (
           <div
             className="ray-choice"
             style={{
@@ -539,7 +679,14 @@ export default function Radiograph({ v }: { v: Volume }) {
         )}
       </div>
       <div className="film-notice">
-        {t('Chiếu toàn bộ CT, không đo HU tại điểm.', 'Whole-volume simulation, no point HU.')}
+        {view
+          ? view.labels.length
+            ? t(
+                'Mốc chiếu mô phỏng · Có thể chồng hình. Không đo HU.',
+                'Simulated landmarks · Overlap is possible. No point HU.',
+              )
+            : t('Chưa có nhãn cho góc này. Chọn 0° hoặc 90°.', 'No labels at this angle. Choose 0° or 90°.')
+          : t('Chiếu toàn bộ CT, không đo HU tại điểm.', 'Whole-volume simulation, no point HU.')}
         <Notes ids={note.referenceId} />
       </div>
     </section>

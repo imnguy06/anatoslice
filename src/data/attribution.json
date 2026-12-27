@@ -193,5 +193,77 @@
       "ctr-pa"
     ],
     "image": "cases/xray/pa.168e2cb751.webp"
+  },
+  {
+    "id": "head",
+    "sourceId": "ts2",
+    "study": "s0152",
+    "author": "Wasserthal, J.",
+    "source": "https://zenodo.org/records/10047292",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "accessed": "2026-12-27",
+    "changes": {
+      "vi": "CT đầu s0152, RAS+, cắt vùng và thay đầu tệp. Sọ, não từ v2.0.1. Trọng số 115 cho hàm dưới, xoang, loại răng và giữ phần giao hai nhãn sọ ở mức răng trở xuống. Lọc mảnh rời, tạo ảnh xem trước, lưới, sơ đồ và DRR mô phỏng.",
+      "en": "Head CT s0152, cropped RAS+, new headers. Skull and brain from v2.0.1. Weights 115 add mandible and sinuses, exclude teeth and restrict skull to agreement at and below dental levels. Filtered islands, previews, meshes, diagrams and simulated DRRs."
+    },
+    "derivativeLicense": "CC BY 4.0",
+    "referenceId": [
+      "ts2",
+      "ts-paper",
+      "hn-ct",
+      "hn-skullmodel",
+      "hn-tasks",
+      "ta2",
+      "scipy"
+    ]
+  },
+  {
+    "id": "face",
+    "sourceId": "ts2",
+    "study": "s1107",
+    "author": "Wasserthal, J.",
+    "source": "https://zenodo.org/records/10047292",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "accessed": "2026-12-27",
+    "changes": {
+      "vi": "CT s1107, RAS+, cắt vùng và thay đầu tệp. C1–C7 có sẵn. Mặt nạ tạo mới bằng các trọng số 115, 113, 776 trên cùng CT. Hàm trên và mạch chỉ một phần. Lọc thành phần liên thông, tạo bản xem trước, lưới, sơ đồ và DRR.",
+      "en": "CT s1107, RAS+ crop and new headers. Original C1–C7. Weights 115, 113, 776 generate additional masks on this same CT. Partial maxilla and vessels. Component filtering, previews, meshes, diagrams and DRRs."
+    },
+    "derivativeLicense": "CC BY 4.0",
+    "referenceId": [
+      "ts2",
+      "ts-paper",
+      "hn-skullmodel",
+      "hn-cbct",
+      "hn-vesselmodel",
+      "hn-tasks",
+      "ta2",
+      "scipy"
+    ]
+  },
+  {
+    "id": "neck-mr",
+    "sourceId": "hn-mri",
+    "study": "s0417",
+    "author": "Wasserthal, J.; Akinci D'Antonoli, T.",
+    "source": "https://zenodo.org/records/22688334",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "accessed": "2026-12-28",
+    "changes": {
+      "vi": "MRI s0417 v3.0.0, SE 3500/106. Tách các thành phần liên thông có sẵn của thân C2–C7, gộp 5 đĩa, giữ nhãn tủy. Cắt RAS+, thay đầu tệp. Từ 13 lát dọc cách 3,6 mm, nội suy ảnh tuyến tính và nhãn lân cận gần nhất thành 37 vị trí, không tăng chi tiết. Tạo bản xem trước và lưới.",
+      "en": "MRI s0417 v3.0.0, SE 3500/106. Existing components of C2–C7 bodies, five grouped discs and cord. RAS+ crop, new headers. From 13 native sagittals at 3.6 mm to 37 positions via linear image and nearest-neighbour label resampling, with no additional detail. Previews and meshes."
+    },
+    "derivativeLicense": "CC BY 4.0",
+    "referenceId": [
+      "hn-mri",
+      "hn-mrpaper",
+      "hn-spine-mr",
+      "hn-disc-mr",
+      "ta2",
+      "scipy"
+    ]
   }
 ]

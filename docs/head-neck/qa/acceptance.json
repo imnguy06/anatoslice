@@ -1,0 +1,561 @@
+{
+  "scope": "AnatoSlice HN v1. Local only. Browser checks are not clinical validation or a human privacy review.",
+  "asOfVietnam": "2026-12-28",
+  "publicRelease": false,
+  "expertConfirmed": false,
+  "previous": {
+    "commit": "62ae09ce840ad93955c9a6e32b9db79933c8624d",
+    "tests": {
+      "passed": 132,
+      "total": 132,
+      "failed": 0,
+      "files": 13
+    },
+    "refs": "References OK: 83 verified; 412 items; 5 atlas dataset(s); no duplicates or orphans. 8 pathology cases. Credits, privacy, assets and lesion anchors OK.",
+    "bytes": 137105556
+  },
+  "current": {
+    "tests": {
+      "passed": 166,
+      "total": 166,
+      "failed": 0,
+      "files": 14
+    },
+    "refs": "References OK: 125 verified; 504 items; 8 atlas dataset(s); no duplicates or orphans. 8 pathology cases. Credits, privacy, assets and lesion anchors OK.",
+    "bytes": 151414736,
+    "buildFiles": 128,
+    "http200": 129
+  },
+  "catalog": {
+    "types": 35,
+    "labels": 62,
+    "claims": 460,
+    "verifiedNew": 42,
+    "pmids": 39,
+    "dois": 17,
+    "crossref200": 16,
+    "dataCiteAfter404": [
+      "hn-mri"
+    ]
+  },
+  "invariants": {
+    "refsUnchanged": 83,
+    "existingStructuresExtended": 30,
+    "oldClinicalTextPreserved": true,
+    "oldQuizOnlyAppendedReferences": true,
+    "unchangedFileSha256": {
+      "src/stores/modes.ts": "829abfff18bf38802d7652c661db907571b571d9bc1b37bb2fe668706aebc23b",
+      "src/lib/drills.ts": "002ace07c0e319d6a0486a89a9e6cc1b22062fa21b0d9b5319b35f4baf78a63c",
+      "src/lib/projection.ts": "7c349e1d23e88b6c2aba4e24b5c578898e63aa14751bd2735bca33d6111bcb91",
+      "src/lib/catalog.ts": "6f97763f02d85a45d4332cc931615d59ff7a44e089dc6aee3af3c408e30f2e3e",
+      "src/lib/learning.ts": "7a00ea812079f8eb3d42bdb176828b6dc24dfb059e0bd744bfd3b78b2a6124a9",
+      "src/data/pathology.json": "9c6304b98a78dc4081b804ccb7b76a5272bee2350ce31d8e019ba4ca47500f43",
+      "scripts/check-refs.mjs": "bfbf29de740f609fc96205c5f10a818057f43c41c841cd2d621693d734119b07",
+      "src/data/datasets/thorax.json": "85273d5f7b7cfb24b2338e86a50b23c82b5f10a767a872ca4d18ef495d476263",
+      "public/volumes/thorax/manifest.json": "601b205cdf8085b27188ac4fe722b9018c30a31fbfc631da83b2c01027c95b9f",
+      "public/volumes/brain/manifest.json": "90b4ab2cf7bf5386c52deccdf92883343e073e93508302d92b93fb569b8d91b8",
+      "public/volumes/cervical/manifest.json": "7468c13410f106e15e27d8c7c25fa8fcf4b2995df41e0f57d5849e91ae916cc7",
+      "scripts/check-migration.mjs": "0a3194932d88010026135ad808a9ebfe1eb47081f44ecfa92ce0a9e9cf162b5c",
+      "scripts/compare-migration.mjs": "a2ae99d93f5ce2d11ecba38a00523cb6798fa9bac1326b0b29ccc53e548b5e30"
+    },
+    "pixelPairs": 39,
+    "changedPixels": 0,
+    "checkpoints": 15
+  },
+  "checks": {
+    "anchors": "PASS all 200 independent voxel checks and browser picks.",
+    "smoke": "OK: 128 unique HTTP URLs, no status >=400, page errors, third-party requests or uploads",
+    "atlas": "PASS 14 checks, 21 captures, no script, third-party request or HTTP error.",
+    "pathology": "OK: 13 checks; 8 cases; 0 issues",
+    "access": "PASS: 34 states, 9 keyboard checks",
+    "cpu": "PASS cpu 15 checks; 46 captures",
+    "webgl": "PASS webgl 15 checks; 46 captures",
+    "launcher": "PASS cpu 15 checks; 46 captures"
+  },
+  "stages": [
+    {
+      "stage": 1,
+      "datasets": [
+        "head",
+        "face",
+        "cervical"
+      ],
+      "concepts": 24,
+      "sourceMasks": 36,
+      "guideSteps": 15,
+      "newSources": [
+        "hn-airway",
+        "hn-carotid",
+        "hn-cbct",
+        "hn-cord",
+        "hn-cortex",
+        "hn-cspine",
+        "hn-ct",
+        "hn-dental",
+        "hn-disc-mr",
+        "hn-flow",
+        "hn-glottis",
+        "hn-hyoid",
+        "hn-ijv-wall",
+        "hn-iodine",
+        "hn-joint",
+        "hn-jugular",
+        "hn-larynx",
+        "hn-mandible",
+        "hn-maxilla",
+        "hn-mri",
+        "hn-sinus-mr",
+        "hn-sinuses",
+        "hn-skull",
+        "hn-skullmodel",
+        "hn-spine-mr",
+        "hn-stem",
+        "hn-tasks",
+        "hn-teeth",
+        "hn-thyroid",
+        "hn-thyroid-mr",
+        "hn-trachea",
+        "hn-vasa",
+        "hn-vesselmodel"
+      ],
+      "otherSources": [
+        "blind",
+        "mr-signal",
+        "scipy",
+        "ta2",
+        "ts-paper",
+        "ts2",
+        "wl-other",
+        "yhn"
+      ],
+      "title": "CT đầu, mặt và cổ",
+      "checks": [
+        "CT head: linked brain 80/40 and bone 2800/600, frontal sinus coronal view",
+        "CT face: maxillary sinus hover/click, slice list, three landmark jumps, teeth, atlas and axis, larynx and carotids",
+        "Existing neck CT: C1 and C2 plus thyroid remain accessible"
+      ],
+      "filesPerRenderer": 12
+    },
+    {
+      "stage": 2,
+      "datasets": [
+        "brain",
+        "neck-mr"
+      ],
+      "concepts": 18,
+      "sourceMasks": 26,
+      "guideSteps": 11,
+      "newSources": [
+        "hn-basal",
+        "hn-cerebellum",
+        "hn-cord",
+        "hn-cspine",
+        "hn-ct",
+        "hn-disc",
+        "hn-disc-mr",
+        "hn-flow",
+        "hn-insula",
+        "hn-joint",
+        "hn-marrow",
+        "hn-mri",
+        "hn-mrpaper",
+        "hn-spine-mr",
+        "hn-stem",
+        "hn-thalamus",
+        "hn-ventricles"
+      ],
+      "otherSources": [
+        "cerebra",
+        "cerebra-paper",
+        "deep",
+        "hippocampus-vi",
+        "hue",
+        "icbm",
+        "mni-t2",
+        "mr-signal",
+        "scipy",
+        "ta2",
+        "temporal",
+        "ts2",
+        "wl-other",
+        "yhn"
+      ],
+      "title": "MRI não và cổ",
+      "checks": [
+        "T1 basal ganglia, thalami and ventricles, linked T2 without automatic label transfer",
+        "Neck MRI: three sections at original sagittal coordinates, MPR and calibrated series name"
+      ],
+      "filesPerRenderer": 7
+    },
+    {
+      "stage": 3,
+      "datasets": [
+        "head",
+        "face",
+        "cervical"
+      ],
+      "concepts": 11,
+      "sourceMasks": null,
+      "guideSteps": 8,
+      "newSources": [
+        "hn-cspine",
+        "hn-ct",
+        "hn-flow",
+        "hn-glottis",
+        "hn-hyoid",
+        "hn-joint",
+        "hn-mandible",
+        "hn-sinus-mr",
+        "hn-sinuses",
+        "hn-skull",
+        "hn-skullmodel",
+        "hn-tasks",
+        "hn-vesselmodel",
+        "hn-xr"
+      ],
+      "otherSources": [
+        "drr",
+        "scipy",
+        "ta2",
+        "ts-paper",
+        "ts2",
+        "wl-other",
+        "yhn"
+      ],
+      "title": "X-quang mô phỏng",
+      "checks": [
+        "head: view-specific markers, filtered label list, leader lines, checklist and empty oblique overlay",
+        "head: real detector hover and pick at labelled voxel anchor",
+        "face: view-specific markers, filtered label list, leader lines, checklist and empty oblique overlay",
+        "face: real detector hover and pick at labelled voxel anchor",
+        "cervical: view-specific markers, filtered label list, leader lines, checklist and empty oblique overlay",
+        "cervical: real detector hover and pick at labelled voxel anchor"
+      ],
+      "filesPerRenderer": 8
+    },
+    {
+      "stage": 4,
+      "datasets": [
+        "head",
+        "face",
+        "cervical",
+        "brain",
+        "neck-mr"
+      ],
+      "concepts": 35,
+      "sourceMasks": 62,
+      "guideSteps": 34,
+      "newSources": [
+        "hn-airway",
+        "hn-basal",
+        "hn-carotid",
+        "hn-cbct",
+        "hn-cerebellum",
+        "hn-cord",
+        "hn-cortex",
+        "hn-cspine",
+        "hn-ct",
+        "hn-dental",
+        "hn-disc",
+        "hn-disc-mr",
+        "hn-flow",
+        "hn-glottis",
+        "hn-hyoid",
+        "hn-ijv-wall",
+        "hn-insula",
+        "hn-iodine",
+        "hn-joint",
+        "hn-jugular",
+        "hn-larynx",
+        "hn-mandible",
+        "hn-marrow",
+        "hn-maxilla",
+        "hn-mri",
+        "hn-mrpaper",
+        "hn-sinus-mr",
+        "hn-sinuses",
+        "hn-skull",
+        "hn-skullmodel",
+        "hn-spine-mr",
+        "hn-stem",
+        "hn-tasks",
+        "hn-teeth",
+        "hn-thalamus",
+        "hn-thyroid",
+        "hn-thyroid-mr",
+        "hn-trachea",
+        "hn-vasa",
+        "hn-ventricles",
+        "hn-vesselmodel",
+        "hn-xr"
+      ],
+      "otherSources": [
+        "blind",
+        "cerebra",
+        "cerebra-paper",
+        "deep",
+        "drr",
+        "hippocampus-vi",
+        "hue",
+        "icbm",
+        "mr-signal",
+        "scipy",
+        "ta2",
+        "temporal",
+        "ts-paper",
+        "ts2",
+        "wl-other",
+        "yhn"
+      ],
+      "title": "Bài tập và bảng dấu hiệu",
+      "checks": [
+        "head: native note, PNG, hidden self-read, correct free-text guess, ask and 5/5 using actual mask centres",
+        "neck-mr: native note, PNG, hidden self-read, correct free-text guess, ask and 8/8 using actual mask centres",
+        "DRR: angle-locked notes, arrow, PNG, undo, blind mode, multi-ray grade, self-read Latin, 5/5 timed test, separate local keys",
+        "390px: DRR quiz, pick and return to panel without horizontal page scroll"
+      ],
+      "filesPerRenderer": 19
+    }
+  ],
+  "browserRuns": [
+    {
+      "utc": "2026-12-27T19:24:54.225Z",
+      "browser": "159.0.8154.6",
+      "root": "http://127.0.0.1:4276/anatoslice/",
+      "renderers": {
+        "head": "CPU",
+        "face": "CPU",
+        "cervical": "CPU",
+        "brain": "CPU",
+        "neck-mr": "CPU"
+      },
+      "checks": 15,
+      "errors": [],
+      "captures": 46
+    },
+    {
+      "utc": "2026-12-27T19:25:43.124Z",
+      "browser": "159.0.8154.6",
+      "root": "http://127.0.0.1:4276/anatoslice/",
+      "renderers": {
+        "head": "Cornerstone3D / WebGL 2 (SwiftShader)",
+        "face": "Cornerstone3D / WebGL 2 (SwiftShader)",
+        "cervical": "Cornerstone3D / WebGL 2 (SwiftShader)",
+        "brain": "Cornerstone3D / WebGL 2 (SwiftShader)",
+        "neck-mr": "Cornerstone3D / WebGL 2 (SwiftShader)"
+      },
+      "checks": 15,
+      "errors": [],
+      "captures": 46
+    },
+    {
+      "utc": "2026-12-27T19:29:06.205Z",
+      "browser": "159.0.8154.6",
+      "root": "http://127.0.0.1:8642/anatoslice/",
+      "renderers": {
+        "head": "CPU",
+        "face": "CPU",
+        "cervical": "CPU",
+        "brain": "CPU",
+        "neck-mr": "CPU"
+      },
+      "checks": 15,
+      "errors": [],
+      "captures": 46
+    }
+  ],
+  "measurements": [
+    {
+      "id": "brain",
+      "modality": "MRI T1",
+      "labels": true,
+      "wheel": {
+        "median": 16.5,
+        "p95": 17.7,
+        "max": 23,
+        "atLeast50ms": 0
+      },
+      "drag": {
+        "median": 16.5,
+        "p95": 27.5,
+        "max": 49.3,
+        "atLeast50ms": 0
+      }
+    },
+    {
+      "id": "cervical",
+      "modality": "CT",
+      "labels": true,
+      "wheel": {
+        "median": 16,
+        "p95": 17.7,
+        "max": 19.4,
+        "atLeast50ms": 0
+      },
+      "drag": {
+        "median": 16.6,
+        "p95": 32.5,
+        "max": 33.4,
+        "atLeast50ms": 0
+      }
+    },
+    {
+      "id": "face",
+      "modality": "CT",
+      "labels": true,
+      "wheel": {
+        "median": 16.3,
+        "p95": 21.4,
+        "max": 28.6,
+        "atLeast50ms": 0
+      },
+      "drag": {
+        "median": 16.6,
+        "p95": 17.1,
+        "max": 33.3,
+        "atLeast50ms": 0
+      }
+    },
+    {
+      "id": "head",
+      "modality": "CT",
+      "labels": true,
+      "wheel": {
+        "median": 16.6,
+        "p95": 22.7,
+        "max": 33,
+        "atLeast50ms": 0
+      },
+      "drag": {
+        "median": 16.6,
+        "p95": 32.7,
+        "max": 38.8,
+        "atLeast50ms": 0
+      }
+    },
+    {
+      "id": "neck-mr",
+      "modality": "MRI SE 3500-106",
+      "labels": true,
+      "wheel": {
+        "median": 16.5,
+        "p95": 24.9,
+        "max": 43.5,
+        "atLeast50ms": 0
+      },
+      "drag": {
+        "median": 16.6,
+        "p95": 22.1,
+        "max": 33.2,
+        "atLeast50ms": 0
+      }
+    },
+    {
+      "id": "brain",
+      "modality": "MRI T2",
+      "labels": false,
+      "wheel": {
+        "median": 16,
+        "p95": 19,
+        "max": 20.4,
+        "atLeast50ms": 0
+      },
+      "drag": {
+        "median": 16.6,
+        "p95": 24.2,
+        "max": 33.1,
+        "atLeast50ms": 0
+      }
+    },
+    {
+      "id": "brain",
+      "modality": "MRI T1",
+      "labels": false,
+      "wheel": {
+        "median": 16.5,
+        "p95": 19.5,
+        "max": 23.3,
+        "atLeast50ms": 0
+      },
+      "drag": {
+        "median": 16.6,
+        "p95": 23.2,
+        "max": 35.2,
+        "atLeast50ms": 0
+      }
+    },
+    {
+      "id": "cervical",
+      "modality": "CT",
+      "labels": false,
+      "wheel": {
+        "median": 16.5,
+        "p95": 21.5,
+        "max": 56.9,
+        "atLeast50ms": 1
+      },
+      "drag": {
+        "median": 16.6,
+        "p95": 16.9,
+        "max": 33.5,
+        "atLeast50ms": 0
+      }
+    },
+    {
+      "id": "face",
+      "modality": "CT",
+      "labels": false,
+      "wheel": {
+        "median": 16,
+        "p95": 18.2,
+        "max": 27.1,
+        "atLeast50ms": 0
+      },
+      "drag": {
+        "median": 16.6,
+        "p95": 26.4,
+        "max": 32.8,
+        "atLeast50ms": 0
+      }
+    },
+    {
+      "id": "head",
+      "modality": "CT",
+      "labels": false,
+      "wheel": {
+        "median": 16.3,
+        "p95": 17.9,
+        "max": 27.2,
+        "atLeast50ms": 0
+      },
+      "drag": {
+        "median": 16.6,
+        "p95": 21.5,
+        "max": 32.3,
+        "atLeast50ms": 0
+      }
+    },
+    {
+      "id": "neck-mr",
+      "modality": "MRI SE 3500-106",
+      "labels": false,
+      "wheel": {
+        "median": 16,
+        "p95": 19.1,
+        "max": 20.4,
+        "atLeast50ms": 0
+      },
+      "drag": {
+        "median": 16.6,
+        "p95": 23.1,
+        "max": 35,
+        "atLeast50ms": 0
+      }
+    }
+  ],
+  "imageReview": {
+    "samplePairs": 98,
+    "removedVoxels": 15593,
+    "manualClinicalCheck": false
+  }
+}

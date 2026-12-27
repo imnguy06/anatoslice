@@ -1,0 +1,127 @@
+{
+  "id": "neck-mr",
+  "name": {
+    "vi": "Cột sống cổ",
+    "en": "Cervical spine"
+  },
+  "modality": "MRI",
+  "manifest": "volumes/neck-mr/manifest.json",
+  "initialLabel": 7,
+  "initialPoint": [
+    18,
+    130,
+    198
+  ],
+  "initialAxis": "sagittal",
+  "defaultPreset": "SE 3500-106",
+  "referenceId": [
+    "hn-mri",
+    "hn-mrpaper",
+    "hn-spine-mr",
+    "hn-disc-mr",
+    "ta2"
+  ],
+  "groups": [
+    {
+      "id": "vertebrae",
+      "vi": "Cột sống cổ",
+      "en": "Cervical spine",
+      "opacity": 0.84
+    },
+    {
+      "id": "nerve",
+      "vi": "Thần kinh",
+      "en": "Nervous",
+      "opacity": 1
+    },
+    {
+      "id": "discs",
+      "vi": "Đĩa đệm",
+      "en": "Discs",
+      "opacity": 1
+    }
+  ],
+  "planes": [
+    {
+      "id": "cord",
+      "anchor": 7,
+      "point": [
+        18,
+        130,
+        198
+      ],
+      "vi": "Tủy cổ · lát dọc gốc",
+      "en": "Cervical cord · native sagittal",
+      "referenceId": [
+        "hn-cord",
+        "hn-spine-mr",
+        "hn-mrpaper",
+        "hn-mri",
+        "ta2"
+      ],
+      "axis": "sagittal",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "SE 3500-106"
+    },
+    {
+      "id": "body-c2",
+      "anchor": 1,
+      "point": [
+        15,
+        163,
+        178
+      ],
+      "vi": "C2 · lát dọc gốc",
+      "en": "C2 · native sagittal",
+      "referenceId": [
+        "hn-cspine",
+        "hn-mrpaper",
+        "hn-mri",
+        "ta2"
+      ],
+      "axis": "sagittal",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "SE 3500-106"
+    },
+    {
+      "id": "discs",
+      "anchor": 8,
+      "point": [
+        21,
+        165,
+        162
+      ],
+      "vi": "Đĩa C2–C3 và các tầng dưới",
+      "en": "C2–C3 disc and lower levels",
+      "referenceId": [
+        "hn-disc",
+        "hn-disc-mr",
+        "hn-mrpaper",
+        "hn-mri",
+        "ta2"
+      ],
+      "axis": "sagittal",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "SE 3500-106"
+    }
+  ],
+  "visualSamples": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "tool": "tesseract 5.5.0",
-  "startedUTC": "2026-12-27T04:39:56.397874+00:00",
+  "startedUTC": "2026-12-27T18:46:34.966374+00:00",
   "screen": "Full published NIfTI axial planes and WebP stills. Grayscale, inverted, eng, PSM 11; flag words with confidence >=65 and >=4 alphanumeric characters or >=3 digits. Indices start at 1. No recognized text saved. Positive control passed.",
   "limits": "One window per sequence. Low contrast, other scripts and faint or small lettering can escape detection. Does not assess re-identifiability of anatomy. Human review is also required; no certification.",
   "files": [
@@ -69,9 +69,33 @@
       "flagged": []
     },
     {
+      "file": "volumes/face/ct.c1bbd23093.nii.gz",
+      "planes": 155,
+      "sha256": "c1bbd230935d01a760fb2722c33c02c00e14647e5407a180afb75aeab56140f8",
+      "flagged": [
+        69
+      ]
+    },
+    {
+      "file": "volumes/head/ct.398019f883.nii.gz",
+      "planes": 165,
+      "sha256": "398019f88357c01ddab2f0f250863897454f5a20e4489c76542eaa037f8a91fe",
+      "flagged": [
+        93,
+        145,
+        149
+      ]
+    },
+    {
       "file": "volumes/knee/T1-FS.5011d2ae34.nii.gz",
       "planes": 101,
       "sha256": "5011d2ae340599dc2090ea15c3a01e2399bbdaffb67942e1328450b3fd135fa0",
+      "flagged": []
+    },
+    {
+      "file": "volumes/neck-mr/se.9631d34763.nii.gz",
+      "planes": 241,
+      "sha256": "9631d34763163a2875e2d7a3c5dc8172ccc0ee00153c1f46ab2ceca058a4cd30",
       "flagged": []
     },
     {
@@ -134,7 +158,7 @@
       "flagged": []
     }
   ],
-  "completedUTC": "2026-12-27T04:40:55.673281+00:00",
-  "total": 2165,
-  "flagged": 11
+  "completedUTC": "2026-12-27T18:47:46.270758+00:00",
+  "total": 2726,
+  "flagged": 15
 }

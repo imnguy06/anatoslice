@@ -1,9 +1,9 @@
 {
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "scope": "Public, de-identified releases only. Build checks NIfTI headers/extensions, mesh attributes, lossless WebP chunks, hashes and the pixel screen. Visual spot check: ten levels per full sequence including end planes, all five stills (PA has Dx/Sin side markers), plus every candidate in docs/qa/pixels.json. No visible identifying text in those views. OCR misses are possible. Not a clinical privacy certification.",
   "pixelReview": {
-    "reviewed": "2026-12-27",
-    "disposition": "Inspected the 11 flagged frames in grayscale, including the edges. No burned-in names, IDs, dates or other text visible. No redaction needed. Only the one-based slice indices are retained.",
+    "reviewed": "2026-12-28",
+    "disposition": "Inspected the 11 flagged frames in grayscale, including the edges. No burned-in names, IDs, dates or other text visible. No redaction needed. Only the one-based slice indices are retained. HN addition: also inspected s0152 planes 93,145,149 and s1107 plane 69 (one-based), 10 levels per new CT and all 13 native sagittal planes of s0417. No identifying text seen. Visual technical screen by AI, not a human privacy certification.",
     "cleared": {
       "volumes/brain/T1.e2a9770a8f.nii.gz": [
         17,
@@ -23,6 +23,14 @@
       "cases/glioma/t1_c.2e83be9f55.nii.gz": [
         70,
         74
+      ],
+      "volumes/face/ct.c1bbd23093.nii.gz": [
+        69
+      ],
+      "volumes/head/ct.398019f883.nii.gz": [
+        93,
+        145,
+        149
       ]
     }
   },
@@ -110,6 +118,12 @@
       "license": "CC0 1.0",
       "url": "https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "hn-mri",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/22688334",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
     }
   ],
   "files": {
@@ -198,6 +212,21 @@
       "study": "Commons 61738612",
       "type": "PA",
       "sha256": "168e2cb751a3c8e55cda36ce748de08e30ddc03f58c81626ac88bfb8a219121f"
+    },
+    "head": {
+      "study": "s0152",
+      "type": "volume",
+      "manifestSha256": "5d94307d083a27c7072dfa372cff58c59e4a12e5aed56549f96e83c68d8b5774"
+    },
+    "face": {
+      "study": "s1107",
+      "type": "volume",
+      "manifestSha256": "19bb6164b4def7dd74f546d40e582d118c28aa54045f5aefd2b7f3c47fc9b7b2"
+    },
+    "neck-mr": {
+      "study": "s0417",
+      "type": "volume",
+      "manifestSha256": "72597c76018d37669af54e580ff1f2b1111698b59eb435e004e1cf365f11e2ac"
     }
   }
 }

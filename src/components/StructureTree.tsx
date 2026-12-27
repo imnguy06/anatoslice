@@ -13,13 +13,17 @@ import {
 } from 'lucide-react'
 import { get, change, useStudy, useText, shownames } from '../stores/study'
 import { getGroups, fold } from '../lib/catalog'
+import { filmView } from '../lib/filmStudy'
 import { focusAnchor, useSection } from '../stores/section'
 import { Button, Pop } from './ui'
 
 export default function StructureTree() {
   const t = useText(),
-    items = useStudy((s) => s.items),
+    allItems = useStudy((s) => s.items),
     dataset = useStudy((s) => s.dataset)
+  const angle = useStudy((s) => (s.layout === 'projection' ? s.projectionAngle : undefined))
+  const view = angle == null ? undefined : filmView(dataset, angle)
+  const items = view ? allItems.filter((item) => view.labels.includes(item.id)) : allItems
   const lang = useStudy((s) => s.lang),
     selected = useStudy((s) => s.selected)
   const hidden = useStudy((s) => s.hidden),
@@ -56,7 +60,7 @@ export default function StructureTree() {
   return (
     <aside className="rail tree">
       <header className="rail-h">
-        <h2>{t('Cấu trúc', 'Structures')}</h2>
+        <h2>{view ? t('Mốc trên hình chiếu', 'Projected landmarks') : t('Cấu trúc', 'Structures')}</h2>
         <span className="small-count">{items.length}</span>
         <Button
           className="ml-auto"
@@ -117,15 +121,17 @@ export default function StructureTree() {
         )}
         {!results.length && (
           <p className="empty">
-            {local
-              ? t(
-                  'Lát này không có nhãn đang bật. Hãy đổi lát hoặc kiểm tra bộ lọc.',
-                  'No enabled label on this slice. Scroll or check filters.',
-                )
-              : t(
-                  'Không có cấu trúc phù hợp. Thử tên Anh hoặc Latin.',
-                  'No match. Try an English or Latin name.',
-                )}
+            {view && !items.length
+              ? t('Chỉ có mốc ở tư thế thẳng và nghiêng 90°.', 'Landmarks are available at 0° and 90° only.')
+              : local
+                ? t(
+                    'Lát này không có nhãn đang bật. Hãy đổi lát hoặc kiểm tra bộ lọc.',
+                    'No enabled label on this slice. Scroll or check filters.',
+                  )
+                : t(
+                    'Không có cấu trúc phù hợp. Thử tên Anh hoặc Latin.',
+                    'No match. Try an English or Latin name.',
+                  )}
           </p>
         )}
         {getGroups(dataset).map((g) => {

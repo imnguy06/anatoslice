@@ -763,5 +763,569 @@
       "oks",
       "oks-paper"
     ]
+  },
+  {
+    "dataset": "head",
+    "id": "brain",
+    "anchor": 2,
+    "title": {
+      "vi": "Nhu mô và dịch",
+      "en": "Brain tissue and CSF"
+    },
+    "instruction": {
+      "vi": "Ở cửa sổ não, so hai bên và tìm các khoang dịch tối. Mẫu chỉ tách não gộp, không đánh dấu riêng từng não thất.",
+      "en": "In the brain window compare both sides and find darker CSF spaces. This whole-brain mask does not identify individual ventricles."
+    },
+    "preset": "brain",
+    "axis": "axial",
+    "section": "Normal anatomy and review methodology · Figs. 1–3",
+    "referenceId": [
+      "hn-ct",
+      "ts-paper",
+      "wl-other",
+      "ts2"
+    ]
+  },
+  {
+    "dataset": "head",
+    "id": "bone",
+    "anchor": 1,
+    "title": {
+      "vi": "Đường viền sọ",
+      "en": "Skull outline"
+    },
+    "instruction": {
+      "vi": "Đổi từ cửa sổ não sang xương. Theo đường viền sọ qua nhiều lát thay vì đọc chỉ một lát.",
+      "en": "Switch from brain to bone window. Trace the skull across several slices rather than relying on one."
+    },
+    "preset": "bone",
+    "axis": "axial",
+    "section": "Basic principles · Normal anatomy",
+    "referenceId": [
+      "hn-ct",
+      "hn-skull",
+      "wl-other",
+      "ts2"
+    ]
+  },
+  {
+    "dataset": "head",
+    "id": "sinus",
+    "anchor": 5,
+    "title": {
+      "vi": "Khí trong xoang trán",
+      "en": "Frontal sinus air"
+    },
+    "instruction": {
+      "vi": "Trên mặt trán, so hai khoang khí phía trên ổ mắt. Xem lại lát ngang nếu hai bên có hình khác nhau.",
+      "en": "On the coronal view compare the air spaces above the orbits. Cross-check their shape on axial views."
+    },
+    "preset": "bone",
+    "axis": "coronal",
+    "section": "Structure and Function · Frontal sinus",
+    "referenceId": [
+      "hn-sinuses",
+      "hn-skullmodel",
+      "wl-other",
+      "ts2"
+    ]
+  },
+  {
+    "dataset": "face",
+    "id": "sinus",
+    "anchor": 5,
+    "title": {
+      "vi": "Hai xoang hàm trên",
+      "en": "Maxillary sinuses"
+    },
+    "instruction": {
+      "vi": "Tìm bờ xoang hai bên hốc mũi. Chuyển sang mặt trán để đối chiếu trần xoang với sàn ổ mắt.",
+      "en": "Find both sinuses beside the nasal cavity. Compare the sinus roof with the orbital floor coronally."
+    },
+    "preset": "bone",
+    "axis": "axial",
+    "section": "Structure and Function · Maxillary sinus",
+    "referenceId": [
+      "hn-sinuses",
+      "hn-skullmodel",
+      "wl-other",
+      "ts2"
+    ]
+  },
+  {
+    "dataset": "face",
+    "id": "maxilla",
+    "anchor": 2,
+    "title": {
+      "vi": "Phần xương mang răng",
+      "en": "Tooth-bearing bone"
+    },
+    "instruction": {
+      "vi": "So nhãn hàm trên với chân răng. Đường viền chỉ giữ phần giao của ba mặt nạ, không đại diện toàn bộ xương.",
+      "en": "Compare the maxillary mask to the dental roots. The intersection of three masks is not the whole bone."
+    },
+    "preset": "bone",
+    "axis": "axial",
+    "section": "Structure and Function · Maxilla; CBCT method",
+    "referenceId": [
+      "hn-maxilla",
+      "hn-cbct",
+      "hn-tasks",
+      "wl-other",
+      "ts2"
+    ]
+  },
+  {
+    "dataset": "face",
+    "id": "jaw",
+    "anchor": 1,
+    "title": {
+      "vi": "Góc và ngành hàm",
+      "en": "Angle and ramus"
+    },
+    "instruction": {
+      "vi": "Theo thân hàm dưới đến góc và ngành hàm trên nhiều lát. Kiểm tra lại vùng có vệt nhiễu từ răng.",
+      "en": "Follow the mandibular body to the angle and ramus. Recheck any region with dental streaks."
+    },
+    "preset": "bone",
+    "axis": "axial",
+    "section": "Structure and Function · Mandible",
+    "referenceId": [
+      "hn-mandible",
+      "hn-skullmodel",
+      "wl-other",
+      "ts2"
+    ]
+  },
+  {
+    "dataset": "face",
+    "id": "airway",
+    "anchor": 7,
+    "title": {
+      "vi": "Khí và khung sụn",
+      "en": "Air and cartilage"
+    },
+    "instruction": {
+      "vi": "Cuộn lên mức sụn giáp, đối chiếu lòng chứa khí với khung sụn bao quanh. Nhãn không mô tả dây thanh.",
+      "en": "Scroll up to thyroid cartilage. Compare the air column with the surrounding framework. The mask does not outline the vocal folds."
+    },
+    "preset": "soft",
+    "axis": "axial",
+    "section": "Anatomy of the larynx · Fig. 1",
+    "referenceId": [
+      "hn-glottis",
+      "hn-larynx",
+      "hn-vesselmodel",
+      "wl-other",
+      "ts2"
+    ]
+  },
+  {
+    "dataset": "face",
+    "id": "hyoid",
+    "anchor": 8,
+    "title": {
+      "vi": "Xương móng và thanh quản",
+      "en": "Hyoid and larynx"
+    },
+    "instruction": {
+      "vi": "Đối chiếu xương móng với sụn giáp bên dưới. Các mốc là vị trí xấp xỉ trên chính mặt nạ.",
+      "en": "Compare hyoid with thyroid cartilage below. Markers are approximate locations on these masks."
+    },
+    "preset": "bone",
+    "axis": "axial",
+    "section": "Structure and Function · Hyoid bone",
+    "referenceId": [
+      "hn-hyoid",
+      "hn-larynx",
+      "hn-vesselmodel",
+      "wl-other",
+      "ts2"
+    ]
+  },
+  {
+    "dataset": "face",
+    "id": "ica",
+    "anchor": 10,
+    "title": {
+      "vi": "Cảnh trong hai bên",
+      "en": "Internal carotids"
+    },
+    "instruction": {
+      "vi": "Lần từng đoạn mạch qua các lát kế tiếp. Giới hạn vùng tách và nhiễu có thể làm nhãn dừng đột ngột.",
+      "en": "Follow each vessel across adjacent sections. Limited segmentation coverage and noise can truncate a mask."
+    },
+    "preset": "soft",
+    "axis": "axial",
+    "section": "Structure and Function · Carotid sheath",
+    "referenceId": [
+      "hn-carotid",
+      "hn-vesselmodel",
+      "wl-other",
+      "ts2"
+    ]
+  },
+  {
+    "dataset": "face",
+    "id": "atlas-axis",
+    "anchor": 13,
+    "title": {
+      "vi": "Vòng C1 và đốt trục",
+      "en": "C1 and axis"
+    },
+    "instruction": {
+      "vi": "Trong vòng C1, đối chiếu mỏm răng với thân C2 ở các lát thấp hơn.",
+      "en": "Inside the atlas ring, follow the dens down to the C2 body."
+    },
+    "preset": "bone",
+    "axis": "axial",
+    "section": "Structure and Function · Atlantoaxial joint",
+    "referenceId": [
+      "hn-joint",
+      "hn-cspine",
+      "ts-paper",
+      "wl-other",
+      "ts2"
+    ]
+  },
+  {
+    "dataset": "cervical",
+    "id": "atlas-axis",
+    "anchor": 1,
+    "title": {
+      "vi": "Phân biệt C1 và C2",
+      "en": "Separate C1 and C2"
+    },
+    "instruction": {
+      "vi": "Tìm mỏm răng bên trong vòng C1. Mỏm răng là một phần của C2.",
+      "en": "Find the dens within the C1 ring. It belongs to C2."
+    },
+    "preset": "bone",
+    "axis": "axial",
+    "section": "Structure and Function · Atlantoaxial joint",
+    "referenceId": [
+      "hn-joint",
+      "hn-cspine",
+      "ts-paper",
+      "wl-other",
+      "ts2"
+    ]
+  },
+  {
+    "dataset": "cervical",
+    "id": "cca",
+    "anchor": 11,
+    "title": {
+      "vi": "Mạch trong bao cảnh",
+      "en": "Carotid sheath vessels"
+    },
+    "instruction": {
+      "vi": "Theo đoạn cảnh chung đã tách ở nền cổ. Đối chiếu hai bên và kiểm tra lát kế cận.",
+      "en": "Trace the labelled common carotids at the neck base. Compare sides and check adjacent sections."
+    },
+    "preset": "soft",
+    "axis": "axial",
+    "section": "Structure and Function · Carotid sheath",
+    "referenceId": [
+      "hn-carotid",
+      "ts-paper",
+      "wl-other",
+      "ts2"
+    ]
+  },
+  {
+    "dataset": "brain",
+    "id": "deep-pair",
+    "anchor": 7,
+    "title": {
+      "vi": "Hạch nền và đồi thị",
+      "en": "Basal ganglia and thalamus"
+    },
+    "instruction": {
+      "vi": "Đối chiếu nhân bèo sẫm, cầu nhạt và hai đồi thị. Dùng mặt cắt chung để tìm khe não thất III.",
+      "en": "Compare putamen, globus pallidus and both thalami. Use the combined section to find the third ventricle."
+    },
+    "preset": "T1",
+    "axis": "axial",
+    "section": "Deep Brain Anatomy · Figs. 1–2",
+    "referenceId": [
+      "deep",
+      "hn-thalamus",
+      "hn-basal",
+      "cerebra-paper",
+      "cerebra"
+    ]
+  },
+  {
+    "dataset": "brain",
+    "id": "insula",
+    "anchor": 27,
+    "title": {
+      "vi": "Thùy đảo",
+      "en": "Insula"
+    },
+    "instruction": {
+      "vi": "Từ rãnh bên, tìm phần vỏ nằm sâu dưới nắp. Không ngoại suy từ thùy đảo sang cả thùy trán hay thái dương.",
+      "en": "Look deep to the operculum in the lateral sulcus. Do not extrapolate the insular label to whole lobes."
+    },
+    "preset": "T1",
+    "axis": "axial",
+    "section": "Structure and Function · Insular cortex",
+    "referenceId": [
+      "hn-insula",
+      "cerebra-paper",
+      "cerebra"
+    ]
+  },
+  {
+    "dataset": "neck-mr",
+    "id": "cord",
+    "anchor": 7,
+    "title": {
+      "vi": "Tủy và khoang dịch",
+      "en": "Cord and CSF"
+    },
+    "instruction": {
+      "vi": "Dùng lát dọc gốc. So bờ tủy với dải dịch sáng phía sau trên mẫu này. Bờ qua lát nội suy chỉ có giá trị định hướng.",
+      "en": "Use a native sagittal section. Compare cord with the bright posterior CSF on this study. Interpolated boundaries are approximate."
+    },
+    "preset": "SE 3500-106",
+    "axis": "sagittal",
+    "section": "Results · CSF artifact; Fig. 1",
+    "referenceId": [
+      "hn-spine-mr",
+      "hn-disc-mr",
+      "hn-mrpaper",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "neck-mr",
+    "id": "bodies",
+    "anchor": 1,
+    "title": {
+      "vi": "Đếm thân đốt từ C2",
+      "en": "Count bodies from C2"
+    },
+    "instruction": {
+      "vi": "Tìm mỏm răng trên mặt dọc và đếm xuống. Mặt nạ không bao gồm trọn cung sau hay C1.",
+      "en": "Find the dens sagittally and count downwards. The masks do not cover the full arches or C1."
+    },
+    "preset": "SE 3500-106",
+    "axis": "sagittal",
+    "section": "Structure and Function · Cervical vertebrae",
+    "referenceId": [
+      "hn-cspine",
+      "hn-mrpaper",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "neck-mr",
+    "id": "disc",
+    "anchor": 8,
+    "title": {
+      "vi": "Năm khoang đĩa đệm",
+      "en": "Five disc spaces"
+    },
+    "instruction": {
+      "vi": "Theo các khe từ C2–C3 đến C6–C7. Cả năm đĩa dùng chung một nhãn. Không tìm đĩa giữa C1 và C2.",
+      "en": "Trace C2–C3 to C6–C7. The five discs share a mask. Do not seek a disc between C1 and C2."
+    },
+    "preset": "SE 3500-106",
+    "axis": "sagittal",
+    "section": "Structure and Function · Intervertebral discs; Fig. 1",
+    "referenceId": [
+      "hn-disc",
+      "hn-disc-mr",
+      "hn-mrpaper",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "head",
+    "id": "drr-frontal",
+    "anchor": 1,
+    "title": {
+      "vi": "Sọ thẳng",
+      "en": "Frontal skull"
+    },
+    "instruction": {
+      "vi": "Lần theo vòm sọ và xem đường viền hai bên. Đây là mốc chiếu mô phỏng, không phải mặt cắt qua xương.",
+      "en": "Trace the vault and compare both sides. These are simulated projections, not a section through bone."
+    },
+    "preset": "bone",
+    "axis": "axial",
+    "section": "DRR · 0° · head",
+    "referenceId": [
+      "hn-skull",
+      "ts-paper",
+      "ts2",
+      "drr"
+    ],
+    "projection": 0
+  },
+  {
+    "dataset": "head",
+    "id": "drr-sinus",
+    "anchor": 5,
+    "title": {
+      "vi": "Bóng xoang trán",
+      "en": "Frontal sinus shadow"
+    },
+    "instruction": {
+      "vi": "So bóng hai xoang trên ổ mắt rồi xem lại CT. Tia qua xoang có thể đồng thời qua xương sọ.",
+      "en": "Compare the shadows above the orbits, then return to CT. A ray can traverse both a sinus and skull."
+    },
+    "preset": "bone",
+    "axis": "axial",
+    "section": "DRR · 0° · head",
+    "referenceId": [
+      "hn-sinuses",
+      "hn-skullmodel",
+      "ts2",
+      "drr"
+    ],
+    "projection": 0
+  },
+  {
+    "dataset": "head",
+    "id": "drr-lateral",
+    "anchor": 3,
+    "title": {
+      "vi": "Sọ nghiêng",
+      "en": "Lateral skull"
+    },
+    "instruction": {
+      "vi": "Tìm bờ dưới hàm và nhánh lên. Hai bên chồng nhau, không phân biệt phải trái bằng đường viền này.",
+      "en": "Find the lower border and ramus. The sides overlap, so this outline cannot assign laterality."
+    },
+    "preset": "bone",
+    "axis": "axial",
+    "section": "DRR · 90° · head",
+    "referenceId": [
+      "hn-mandible",
+      "hn-skullmodel",
+      "ts2",
+      "drr"
+    ],
+    "projection": 90
+  },
+  {
+    "dataset": "face",
+    "id": "drr-frontal",
+    "anchor": 5,
+    "title": {
+      "vi": "Mặt thẳng",
+      "en": "Frontal face"
+    },
+    "instruction": {
+      "vi": "Tìm bóng xoang hai bên hốc mũi và so với lát CT qua xoang hàm trên.",
+      "en": "Find both sinus shadows besides the nasal cavity and check the CT maxillary sinus section."
+    },
+    "preset": "bone",
+    "axis": "axial",
+    "section": "DRR · 0° · face",
+    "referenceId": [
+      "hn-sinuses",
+      "hn-skullmodel",
+      "ts2",
+      "drr"
+    ],
+    "projection": 0
+  },
+  {
+    "dataset": "face",
+    "id": "drr-lateral",
+    "anchor": 1,
+    "title": {
+      "vi": "Hàm dưới nghiêng",
+      "en": "Lateral jaw"
+    },
+    "instruction": {
+      "vi": "Theo bờ dưới của hàm đến góc hàm. So với mốc 3D và mặt cắt ngang.",
+      "en": "Trace the lower border of the mandible to the angle and check the 3D landmark and axial section."
+    },
+    "preset": "bone",
+    "axis": "axial",
+    "section": "DRR · 90° · face",
+    "referenceId": [
+      "hn-mandible",
+      "hn-skullmodel",
+      "ts2",
+      "drr"
+    ],
+    "projection": 90
+  },
+  {
+    "dataset": "face",
+    "id": "drr-atlas",
+    "anchor": 14,
+    "title": {
+      "vi": "C1 và C2 nghiêng",
+      "en": "Lateral C1 and C2"
+    },
+    "instruction": {
+      "vi": "Đối chiếu bờ C1 và C2 trên phim nghiêng. Không coi đây là tư thế há miệng.",
+      "en": "Compare C1 and C2 on the lateral projection. This is not an open-mouth view."
+    },
+    "preset": "bone",
+    "axis": "axial",
+    "section": "DRR · 90° · face",
+    "referenceId": [
+      "hn-joint",
+      "hn-cspine",
+      "ts-paper",
+      "ts2",
+      "drr"
+    ],
+    "projection": 90
+  },
+  {
+    "dataset": "cervical",
+    "id": "drr-frontal",
+    "anchor": 4,
+    "title": {
+      "vi": "Cột sống cổ thẳng",
+      "en": "Frontal cervical spine"
+    },
+    "instruction": {
+      "vi": "So hai bên các đốt cổ giữa. Vùng chuyển tiếp do trường cắt ở dưới không phải đường giải phẫu.",
+      "en": "Compare the sides of the mid-cervical vertebrae. The lower crop transition is not an anatomical line."
+    },
+    "preset": "bone",
+    "axis": "axial",
+    "section": "DRR · 0° · cervical",
+    "referenceId": [
+      "hn-cspine",
+      "ts-paper",
+      "ts2",
+      "drr"
+    ],
+    "projection": 0
+  },
+  {
+    "dataset": "cervical",
+    "id": "drr-lateral",
+    "anchor": 4,
+    "title": {
+      "vi": "Cột sống cổ nghiêng",
+      "en": "Lateral cervical spine"
+    },
+    "instruction": {
+      "vi": "Theo bờ trước và sau của thân đốt qua nhiều tầng. Dừng ở vùng vai chồng hình, không suy ra số đo từ DRR.",
+      "en": "Trace anterior and posterior vertebral body lines over several levels. Stop at the shoulder overlap; do not infer measurements from a DRR."
+    },
+    "preset": "bone",
+    "axis": "axial",
+    "section": "DRR · 90° · cervical",
+    "referenceId": [
+      "hn-xr",
+      "hn-cspine",
+      "ts-paper",
+      "ts2",
+      "drr"
+    ],
+    "projection": 90
   }
 ]

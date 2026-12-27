@@ -1,6 +1,7 @@
 import { lazy, Suspense, useState, Component } from 'react'
 import type { ReactNode, PointerEvent, CSSProperties } from 'react'
 import { activeVolume, change, useStudy, useText, isBlind, isLocating } from '../stores/study'
+import { filmQuiz } from '../stores/film'
 import { axes, clamp } from '../lib/space'
 import type { Axis } from '../lib/space'
 import type { Volume } from '../lib/volume'
@@ -98,29 +99,32 @@ export default function Panes({ v }: { v: Volume }) {
       : undefined,
   )
   const aim = useStudy(isLocating)
-  const normal: string[] = aim
-    ? ['slice']
-    : path
-      ? split
-        ? ['slice', 'reference']
-        : blind
-          ? ['slice']
-          : ['3d', 'slice']
-      : layout === 'projection'
-        ? v.model
-          ? ['3d', 'projection']
-          : ['projection']
-        : layout === 'compare'
-          ? ['slice', 'match']
-          : v.model
-            ? mpr
-              ? ['3d', ...axes]
-              : ref
-                ? ['3d', 'slice', 'reference']
-                : ['3d', 'slice']
-            : mpr
-              ? [...axes]
-              : ['slice']
+  const studyingFilm = useStudy(filmQuiz)
+  const normal: string[] = studyingFilm
+    ? ['projection']
+    : aim
+      ? ['slice']
+      : path
+        ? split
+          ? ['slice', 'reference']
+          : blind
+            ? ['slice']
+            : ['3d', 'slice']
+        : layout === 'projection'
+          ? v.model
+            ? ['3d', 'projection']
+            : ['projection']
+          : layout === 'compare'
+            ? ['slice', 'match']
+            : v.model
+              ? mpr
+                ? ['3d', ...axes]
+                : ref
+                  ? ['3d', 'slice', 'reference']
+                  : ['3d', 'slice']
+              : mpr
+                ? [...axes]
+                : ['slice']
   const triplet = !path && !!ref && layout === 'pair'
   const keys = order.length === normal.length && normal.every((x) => order.includes(x)) ? order : normal
   const [x, setX] = useState(50),

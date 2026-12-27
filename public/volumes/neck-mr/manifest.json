@@ -1,0 +1,301 @@
+{
+  "id": "neck-mr",
+  "study": "s0417",
+  "convention": "RAS",
+  "sourceShape": [
+    13,
+    384,
+    384
+  ],
+  "crop": [
+    [
+      0,
+      13
+    ],
+    [
+      56,
+      273
+    ],
+    [
+      64,
+      305
+    ]
+  ],
+  "dims": [
+    37,
+    217,
+    241
+  ],
+  "spacing": [
+    1.2000001668930054,
+    0.5729166865348816,
+    0.5729166865348816
+  ],
+  "objects": [
+    {
+      "id": 1,
+      "point": [
+        19,
+        163,
+        178
+      ],
+      "bbox": [
+        [
+          11,
+          25
+        ],
+        [
+          143,
+          181
+        ],
+        [
+          162,
+          229
+        ]
+      ],
+      "voxels": 13866,
+      "faces": 3356,
+      "rawFaces": 11192,
+      "sources": [
+        "vertebrae:component-1"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 2,
+      "point": [
+        18,
+        170,
+        145
+      ],
+      "bbox": [
+        [
+          11,
+          25
+        ],
+        [
+          154,
+          183
+        ],
+        [
+          131,
+          157
+        ]
+      ],
+      "voxels": 7674,
+      "faces": 1734,
+      "rawFaces": 5780,
+      "sources": [
+        "vertebrae:component-2"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 3,
+      "point": [
+        15,
+        167,
+        115
+      ],
+      "bbox": [
+        [
+          11,
+          25
+        ],
+        [
+          154,
+          186
+        ],
+        [
+          101,
+          127
+        ]
+      ],
+      "voxels": 7974,
+      "faces": 1808,
+      "rawFaces": 6028,
+      "sources": [
+        "vertebrae:component-3"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 4,
+      "point": [
+        15,
+        168,
+        86
+      ],
+      "bbox": [
+        [
+          8,
+          28
+        ],
+        [
+          157,
+          184
+        ],
+        [
+          72,
+          99
+        ]
+      ],
+      "voxels": 8964,
+      "faces": 1978,
+      "rawFaces": 6596,
+      "sources": [
+        "vertebrae:component-4"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 5,
+      "point": [
+        16,
+        166,
+        55
+      ],
+      "bbox": [
+        [
+          8,
+          28
+        ],
+        [
+          155,
+          182
+        ],
+        [
+          40,
+          69
+        ]
+      ],
+      "voxels": 9156,
+      "faces": 2004,
+      "rawFaces": 6680,
+      "sources": [
+        "vertebrae:component-5"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 6,
+      "point": [
+        19,
+        161,
+        26
+      ],
+      "bbox": [
+        [
+          8,
+          28
+        ],
+        [
+          145,
+          176
+        ],
+        [
+          9,
+          42
+        ]
+      ],
+      "voxels": 11592,
+      "faces": 2306,
+      "rawFaces": 7692,
+      "sources": [
+        "vertebrae:component-6"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 7,
+      "point": [
+        18,
+        130,
+        198
+      ],
+      "bbox": [
+        [
+          14,
+          28
+        ],
+        [
+          99,
+          154
+        ],
+        [
+          0,
+          240
+        ]
+      ],
+      "voxels": 51033,
+      "faces": 10482,
+      "rawFaces": 34944,
+      "sources": [
+        "spinal_cord"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 8,
+      "point": [
+        23,
+        168,
+        130
+      ],
+      "bbox": [
+        [
+          11,
+          28
+        ],
+        [
+          152,
+          185
+        ],
+        [
+          32,
+          167
+        ]
+      ],
+      "voxels": 14169,
+      "faces": 4962,
+      "rawFaces": 16544,
+      "sources": [
+        "intervertebral_discs:components-1-5"
+      ],
+      "overlap": 0
+    }
+  ],
+  "labels": {
+    "url": "volumes/neck-mr/labels.563fa3539d.nii.gz",
+    "sha256": "563fa3539d054c448ef562efb3c0738ce52b5d32142deed3a4cde8e71079aa1e",
+    "bytes": 26043,
+    "rawBytes": 1935341,
+    "rawSha256": "62efd31db1b0cecd138d8c381996f376fd7f1a31304575b3c877db33d9ef2daa"
+  },
+  "sequences": {
+    "SE 3500-106": {
+      "image": {
+        "url": "volumes/neck-mr/se.9631d34763.nii.gz",
+        "sha256": "9631d34763163a2875e2d7a3c5dc8172ccc0ee00153c1f46ab2ceca058a4cd30",
+        "bytes": 2677260,
+        "rawBytes": 3870330,
+        "rawSha256": "a2530f5ffb92d8d8c4844fe6f4dd3c1e394711ed72c6621e4bbc6cb6b48e8bcc"
+      },
+      "preview": {
+        "url": "volumes/neck-mr/preview.edc006f04c.nii.gz",
+        "sha256": "edc006f04c164849403c65b2aa8646f46c14db030b4f30a7dcbf23a0f10b137a",
+        "bytes": 365254,
+        "rawBytes": 501534,
+        "rawSha256": "12f2fb0f0d7e265d73399af8c70cd2d873a73ff7783eaf182048955421dd318e"
+      },
+      "signalScale": 1,
+      "width": 1521,
+      "level": 774
+    }
+  },
+  "model": {
+    "url": "models/neck-mr/mesh.a9461e6d4a.glb",
+    "sha256": "a9461e6d4a84a441281c866c0dc1ec7071818bd3b58bd1770a38f196aba2edc0",
+    "bytes": 198816
+  }
+}

@@ -1,0 +1,291 @@
+{
+  "sections": [
+    {
+      "name": "Sọ và mặt",
+      "concepts": [
+        "skull",
+        "mandible",
+        "maxilla",
+        "frontal",
+        "maxsinus",
+        "upper",
+        "lower"
+      ]
+    },
+    {
+      "name": "Não và hệ não thất",
+      "concepts": [
+        "brain",
+        "insula",
+        "lateral",
+        "third",
+        "fourth",
+        "caudate",
+        "putamen",
+        "pallidum",
+        "thalamus",
+        "stem",
+        "cerebellum"
+      ]
+    },
+    {
+      "name": "Cột sống, tủy và đĩa đệm cổ",
+      "concepts": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "cord",
+        "disc"
+      ]
+    },
+    {
+      "name": "Đường thở, vùng móng, tuyến và mạch cổ",
+      "concepts": [
+        "hyoid",
+        "cartilage",
+        "larynx",
+        "trachea",
+        "thyroid",
+        "cca",
+        "ica",
+        "ijv"
+      ]
+    }
+  ],
+  "concepts": [
+    "skull",
+    "mandible",
+    "maxilla",
+    "frontal",
+    "maxsinus",
+    "upper",
+    "lower",
+    "brain",
+    "insula",
+    "lateral",
+    "third",
+    "fourth",
+    "caudate",
+    "putamen",
+    "pallidum",
+    "thalamus",
+    "stem",
+    "cerebellum",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "cord",
+    "disc",
+    "hyoid",
+    "cartilage",
+    "larynx",
+    "trachea",
+    "thyroid",
+    "cca",
+    "ica",
+    "ijv"
+  ],
+  "instances": 62,
+  "CT": [
+    "skull",
+    "mandible",
+    "maxilla",
+    "frontal",
+    "maxsinus",
+    "upper",
+    "lower",
+    "brain",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "cord",
+    "hyoid",
+    "cartilage",
+    "larynx",
+    "trachea",
+    "thyroid",
+    "cca",
+    "ica",
+    "ijv"
+  ],
+  "MRI": [
+    "insula",
+    "lateral",
+    "third",
+    "fourth",
+    "caudate",
+    "putamen",
+    "pallidum",
+    "thalamus",
+    "stem",
+    "cerebellum",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "cord",
+    "disc"
+  ],
+  "DRR": [
+    "skull",
+    "mandible",
+    "frontal",
+    "maxsinus",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "hyoid"
+  ],
+  "DRRpractice": [
+    "skull",
+    "mandible",
+    "maxsinus",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "hyoid"
+  ],
+  "plates": [
+    {
+      "dataset": "head",
+      "angle": 0,
+      "labels": [
+        "Xương sọ",
+        "Xương hàm dưới",
+        "Xoang hàm trên",
+        "Xoang trán"
+      ],
+      "practice": [
+        "Xương sọ",
+        "Xương hàm dưới"
+      ],
+      "steps": [
+        "drr-frontal",
+        "drr-sinus"
+      ]
+    },
+    {
+      "dataset": "head",
+      "angle": 90,
+      "labels": [
+        "Xương sọ",
+        "Xương hàm dưới",
+        "Xoang hàm trên",
+        "Xoang trán"
+      ],
+      "practice": [
+        "Xương sọ",
+        "Xương hàm dưới"
+      ],
+      "steps": [
+        "drr-lateral"
+      ]
+    },
+    {
+      "dataset": "face",
+      "angle": 0,
+      "labels": [
+        "Xương hàm dưới",
+        "Xoang hàm trên"
+      ],
+      "practice": [
+        "Xương hàm dưới",
+        "Xoang hàm trên"
+      ],
+      "steps": [
+        "drr-frontal"
+      ]
+    },
+    {
+      "dataset": "face",
+      "angle": 90,
+      "labels": [
+        "Xương hàm dưới",
+        "Xoang hàm trên",
+        "Xương móng",
+        "Đốt đội C1",
+        "Đốt trục C2",
+        "Đốt sống C3",
+        "Đốt sống C4",
+        "Đốt sống C5",
+        "Đốt sống C6"
+      ],
+      "practice": [
+        "Xương hàm dưới",
+        "Xoang hàm trên",
+        "Xương móng",
+        "Đốt đội C1",
+        "Đốt trục C2",
+        "Đốt sống C3",
+        "Đốt sống C4",
+        "Đốt sống C5",
+        "Đốt sống C6"
+      ],
+      "steps": [
+        "drr-lateral",
+        "drr-atlas"
+      ]
+    },
+    {
+      "dataset": "cervical",
+      "angle": 0,
+      "labels": [
+        "Đốt sống C3",
+        "Đốt sống C4",
+        "Đốt sống C5"
+      ],
+      "practice": [
+        "Đốt sống C3",
+        "Đốt sống C4",
+        "Đốt sống C5"
+      ],
+      "steps": [
+        "drr-frontal"
+      ]
+    },
+    {
+      "dataset": "cervical",
+      "angle": 90,
+      "labels": [
+        "Đốt sống C2",
+        "Đốt sống C3",
+        "Đốt sống C4",
+        "Đốt sống C5",
+        "Đốt sống C6"
+      ],
+      "practice": [
+        "Đốt sống C2",
+        "Đốt sống C3",
+        "Đốt sống C4",
+        "Đốt sống C5",
+        "Đốt sống C6"
+      ],
+      "steps": [
+        "drr-lateral"
+      ]
+    }
+  ],
+  "sourceFields": 460,
+  "samples": 62,
+  "expertConfirmed": false
+}

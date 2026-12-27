@@ -1,8 +1,8 @@
 {
   "scope": "Index of the dated receipts in src/data/verification.json. Not a separate clinical review. Web-only sources keep their own access dates and fingerprints.",
-  "indexedUTC": "2026-12-27T04:45:07.377Z",
-  "directCrossref": 48,
-  "crossref404ThenDataCite": 10,
+  "indexedUTC": "2026-12-27T19:14:47.574Z",
+  "directCrossref": 64,
+  "crossref404ThenDataCite": 11,
   "doi": [
     {
       "id": "ts2",
@@ -634,6 +634,181 @@
         "status": 200,
         "license": "https://creativecommons.org/licenses/by/4.0/legalcode"
       }
+    },
+    {
+      "id": "hn-ct",
+      "checked": "2026-12-27T18:57:55.009Z",
+      "doi": "10.1016/j.bjae.2018.06.005",
+      "title": "Brain imaging for anaesthetists and intensivists: part 1—computed tomography",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1016/j.bjae.2018.06.005",
+        "status": 200
+      }
+    },
+    {
+      "id": "hn-skullmodel",
+      "checked": "2026-12-27T18:57:57.388Z",
+      "doi": "10.1016/j.ijom.2025.11.005",
+      "title": "An innovative AI-based dual segmentation application for head surgery",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1016/j.ijom.2025.11.005",
+        "status": 200
+      }
+    },
+    {
+      "id": "hn-vesselmodel",
+      "checked": "2026-12-27T18:58:04.586Z",
+      "doi": "10.3390/cancers16020415",
+      "title": "Segmentation of 71 Anatomical Structures Necessary for the Evaluation of Guideline-Conforming Clinical Target Volumes in Head and Neck Cancers",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.3390/cancers16020415",
+        "status": 200
+      }
+    },
+    {
+      "id": "hn-mrpaper",
+      "checked": "2026-12-27T18:58:06.827Z",
+      "doi": "10.1148/radiol.241613",
+      "title": "TotalSegmentator MRI: Robust Sequence-independent Segmentation of                     Multiple Anatomic Structures in MRI",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1148/radiol.241613",
+        "status": 200
+      }
+    },
+    {
+      "id": "hn-sinus-mr",
+      "checked": "2026-12-27T18:58:09.083Z",
+      "doi": "10.4103/ijo.ijo_1439_21",
+      "title": "Magnetic resonance imaging in rhino-orbital-cerebral mucormycosis",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.4103/ijo.IJO_1439_21",
+        "status": 200
+      }
+    },
+    {
+      "id": "hn-glottis",
+      "checked": "2026-12-27T18:58:11.319Z",
+      "doi": "10.1177/1971400916689373",
+      "title": "Computerised tomography and magnetic resonance imaging of laryngeal squamous cell carcinoma: A practical approach",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1177/1971400916689373",
+        "status": 200
+      }
+    },
+    {
+      "id": "hn-spine-mr",
+      "checked": "2026-12-27T18:58:13.555Z",
+      "doi": "10.3174/ajnr.a5080",
+      "title": "Diagnostic Quality of 3D T2-SPACE Compared with T2-FSE in the Evaluation of Cervical Spine MRI Anatomy",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.3174/ajnr.A5080",
+        "status": 200
+      }
+    },
+    {
+      "id": "hn-disc-mr",
+      "checked": "2026-12-27T18:58:15.799Z",
+      "doi": "10.3174/ajnr.a5566",
+      "title": "Normal Values of Magnetic Relaxation Parameters of Spine Components with the Synthetic MRI Sequence",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.3174/ajnr.A5566",
+        "status": 200
+      }
+    },
+    {
+      "id": "hn-xr",
+      "checked": "2026-12-27T18:58:18.096Z",
+      "doi": "10.21037/qims-20-1014",
+      "title": "The role of radiography in the study of spinal disorders",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.21037/qims-20-1014",
+        "status": 200
+      }
+    },
+    {
+      "id": "hn-flow",
+      "checked": "2026-12-27T18:58:22.074Z",
+      "doi": "10.1007/s11547-025-02149-x",
+      "title": "T2 hypointense lesions in the parapharyngeal space: a diagnostic challenge",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1007/s11547-025-02149-x",
+        "status": 200
+      }
+    },
+    {
+      "id": "hn-thyroid-mr",
+      "checked": "2026-12-27T18:58:26.136Z",
+      "doi": "10.3389/fendo.2018.00746",
+      "title": "Magnetic Resonance Imaging Features of Normal Thyroid Parenchyma and Incidental Diffuse Thyroid Disease: A Single-Center Study",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.3389/fendo.2018.00746",
+        "status": 200
+      }
+    },
+    {
+      "id": "hn-dental",
+      "checked": "2026-12-27T18:58:30.083Z",
+      "doi": "10.1016/j.joen.2011.02.022",
+      "title": "Dental Magnetic Resonance Imaging: Making the Invisible Visible",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1016/j.joen.2011.02.022",
+        "status": 200
+      }
+    },
+    {
+      "id": "hn-airway",
+      "checked": "2026-12-27T18:58:32.328Z",
+      "doi": "10.21037/acs.2018.03.09",
+      "title": "Imaging of the trachea",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.21037/acs.2018.03.09",
+        "status": 200
+      }
+    },
+    {
+      "id": "hn-cbct",
+      "checked": "2026-12-27T18:58:35.785Z",
+      "doi": "10.1109/cvpr52734.2025.00494",
+      "title": "Segmenting Maxillofacial Structures in CBCT Volumes",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1109/CVPR52734.2025.00494",
+        "status": 200
+      }
+    },
+    {
+      "id": "hn-mri",
+      "checked": "2026-12-27T18:58:36.915Z",
+      "doi": "10.5281/zenodo.22688334",
+      "title": "TotalSegmentator MRI dataset: 1296 MRI images with segmentations for 50 anatomical regions",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.5281/zenodo.22688334",
+        "status": 404
+      },
+      "datacite": {
+        "url": "https://api.datacite.org/dois/10.5281/zenodo.22688334",
+        "status": 200,
+        "license": "https://creativecommons.org/licenses/by/4.0/legalcode"
+      }
+    },
+    {
+      "id": "hn-ijv-wall",
+      "checked": "2026-12-27T19:11:53.288Z",
+      "doi": "10.1038/srep06540",
+      "title": "Calcium micro-depositions in jugular truncular venous malformations revealed by Synchrotron-based XRF imaging",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1038/srep06540",
+        "status": 200
+      }
+    },
+    {
+      "id": "hn-marrow",
+      "checked": "2026-12-27T19:14:43.377Z",
+      "doi": "10.2214/ajr.09.4134",
+      "title": "Bone Marrow Signal Alteration in the Spine and Sacrum",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.2214/AJR.09.4134",
+        "status": 200
+      }
     }
   ],
   "pmid": [
@@ -1011,6 +1186,294 @@
       "pmid": "33101555",
       "title": "Magnetic resonance imaging of the knee.",
       "doi": "10.5114/pjr.2020.99415"
+    },
+    {
+      "id": "hn-mandible",
+      "checked": "2026-12-27T18:57:23.150Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=30335325&retmode=json",
+      "pmid": "30335325",
+      "title": "Anatomy, Head and Neck, Mandible."
+    },
+    {
+      "id": "hn-maxilla",
+      "checked": "2026-12-27T18:57:24.343Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=30860762&retmode=json",
+      "pmid": "30860762",
+      "title": "Anatomy, Head and Neck, Maxilla."
+    },
+    {
+      "id": "hn-teeth",
+      "checked": "2026-12-27T18:57:25.535Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=32491475&retmode=json",
+      "pmid": "32491475",
+      "title": "Anatomy, Head and Neck, Teeth."
+    },
+    {
+      "id": "hn-sinuses",
+      "checked": "2026-12-27T18:57:26.710Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=29763001&retmode=json",
+      "pmid": "29763001",
+      "title": "Anatomy, Head and Neck, Nose Paranasal Sinuses."
+    },
+    {
+      "id": "hn-skull",
+      "checked": "2026-12-27T18:57:29.562Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=29763009&retmode=json",
+      "pmid": "29763009",
+      "title": "Anatomy, Head and Neck, Skull."
+    },
+    {
+      "id": "hn-larynx",
+      "checked": "2026-12-27T18:57:30.733Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=30855790&retmode=json",
+      "pmid": "30855790",
+      "title": "Anatomy, Head and Neck: Larynx."
+    },
+    {
+      "id": "hn-hyoid",
+      "checked": "2026-12-27T18:57:31.947Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=30969548&retmode=json",
+      "pmid": "30969548",
+      "title": "Anatomy, Head and Neck: Hyoid Bone."
+    },
+    {
+      "id": "hn-jugular",
+      "checked": "2026-12-27T18:57:33.115Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=30020630&retmode=json",
+      "pmid": "30020630",
+      "title": "Anatomy, Head and Neck: Internal Jugular Vein."
+    },
+    {
+      "id": "hn-carotid",
+      "checked": "2026-12-27T18:57:34.283Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=30137861&retmode=json",
+      "pmid": "30137861",
+      "title": "Anatomy, Head and Neck: Carotid Sheath."
+    },
+    {
+      "id": "hn-cspine",
+      "checked": "2026-12-27T18:57:35.439Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=30969556&retmode=json",
+      "pmid": "30969556",
+      "title": "Anatomy, Head and Neck: Cervical Vertebrae."
+    },
+    {
+      "id": "hn-thyroid",
+      "checked": "2026-12-27T18:57:36.595Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=29262169&retmode=json",
+      "pmid": "29262169",
+      "title": "Anatomy, Head and Neck, Thyroid."
+    },
+    {
+      "id": "hn-trachea",
+      "checked": "2026-12-27T18:57:39.401Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=28846296&retmode=json",
+      "pmid": "28846296",
+      "title": "Anatomy, Head and Neck, Trachea."
+    },
+    {
+      "id": "hn-cerebellum",
+      "checked": "2026-12-27T18:57:40.557Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=30844194&retmode=json",
+      "pmid": "30844194",
+      "title": "Neuroanatomy, Cerebellum."
+    },
+    {
+      "id": "hn-basal",
+      "checked": "2026-12-27T18:57:41.750Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=30725826&retmode=json",
+      "pmid": "30725826",
+      "title": "Neuroanatomy, Basal Ganglia."
+    },
+    {
+      "id": "hn-ventricles",
+      "checked": "2026-12-27T18:57:42.902Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=30422527&retmode=json",
+      "pmid": "30422527",
+      "title": "Neuroanatomy, Ventricular System."
+    },
+    {
+      "id": "hn-thalamus",
+      "checked": "2026-12-27T18:57:44.079Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=31194341&retmode=json",
+      "pmid": "31194341",
+      "title": "Neuroanatomy, Thalamus."
+    },
+    {
+      "id": "hn-cortex",
+      "checked": "2026-12-27T18:57:45.231Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=31747196&retmode=json",
+      "pmid": "31747196",
+      "title": "Neuroanatomy, Cerebral Hemisphere."
+    },
+    {
+      "id": "hn-stem",
+      "checked": "2026-12-27T18:57:46.424Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=31335017&retmode=json",
+      "pmid": "31335017",
+      "title": "Neuroanatomy, Brainstem."
+    },
+    {
+      "id": "hn-disc",
+      "checked": "2026-12-27T18:57:47.612Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=29262063&retmode=json",
+      "pmid": "29262063",
+      "title": "Anatomy, Back, Intervertebral Discs."
+    },
+    {
+      "id": "hn-cord",
+      "checked": "2026-12-27T18:57:50.488Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=32644482&retmode=json",
+      "pmid": "32644482",
+      "title": "Neuroanatomy, Spinal Cord."
+    },
+    {
+      "id": "hn-insula",
+      "checked": "2026-12-27T18:57:51.659Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=34033368&retmode=json",
+      "pmid": "34033368",
+      "title": "Insular Cortex."
+    },
+    {
+      "id": "hn-joint",
+      "checked": "2026-12-27T18:57:52.808Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=33085418&retmode=json",
+      "pmid": "33085418",
+      "title": "Anatomy, Head and Neck: Atlantoaxial Joint."
+    },
+    {
+      "id": "hn-ct",
+      "checked": "2026-12-27T18:57:55.009Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=33456794&retmode=json",
+      "pmid": "33456794",
+      "title": "Brain imaging for anaesthetists and intensivists: part 1-computed tomography.",
+      "doi": "10.1016/j.bjae.2018.06.005"
+    },
+    {
+      "id": "hn-skullmodel",
+      "checked": "2026-12-27T18:57:57.388Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=41298214&retmode=json",
+      "pmid": "41298214",
+      "title": "An innovative AI-based dual segmentation application for head surgery.",
+      "doi": "10.1016/j.ijom.2025.11.005"
+    },
+    {
+      "id": "hn-vesselmodel",
+      "checked": "2026-12-27T18:58:04.586Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=38254904&retmode=json",
+      "pmid": "38254904",
+      "title": "Segmentation of 71 Anatomical Structures Necessary for the Evaluation of Guideline-Conforming Clinical Target Volumes in Head and Neck Cancers.",
+      "doi": "10.3390/cancers16020415"
+    },
+    {
+      "id": "hn-mrpaper",
+      "checked": "2026-12-27T18:58:06.827Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=39964271&retmode=json",
+      "pmid": "39964271",
+      "title": "TotalSegmentator MRI: Robust Sequence-independent Segmentation of Multiple Anatomic Structures in MRI.",
+      "doi": "10.1148/radiol.241613"
+    },
+    {
+      "id": "hn-sinus-mr",
+      "checked": "2026-12-27T18:58:09.083Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=34146057&retmode=json",
+      "pmid": "34146057",
+      "title": "Magnetic resonance imaging in rhino-orbital-cerebral mucormycosis.",
+      "doi": "10.4103/ijo.IJO_1439_21"
+    },
+    {
+      "id": "hn-glottis",
+      "checked": "2026-12-27T18:58:11.319Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=28627987&retmode=json",
+      "pmid": "28627987",
+      "title": "Computerised tomography and magnetic resonance imaging of laryngeal squamous cell carcinoma: A practical approach.",
+      "doi": "10.1177/1971400916689373"
+    },
+    {
+      "id": "hn-spine-mr",
+      "checked": "2026-12-27T18:58:13.555Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=28154126&retmode=json",
+      "pmid": "28154126",
+      "title": "Diagnostic Quality of 3D T2-SPACE Compared with T2-FSE in the Evaluation of Cervical Spine MRI Anatomy.",
+      "doi": "10.3174/ajnr.A5080"
+    },
+    {
+      "id": "hn-disc-mr",
+      "checked": "2026-12-27T18:58:15.799Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=29496723&retmode=json",
+      "pmid": "29496723",
+      "title": "Normal Values of Magnetic Relaxation Parameters of Spine Components with the Synthetic MRI Sequence.",
+      "doi": "10.3174/ajnr.A5566"
+    },
+    {
+      "id": "hn-xr",
+      "checked": "2026-12-27T18:58:18.096Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=33269230&retmode=json",
+      "pmid": "33269230",
+      "title": "The role of radiography in the study of spinal disorders.",
+      "doi": "10.21037/qims-20-1014"
+    },
+    {
+      "id": "hn-flow",
+      "checked": "2026-12-27T18:58:22.074Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=41231333&retmode=json",
+      "pmid": "41231333",
+      "title": "T2 hypointense lesions in the parapharyngeal space: a diagnostic challenge.",
+      "doi": "10.1007/s11547-025-02149-x"
+    },
+    {
+      "id": "hn-iodine",
+      "checked": "2026-12-27T18:58:23.979Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=12533344&retmode=json",
+      "pmid": "12533344",
+      "title": "CT and MR imaging findings associated with subacute thyroiditis."
+    },
+    {
+      "id": "hn-thyroid-mr",
+      "checked": "2026-12-27T18:58:26.136Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=30574121&retmode=json",
+      "pmid": "30574121",
+      "title": "Magnetic Resonance Imaging Features of Normal Thyroid Parenchyma and Incidental Diffuse Thyroid Disease: A Single-Center Study.",
+      "doi": "10.3389/fendo.2018.00746"
+    },
+    {
+      "id": "hn-dental",
+      "checked": "2026-12-27T18:58:30.083Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=21787482&retmode=json",
+      "pmid": "21787482",
+      "title": "Dental magnetic resonance imaging: making the invisible visible.",
+      "doi": "10.1016/j.joen.2011.02.022"
+    },
+    {
+      "id": "hn-airway",
+      "checked": "2026-12-27T18:58:32.328Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=29707497&retmode=json",
+      "pmid": "29707497",
+      "title": "Imaging of the trachea.",
+      "doi": "10.21037/acs.2018.03.09"
+    },
+    {
+      "id": "hn-vasa",
+      "checked": "2026-12-27T18:58:33.605Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=10094348&retmode=json",
+      "pmid": "10094348",
+      "title": "Vasa vasorum: another cause of the carotid string sign."
+    },
+    {
+      "id": "hn-ijv-wall",
+      "checked": "2026-12-27T19:11:53.288Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=25286775&retmode=json",
+      "pmid": "25286775",
+      "title": "Calcium micro-depositions in jugular truncular venous malformations revealed by Synchrotron-based XRF imaging.",
+      "doi": "10.1038/srep06540"
+    },
+    {
+      "id": "hn-marrow",
+      "checked": "2026-12-27T19:14:43.377Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=20729415&retmode=json",
+      "pmid": "20729415",
+      "title": "Bone marrow signal alteration in the spine and sacrum.",
+      "doi": "10.2214/ajr.09.4134"
     }
   ],
   "web": [
@@ -1157,6 +1620,12 @@
       "checked": "2026-12-27T04:45:06.074Z",
       "url": "https://scipy.org/about/",
       "sha256": "05aaed6aa9496e844714f7683de592ce678e3b076be46256119072c71acb7715"
+    },
+    {
+      "id": "hn-tasks",
+      "checked": "2026-12-27T18:58:37.513Z",
+      "url": "https://raw.githubusercontent.com/wasserth/TotalSegmentator/88060518cc3d556fbcf1894d05f1d1e65de52277/README.md",
+      "sha256": "015eab2d28568360b43c2c7a8e91da0cf5fd445934ad0a9b58b38f3d862eca88"
     }
   ]
 }

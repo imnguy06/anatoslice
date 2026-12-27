@@ -11,6 +11,8 @@ import Checklist from './Checklist'
 import CaseMode from './CaseMode'
 import { SliceGuide, Terms } from './SliceGuide'
 import { MeasureGuide, MeasurementLink, hasGuides } from './Measurements'
+import { filmView } from '../lib/filmStudy'
+import { FilmGuide, FilmPractice } from './FilmStudy'
 import { plane, voxelToWorld, dot, sub } from '../lib/space'
 
 function PlaneName() {
@@ -264,6 +266,9 @@ export default function InfoPanel() {
   const showMap = tabs && tab === 'slice'
   const measuring = tabs && measure && tab === 'measure'
   const article = useStudy((s) => (s.mode === 'explore' && s.infoTab === 'item' ? s.selected : 0))
+  const dataset = useStudy((s) => s.dataset)
+  const angle = useStudy((s) => (s.layout === 'projection' ? s.projectionAngle : undefined))
+  const view = angle == null ? undefined : filmView(dataset, angle)
   const titles = {
     pathology: t('Bệnh học hình ảnh', 'Imaging pathology'),
     explore: t('Thông tin', 'Information'),
@@ -304,7 +309,13 @@ export default function InfoPanel() {
       )}
       <section className="info-scroll" key={mode + (showMap ? 'slice' : measuring ? 'measure' : article)}>
         <PlaneName />
-        {mode === 'quiz' ? (
+        {view && mode === 'quiz' ? (
+          <FilmPractice key={dataset.id + ':' + view.angle} view={view} />
+        ) : view && mode === 'explore' ? (
+          <FilmGuide view={view}>
+            <Anatomy />
+          </FilmGuide>
+        ) : mode === 'quiz' ? (
           <Quiz />
         ) : mode === 'check' ? (
           <Checklist />

@@ -2,7 +2,9 @@
 
 [Mở ứng dụng](https://imnguy06.github.io/anatoslice/) · [Biên bản và ảnh theo mốc](docs/MILESTONES.md) · [GitHub Actions](https://github.com/imnguy06/anatoslice/actions/workflows/deploy.yml) · [Giấy phép](NOTICE.md) · [Bệnh học hình ảnh](docs/PATHOLOGY.md)
 
-[Học ngay trên lát cắt](docs/DIRECT.md) · [Kiểm tra 168 điểm chọn trên Pages](docs/qa/live-anchors.json) · [Tra tài liệu theo từng dấu hiệu, cấu trúc và bước đọc phim](docs/SOURCES.md) · [BibTeX](docs/qa/anatoslice.bib) · [RIS](docs/qa/anatoslice.ris)
+[Học ngay trên lát cắt](docs/DIRECT.md) · [168 điểm chọn trên Pages trước bản đầu, mặt và cổ](docs/qa/live-anchors.json) · [Tra tài liệu theo từng dấu hiệu, cấu trúc và bước đọc phim](docs/SOURCES.md) · [BibTeX](docs/qa/anatoslice.bib) · [RIS](docs/qa/anatoslice.ris)
+
+> **Nhánh kiểm tra đầu, mặt và cổ (28/12/2026)**: [bốn mốc và cách chạy](docs/head-neck/README.md) · [62 mặt nạ của 35 loại cấu trúc](docs/head-neck/review-matrix.md) · [đối chiếu từng trường với nguồn](docs/head-neck/fields.md). Liên kết Pages dẫn đến bản đã phát hành, không phải bản đang rà soát. Nhãn tự động chưa được chuyên gia xác nhận.
 
 Kéo mặt phẳng trên mô hình 3D để xem ngay lát CT hoặc MRI tương ứng. Cuộn trên phim để dịch mặt phẳng ngược lại. Ở các ca có volume, mô hình tổn thương dùng nhãn cùng lưới. Mọi phép dựng ảnh, cắt lát, chấm bài và lưu tiến độ chạy trong trình duyệt.
 
@@ -14,24 +16,28 @@ AnatoSlice phục vụ học tập cá nhân, phi thương mại. Không tài kh
 
 CT s0372 của Wasserthal, J., [TotalSegmentator v2.0.1](https://zenodo.org/records/10047292) và [nhãn tim v1.0](https://zenodo.org/records/6802614), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), truy cập 27/12/2026. Cắt vùng, ghép nhãn trên CT giống nhau từng voxel, dựng mesh, tái tạo lát xiên và chú thích. [Chi tiết giấy phép](NOTICE.md).
 
-[Đối chiếu mô hình với ảnh gốc](docs/ALIGNMENT.md) theo ba hướng trên 11 bộ ảnh. Đường xanh ngọc trên 33 hình là giao tuyến với mô hình đã nén rồi đọc lại. Hai minh họa khớp háng từ CT độc lập không tính vào số này.
+[Đối chiếu mô hình với ảnh gốc](docs/ALIGNMENT.md) theo ba hướng trên 11 bộ ảnh của bản trước. Đường xanh ngọc trên 33 hình là giao tuyến với mô hình đã nén rồi đọc lại. Hai minh họa khớp háng từ CT độc lập không tính vào số này. Ba gói bổ sung có kết quả kiểm tra riêng cho [đầu](docs/qa/head.json), [mặt](docs/qa/face.json) và [MRI cổ](docs/qa/neck-mr.json).
 
 | Vùng | Ảnh học | Cấu trúc | Câu hỏi | Bước đọc | Bài tập tìm tổn thương |
 | --- | --- | ---: | ---: | ---: | --- |
 | Lồng ngực, cột sống ngực | CT, hình chiếu DRR, phim PA riêng để đo | 69 | 69 | 13 | Dịch màng phổi, dịch màng ngoài tim |
 | Bụng và chậu, thắt lưng | CT, hình chiếu DRR | 37 | 37 | 8 | Nang thận trái |
-| Não | MRI T1 và T2 của hai mẫu trung bình | 40 | 40 | 6 | Không có ca cá nhân trong atlas |
-| Cổ, cột sống cổ | CT, hình chiếu DRR | 18 | 18 | 3 | Không có |
+| Não | MRI T1 và T2 của hai mẫu trung bình | 40 | 40 | 8 | Không có ca cá nhân trong atlas |
+| Cổ, cột sống cổ | CT, hình chiếu DRR | 18 | 18 | 7 | Không có |
+| Đầu và sọ | CT não, xương và DRR | 5 | 5 | 6 | Không có |
+| Mặt và xoang | CT, đoạn cổ và DRR | 19 | 19 | 10 | Không có |
+| Cột sống cổ, MRI | SE 3500-106, nhãn một phần | 8 | 8 | 3 | Không có |
 | Gối phải | MRI T1 xóa mỡ, nhãn một phần | 4 | 4 | 5 | Không có |
 
-Tổng cộng 168 mục theo cặp vùng và mã nhãn, 168 câu nhận diện, 35 bước đọc giải phẫu, 20 mặt cắt đặt sẵn và 3 mốc bề mặt ngực. Một cấu trúc như động mạch chủ có thể có ở hơn một bộ ảnh. Không coi 168 mục là 168 cơ quan khác nhau. Nguồn khác: [CerebrA 2009c, T1 và nhãn](https://doi.gin.g-node.org/10.12751/g-node.be5e62/), [mẫu T2 2009a](https://zenodo.org/records/15470657), [Open Knee(s)](https://doi.org/10.18735/4e78-1311) và [PA ngực của Häggström](https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg). [X-quang mô phỏng](https://pmc.ncbi.nlm.nih.gov/articles/PMC12572527/) là hình chiếu từ CT, khác với phim PA và hai X-quang thật của tab Bệnh học hình ảnh.
+Nhánh này có 200 mục theo cặp vùng và mã nhãn, 200 câu nhận diện, 60 bước đọc giải phẫu (kể cả hình chiếu), 36 mặt cắt đặt sẵn và 6 mốc bề mặt. Một cấu trúc như động mạch chủ có thể có ở hơn một bộ ảnh. Không coi 200 mục là 200 cơ quan khác nhau. Nguồn khác: [CerebrA 2009c, T1 và nhãn](https://doi.gin.g-node.org/10.12751/g-node.be5e62/), [mẫu T2 2009a](https://zenodo.org/records/15470657), [Open Knee(s)](https://doi.org/10.18735/4e78-1311) và [PA ngực của Häggström](https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg). [X-quang mô phỏng](https://pmc.ncbi.nlm.nih.gov/articles/PMC12572527/) là hình chiếu từ CT, khác với phim PA và hai X-quang thật của tab Bệnh học hình ảnh.
 
 ## Giải phẫu trực tiếp trên phim
 
 1. Trong **Khám phá**, chọn **Mặt cắt → Bốn buồng tim** rồi bật **Chú thích**. Rê chuột lên một buồng tim, bấm để khóa, cuộn vài lát và theo dõi danh sách **Trong lát này**. Bấm tên trong danh sách để đặt tâm vào phần đang thấy. Mục **Tất cả** đưa tới điểm neo của toàn bộ cấu trúc.
 2. Dùng nút bộ lọc cạnh **Chú thích** để chọn viền, tô hoặc tắt, đổi độ đục và nhóm hiển thị. Trên khung hẹp, dùng phân trang hoặc phóng lớn để đọc hết nhãn. Các nhãn chỉ đến vùng phân đoạn thực sự hiện trên phim. Ảnh chiếu có thể có nhiều cấu trúc trên một tia.
 3. Mở **Đối chiếu lát** để bấm vào vùng trên sơ đồ SVG, xem các điểm cần đọc và nguồn. Trong **Cấu trúc**, bấm thuật ngữ có gạch chân để chuyển mặt cắt. Mở **Nguồn nhãn và sai số** để xem xuất xứ, mức kiểm tra và giới hạn. Bộ 30 mẫu ngực có [ảnh đối chiếu kỹ thuật](docs/qa/atlas-thorax.png), chưa được xác nhận lâm sàng.
-4. Mở **Trắc nghiệm** để tự nhập tên trong **Tự đọc**, chọn tên hoặc chỉ vị trí trong **Hỏi tôi**, hoặc **Thi** với đề ngẫu nhiên. Mặc định tối đa 10 câu, tổng thời gian bằng 30 giây nhân số câu. Đề, điểm và lịch ôn lưu tại máy. Đề trộn vùng dùng năm atlas, khác bài chấm chẩn đoán trong tab bệnh học.
+4. Mở **Trắc nghiệm** để tự nhập tên trong **Tự đọc**, chọn tên hoặc chỉ vị trí trong **Hỏi tôi**, hoặc **Thi** với đề ngẫu nhiên. Mặc định tối đa 10 câu, tổng thời gian bằng 30 giây nhân số câu. Đề, điểm và lịch ôn lưu tại máy. Đề trộn vùng dùng tám atlas, khác bài chấm chẩn đoán trong tab bệnh học.
+   Trên hình chiếu thẳng hoặc nghiêng của CT đầu, mặt hoặc cổ, chọn **Luyện đọc hình chiếu**. Chỉ hỏi các mốc đã chọn cho tư thế này. Một tia có thể đi qua nhiều nhãn. Ghi chú và tiến độ của hình chiếu được tách theo bộ ảnh, phiên bản nhãn và góc, không dùng chung với các lát CT/MRI.
 5. Mở **Đo** ở CT ngực để luyện đặt thước hoặc đo tỷ số trên phim PA độc lập. [Nghiên cứu Framingham](https://pmc.ncbi.nlm.nih.gov/articles/PMC3275437/) và [tổng quan về tỷ số tim–lồng ngực](https://pmc.ncbi.nlm.nih.gov/articles/PMC8125954/) ghi điều kiện đo khác nhau. Phần mềm không tự nhận bờ, kết luận bình thường hay chẩn đoán. Thêm mũi tên và ghi chú trên lát CT/MRI, sau đó xuất PNG ở tiêu đề khung ảnh.
 
 ## Bệnh học hình ảnh
@@ -155,6 +161,8 @@ done
 
 ## Dữ liệu, tọa độ và giới hạn
 
+- **Đầu, mặt và cổ**: s0152 và s1107 từ [TotalSegmentator CT v2.0.1](https://zenodo.org/records/10047292); s0417 từ [TotalSegmentator MRI v3.0.0](https://zenodo.org/records/22688334). Xem [quy trình tái tạo](docs/head-neck/REPRODUCE.md), [giấy phép](CREDITS.md) và [giới hạn từng mặt nạ](docs/head-neck/fields.md). Không ghép CT với MRI từ ca khác.
+
 - **Atlas CT**: [TotalSegmentator v2.0.1](https://zenodo.org/records/10047292), s0372 (ngực, 237 × 191 × 211), s0193 (bụng chậu, 257 × 173 × 277) và s0021 (cổ, 147 × 95 × 133), 1,5 mm đẳng hướng. Nhãn tim và động mạch phổi lấy từ [v1.0](https://zenodo.org/records/6802614) sau đối chiếu toàn bộ CT s0372. Mặt cắt tim là xấp xỉ. Chưa xác nhận tình trạng cản quang. Nhãn no_pathology trong meta.csv không thay cho kết luận của bác sĩ. [Bài báo gốc](https://pmc.ncbi.nlm.nih.gov/articles/PMC10546353/) mô tả phiên bản trước, không thay thế hồ sơ v2.
 - **Gối phải**: [Open Knee(s), oks001](https://pmc.ncbi.nlm.nih.gov/articles/PMC7890148/), mẫu vật, chuỗi Cartilage, T1 xóa mỡ. [Nhãn bán tự động](scripts/prepare-data/knee.py) chỉ đánh dấu một phần đầu dưới xương đùi, đầu trên xương chày và hai sừng sau sụn chêm, không suy diễn dây chằng.
 - **Atlas MRI**: T1 và nhãn từ [CerebrA 2009c đối xứng](https://doi.gin.g-node.org/10.12751/g-node.be5e62/), CC0. T2 từ [Koutsouvelis 2009a đối xứng, đã tách sọ](https://zenodo.org/records/15470657), CC BY 4.0. T2 nội suy theo tọa độ MNI về 193 × 229 × 193, 1 mm của T1. Biên hai mẫu có thể khác, không dùng để đánh giá khớp vi thể hay so sánh ngoài sọ. Đây không phải phim cá nhân, không có CT não đi kèm và không dùng HU cho MRI. Giữ [thông báo MNI](public/MNI-COPYING.txt).
@@ -220,7 +228,7 @@ Với bộ mới, cung cấp CT và các mask nhị phân cùng affine, cùng k�
 [Danh mục APA 7](src/data/references.json) và [biên nhận xác minh](src/data/verification.json) là hai tệp riêng. Mỗi mô tả, câu hỏi, ca, bước đọc, preset và mục kỹ thuật dùng danh sách referenceId. Thuật ngữ tham chiếu [FIPAT TA2](https://ta2viewer.openanatomy.org/) và [giáo trình của Trường Cao đẳng Y tế Hà Nội](https://yhn.edu.vn/portals/0/tailieu/chung/cautaocothe/files/basic-html/page1.html). Nguồn từng bài có URL, định danh khi có và vị trí tra cứu trong ứng dụng.
 
 - **Kiểm tra không cần mạng**: `npm run check:refs` chống nguồn thiếu, trùng, mồ côi, ID không tồn tại, định danh hoặc tiêu đề không khớp, thiếu biên nhận, mục chưa xác minh và nhãn lệch manifest. Chạy trực tiếp trong workflow và cả trong build. Việc sửa bản ghi thư mục làm thay đổi dấu vân tay và yêu cầu đối chiếu lại.
-- **Kiểm tra trực tuyến**: `npm run verify:refs -- --report` đối chiếu mã và tiêu đề qua Crossref, PubMed E-utilities. Trong 58 DOI, 48 khớp trực tiếp và 10 DOI dữ liệu trả 404 ở Crossref rồi được xác nhận ở DataCite. Cả hai phản hồi được ghi lại; 47 PMID có biên nhận PubMed. Chỉ kiểm mục mới hoặc thay đổi bằng `npm run verify:refs -- --new --report`. Xem [chỉ mục tra cứu](docs/qa/online-identifiers.json). Các tiêu chuẩn và bảng thuật ngữ không có mã dùng [biên nhận tài liệu](scripts/standard-evidence.json). CI kiểm biên nhận có sẵn, không phụ thuộc tính sẵn sàng của API.
+- **Kiểm tra trực tuyến**: `npm run verify:refs -- --report` đối chiếu mã và tiêu đề qua Crossref, PubMed E-utilities. Trong 75 DOI, 64 khớp trực tiếp và 11 DOI dữ liệu trả 404 ở Crossref rồi được xác nhận ở DataCite. Cả hai phản hồi được ghi lại; 86 PMID có biên nhận PubMed. Chỉ kiểm mục mới hoặc thay đổi bằng `npm run verify:refs -- --new --report`. Xem [chỉ mục tra cứu](docs/qa/online-identifiers.json). Các tiêu chuẩn và bảng thuật ngữ không có mã dùng [biên nhận tài liệu](scripts/standard-evidence.json). CI kiểm biên nhận có sẵn, không phụ thuộc tính sẵn sàng của API.
 - **Bảng tra cứu**: `npm run docs:refs` kiểm tra nguồn rồi kết xuất lại [chỉ mục](docs/SOURCES.md), BibTeX và RIS từ dữ liệu và bộ xuất của ứng dụng. Chạy lệnh này trước khi commit các thay đổi nội dung. CI dùng `node scripts/export-references.mjs --check` để phát hiện bản trích xuất cũ. Bản RIS trong kho chỉ chuẩn hóa xuống dòng và bỏ khoảng trắng ở cuối dòng.
 - **Kiểm tra ca**: thiếu tên tác giả, mã ca, quyền phái sinh, ngày, nguồn ảnh, hai tài liệu y khoa độc lập hoặc nguồn cho từng bước đều làm kiểm tra thất bại. Chặn tệp không khai báo, header NIfTI có chữ/phần mở rộng, WebP có khối ngoài ảnh, trường hồ sơ định danh và băm không khớp. Phải xem ảnh trực tiếp; OCR không chứng minh ẩn danh tuyệt đối.
 - **Kiểm tra con người**: xác minh tên tác giả, ấn bản, trang, đoạn mô tả và quyền sử dụng; không tự điền thông tin thiếu. Kiểm tra tự động không đánh giá tính đúng đắn của diễn giải y khoa. Giá trị W/L là ví dụ từ bài báo, không phải chuẩn áp dụng cho mọi máy.

@@ -1964,7 +1964,11 @@
       "ta2",
       "cerebra",
       "deep",
-      "cerebra-paper"
+      "cerebra-paper",
+      "hn-thalamus",
+      "hn-ct",
+      "wl-other",
+      "mr-signal"
     ]
   },
   {
@@ -1982,7 +1986,11 @@
       "ta2",
       "cerebra",
       "deep",
-      "cerebra-paper"
+      "cerebra-paper",
+      "hn-thalamus",
+      "hn-ct",
+      "wl-other",
+      "mr-signal"
     ]
   },
   {
@@ -2000,7 +2008,11 @@
       "ta2",
       "cerebra",
       "deep",
-      "cerebra-paper"
+      "cerebra-paper",
+      "hn-basal",
+      "hn-ct",
+      "wl-other",
+      "mr-signal"
     ]
   },
   {
@@ -2018,7 +2030,11 @@
       "ta2",
       "cerebra",
       "deep",
-      "cerebra-paper"
+      "cerebra-paper",
+      "hn-basal",
+      "hn-ct",
+      "wl-other",
+      "mr-signal"
     ]
   },
   {
@@ -2036,7 +2052,11 @@
       "ta2",
       "cerebra",
       "deep",
-      "cerebra-paper"
+      "cerebra-paper",
+      "hn-basal",
+      "hn-ct",
+      "wl-other",
+      "mr-signal"
     ]
   },
   {
@@ -2054,7 +2074,11 @@
       "ta2",
       "cerebra",
       "deep",
-      "cerebra-paper"
+      "cerebra-paper",
+      "hn-basal",
+      "hn-ct",
+      "wl-other",
+      "mr-signal"
     ]
   },
   {
@@ -2072,7 +2096,10 @@
       "ta2",
       "cerebra",
       "deep",
-      "cerebra-paper"
+      "cerebra-paper",
+      "hn-basal",
+      "hn-ct",
+      "wl-other"
     ]
   },
   {
@@ -2090,7 +2117,10 @@
       "ta2",
       "cerebra",
       "deep",
-      "cerebra-paper"
+      "cerebra-paper",
+      "hn-basal",
+      "hn-ct",
+      "wl-other"
     ]
   },
   {
@@ -2180,7 +2210,10 @@
       "ta2",
       "cerebra",
       "mr-signal",
-      "cerebra-paper"
+      "cerebra-paper",
+      "hn-ventricles",
+      "hn-ct",
+      "wl-other"
     ]
   },
   {
@@ -2198,7 +2231,10 @@
       "ta2",
       "cerebra",
       "mr-signal",
-      "cerebra-paper"
+      "cerebra-paper",
+      "hn-ventricles",
+      "hn-ct",
+      "wl-other"
     ]
   },
   {
@@ -2216,7 +2252,10 @@
       "ta2",
       "cerebra",
       "mr-signal",
-      "cerebra-paper"
+      "cerebra-paper",
+      "hn-ventricles",
+      "hn-ct",
+      "wl-other"
     ]
   },
   {
@@ -2234,7 +2273,10 @@
       "ta2",
       "cerebra",
       "mr-signal",
-      "cerebra-paper"
+      "cerebra-paper",
+      "hn-ventricles",
+      "hn-ct",
+      "wl-other"
     ]
   },
   {
@@ -2252,7 +2294,12 @@
       "ta2",
       "cerebra",
       "deep",
-      "cerebra-paper"
+      "cerebra-paper",
+      "hn-stem",
+      "hn-ct",
+      "wl-other",
+      "mr-signal",
+      "hn-ventricles"
     ]
   },
   {
@@ -2270,7 +2317,10 @@
       "ta2",
       "cerebra",
       "mr-signal",
-      "cerebra-paper"
+      "cerebra-paper",
+      "hn-cerebellum",
+      "hn-ct",
+      "wl-other"
     ]
   },
   {
@@ -2288,7 +2338,10 @@
       "ta2",
       "cerebra",
       "mr-signal",
-      "cerebra-paper"
+      "cerebra-paper",
+      "hn-cerebellum",
+      "hn-ct",
+      "wl-other"
     ]
   },
   {
@@ -2305,7 +2358,11 @@
       "yhn",
       "ta2",
       "cerebra",
-      "cerebra-paper"
+      "cerebra-paper",
+      "hn-cerebellum",
+      "hn-ct",
+      "wl-other",
+      "mr-signal"
     ]
   },
   {
@@ -2431,7 +2488,11 @@
       "ta2",
       "cerebra",
       "icbm",
-      "cerebra-paper"
+      "cerebra-paper",
+      "hn-insula",
+      "hn-ct",
+      "wl-other",
+      "mr-signal"
     ]
   },
   {
@@ -2449,7 +2510,11 @@
       "ta2",
       "cerebra",
       "icbm",
-      "cerebra-paper"
+      "cerebra-paper",
+      "hn-insula",
+      "hn-ct",
+      "wl-other",
+      "mr-signal"
     ]
   },
   {
@@ -2683,7 +2748,11 @@
       "ta2",
       "ts2",
       "ts-paper",
-      "wl-other"
+      "wl-other",
+      "hn-cspine",
+      "hn-ct",
+      "hn-flow",
+      "hn-joint"
     ]
   },
   {
@@ -2701,7 +2770,11 @@
       "ta2",
       "ts2",
       "ts-paper",
-      "wl-other"
+      "wl-other",
+      "hn-cspine",
+      "hn-ct",
+      "hn-flow",
+      "hn-joint"
     ]
   },
   {
@@ -2719,7 +2792,10 @@
       "ta2",
       "ts2",
       "ts-paper",
-      "wl-other"
+      "wl-other",
+      "hn-cspine",
+      "hn-ct",
+      "hn-flow"
     ]
   },
   {
@@ -2737,7 +2813,10 @@
       "ta2",
       "ts2",
       "ts-paper",
-      "wl-other"
+      "wl-other",
+      "hn-cspine",
+      "hn-ct",
+      "hn-flow"
     ]
   },
   {
@@ -2755,7 +2834,10 @@
       "ta2",
       "ts2",
       "ts-paper",
-      "wl-other"
+      "wl-other",
+      "hn-cspine",
+      "hn-ct",
+      "hn-flow"
     ]
   },
   {
@@ -2773,7 +2855,10 @@
       "ta2",
       "ts2",
       "ts-paper",
-      "wl-other"
+      "wl-other",
+      "hn-cspine",
+      "hn-ct",
+      "hn-flow"
     ]
   },
   {
@@ -2791,7 +2876,10 @@
       "ta2",
       "ts2",
       "ts-paper",
-      "wl-other"
+      "wl-other",
+      "hn-cspine",
+      "hn-ct",
+      "hn-flow"
     ]
   },
   {
@@ -2808,7 +2896,13 @@
       "yhn",
       "ta2",
       "ts2",
-      "ts-paper"
+      "ts-paper",
+      "hn-cord",
+      "wl-other",
+      "hn-spine-mr",
+      "hn-disc-mr",
+      "hn-mri",
+      "mr-signal"
     ]
   },
   {
@@ -2825,7 +2919,12 @@
       "yhn",
       "ta2",
       "ts2",
-      "ts-paper"
+      "ts-paper",
+      "hn-thyroid",
+      "hn-iodine",
+      "wl-other",
+      "hn-thyroid-mr",
+      "hn-larynx"
     ]
   },
   {
@@ -2843,7 +2942,11 @@
       "ta2",
       "ts2",
       "blind",
-      "ts-paper"
+      "ts-paper",
+      "hn-trachea",
+      "hn-airway",
+      "wl-other",
+      "hn-flow"
     ]
   },
   {
@@ -2861,7 +2964,13 @@
       "ta2",
       "ts2",
       "blind",
-      "ts-paper"
+      "ts-paper",
+      "hn-carotid",
+      "hn-jugular",
+      "wl-other",
+      "hn-flow",
+      "mr-signal",
+      "hn-vasa"
     ]
   },
   {
@@ -2879,7 +2988,13 @@
       "ta2",
       "ts2",
       "blind",
-      "ts-paper"
+      "ts-paper",
+      "hn-carotid",
+      "hn-jugular",
+      "wl-other",
+      "hn-flow",
+      "mr-signal",
+      "hn-vasa"
     ]
   },
   {
@@ -3067,6 +3182,709 @@
       "meniscus-mri",
       "scipy",
       "skimage"
+    ]
+  },
+  {
+    "dataset": "head",
+    "id": "head-1",
+    "answer": 1,
+    "choices": [
+      1,
+      3,
+      2,
+      4
+    ],
+    "referenceId": [
+      "hn-skull",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-ct",
+      "hn-flow",
+      "hn-skullmodel",
+      "ts-paper",
+      "hn-tasks",
+      "scipy"
+    ]
+  },
+  {
+    "dataset": "head",
+    "id": "head-2",
+    "answer": 2,
+    "choices": [
+      2,
+      1,
+      3,
+      4
+    ],
+    "referenceId": [
+      "hn-cortex",
+      "ta2",
+      "ts2",
+      "hn-ct",
+      "wl-other",
+      "mr-signal",
+      "hn-stem",
+      "ts-paper"
+    ]
+  },
+  {
+    "dataset": "head",
+    "id": "head-3",
+    "answer": 3,
+    "choices": [
+      3,
+      1,
+      2,
+      4
+    ],
+    "referenceId": [
+      "hn-mandible",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-ct",
+      "hn-flow",
+      "ts-paper",
+      "hn-tasks",
+      "hn-skullmodel",
+      "scipy"
+    ]
+  },
+  {
+    "dataset": "head",
+    "id": "head-4",
+    "answer": 4,
+    "choices": [
+      4,
+      5,
+      3,
+      2
+    ],
+    "referenceId": [
+      "hn-sinuses",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-sinus-mr",
+      "ts-paper",
+      "hn-tasks",
+      "hn-skullmodel",
+      "scipy"
+    ]
+  },
+  {
+    "dataset": "head",
+    "id": "head-5",
+    "answer": 5,
+    "choices": [
+      5,
+      4,
+      3,
+      2
+    ],
+    "referenceId": [
+      "hn-sinuses",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-sinus-mr",
+      "ts-paper",
+      "hn-tasks",
+      "hn-skullmodel",
+      "scipy"
+    ]
+  },
+  {
+    "dataset": "face",
+    "id": "face-1",
+    "answer": 1,
+    "choices": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "referenceId": [
+      "hn-mandible",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-ct",
+      "hn-flow",
+      "ts-paper",
+      "hn-tasks",
+      "hn-skullmodel",
+      "scipy"
+    ]
+  },
+  {
+    "dataset": "face",
+    "id": "face-2",
+    "answer": 2,
+    "choices": [
+      2,
+      1,
+      3,
+      4
+    ],
+    "referenceId": [
+      "hn-maxilla",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-ct",
+      "hn-flow",
+      "hn-cbct",
+      "hn-tasks",
+      "ts-paper",
+      "hn-skullmodel",
+      "scipy"
+    ]
+  },
+  {
+    "dataset": "face",
+    "id": "face-3",
+    "answer": 3,
+    "choices": [
+      3,
+      4,
+      2,
+      1
+    ],
+    "referenceId": [
+      "hn-teeth",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-cbct",
+      "hn-dental",
+      "hn-skullmodel",
+      "ts-paper",
+      "hn-tasks",
+      "scipy"
+    ]
+  },
+  {
+    "dataset": "face",
+    "id": "face-4",
+    "answer": 4,
+    "choices": [
+      4,
+      3,
+      5,
+      2
+    ],
+    "referenceId": [
+      "hn-teeth",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-cbct",
+      "hn-dental",
+      "hn-skullmodel",
+      "ts-paper",
+      "hn-tasks",
+      "scipy"
+    ]
+  },
+  {
+    "dataset": "face",
+    "id": "face-5",
+    "answer": 5,
+    "choices": [
+      5,
+      6,
+      4,
+      3
+    ],
+    "referenceId": [
+      "hn-sinuses",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-sinus-mr",
+      "ts-paper",
+      "hn-tasks",
+      "hn-skullmodel",
+      "scipy"
+    ]
+  },
+  {
+    "dataset": "face",
+    "id": "face-6",
+    "answer": 6,
+    "choices": [
+      6,
+      5,
+      7,
+      4
+    ],
+    "referenceId": [
+      "hn-sinuses",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-sinus-mr",
+      "ts-paper",
+      "hn-tasks",
+      "hn-skullmodel",
+      "scipy"
+    ]
+  },
+  {
+    "dataset": "face",
+    "id": "face-7",
+    "answer": 7,
+    "choices": [
+      7,
+      8,
+      9,
+      6
+    ],
+    "referenceId": [
+      "hn-larynx",
+      "ta2",
+      "ts2",
+      "hn-glottis",
+      "wl-other",
+      "hn-flow",
+      "hn-tasks",
+      "hn-vesselmodel",
+      "ts-paper",
+      "scipy"
+    ]
+  },
+  {
+    "dataset": "face",
+    "id": "face-8",
+    "answer": 8,
+    "choices": [
+      8,
+      7,
+      9,
+      6
+    ],
+    "referenceId": [
+      "hn-hyoid",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-ct",
+      "hn-flow",
+      "hn-glottis",
+      "ts-paper",
+      "hn-tasks",
+      "hn-vesselmodel",
+      "scipy"
+    ]
+  },
+  {
+    "dataset": "face",
+    "id": "face-9",
+    "answer": 9,
+    "choices": [
+      9,
+      8,
+      7,
+      10
+    ],
+    "referenceId": [
+      "hn-larynx",
+      "ta2",
+      "ts2",
+      "hn-glottis",
+      "wl-other",
+      "hn-thyroid",
+      "ts-paper",
+      "hn-tasks",
+      "hn-vesselmodel",
+      "scipy"
+    ]
+  },
+  {
+    "dataset": "face",
+    "id": "face-10",
+    "answer": 10,
+    "choices": [
+      10,
+      11,
+      12,
+      9
+    ],
+    "referenceId": [
+      "hn-carotid",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-flow",
+      "mr-signal",
+      "hn-vasa",
+      "hn-vesselmodel",
+      "ts-paper",
+      "hn-tasks",
+      "scipy"
+    ]
+  },
+  {
+    "dataset": "face",
+    "id": "face-11",
+    "answer": 11,
+    "choices": [
+      11,
+      10,
+      12,
+      9
+    ],
+    "referenceId": [
+      "hn-carotid",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-flow",
+      "mr-signal",
+      "hn-vasa",
+      "hn-vesselmodel",
+      "ts-paper",
+      "hn-tasks",
+      "scipy"
+    ]
+  },
+  {
+    "dataset": "face",
+    "id": "face-12",
+    "answer": 12,
+    "choices": [
+      12,
+      11,
+      10,
+      13
+    ],
+    "referenceId": [
+      "hn-jugular",
+      "hn-ijv-wall",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-flow",
+      "mr-signal",
+      "hn-vesselmodel",
+      "ts-paper",
+      "hn-tasks",
+      "scipy"
+    ]
+  },
+  {
+    "dataset": "face",
+    "id": "face-13",
+    "answer": 13,
+    "choices": [
+      13,
+      14,
+      15,
+      16
+    ],
+    "referenceId": [
+      "hn-cspine",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-ct",
+      "hn-flow",
+      "hn-joint",
+      "ts-paper"
+    ]
+  },
+  {
+    "dataset": "face",
+    "id": "face-14",
+    "answer": 14,
+    "choices": [
+      14,
+      13,
+      15,
+      16
+    ],
+    "referenceId": [
+      "hn-cspine",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-ct",
+      "hn-flow",
+      "hn-joint",
+      "ts-paper"
+    ]
+  },
+  {
+    "dataset": "face",
+    "id": "face-15",
+    "answer": 15,
+    "choices": [
+      15,
+      14,
+      16,
+      13
+    ],
+    "referenceId": [
+      "hn-cspine",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-ct",
+      "hn-flow",
+      "ts-paper"
+    ]
+  },
+  {
+    "dataset": "face",
+    "id": "face-16",
+    "answer": 16,
+    "choices": [
+      16,
+      15,
+      17,
+      14
+    ],
+    "referenceId": [
+      "hn-cspine",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-ct",
+      "hn-flow",
+      "ts-paper"
+    ]
+  },
+  {
+    "dataset": "face",
+    "id": "face-17",
+    "answer": 17,
+    "choices": [
+      17,
+      16,
+      18,
+      15
+    ],
+    "referenceId": [
+      "hn-cspine",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-ct",
+      "hn-flow",
+      "ts-paper"
+    ]
+  },
+  {
+    "dataset": "face",
+    "id": "face-18",
+    "answer": 18,
+    "choices": [
+      18,
+      17,
+      19,
+      16
+    ],
+    "referenceId": [
+      "hn-cspine",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-ct",
+      "hn-flow",
+      "ts-paper"
+    ]
+  },
+  {
+    "dataset": "face",
+    "id": "face-19",
+    "answer": 19,
+    "choices": [
+      19,
+      18,
+      17,
+      16
+    ],
+    "referenceId": [
+      "hn-cspine",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-ct",
+      "hn-flow",
+      "ts-paper"
+    ]
+  },
+  {
+    "dataset": "neck-mr",
+    "id": "neck-mr-1",
+    "answer": 1,
+    "choices": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "referenceId": [
+      "hn-cspine",
+      "ta2",
+      "hn-mri",
+      "wl-other",
+      "hn-ct",
+      "hn-flow",
+      "hn-joint",
+      "hn-mrpaper",
+      "scipy"
+    ]
+  },
+  {
+    "dataset": "neck-mr",
+    "id": "neck-mr-2",
+    "answer": 2,
+    "choices": [
+      2,
+      1,
+      3,
+      4
+    ],
+    "referenceId": [
+      "hn-cspine",
+      "ta2",
+      "hn-mri",
+      "wl-other",
+      "hn-ct",
+      "hn-flow",
+      "hn-mrpaper",
+      "scipy"
+    ]
+  },
+  {
+    "dataset": "neck-mr",
+    "id": "neck-mr-3",
+    "answer": 3,
+    "choices": [
+      3,
+      2,
+      4,
+      1
+    ],
+    "referenceId": [
+      "hn-cspine",
+      "ta2",
+      "hn-mri",
+      "wl-other",
+      "hn-ct",
+      "hn-flow",
+      "hn-mrpaper",
+      "scipy"
+    ]
+  },
+  {
+    "dataset": "neck-mr",
+    "id": "neck-mr-4",
+    "answer": 4,
+    "choices": [
+      4,
+      3,
+      5,
+      2
+    ],
+    "referenceId": [
+      "hn-cspine",
+      "ta2",
+      "hn-mri",
+      "wl-other",
+      "hn-ct",
+      "hn-flow",
+      "hn-mrpaper",
+      "scipy"
+    ]
+  },
+  {
+    "dataset": "neck-mr",
+    "id": "neck-mr-5",
+    "answer": 5,
+    "choices": [
+      5,
+      4,
+      6,
+      3
+    ],
+    "referenceId": [
+      "hn-cspine",
+      "ta2",
+      "hn-mri",
+      "wl-other",
+      "hn-ct",
+      "hn-flow",
+      "hn-mrpaper",
+      "scipy"
+    ]
+  },
+  {
+    "dataset": "neck-mr",
+    "id": "neck-mr-6",
+    "answer": 6,
+    "choices": [
+      6,
+      5,
+      4,
+      3
+    ],
+    "referenceId": [
+      "hn-cspine",
+      "ta2",
+      "hn-mri",
+      "wl-other",
+      "hn-ct",
+      "hn-flow",
+      "hn-mrpaper",
+      "scipy"
+    ]
+  },
+  {
+    "dataset": "neck-mr",
+    "id": "neck-mr-7",
+    "answer": 7,
+    "choices": [
+      7,
+      6,
+      8,
+      5
+    ],
+    "referenceId": [
+      "hn-cord",
+      "ta2",
+      "hn-mri",
+      "ts2",
+      "wl-other",
+      "hn-spine-mr",
+      "hn-disc-mr",
+      "mr-signal",
+      "hn-mrpaper",
+      "scipy"
+    ]
+  },
+  {
+    "dataset": "neck-mr",
+    "id": "neck-mr-8",
+    "answer": 8,
+    "choices": [
+      8,
+      7,
+      6,
+      5
+    ],
+    "referenceId": [
+      "hn-disc",
+      "ta2",
+      "hn-mri",
+      "wl-other",
+      "hn-disc-mr",
+      "hn-marrow",
+      "hn-mrpaper",
+      "scipy"
     ]
   }
 ]
