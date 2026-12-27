@@ -6,7 +6,15 @@ import { useStudy, change, get, useText } from '../stores/study'
 import { Button } from './ui'
 import { byId } from '../lib/references'
 import { Notes, Sources } from './SourcesPanel'
+import Practice from './Practice'
 export default function Quiz() {
+  return (
+    <Practice>
+      <NamingQuiz />
+    </Practice>
+  )
+}
+function NamingQuiz() {
   const ds = useStudy((s) => s.dataset.id),
     lang = useStudy((s) => s.lang),
     t = useText()
@@ -28,7 +36,7 @@ export default function Quiz() {
     change({
       answered: false,
       tilt: [0, 0],
-      axis: 'axial',
+      axis: get().dataset.initialAxis ?? 'axial',
       labels: true,
       tool: 'select',
       showCross: true,
@@ -36,7 +44,7 @@ export default function Quiz() {
     })
     get().focus(target.id)
     document.querySelector('.info-scroll')?.scrollTo(0, 0)
-  }, [target])
+  }, [target, queue])
   const answer = (id: number) => {
     if (choice) return
     const correct = q.answer === id

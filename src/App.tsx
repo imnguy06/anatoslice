@@ -15,6 +15,7 @@ import LocalFiles from './components/LocalFiles'
 import { Library, Credits } from './components/SourcesPanel'
 import { restoreMarks } from './stores/annotations'
 import Annotations from './components/Annotations'
+import { ChestFilm } from './components/Measurements'
 import Settings, { Meter } from './components/Settings'
 import DiseaseList from './components/pathology/DiseaseList'
 import CaseViewer, { CaseTools } from './components/pathology/CaseViewer'
@@ -104,8 +105,8 @@ function QuickGuide() {
       <ol className="steps">
         <li>
           {t(
-            'Chọn vùng ở thanh công cụ: CT ngực, CT bụng và chậu hoặc MRI não. Có thể so sánh T1 với T2 hoặc tạo X-quang mô phỏng từ CT.',
-            'Choose chest CT, abdominal and pelvic CT, or brain MRI. Compare T1 and T2 or simulate an X-ray from CT.',
+            'Chọn CT ngực, cổ, bụng và chậu hoặc MRI não, gối. Vào Mặt cắt để tới một mốc. T1 / T2 dùng hai mẫu não trung bình. X-quang là ảnh chiếu từ CT; phim PA thật nằm trong mục Đo của CT ngực.',
+            'Choose chest, neck, abdominopelvic CT or brain, knee MRI. Open Sections to jump to a landmark. T1 / T2 compares brain templates. X-ray projects CT; the real PA film is under Measure in chest CT.',
           )}
         </li>
         <li>
@@ -116,14 +117,14 @@ function QuickGuide() {
         </li>
         <li>
           {t(
-            'Trên ảnh, cuộn hoặc dùng ↑ ↓ để chuyển lát. Kéo chuột phải để chỉnh W/L. Phím 1, 2, 3 đổi mặt phẳng.',
-            'On the slice, scroll or use ↑ ↓ to step. Right-drag for W/L. Switch planes with 1, 2, 3.',
+            'Cuộn hoặc dùng ↑ ↓ đổi lát. Kéo chuột phải chỉnh W/L. Phím 1, 2, 3 đổi trục. Rê chuột để xem tên, bấm để khóa. Chú thích bật nhãn ở mép ảnh, Đối chiếu lát mở sơ đồ và gợi ý.',
+            'Scroll or use ↑ ↓ for slices, right-drag for W/L, 1, 2, 3 for axes. Hover for names and click to lock. Labels adds edge callouts. Slice guide shows the map and reading prompts.',
           )}
         </li>
         <li>
           {t(
-            'Tìm bằng Ctrl+K. L ẩn nhãn, R đặt lại. Trong Bệnh học hình ảnh, chọn Tự đọc phim, đánh dấu bất thường và chọn chẩn đoán trước khi xem đáp án.',
-            'Ctrl+K searches, L hides labels, R resets. In Imaging pathology, choose Self-read, mark the abnormality and select a diagnosis before revealing the answer.',
+            'Ctrl+K tìm, L ẩn tên, R đặt lại. Trong Trắc nghiệm, chọn Hỏi tôi, Tự đọc hoặc Thi. Bấm vào ảnh hoặc dùng phím mũi tên và Enter để đặt điểm. Trong Bệnh học hình ảnh, chọn Tự đọc phim để tìm bất thường và chọn chẩn đoán.',
+            'Ctrl+K searches, L hides names, R resets. Under Quiz, choose Ask me, Self-read or Exam. Click the image or use arrows and Enter to mark a point. In Imaging pathology, choose Self-read to mark an abnormality and pick a diagnosis.',
           )}
         </li>
       </ol>
@@ -193,7 +194,11 @@ export default function App() {
         if (!signal.aborted && get().referenceVolume === preview)
           change({ referenceVolume: max, fullMs: performance.now() - start })
         if (!signal.aborted && get().volume === preview) {
-          change({ volume: max, fullMs: performance.now() - start })
+          change({
+            volume: max,
+            fullMs: performance.now() - start,
+            ...(get().mode === 'quiz' ? { ready: true } : {}),
+          })
           setFull(100)
         }
       } catch (err) {
@@ -309,6 +314,7 @@ export default function App() {
       {modal === 'guide' && <QuickGuide />}
       {modal === 'sources' && <Library />}
       {modal === 'credits' && <Credits />}
+      {modal === 'pa' && <ChestFilm />}
       {(modal === 'note' || modal === 'marks') && <Annotations />}
       <LocalFiles />
     </div>

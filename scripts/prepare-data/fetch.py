@@ -17,6 +17,7 @@ from urllib3.util.retry import Retry
 CACHE = Path('.cache')
 ARCHIVES = {
     'atlas': ('10047292', 'Totalsegmentator_dataset_v201.zip', 23581218285),
+    'cardiac': ('6802614', 'Totalsegmentator_dataset.zip', 28404091806),
     'cases': ('20272295', 'Dataset315_pleural_pericard_effusion.zip', 8993659396),
 }
 
@@ -105,7 +106,7 @@ def extract(kind, target, listing=False):
                 raise ValueError('Study ID must be a plain code')
             if study == 'meta':
                 found = [i for i in info if Path(i.filename).name in ('dataset.json', 'meta.csv')]
-            elif kind == 'atlas':
+            elif kind in ('atlas', 'cardiac'):
                 found = [i for i in info if study in Path(i.filename).parts and i.filename.endswith('.nii.gz')]
             else:
                 found = [i for i in info if Path(i.filename).name in (study+'.nii.gz', study+'_0000.nii.gz')]

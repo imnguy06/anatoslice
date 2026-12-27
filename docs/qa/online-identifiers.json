@@ -1,12 +1,12 @@
 {
   "scope": "Index of the dated receipts in src/data/verification.json. Not a separate clinical review. Web-only sources keep their own access dates and fingerprints.",
-  "indexedUTC": "2026-12-27T03:52:27.647Z",
-  "directCrossref": 41,
-  "crossref404ThenDataCite": 8,
+  "indexedUTC": "2026-12-27T04:45:07.377Z",
+  "directCrossref": 48,
+  "crossref404ThenDataCite": 10,
   "doi": [
     {
       "id": "ts2",
-      "checked": "2026-12-27T03:50:37.794Z",
+      "checked": "2026-12-27T04:44:42.970Z",
       "doi": "10.5281/zenodo.10047292",
       "title": "Dataset with segmentations of 117 important anatomical structures in 1228 CT images",
       "crossref": {
@@ -533,6 +533,107 @@
         "status": 200,
         "license": "https://creativecommons.org/licenses/by/4.0/legalcode"
       }
+    },
+    {
+      "id": "heart-axes",
+      "checked": "2026-12-27T04:44:45.630Z",
+      "doi": "10.1016/j.acra.2007.05.019",
+      "title": "Reformatted Four-Chamber and Short-Axis Views of the Heart Using Thin Section (≤2 mm) MDCT Images",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1016/j.acra.2007.05.019",
+        "status": 200
+      }
+    },
+    {
+      "id": "pulmonary-anatomy",
+      "checked": "2026-12-27T04:44:47.872Z",
+      "doi": "10.21037/cdt.2018.01.04",
+      "title": "Pulmonary vascular anatomy &amp; anatomical variants",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.21037/cdt.2018.01.04",
+        "status": 200
+      }
+    },
+    {
+      "id": "mpa-reference",
+      "checked": "2026-12-27T04:44:50.094Z",
+      "doi": "10.1161/circimaging.111.968610",
+      "title": "Reference Values for Normal Pulmonary Artery Dimensions by Noncontrast Cardiac Computed Tomography: The Framingham Heart Study",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1161/CIRCIMAGING.111.968610",
+        "status": 200,
+        "subtitle": "The Framingham Heart Study"
+      }
+    },
+    {
+      "id": "ctr-pa",
+      "checked": "2026-12-27T04:44:52.329Z",
+      "doi": "10.3390/jcm10092016",
+      "title": "Radiological Cardiothoracic Ratio in Evidence-Based Medicine",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.3390/jcm10092016",
+        "status": 200
+      }
+    },
+    {
+      "id": "sternum-ct",
+      "checked": "2026-12-27T04:44:54.568Z",
+      "doi": "10.4103/0971-3026.184407",
+      "title": "MDCT evaluation of sternal variations: Pictorial essay",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.4103/0971-3026.184407",
+        "status": 200
+      }
+    },
+    {
+      "id": "oks-paper",
+      "checked": "2026-12-27T04:44:56.812Z",
+      "doi": "10.1016/j.dib.2021.106824",
+      "title": "Specimen specific imaging and joint mechanical testing data for next generation virtual knees",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1016/j.dib.2021.106824",
+        "status": 200
+      }
+    },
+    {
+      "id": "meniscus-mri",
+      "checked": "2026-12-27T04:44:59.079Z",
+      "doi": "10.5114/pjr.2020.99415",
+      "title": "Magnetic resonance imaging of the knee",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.5114/pjr.2020.99415",
+        "status": 200
+      }
+    },
+    {
+      "id": "ts1",
+      "checked": "2026-12-27T04:45:01.346Z",
+      "doi": "10.5281/zenodo.6802614",
+      "title": "Dataset with segmentations of 104 important anatomical structures in 1204 CT images",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.5281/zenodo.6802614",
+        "status": 404
+      },
+      "datacite": {
+        "url": "https://api.datacite.org/dois/10.5281/zenodo.6802614",
+        "status": 200,
+        "license": "https://creativecommons.org/licenses/by/4.0/legalcode"
+      }
+    },
+    {
+      "id": "oks",
+      "checked": "2026-12-27T04:45:02.887Z",
+      "doi": "10.18735/4e78-1311",
+      "title": "Open Knee(s): Virtual Biomechanical Representations of the Knee Joint",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.18735/4e78-1311",
+        "status": 404
+      },
+      "datacite": {
+        "url": "https://api.datacite.org/dois/10.18735/4e78-1311",
+        "status": 200,
+        "license": "https://creativecommons.org/licenses/by/4.0/legalcode"
+      }
     }
   ],
   "pmid": [
@@ -854,6 +955,62 @@
       "pmid": "27536615",
       "title": "Plain Radiography of the Hip: A Review of Radiographic Techniques and Image Features.",
       "doi": "10.5371/hp.2015.27.3.125"
+    },
+    {
+      "id": "heart-axes",
+      "checked": "2026-12-27T04:44:45.630Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=17707319&retmode=json",
+      "pmid": "17707319",
+      "title": "Reformatted Four-Chamber and Short-Axis Views of the Heart Using Thin Section (</=2 mm) MDCT Images.",
+      "doi": "10.1016/j.acra.2007.05.019"
+    },
+    {
+      "id": "pulmonary-anatomy",
+      "checked": "2026-12-27T04:44:47.872Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=30057869&retmode=json",
+      "pmid": "30057869",
+      "title": "Pulmonary vascular anatomy & anatomical variants.",
+      "doi": "10.21037/cdt.2018.01.04"
+    },
+    {
+      "id": "mpa-reference",
+      "checked": "2026-12-27T04:44:50.094Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=22178898&retmode=json",
+      "pmid": "22178898",
+      "title": "Reference values for normal pulmonary artery dimensions by noncontrast cardiac computed tomography: the Framingham Heart Study.",
+      "doi": "10.1161/CIRCIMAGING.111.968610"
+    },
+    {
+      "id": "ctr-pa",
+      "checked": "2026-12-27T04:44:52.329Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=34066783&retmode=json",
+      "pmid": "34066783",
+      "title": "Radiological Cardiothoracic Ratio in Evidence-Based Medicine.",
+      "doi": "10.3390/jcm10092016"
+    },
+    {
+      "id": "sternum-ct",
+      "checked": "2026-12-27T04:44:54.568Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=27413263&retmode=json",
+      "pmid": "27413263",
+      "title": "MDCT evaluation of sternal variations: Pictorial essay.",
+      "doi": "10.4103/0971-3026.184407"
+    },
+    {
+      "id": "oks-paper",
+      "checked": "2026-12-27T04:44:56.812Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=33659588&retmode=json",
+      "pmid": "33659588",
+      "title": "Specimen specific imaging and joint mechanical testing data for next generation virtual knees.",
+      "doi": "10.1016/j.dib.2021.106824"
+    },
+    {
+      "id": "meniscus-mri",
+      "checked": "2026-12-27T04:44:59.079Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=33101555&retmode=json",
+      "pmid": "33101555",
+      "title": "Magnetic resonance imaging of the knee.",
+      "doi": "10.5114/pjr.2020.99415"
     }
   ],
   "web": [
@@ -865,7 +1022,7 @@
     },
     {
       "id": "yhn",
-      "checked": "2026-12-27T03:50:40.922Z",
+      "checked": "2026-12-27T04:44:43.543Z",
       "url": "https://yhn.edu.vn/portals/0/tailieu/chung/cautaocothe/files/basic-html/page1.html",
       "sha256": "da954afc4bcf516255364fdb9ac05e37487ec95d87426729986e53f76a792b8d"
     },
@@ -976,6 +1133,30 @@
       "checked": "2026-12-27T03:52:26.377Z",
       "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_the_pelvis_of_an_18_year_old_male_-_case_3_-_anteroposterior.jpg",
       "sha256": "72d76b5e30cc4a4ccb0e5d5e5d61b651f668da89b0176d50299c892b182be9ad"
+    },
+    {
+      "id": "pa-film",
+      "checked": "2026-12-27T04:45:03.440Z",
+      "url": "https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg",
+      "sha256": "598c52bb485ef969ad7e555df51e416d3f6b4569836fe83146eeec830d5c96ff"
+    },
+    {
+      "id": "yhn-knee",
+      "checked": "2026-12-27T04:45:03.515Z",
+      "url": "https://yhn.edu.vn/portals/0/tailieu/PHCN/giaiphauchucnang/files/basic-html/page124.html",
+      "sha256": "0ff2312ba7b1882aa162e83f6f98fb5190087caf917851737ea05efb91cab0e5"
+    },
+    {
+      "id": "skimage",
+      "checked": "2026-12-27T04:45:06.044Z",
+      "url": "https://scikit-image.org/docs/stable/license.html",
+      "sha256": "40478a9abf15dffc549298aa6dfd445de8fc187e17293181035235f5774957d7"
+    },
+    {
+      "id": "scipy",
+      "checked": "2026-12-27T04:45:06.074Z",
+      "url": "https://scipy.org/about/",
+      "sha256": "05aaed6aa9496e844714f7683de592ce678e3b076be46256119072c71acb7715"
     }
   ]
 }

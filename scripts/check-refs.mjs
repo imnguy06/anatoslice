@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
+import { gunzipSync } from 'node:zlib'
 import { setTimeout as delay } from 'node:timers/promises'
 import { validateCases } from './prepare-cases/validate.mjs'
 
@@ -13,6 +14,7 @@ const entries = [
   'checklist',
   'presets',
   'imaging',
+  'measurements',
   'pathology',
   'attribution',
   'pathology-checklists',
@@ -31,6 +33,7 @@ const verify = (ok, msg) => {
 }
 const norm = (s) =>
   String(s)
+    .replace(/&amp;/gi, '&')
     .normalize('NFKD')
     .toLowerCase()
     .replace(/[^a-z0-9]/g, '')
@@ -99,9 +102,9 @@ const validManifest = (d, m) => {
       d.modality === 'MRI' &&
         !m.ct &&
         !m.preview &&
-        Object.keys(m.sequences).length === 2 &&
+        [1, 2].includes(Object.keys(m.sequences).length) &&
         m.sequences[d.defaultPreset],
-      d.id + ' invalid MRI sequence pair',
+      d.id + ' invalid MRI series',
     )
     for (const [key, data] of Object.entries(m.sequences)) {
       verify(
@@ -112,7 +115,8 @@ const validManifest = (d, m) => {
       assets[key + '-preview'] = data.preview
     }
     verify(
-      new Set(Object.values(m.sequences).map((s) => s.image?.sha256)).size === 2,
+      new Set(Object.values(m.sequences).map((s) => s.image?.sha256)).size ===
+        Object.keys(m.sequences).length,
       d.id + ' duplicated MRI data',
     )
   } else {
@@ -126,6 +130,8 @@ const validManifest = (d, m) => {
     )
   }
 }
+const validPreset = (d, key) =>
+  d && (d.modality === 'MRI' ? !!manifestOf(d).sequences?.[key] : json('presets').some((p) => p.id === key))
 verify(
   datasets.length > 0 && new Set(datasets.map((d) => d.id)).size === datasets.length,
   'missing or duplicate dataset',
@@ -134,6 +140,46 @@ for (const d of datasets) {
   checkItem(d, 'dataset ' + d.id)
   const manifest = manifestOf(d)
   validManifest(d, manifest)
+  const mask = gunzipSync(readFileSync('public/' + manifest.labels.url), {
+    maxOutputLength: 160 * 1024 * 1024,
+  }).subarray(352)
+  const [nx, ny] = manifest.dims
+  const labelAt = (p) => (inside(p, manifest.dims) ? mask[p[0] + nx * (p[1] + ny * p[2])] : -1)
+  verify(labelAt(d.initialPoint) === d.initialLabel, d.id + ' invalid initial label anchor')
+  if (d.visualSamples)
+    verify(
+      new Set(d.visualSamples).size === d.visualSamples.length &&
+        d.visualSamples.every((id) => manifest.objects.some((o) => o.id === id && labelAt(o.point) === id)),
+      d.id + ' invalid visual sample anchors',
+    )
+  if (d.radiograph)
+    verify(
+      json('attribution').some((x) => x.id === d.radiograph && x.image),
+      d.id + ' unknown radiograph',
+    )
+  for (const list of [d.planes ?? [], d.landmarks ?? []]) {
+    verify(new Set(list.map((x) => x.id)).size === list.length, d.id + ' repeated target')
+    for (const x of list) {
+      const where = d.id + ' ' + x.id
+      checkItem(x, where)
+      verify(
+        bilingual(x) &&
+          labelAt(x.point) === x.anchor &&
+          (x.anchor ? lookup(x.anchor, d.id) : x.between?.length === 2),
+        where + ' invalid anchor',
+      )
+      if (d.planes === list)
+        verify(
+          validPreset(d, x.preset) &&
+            ['axial', 'coronal', 'sagittal'].includes(x.axis) &&
+            x.tilt?.length === 2 &&
+            x.tilt.every((a) => Number.isFinite(a) && Math.abs(a) <= 80),
+          where + ' plane',
+        )
+      for (const [id, p] of x.between ?? [])
+        verify(labelAt(p) === id && lookup(id, d.id), where + ' wrong interspace')
+    }
+  }
   verify(hasType(d.referenceId?.[0], 'dataset'), d.id + ' needs a dataset reference for credits')
   verify(
     bilingual(d.name) &&
@@ -173,6 +219,32 @@ for (const d of datasets) {
       where + ' invalid group or color',
     )
     verify(s?.referenceId?.length > 0, where + ' no source for label')
+    const source = records.find((r) => r.id === s?.origin?.sourceId)
+    verify(
+      s?.labelId === m.id &&
+        s.hierarchy?.system === s.group &&
+        bilingual(s.hierarchy?.organ) &&
+        s.hierarchy?.organ.id &&
+        s.hierarchy?.part?.vi === s.vi &&
+        s.hierarchy?.part?.en === s.en &&
+        ['bone', 'vessel', 'solid', 'neural', 'msk', 'other'].includes(s.category) &&
+        ['manual', 'automatic', 'unchecked'].includes(s.verification) &&
+        s.modalities?.length &&
+        s.modalities.every(
+          (x) =>
+            x === d.modality ||
+            (d.modality === 'MRI' && x.startsWith('MRI ') && manifest.sequences[x.slice(4)]),
+        ) &&
+        s.origin.tool?.trim() &&
+        ['seeded', 'curated', 'dataset', 'manual'].includes(s.origin.method) &&
+        (!s.origin.coverage || ['partial', 'grouped'].includes(s.origin.coverage)) &&
+        source?.type === 'dataset' &&
+        s.origin.license === source.license &&
+        s.referenceId.includes(source.id) &&
+        JSON.stringify(s.origin.mask) === JSON.stringify(m.sources) &&
+        JSON.stringify(s.referenceIds) === JSON.stringify(s.referenceId),
+      where + ' incomplete or mismatched label provenance',
+    )
     verify(!structuralIds.has(where), 'duplicate label ' + where)
     structuralIds.add(where)
   }
@@ -208,6 +280,21 @@ for (const file of entries) {
       )
     }
     if (file === 'imaging') verify(bilingual(x) && bilingual(x.title), key + ' incomplete imaging note')
+    if (file === 'measurements') {
+      const d = datasets.find((r) => r.id === x.dataset)
+      verify(
+        d &&
+          bilingual(x) &&
+          bilingual(x.title) &&
+          x.referenceId?.some((id) => hasType(id, 'article')) &&
+          (x.plane
+            ? d.planes?.some((t) => t.id === x.plane) &&
+              x.labels?.length &&
+              x.labels.every((n) => lookup(n, d.id))
+            : d.radiograph),
+        key + ' invalid measurement reference or plane',
+      )
+    }
     if (file === 'presets')
       verify(bilingual(x) && x.width > 0 && Number.isFinite(x.level), key + ' invalid window')
     if (file === 'cases') {
@@ -237,9 +324,10 @@ for (const file of entries) {
           bilingual(x.instruction) &&
           bilingual(x.title) &&
           x.section &&
-          (datasets.find((d) => d.id === x.dataset)?.modality === 'MRI'
-            ? ['T1', 'T2'].includes(x.preset)
-            : json('presets').some((p) => p.id === x.preset)),
+          validPreset(
+            datasets.find((d) => d.id === x.dataset),
+            x.preset,
+          ),
         key + ' invalid step',
       )
   }
@@ -304,7 +392,13 @@ for (const r of records) {
         found = meta.doi
       } else {
         const meta = hit.json.message
+        // Crossref can split the exact PubMed title across title/subtitle.
+        // Preserve both strings and still require equality of the full title.
         title = meta.title[0]
+        if (meta.subtitle?.[0] && norm(title) !== norm(r.title)) {
+          receipt.crossref.subtitle = meta.subtitle[0]
+          title += ': ' + meta.subtitle[0]
+        }
         found = meta.DOI
       }
       receipt.doi = found

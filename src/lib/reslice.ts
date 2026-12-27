@@ -1,6 +1,7 @@
 import { plane, project, unproject } from './space'
 import type { V, Axis, Angles, Plane } from './space'
 import type { Volume } from './volume'
+import type { MaskStyle } from './section'
 export type XY = [number, number]
 export type Display = {
   point: V
@@ -15,6 +16,7 @@ export type Display = {
   selected: number
   hovered: number
   showCross: boolean
+  style?: MaskStyle
 }
 export type Frame = Display & {
   w: number
@@ -47,12 +49,17 @@ precision highp float;
 precision highp sampler3D;
 uniform sampler3D volume;
 uniform sampler3D mask;
+uniform sampler2D colors;
+uniform int layer;
+uniform float opacity, pixel;
+uniform bool dim;
 uniform vec3 stepMm, grid, maskStep, maskGrid, center, u, v;
 uniform vec2 origin;
 uniform float scale, high, low, width, level;
 uniform bool invert;
 out vec4 rgba;
 float label(vec3 p){
+  if(any(lessThan(p,-maskStep*.5))||any(greaterThanEqual(p,(maskGrid-.5)*maskStep)))return 0.;
   return floor(texture(mask,(p/maskStep+.5)/maskGrid).r*255.+.5);
 }
 void main(){
@@ -66,7 +73,21 @@ void main(){
   if(isnan(sampleValue)||isinf(sampleValue)){rgba=vec4(.018,.022,.025,1.);return;}
   float gray=clamp((sampleValue-level)/width+.5,0.,1.);
   vec3 rgb=vec3(invert?1.-gray:gray);
-  if(high>.5||low>.5){
+  if(layer>0){
+    float id=label(p);
+    vec4 col=texelFetch(colors,ivec2(int(id),0),0);
+    if(id>0.5&&col.a>.0){
+      bool activeId=id==high||id==low;
+      float r=pixel*(activeId?1.95:1.05);
+      vec3 dx=u*r,dy=v*r;
+      bool edge=label(p-dx)!=id||label(p+dx)!=id||label(p-dy)!=id||label(p+dy)!=id;
+      float k=(edge?1.0:layer==2?(activeId?.54:.38):0.)*opacity;
+      if(dim&&!activeId)k*=.38;
+      vec3 ink=activeId?(id==low?vec3(.95,1.,.94):vec3(.27,.99,.82)):col.rgb;
+      if(edge&&activeId&&gray>.64&&!invert)ink=vec3(.04,.69,.59);
+      rgb=mix(rgb,ink,k);
+    }
+  }else if(layer<0&&(high>.5||low>.5)){
     float id=label(p);
     if(id>.5&&(id==high||id==low)){
       vec3 dx=u*1.65/scale,dy=v*1.65/scale;
@@ -138,6 +159,14 @@ export function createRenderer(canvas: HTMLCanvasElement, v: Volume) {
     v.image.values instanceof Float32Array ? v.image.values : new Float32Array(v.image.values),
   )
   const mask = v.labels.length ? texture(1, v.dims, v.labels) : texture(1, [1, 1, 1], new Uint8Array(1))
+  const table = gl.createTexture()
+  gl.activeTexture(gl.TEXTURE2)
+  gl.bindTexture(gl.TEXTURE_2D, table)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST)
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 256, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, null)
+  gl.uniform1i(loc('colors'), 2)
+  let last: MaskStyle | undefined
   if (gl.getError() !== gl.NO_ERROR) throw Error('Could not allocate 3D texture')
   gl.uniform3fv(loc('grid'), v.image.dims)
   gl.uniform3fv(loc('stepMm'), v.image.spacing)
@@ -161,12 +190,20 @@ export function createRenderer(canvas: HTMLCanvasElement, v: Volume) {
       gl.uniform1f(loc('level'), f.wl)
       gl.uniform1f(loc('high'), f.selected)
       gl.uniform1f(loc('low'), f.hovered)
+      const t = f.style
+      if (t && t !== last) gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 256, 1, gl.RGBA, gl.UNSIGNED_BYTE, t.lut)
+      last = t
+      gl.uniform1i(loc('layer'), !t ? -1 : t.mode === 'off' ? 0 : t.mode === 'outline' ? 1 : 2)
+      gl.uniform1i(loc('dim'), t?.dim ? 1 : 0)
+      gl.uniform1f(loc('opacity'), t?.opacity ?? 1)
+      gl.uniform1f(loc('pixel'), 1 / f.px)
       gl.uniform1i(loc('invert'), +f.invert)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
     },
     dispose() {
       gl.deleteTexture(ct)
       gl.deleteTexture(mask)
+      gl.deleteTexture(table)
       gl.deleteProgram(program)
     },
   }

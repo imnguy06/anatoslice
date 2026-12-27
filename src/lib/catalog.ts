@@ -1,11 +1,23 @@
 import cells from '../data/structures.json'
 import list from '../data/presets.json'
-import type { Grid, V } from './space'
+import type { Angles, Axis, Grid, V } from './space'
 
 export type Lang = 'vi' | 'en'
 export type Both = { vi: string; en: string }
 export type Text = (vi: string, en: string) => string
 export type Citation = { referenceId: string[] }
+export type SliceLayer = 'outline' | 'fill' | 'off'
+export type Target = Citation & Both & { id: string; anchor: number; point: V }
+export type StandardPlane = Target & { axis: Axis; tilt: Angles; preset: string; approximate?: boolean }
+export type Landmark = Target & { ta: number; between?: [number, V][] }
+export const categories: Record<string, Both> = {
+  bone: { vi: 'Xương', en: 'Bones' },
+  vessel: { vi: 'Mạch máu', en: 'Vessels' },
+  solid: { vi: 'Cơ quan đặc', en: 'Solid organs' },
+  neural: { vi: 'Thần kinh', en: 'Neural' },
+  msk: { vi: 'Cơ và khớp', en: 'Muscle and joint' },
+  other: { vi: 'Khác', en: 'Other' },
+}
 export type Structure = Both &
   Citation & {
     dataset: string
@@ -18,6 +30,20 @@ export type Structure = Both &
     color: string
     description: Both
     clinical: Both
+    labelId?: number
+    category?: string
+    referenceIds?: string[]
+    hierarchy?: { system: string; organ: Both & { id: string }; part: Both }
+    modalities?: string[]
+    verification?: string
+    origin?: {
+      sourceId: string
+      tool: string
+      license: string
+      method: string
+      mask: string[]
+      coverage?: string
+    }
   }
 export type FileInfo = { url: string; sha256: string; bytes: number; rawBytes?: number; rawSha256?: string }
 export type Sequence = {
@@ -47,6 +73,12 @@ export type Dataset = Citation & {
   manifest: string
   initialPoint: V
   initialLabel: number
+  initialAxis?: Axis
+  planes?: StandardPlane[]
+  landmarks?: Landmark[]
+  transferred?: string[]
+  radiograph?: string
+  visualSamples?: number[]
   defaultPreset: string
   groups?: Group[]
   items?: Structure[]

@@ -10,7 +10,7 @@ const grid = manifest as unknown as Grid
 const unpack = (file: { url: string }) => gunzipSync(readFileSync('public/' + file.url))
 const labels = unpack(manifest.labels)
 it('all mesh IDs are present at the indicated anchor, after compression', () => {
-  expect(manifest.objects).toHaveLength(30)
+  expect(manifest.objects).toHaveLength(69)
   expect(qa.sha256).toEqual(manifest.model.sha256)
   expect(qa.p95mm).toBeLessThan(0.9)
   expect(qa.maxMm).toBeLessThan(1.5)

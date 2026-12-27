@@ -82,9 +82,9 @@
           118
         ]
       ],
-      "voxels": 66352,
-      "faces": 7982,
-      "rawFaces": 36288,
+      "voxels": 66296,
+      "faces": 7986,
+      "rawFaces": 36308,
       "sources": [
         "lung_middle_lobe_right"
       ],
@@ -140,9 +140,9 @@
           196
         ]
       ],
-      "voxels": 319999,
+      "voxels": 319937,
       "faces": 11000,
-      "rawFaces": 95916,
+      "rawFaces": 95920,
       "sources": [
         "lung_upper_lobe_left"
       ],
@@ -209,31 +209,31 @@
     {
       "id": 7,
       "point": [
-        93,
-        117,
-        91
+        100,
+        122,
+        104
       ],
       "bbox": [
         [
-          68,
-          147
+          67,
+          113
         ],
         [
-          75,
-          144
+          91,
+          142
         ],
         [
-          66,
-          140
+          67,
+          115
         ]
       ],
-      "voxels": 126680,
-      "faces": 11000,
-      "rawFaces": 56398,
+      "voxels": 29635,
+      "faces": 7198,
+      "rawFaces": 32726,
       "sources": [
-        "heart"
+        "cardiac:heart_myocardium"
       ],
-      "overlap": 0
+      "overlap": 62
     },
     {
       "id": 8,
@@ -262,7 +262,7 @@
       "sources": [
         "aorta"
       ],
-      "overlap": 20
+      "overlap": 99
     },
     {
       "id": 9,
@@ -291,7 +291,7 @@
       "sources": [
         "pulmonary_vein"
       ],
-      "overlap": 20
+      "overlap": 6
     },
     {
       "id": 10,
@@ -320,7 +320,7 @@
       "sources": [
         "superior_vena_cava"
       ],
-      "overlap": 8
+      "overlap": 29
     },
     {
       "id": 11,
@@ -349,7 +349,7 @@
       "sources": [
         "inferior_vena_cava"
       ],
-      "overlap": 694
+      "overlap": 887
     },
     {
       "id": 12,
@@ -644,9 +644,9 @@
     {
       "id": 22,
       "point": [
-        123,
-        81,
-        27
+        118,
+        85,
+        196
       ],
       "bbox": [
         [
@@ -654,30 +654,19 @@
           143
         ],
         [
-          31,
-          92
+          49,
+          91
         ],
         [
-          6,
+          188,
           210
         ]
       ],
-      "voxels": 103146,
-      "faces": 15500,
-      "rawFaces": 119608,
+      "voxels": 6344,
+      "faces": 2766,
+      "rawFaces": 9226,
       "sources": [
-        "vertebrae_T1",
-        "vertebrae_T10",
-        "vertebrae_T11",
-        "vertebrae_T12",
-        "vertebrae_T2",
-        "vertebrae_T3",
-        "vertebrae_T4",
-        "vertebrae_T5",
-        "vertebrae_T6",
-        "vertebrae_T7",
-        "vertebrae_T8",
-        "vertebrae_T9"
+        "vertebrae_T1"
       ],
       "overlap": 0
     },
@@ -713,80 +702,58 @@
     {
       "id": 24,
       "point": [
-        147,
-        65,
-        193
+        145,
+        78,
+        202
       ],
       "bbox": [
         [
-          138,
-          207
+          140,
+          169
         ],
         [
-          34,
-          157
+          75,
+          120
         ],
         [
-          0,
+          165,
           206
         ]
       ],
-      "voxels": 46243,
-      "faces": 15500,
-      "rawFaces": 108080,
+      "voxels": 1640,
+      "faces": 1400,
+      "rawFaces": 4534,
       "sources": [
-        "rib_right_1",
-        "rib_right_10",
-        "rib_right_11",
-        "rib_right_12",
-        "rib_right_2",
-        "rib_right_3",
-        "rib_right_4",
-        "rib_right_5",
-        "rib_right_6",
-        "rib_right_7",
-        "rib_right_8",
-        "rib_right_9"
+        "rib_right_1"
       ],
       "overlap": 7
     },
     {
       "id": 25,
       "point": [
-        72,
-        38,
-        68
+        86,
+        77,
+        197
       ],
       "bbox": [
         [
-          29,
-          99
+          72,
+          97
         ],
         [
-          29,
-          150
+          72,
+          122
         ],
         [
-          0,
+          163,
           206
         ]
       ],
-      "voxels": 46172,
-      "faces": 15500,
-      "rawFaces": 109452,
+      "voxels": 1677,
+      "faces": 1554,
+      "rawFaces": 5180,
       "sources": [
-        "rib_left_1",
-        "rib_left_10",
-        "rib_left_11",
-        "rib_left_12",
-        "rib_left_2",
-        "rib_left_3",
-        "rib_left_4",
-        "rib_left_5",
-        "rib_left_6",
-        "rib_left_7",
-        "rib_left_8",
-        "rib_left_9"
+        "rib_left_1"
       ],
       "overlap": 23
     },
@@ -811,13 +778,13 @@
           171
         ]
       ],
-      "voxels": 29116,
+      "voxels": 29086,
       "faces": 15500,
-      "rawFaces": 59968,
+      "rawFaces": 59932,
       "sources": [
         "costal_cartilages"
       ],
-      "overlap": 154
+      "overlap": 124
     },
     {
       "id": 27,
@@ -934,8 +901,1147 @@
         "clavicula_left"
       ],
       "overlap": 0
+    },
+    {
+      "id": 31,
+      "point": [
+        89,
+        114,
+        91
+      ],
+      "bbox": [
+        [
+          72,
+          114
+        ],
+        [
+          95,
+          138
+        ],
+        [
+          71,
+          111
+        ]
+      ],
+      "voxels": 24641,
+      "faces": 3168,
+      "rawFaces": 14406,
+      "sources": [
+        "cardiac:heart_ventricle_left"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 32,
+      "point": [
+        120,
+        128,
+        82
+      ],
+      "bbox": [
+        [
+          87,
+          140
+        ],
+        [
+          111,
+          144
+        ],
+        [
+          65,
+          126
+        ]
+      ],
+      "voxels": 39947,
+      "faces": 4986,
+      "rawFaces": 22668,
+      "sources": [
+        "cardiac:heart_ventricle_right"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 33,
+      "point": [
+        115,
+        94,
+        106
+      ],
+      "bbox": [
+        [
+          96,
+          132
+        ],
+        [
+          85,
+          108
+        ],
+        [
+          84,
+          120
+        ]
+      ],
+      "voxels": 12053,
+      "faces": 1906,
+      "rawFaces": 8672,
+      "sources": [
+        "cardiac:heart_atrium_left"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 34,
+      "point": [
+        132,
+        110,
+        97
+      ],
+      "bbox": [
+        [
+          115,
+          147
+        ],
+        [
+          96,
+          129
+        ],
+        [
+          75,
+          118
+        ]
+      ],
+      "voxels": 15153,
+      "faces": 2436,
+      "rawFaces": 11080,
+      "sources": [
+        "cardiac:heart_atrium_right"
+      ],
+      "overlap": 56
+    },
+    {
+      "id": 35,
+      "point": [
+        105,
+        106,
+        131
+      ],
+      "bbox": [
+        [
+          81,
+          146
+        ],
+        [
+          75,
+          126
+        ],
+        [
+          107,
+          141
+        ]
+      ],
+      "voxels": 11761,
+      "faces": 2600,
+      "rawFaces": 11820,
+      "sources": [
+        "cardiac:pulmonary_artery"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 36,
+      "point": [
+        121,
+        79,
+        182
+      ],
+      "bbox": [
+        [
+          99,
+          142
+        ],
+        [
+          51,
+          86
+        ],
+        [
+          174,
+          197
+        ]
+      ],
+      "voxels": 5913,
+      "faces": 1922,
+      "rawFaces": 8740,
+      "sources": [
+        "vertebrae_T2"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 37,
+      "point": [
+        121,
+        74,
+        169
+      ],
+      "bbox": [
+        [
+          101,
+          141
+        ],
+        [
+          43,
+          82
+        ],
+        [
+          160,
+          192
+        ]
+      ],
+      "voxels": 6305,
+      "faces": 2104,
+      "rawFaces": 9564,
+      "sources": [
+        "vertebrae_T3"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 38,
+      "point": [
+        119,
+        70,
+        155
+      ],
+      "bbox": [
+        [
+          101,
+          141
+        ],
+        [
+          34,
+          79
+        ],
+        [
+          144,
+          181
+        ]
+      ],
+      "voxels": 7189,
+      "faces": 2330,
+      "rawFaces": 10594,
+      "sources": [
+        "vertebrae_T4"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 39,
+      "point": [
+        118,
+        66,
+        142
+      ],
+      "bbox": [
+        [
+          102,
+          141
+        ],
+        [
+          33,
+          77
+        ],
+        [
+          121,
+          160
+        ]
+      ],
+      "voxels": 6965,
+      "faces": 2186,
+      "rawFaces": 9942,
+      "sources": [
+        "vertebrae_T5"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 40,
+      "point": [
+        118,
+        64,
+        127
+      ],
+      "bbox": [
+        [
+          102,
+          140
+        ],
+        [
+          31,
+          76
+        ],
+        [
+          103,
+          139
+        ]
+      ],
+      "voxels": 7689,
+      "faces": 2274,
+      "rawFaces": 10344,
+      "sources": [
+        "vertebrae_T6"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 41,
+      "point": [
+        121,
+        62,
+        112
+      ],
+      "bbox": [
+        [
+          102,
+          140
+        ],
+        [
+          31,
+          76
+        ],
+        [
+          84,
+          125
+        ]
+      ],
+      "voxels": 8461,
+      "faces": 2410,
+      "rawFaces": 10956,
+      "sources": [
+        "vertebrae_T7"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 42,
+      "point": [
+        121,
+        64,
+        97
+      ],
+      "bbox": [
+        [
+          101,
+          139
+        ],
+        [
+          34,
+          77
+        ],
+        [
+          68,
+          106
+        ]
+      ],
+      "voxels": 8986,
+      "faces": 2468,
+      "rawFaces": 11220,
+      "sources": [
+        "vertebrae_T8"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 43,
+      "point": [
+        123,
+        67,
+        81
+      ],
+      "bbox": [
+        [
+          102,
+          140
+        ],
+        [
+          37,
+          79
+        ],
+        [
+          52,
+          91
+        ]
+      ],
+      "voxels": 9937,
+      "faces": 2620,
+      "rawFaces": 11912,
+      "sources": [
+        "vertebrae_T9"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 44,
+      "point": [
+        117,
+        70,
+        64
+      ],
+      "bbox": [
+        [
+          103,
+          138
+        ],
+        [
+          40,
+          83
+        ],
+        [
+          41,
+          75
+        ]
+      ],
+      "voxels": 11029,
+      "faces": 2706,
+      "rawFaces": 12304,
+      "sources": [
+        "vertebrae_T10"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 45,
+      "point": [
+        115,
+        74,
+        46
+      ],
+      "bbox": [
+        [
+          105,
+          135
+        ],
+        [
+          43,
+          88
+        ],
+        [
+          26,
+          56
+        ]
+      ],
+      "voxels": 11447,
+      "faces": 2630,
+      "rawFaces": 11960,
+      "sources": [
+        "vertebrae_T11"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 46,
+      "point": [
+        123,
+        81,
+        27
+      ],
+      "bbox": [
+        [
+          104,
+          135
+        ],
+        [
+          43,
+          92
+        ],
+        [
+          6,
+          37
+        ]
+      ],
+      "voxels": 12881,
+      "faces": 2860,
+      "rawFaces": 13004,
+      "sources": [
+        "vertebrae_T12"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 47,
+      "point": [
+        147,
+        65,
+        193
+      ],
+      "bbox": [
+        [
+          143,
+          183
+        ],
+        [
+          61,
+          133
+        ],
+        [
+          151,
+          196
+        ]
+      ],
+      "voxels": 2508,
+      "faces": 1548,
+      "rawFaces": 7038,
+      "sources": [
+        "rib_right_2"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 48,
+      "point": [
+        93,
+        62,
+        193
+      ],
+      "bbox": [
+        [
+          51,
+          97
+        ],
+        [
+          58,
+          132
+        ],
+        [
+          148,
+          195
+        ]
+      ],
+      "voxels": 2739,
+      "faces": 1722,
+      "rawFaces": 7828,
+      "sources": [
+        "rib_left_2"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 49,
+      "point": [
+        147,
+        57,
+        179
+      ],
+      "bbox": [
+        [
+          144,
+          196
+        ],
+        [
+          51,
+          148
+        ],
+        [
+          126,
+          182
+        ]
+      ],
+      "voxels": 3621,
+      "faces": 2194,
+      "rawFaces": 9974,
+      "sources": [
+        "rib_right_3"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 50,
+      "point": [
+        53,
+        65,
+        168
+      ],
+      "bbox": [
+        [
+          41,
+          97
+        ],
+        [
+          48,
+          140
+        ],
+        [
+          128,
+          183
+        ]
+      ],
+      "voxels": 3286,
+      "faces": 2012,
+      "rawFaces": 9162,
+      "sources": [
+        "rib_left_3"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 51,
+      "point": [
+        158,
+        46,
+        163
+      ],
+      "bbox": [
+        [
+          144,
+          200
+        ],
+        [
+          43,
+          154
+        ],
+        [
+          103,
+          167
+        ]
+      ],
+      "voxels": 4463,
+      "faces": 2346,
+      "rawFaces": 10664,
+      "sources": [
+        "rib_right_4"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 52,
+      "point": [
+        48,
+        63,
+        155
+      ],
+      "bbox": [
+        [
+          36,
+          95
+        ],
+        [
+          40,
+          150
+        ],
+        [
+          101,
+          170
+        ]
+      ],
+      "voxels": 4244,
+      "faces": 2244,
+      "rawFaces": 10204,
+      "sources": [
+        "rib_left_4"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 53,
+      "point": [
+        164,
+        41,
+        148
+      ],
+      "bbox": [
+        [
+          143,
+          202
+        ],
+        [
+          39,
+          157
+        ],
+        [
+          81,
+          153
+        ]
+      ],
+      "voxels": 5274,
+      "faces": 2552,
+      "rawFaces": 11602,
+      "sources": [
+        "rib_right_5"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 54,
+      "point": [
+        37,
+        87,
+        128
+      ],
+      "bbox": [
+        [
+          34,
+          96
+        ],
+        [
+          34,
+          150
+        ],
+        [
+          83,
+          155
+        ]
+      ],
+      "voxels": 5357,
+      "faces": 2546,
+      "rawFaces": 11580,
+      "sources": [
+        "rib_left_5"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 55,
+      "point": [
+        170,
+        39,
+        129
+      ],
+      "bbox": [
+        [
+          144,
+          202
+        ],
+        [
+          36,
+          156
+        ],
+        [
+          59,
+          136
+        ]
+      ],
+      "voxels": 6121,
+      "faces": 2842,
+      "rawFaces": 12924,
+      "sources": [
+        "rib_right_6"
+      ],
+      "overlap": 2
+    },
+    {
+      "id": 56,
+      "point": [
+        47,
+        136,
+        79
+      ],
+      "bbox": [
+        [
+          33,
+          97
+        ],
+        [
+          31,
+          150
+        ],
+        [
+          61,
+          138
+        ]
+      ],
+      "voxels": 6182,
+      "faces": 2990,
+      "rawFaces": 13604,
+      "sources": [
+        "rib_left_6"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 57,
+      "point": [
+        175,
+        153,
+        43
+      ],
+      "bbox": [
+        [
+          142,
+          203
+        ],
+        [
+          34,
+          157
+        ],
+        [
+          37,
+          119
+        ]
+      ],
+      "voxels": 6573,
+      "faces": 2986,
+      "rawFaces": 13576,
+      "sources": [
+        "rib_right_7"
+      ],
+      "overlap": 8
+    },
+    {
+      "id": 58,
+      "point": [
+        96,
+        36,
+        114
+      ],
+      "bbox": [
+        [
+          31,
+          99
+        ],
+        [
+          29,
+          150
+        ],
+        [
+          41,
+          120
+        ]
+      ],
+      "voxels": 5894,
+      "faces": 2882,
+      "rawFaces": 13102,
+      "sources": [
+        "rib_left_7"
+      ],
+      "overlap": 5
+    },
+    {
+      "id": 59,
+      "point": [
+        145,
+        42,
+        96
+      ],
+      "bbox": [
+        [
+          142,
+          205
+        ],
+        [
+          36,
+          151
+        ],
+        [
+          20,
+          102
+        ]
+      ],
+      "voxels": 5458,
+      "faces": 2714,
+      "rawFaces": 12338,
+      "sources": [
+        "rib_right_8"
+      ],
+      "overlap": 5
+    },
+    {
+      "id": 60,
+      "point": [
+        46,
+        139,
+        28
+      ],
+      "bbox": [
+        [
+          30,
+          99
+        ],
+        [
+          31,
+          144
+        ],
+        [
+          24,
+          101
+        ]
+      ],
+      "voxels": 5304,
+      "faces": 2684,
+      "rawFaces": 12208,
+      "sources": [
+        "rib_left_8"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 61,
+      "point": [
+        164,
+        40,
+        74
+      ],
+      "bbox": [
+        [
+          144,
+          207
+        ],
+        [
+          38,
+          139
+        ],
+        [
+          6,
+          86
+        ]
+      ],
+      "voxels": 4702,
+      "faces": 2408,
+      "rawFaces": 10946,
+      "sources": [
+        "rib_right_9"
+      ],
+      "overlap": 7
+    },
+    {
+      "id": 62,
+      "point": [
+        72,
+        38,
+        68
+      ],
+      "bbox": [
+        [
+          29,
+          98
+        ],
+        [
+          35,
+          136
+        ],
+        [
+          11,
+          84
+        ]
+      ],
+      "voxels": 5008,
+      "faces": 2458,
+      "rawFaces": 11176,
+      "sources": [
+        "rib_left_9"
+      ],
+      "overlap": 2
+    },
+    {
+      "id": 63,
+      "point": [
+        143,
+        50,
+        64
+      ],
+      "bbox": [
+        [
+          141,
+          204
+        ],
+        [
+          42,
+          116
+        ],
+        [
+          0,
+          69
+        ]
+      ],
+      "voxels": 3329,
+      "faces": 1820,
+      "rawFaces": 8280,
+      "sources": [
+        "rib_right_10"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 64,
+      "point": [
+        77,
+        41,
+        51
+      ],
+      "bbox": [
+        [
+          32,
+          99
+        ],
+        [
+          39,
+          119
+        ],
+        [
+          0,
+          68
+        ]
+      ],
+      "voxels": 3874,
+      "faces": 2026,
+      "rawFaces": 9210,
+      "sources": [
+        "rib_left_10"
+      ],
+      "overlap": 1
+    },
+    {
+      "id": 65,
+      "point": [
+        159,
+        50,
+        27
+      ],
+      "bbox": [
+        [
+          141,
+          186
+        ],
+        [
+          48,
+          70
+        ],
+        [
+          0,
+          47
+        ]
+      ],
+      "voxels": 1946,
+      "faces": 1400,
+      "rawFaces": 4540,
+      "sources": [
+        "rib_right_11"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 66,
+      "point": [
+        79,
+        46,
+        28
+      ],
+      "bbox": [
+        [
+          44,
+          99
+        ],
+        [
+          44,
+          73
+        ],
+        [
+          0,
+          49
+        ]
+      ],
+      "voxels": 2190,
+      "faces": 1400,
+      "rawFaces": 5220,
+      "sources": [
+        "rib_left_11"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 67,
+      "point": [
+        140,
+        61,
+        16
+      ],
+      "bbox": [
+        [
+          138,
+          159
+        ],
+        [
+          58,
+          64
+        ],
+        [
+          0,
+          24
+        ]
+      ],
+      "voxels": 630,
+      "faces": 1400,
+      "rawFaces": 1648,
+      "sources": [
+        "rib_right_12"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 68,
+      "point": [
+        85,
+        57,
+        2
+      ],
+      "bbox": [
+        [
+          80,
+          99
+        ],
+        [
+          56,
+          62
+        ],
+        [
+          0,
+          23
+        ]
+      ],
+      "voxels": 425,
+      "faces": 1348,
+      "rawFaces": 1348,
+      "sources": [
+        "rib_left_12"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 69,
+      "point": [
+        100,
+        114,
+        120
+      ],
+      "bbox": [
+        [
+          92,
+          111
+        ],
+        [
+          104,
+          123
+        ],
+        [
+          117,
+          123
+        ]
+      ],
+      "voxels": 958,
+      "faces": 1400,
+      "rawFaces": 1852,
+      "sources": [
+        "cardiac:pulmonary_artery",
+        "axial-component"
+      ],
+      "overlap": 0
     }
   ],
+  "labels": {
+    "url": "volumes/thorax/labels.325f8d0cc5.nii.gz",
+    "sha256": "325f8d0cc5ce53ba4cb94d0a3087f1bfc823c1075020e6f2b193aa3691cfa3a4",
+    "bytes": 350037,
+    "rawBytes": 9551689,
+    "rawSha256": "210b04079ffdbcf7dc14ce8d4c30eb3769619ed2479b985b76787f009d375aff"
+  },
   "ct": {
     "url": "volumes/thorax/ct.0fd9707726.nii.gz",
     "sha256": "0fd970772689411f6a3bcfd650f3f874ebdf7022f0ca7515cc3b67210355d52e",
@@ -950,16 +2056,22 @@
     "rawBytes": 2422240,
     "rawSha256": "c70b1929de4c43373f2f9bb47a483947c140203358ba23838d64cff6a1cde6c0"
   },
-  "labels": {
-    "url": "volumes/thorax/labels.54f3d0f00e.nii.gz",
-    "sha256": "54f3d0f00eb08670576cdaa1ea0effbdd367bbaf2c0d1c7650d911d6383203f0",
-    "bytes": 349139,
-    "rawBytes": 9551689,
-    "rawSha256": "ade8f2caf970cfc79963cdc6b13618f1e267ae1ed518da79a9c49509079e1928"
-  },
+  "identityChecks": [
+    {
+      "pack": "cardiac",
+      "shape": [
+        256,
+        256,
+        295
+      ],
+      "exactVoxels": 19333120,
+      "canonicalPixelHash": "41fc428fa37c459948939099d37d2cb7062f997ff6145ccb461ac0e6594dc00b",
+      "affineToleranceMm": 0.0001
+    }
+  ],
   "model": {
-    "url": "models/thorax/mesh.93cb44484c.glb",
-    "sha256": "93cb44484cdf44b6b15b05490aeaa7537eb7e43c7f99caa9a663f58d3b717f55",
-    "bytes": 1198524
+    "url": "models/thorax/mesh.f71299f563.glb",
+    "sha256": "f71299f5637847688562f586c517d5cf117d8d82af4c156d756f073fba586b56",
+    "bytes": 1571564
   }
 }

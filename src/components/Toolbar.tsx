@@ -3,8 +3,6 @@ import {
   Compass,
   ChevronLeft,
   ChevronRight,
-  Tags,
-  Tag,
   PanelLeft,
   PanelRight,
   RotateCcw,
@@ -33,6 +31,8 @@ import { setLayout, switchMode } from '../stores/modes'
 import type { Mode } from '../stores/study'
 import { questions, cases, checklist } from '../lib/learning'
 import PACS from './PACS'
+import LabelControls from './LabelControls'
+import { StandardSections } from './SliceGuide'
 import { primary } from '../lib/catalog'
 import { get, change, step, useStudy, useText, isBlind } from '../stores/study'
 import { enterPathology, backToAtlas, beginReading, openDisease } from '../stores/pathology'
@@ -173,13 +173,14 @@ export function Head() {
 export function Toolbar() {
   const t = useText(),
     left = useStudy((s) => s.left),
-    right = useStudy((s) => s.right),
-    labels = useStudy((s) => s.labels)
+    right = useStudy((s) => s.right)
   const d = useStudy((s) => s.dataset),
     lang = useStudy((s) => s.lang)
   const layout = useStudy((s) => s.layout)
   const local = useStudy((s) => s.isLocal)
   const study = useStudy((s) => s.mode === 'cases' || s.mode === 'quiz')
+  const quiz = useStudy((s) => s.mode === 'quiz')
+  const locationQuiz = useStudy((s) => s.mode === 'quiz' && s.drill !== 'name')
   const linked = useStudy((s) => !!s.volume?.partner)
   const alternate = useStudy((s) => s.alternate)
   const canCompare = useStudy((s) => s.ready && (s.volume?.hu || !!s.volume?.partner) && s.mode !== 'cases')
@@ -233,7 +234,7 @@ export function Toolbar() {
           onClick={() => change({ modal: 'files' })}
         />
         <Split />
-        {linked && (
+        {linked && !quiz && (
           <div className="segmented series">
             {[series!, series!.partner!].map((vol, i) => (
               <Button
@@ -253,38 +254,44 @@ export function Toolbar() {
             ))}
           </div>
         )}
-        <Button
-          id="pair"
-          label={t('Khung liên kết', 'Linked view')}
-          active={layout === 'pair'}
-          icon={Columns2}
-          onClick={() => setLayout('pair')}
-        >
-          <span>{local ? (alternate ? series?.partner?.modality : d.modality) : '3D + ' + d.modality}</span>
-        </Button>
-        <Button
-          id="mpr"
-          label="MPR"
-          active={layout === 'mpr'}
-          icon={LayoutGrid}
-          onClick={() => setLayout('mpr')}
-        >
-          MPR
-        </Button>
-        {canCompare && (
-          <Button
-            id="compare"
-            label={
-              linked
-                ? t('So sánh hai chuỗi cùng tọa độ', 'Compare linked series')
-                : t('So sánh hai cửa sổ cùng CT', 'Compare two windows of the same CT')
-            }
-            active={layout === 'compare'}
-            icon={Compare}
-            onClick={() => setLayout('compare')}
-          >
-            <span>{linked && !local ? 'T1 / T2' : t('So sánh', 'Compare')}</span>
-          </Button>
+        {!locationQuiz && (
+          <>
+            <Button
+              id="pair"
+              label={t('Khung liên kết', 'Linked view')}
+              active={layout === 'pair'}
+              icon={Columns2}
+              onClick={() => setLayout('pair')}
+            >
+              <span>
+                {local ? (alternate ? series?.partner?.modality : d.modality) : '3D + ' + d.modality}
+              </span>
+            </Button>
+            <Button
+              id="mpr"
+              label="MPR"
+              active={layout === 'mpr'}
+              icon={LayoutGrid}
+              onClick={() => setLayout('mpr')}
+            >
+              MPR
+            </Button>
+            {canCompare && !quiz && (
+              <Button
+                id="compare"
+                label={
+                  linked
+                    ? t('So sánh hai chuỗi cùng tọa độ', 'Compare linked series')
+                    : t('So sánh hai cửa sổ cùng CT', 'Compare two windows of the same CT')
+                }
+                active={layout === 'compare'}
+                icon={Compare}
+                onClick={() => setLayout('compare')}
+              >
+                <span>{linked && !local ? 'T1 / T2' : t('So sánh', 'Compare')}</span>
+              </Button>
+            )}
+          </>
         )}
         {series?.hu && !linked && !study && series.dims[2] > 1 && (
           <Button
@@ -301,16 +308,7 @@ export function Toolbar() {
       </div>
       <div className="pacs">{layout === 'projection' ? <ProjectionTools /> : <PACS />}</div>
       <div className="tool-end ml-auto flex items-center gap-1">
-        {!study && !local && (
-          <Button
-            label={t('Nhãn', 'Labels') + ' (L)'}
-            icon={labels ? Tags : Tag}
-            active={labels}
-            onClick={() => change({ labels: !labels })}
-          >
-            <span>{t('Nhãn', 'Labels')}</span>
-          </Button>
-        )}
+        {!study && !local && <LabelControls />}
         <Button label={t('Đặt lại', 'Reset') + ' (R)'} icon={RotateCcw} onClick={() => get().reset()} />
         {!right && !local && (
           <Button
@@ -373,6 +371,7 @@ export function Transport({ v }: { v: Volume }) {
           {t('Đặt lại góc', 'Reset angle')}
         </Button>
       </Pop>
+      <StandardSections />
       <Split />
       <Button
         icon={ChevronLeft}
@@ -426,7 +425,7 @@ export function useKeys() {
         !(e.target as Element)?.matches('input,textarea,[contenteditable]')
       ) {
         e.preventDefault()
-        if (!isBlind(s)) undoMark()
+        if (!isBlind(s) && s.mode !== 'quiz') undoMark()
         return
       }
       if (
@@ -441,7 +440,7 @@ export function useKeys() {
         return
       }
       if (key === 'r') s.reset()
-      else if (key === 'l' && !isBlind(s)) change({ labels: !s.labels })
+      else if (key === 'l' && !isBlind(s) && s.mode !== 'quiz') change({ labels: !s.labels })
       else if (key === 'd') change({ debug: !s.debug })
       else if (s.volume?.meta?.illustration) {
         if (key === '+' || key === '=' || key === '-')

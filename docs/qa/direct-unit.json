@@ -1,0 +1,587 @@
+{
+  "runAt": "2026-12-27T05:19:14.563Z",
+  "command": "npm test -- --reporter=json --outputFile=.cache/latest-tests.json",
+  "passed": 126,
+  "failed": 0,
+  "skipped": 0,
+  "todo": 0,
+  "success": true,
+  "files": [
+    {
+      "file": "tests/atlas.test.ts",
+      "status": "passed",
+      "tests": [
+        [
+          "all mesh IDs are present at the indicated anchor, after compression",
+          "passed"
+        ],
+        [
+          "right lung and right-sided bones are on screen left",
+          "passed"
+        ],
+        [
+          "full CT, labels and preview share one physical extent and no header text",
+          "passed"
+        ],
+        [
+          "matches digests, no substituted CT or model",
+          "passed"
+        ]
+      ]
+    },
+    {
+      "file": "tests/content.test.ts",
+      "status": "passed",
+      "tests": [
+        [
+          "covers all atlas questions with unique choices and cited explanations",
+          "passed"
+        ],
+        [
+          "each structure has a glossary entry, image attribution, question and explicit locator",
+          "passed"
+        ],
+        [
+          "schedules incorrect answers after 10 min and lengthens subsequent intervals",
+          "passed"
+        ],
+        [
+          "filters by system and exports real identifiers without guessing missing ones",
+          "passed"
+        ],
+        [
+          "pleural uses a real positive mask and independent matched fraction, not registration",
+          "passed"
+        ],
+        [
+          "pericardial uses a real positive mask and independent matched fraction, not registration",
+          "passed"
+        ],
+        [
+          "renal uses a real positive mask and independent matched fraction, not registration",
+          "passed"
+        ],
+        [
+          "fails the reference gate for missing evidence, forged identifiers, repeats and orphan records",
+          "passed"
+        ]
+      ]
+    },
+    {
+      "file": "tests/drills.test.ts",
+      "status": "passed",
+      "tests": [
+        [
+          "Mask-based practice accepts all three names with accents, casing, punctuation or spacing normalized; no substring matches",
+          "passed"
+        ],
+        [
+          "Mask-based practice the 30 visual samples are fixed to real non-empty objects",
+          "passed"
+        ],
+        [
+          "Mask-based practice thorax: start on a slice that really contains the target, no pointer at its centre",
+          "passed"
+        ],
+        [
+          "Mask-based practice abdomen: start on a slice that really contains the target, no pointer at its centre",
+          "passed"
+        ],
+        [
+          "Mask-based practice brain: start on a slice that really contains the target, no pointer at its centre",
+          "passed"
+        ],
+        [
+          "Mask-based practice cervical: start on a slice that really contains the target, no pointer at its centre",
+          "passed"
+        ],
+        [
+          "Mask-based practice knee: start on a slice that really contains the target, no pointer at its centre",
+          "passed"
+        ],
+        [
+          "Mask-based practice mixed exams are balanced, random draws without replacement, small banks are not padded",
+          "passed"
+        ],
+        [
+          "Mask-based practice grade one correct, a background pick and a timeout exactly once, preserving due dates",
+          "passed"
+        ],
+        [
+          "Mask-based practice invalid partial results or stale question IDs cannot be resumed",
+          "passed"
+        ],
+        [
+          "Mask-based practice a submitted point scores its native voxel; saving a mixed exam never stores an image or text",
+          "passed"
+        ],
+        [
+          "Manual measurements nearby calipers stay individually reachable at a corner and centrally without changing pixel widths",
+          "passed"
+        ],
+        [
+          "Manual measurements CTR only uses horizontal widths in the same image, agnostic to direction and y",
+          "passed"
+        ],
+        [
+          "Manual measurements the side readout only reuses a valid ruler from the nominated plane and scan",
+          "passed"
+        ]
+      ]
+    },
+    {
+      "file": "tests/fallback.test.ts",
+      "status": "passed",
+      "tests": [
+        [
+          "CPU samples an affine intensity phantom with no left/right inversion: axial",
+          "passed"
+        ],
+        [
+          "CPU samples an affine intensity phantom with no left/right inversion: coronal",
+          "passed"
+        ],
+        [
+          "CPU samples an affine intensity phantom with no left/right inversion: sagittal",
+          "passed"
+        ],
+        [
+          "depth peeling, picking, clip side and a mask-based cap use patient millimetres",
+          "passed"
+        ],
+        [
+          "surface selections snap across a sub-voxel gap only to a neighboring voxel of that label",
+          "passed"
+        ],
+        [
+          "marks remain in mm when zoomed or flipped and do not bleed across slices",
+          "passed"
+        ],
+        [
+          "only built-in data may save marks, and undo updates persisted marks",
+          "passed"
+        ]
+      ]
+    },
+    {
+      "file": "tests/import.test.ts",
+      "status": "passed",
+      "tests": [
+        [
+          "decodes all multi frames with reversed z, per-frame slope, and shared oblique geometry",
+          "passed"
+        ],
+        [
+          "decodes all rle frames with reversed z, per-frame slope, and shared oblique geometry",
+          "passed"
+        ],
+        [
+          "decodes all jls frames with reversed z, per-frame slope, and shared oblique geometry",
+          "passed"
+        ],
+        [
+          "decodes all j2k frames with reversed z, per-frame slope, and shared oblique geometry",
+          "passed"
+        ],
+        [
+          "matches the JPEG lossless SV1 raster to the explicit VR source exactly",
+          "passed"
+        ],
+        [
+          "decodes 8-bit baseline JPEG with a small lossy tolerance",
+          "passed"
+        ],
+        [
+          "rejects corrupt RLE offsets, literal overflows and undersized frames",
+          "passed"
+        ],
+        [
+          "reads scalar oblique NIfTI sform or qform, scaling and physical coordinates",
+          "passed"
+        ],
+        [
+          "reads scalar oblique2 NIfTI sform or qform, scaling and physical coordinates",
+          "passed"
+        ],
+        [
+          "refuses unknown spatial units, 4D NIfTI, missing transforms and truncated pixels",
+          "passed"
+        ],
+        [
+          "holds both the native and resampled grids to the voxel limit",
+          "passed"
+        ],
+        [
+          "resamples a second grid in patient mm, not by matching fractional position",
+          "passed"
+        ],
+        [
+          "rejects the same series, unrelated subjects/studies, missing UIDs and non-overlap",
+          "passed"
+        ],
+        [
+          "requires explicit consent even for compatible frames; no identifiers survive import",
+          "passed"
+        ],
+        [
+          "pairs matching NIfTI transforms only; never cross-pairs DICOM and NIfTI",
+          "passed"
+        ],
+        [
+          "exposes exact DICOM positions only until canonicalization",
+          "passed"
+        ]
+      ]
+    },
+    {
+      "file": "tests/local.test.ts",
+      "status": "passed",
+      "tests": [
+        [
+          "sorts by plane position and converts patient LPS to RAS, not file name order",
+          "passed"
+        ],
+        [
+          "reorients sagittal acquisitions and keeps millimetres attached to their axes",
+          "passed"
+        ],
+        [
+          "refuses gaps, gantry tilt, duplicates and mixing different series",
+          "passed"
+        ],
+        [
+          "reformats an oriented oblique plane but refuses missing direction information",
+          "passed"
+        ],
+        [
+          "measures patient mm, including through-plane components",
+          "passed"
+        ],
+        [
+          "reads an explicit VR little-endian DICOM and rescales signed 12-bit data",
+          "passed"
+        ]
+      ]
+    },
+    {
+      "file": "tests/modalities.test.ts",
+      "status": "passed",
+      "tests": [
+        [
+          "abdomen matches the decoded mesh, cropped orientations, initial label and every anchor in MPR",
+          "passed"
+        ],
+        [
+          "abdomen has patient right on screen left in axial and coronal images",
+          "passed"
+        ],
+        [
+          "volumes/abdomen/ct.4a3cec3426.nii.gz has a matching RAS preview and unmodified grid metadata",
+          "passed"
+        ],
+        [
+          "brain matches the decoded mesh, cropped orientations, initial label and every anchor in MPR",
+          "passed"
+        ],
+        [
+          "brain has patient right on screen left in axial and coronal images",
+          "passed"
+        ],
+        [
+          "volumes/brain/T1.e2a9770a8f.nii.gz has a matching RAS preview and unmodified grid metadata",
+          "passed"
+        ],
+        [
+          "volumes/brain/T2.8805d1b7ef.nii.gz has a matching RAS preview and unmodified grid metadata",
+          "passed"
+        ],
+        [
+          "cervical matches the decoded mesh, cropped orientations, initial label and every anchor in MPR",
+          "passed"
+        ],
+        [
+          "cervical has patient right on screen left in axial and coronal images",
+          "passed"
+        ],
+        [
+          "volumes/cervical/ct.35abe205f9.nii.gz has a matching RAS preview and unmodified grid metadata",
+          "passed"
+        ],
+        [
+          "knee matches the decoded mesh, cropped orientations, initial label and every anchor in MPR",
+          "passed"
+        ],
+        [
+          "knee has patient right on screen left in axial and coronal images",
+          "passed"
+        ],
+        [
+          "volumes/knee/T1-FS.5011d2ae34.nii.gz has a matching RAS preview and unmodified grid metadata",
+          "passed"
+        ],
+        [
+          "MRI switches without moving the plane or confusing units and retains two independent windows",
+          "passed"
+        ],
+        [
+          "DRR integrates through the entire CT depth, with R at left, S at top and all labels on the ray",
+          "passed"
+        ],
+        [
+          "lateral DRR has A at left, reversing the angle mirrors the field, and oblique rays are different",
+          "passed"
+        ],
+        [
+          "path length in millimetres, no projection on a mismatched mask",
+          "passed"
+        ]
+      ]
+    },
+    {
+      "file": "tests/packaging.test.ts",
+      "status": "passed",
+      "tests": [
+        [
+          "loads the exact same labels whether the server serves gzip or the browser has already inflated it",
+          "passed"
+        ],
+        [
+          "rejects truncated asset downloads, not just HTTP errors",
+          "passed"
+        ],
+        [
+          "accepts a config-only atlas extension and blocks missing sources or mismatched labels in that config",
+          "passed"
+        ]
+      ]
+    },
+    {
+      "file": "tests/pathology.test.ts",
+      "status": "passed",
+      "tests": [
+        [
+          "has four balanced systems, separately sourced steps, and at least two clinical papers per case",
+          "passed"
+        ],
+        [
+          "stroke: verifies the GLB audit, image attribution and the exact scoring space",
+          "passed"
+        ],
+        [
+          "glioma: verifies the GLB audit, image attribution and the exact scoring space",
+          "passed"
+        ],
+        [
+          "pleural: verifies the GLB audit, image attribution and the exact scoring space",
+          "passed"
+        ],
+        [
+          "pericardial: verifies the GLB audit, image attribution and the exact scoring space",
+          "passed"
+        ],
+        [
+          "renal: verifies the GLB audit, image attribution and the exact scoring space",
+          "passed"
+        ],
+        [
+          "pdac: verifies the GLB audit, image attribution and the exact scoring space",
+          "passed"
+        ],
+        [
+          "neck: verifies the GLB audit, image attribution and the exact scoring space",
+          "passed"
+        ],
+        [
+          "cox: verifies the GLB audit, image attribution and the exact scoring space",
+          "passed"
+        ],
+        [
+          "assigns the T2 pane to its own release, not the T1 model or the current lesson",
+          "passed"
+        ],
+        [
+          "offers due cases before unseen ones and only unresolved errors in review mode",
+          "passed"
+        ],
+        [
+          "blocks gaps in the case record, license, PHI, source integrity and control mapping",
+          "passed"
+        ]
+      ]
+    },
+    {
+      "file": "tests/section.test.ts",
+      "status": "passed",
+      "tests": [
+        [
+          "thorax | section navigation changes physical plane and clears conflicting filters",
+          "passed"
+        ],
+        [
+          "thorax | all axial members match raw NIfTI voxels and anchors lie inside the mask",
+          "passed"
+        ],
+        [
+          "thorax | named sections cut the nominated mask, not just its bounding box",
+          "passed"
+        ],
+        [
+          "thorax | labels stay inside film, cannot overlap, paginate without loss, pick the right ID",
+          "passed"
+        ],
+        [
+          "abdomen | section navigation changes physical plane and clears conflicting filters",
+          "passed"
+        ],
+        [
+          "abdomen | all axial members match raw NIfTI voxels and anchors lie inside the mask",
+          "passed"
+        ],
+        [
+          "abdomen | named sections cut the nominated mask, not just its bounding box",
+          "passed"
+        ],
+        [
+          "abdomen | labels stay inside film, cannot overlap, paginate without loss, pick the right ID",
+          "passed"
+        ],
+        [
+          "brain | section navigation changes physical plane and clears conflicting filters",
+          "passed"
+        ],
+        [
+          "brain | all axial members match raw NIfTI voxels and anchors lie inside the mask",
+          "passed"
+        ],
+        [
+          "brain | named sections cut the nominated mask, not just its bounding box",
+          "passed"
+        ],
+        [
+          "brain | labels stay inside film, cannot overlap, paginate without loss, pick the right ID",
+          "passed"
+        ],
+        [
+          "cervical | section navigation changes physical plane and clears conflicting filters",
+          "passed"
+        ],
+        [
+          "cervical | all axial members match raw NIfTI voxels and anchors lie inside the mask",
+          "passed"
+        ],
+        [
+          "cervical | named sections cut the nominated mask, not just its bounding box",
+          "passed"
+        ],
+        [
+          "cervical | labels stay inside film, cannot overlap, paginate without loss, pick the right ID",
+          "passed"
+        ],
+        [
+          "knee | section navigation changes physical plane and clears conflicting filters",
+          "passed"
+        ],
+        [
+          "knee | all axial members match raw NIfTI voxels and anchors lie inside the mask",
+          "passed"
+        ],
+        [
+          "knee | named sections cut the nominated mask, not just its bounding box",
+          "passed"
+        ],
+        [
+          "knee | labels stay inside film, cannot overlap, paginate without loss, pick the right ID",
+          "passed"
+        ],
+        [
+          "links are case-insensitive, choose the longest known name and never invent a side",
+          "passed"
+        ]
+      ]
+    },
+    {
+      "file": "tests/space.test.ts",
+      "status": "passed",
+      "tests": [
+        [
+          "preserves RAS centres on anisotropic grids",
+          "passed"
+        ],
+        [
+          "axial respects radiological left, right, top, bottom",
+          "passed"
+        ],
+        [
+          "axial clamps both at the first and last slice without wrapping",
+          "passed"
+        ],
+        [
+          "axial roundtrips click through a rotated or mirrored image at 0,0",
+          "passed"
+        ],
+        [
+          "axial roundtrips click through a rotated or mirrored image at 28,-39",
+          "passed"
+        ],
+        [
+          "coronal respects radiological left, right, top, bottom",
+          "passed"
+        ],
+        [
+          "coronal clamps both at the first and last slice without wrapping",
+          "passed"
+        ],
+        [
+          "coronal roundtrips click through a rotated or mirrored image at 0,0",
+          "passed"
+        ],
+        [
+          "coronal roundtrips click through a rotated or mirrored image at 28,-39",
+          "passed"
+        ],
+        [
+          "sagittal respects radiological left, right, top, bottom",
+          "passed"
+        ],
+        [
+          "sagittal clamps both at the first and last slice without wrapping",
+          "passed"
+        ],
+        [
+          "sagittal roundtrips click through a rotated or mirrored image at 0,0",
+          "passed"
+        ],
+        [
+          "sagittal roundtrips click through a rotated or mirrored image at 28,-39",
+          "passed"
+        ]
+      ]
+    },
+    {
+      "file": "tests/sync.test.ts",
+      "status": "passed",
+      "tests": [
+        [
+          "the initial CT voxel is aorta and the handle starts on slice 115",
+          "passed"
+        ],
+        [
+          "drag, scroll and crosshairs in all three MPR views share one patient point",
+          "passed"
+        ],
+        [
+          "all tree targets hit the same voxel on the CT and 3D planes",
+          "passed"
+        ],
+        [
+          "clicking a voxel updates the selection without quantizing the 3D point",
+          "passed"
+        ],
+        [
+          "oblique scrolling preserves a single in-bounds point at both extremes",
+          "passed"
+        ]
+      ]
+    }
+  ]
+}

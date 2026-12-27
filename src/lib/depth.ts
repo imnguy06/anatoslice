@@ -129,6 +129,12 @@ export function depthPick(buf: Buffer3, rx: number, ry: number) {
 export function compose(buf: Buffer3, image: ImageData, v: Volume, b: Plane, state: Study, stride = 1) {
   const { width: w, height: h, origin: o, r, d, dir, labels, z, shade, hit, hitDepth, inPlane } = buf
   const output = image.data
+  const dim =
+    state.lock &&
+    state.selected &&
+    state.labels &&
+    (state.mode === 'explore' || state.mode === 'check') &&
+    !state.hidden.includes(state.selected)
   const cr = new Float32Array(256),
     cg = new Float32Array(256),
     cb = new Float32Array(256),
@@ -141,7 +147,7 @@ export function compose(buf: Buffer3, image: ImageData, v: Volume, b: Plane, sta
     cg[id] = hot ? 220 : (color >> 8) & 255
     cb[id] = hot ? 196 : color & 255
     const a = state.hidden.includes(id) ? 0 : (state.alpha[e.group] ?? 1)
-    alpha[id] = a && (id === state.selected || hot) ? 1 : a
+    alpha[id] = a && (id === state.selected || hot) ? 1 : a * (dim ? 0.54 : 1)
   }
   const nx = v.dims[0],
     ny = v.dims[1],

@@ -25,7 +25,18 @@ export default function CpuModel({ v, b, parts, onFrame }: Props) {
   const reset = useStudy((s) => s.resetTick),
     focus = useStudy((s) => s.focusTick)
   const material = useStudy(
-    useShallow((s) => [s.items, s.clip, s.cutSide, s.alpha, s.hidden, s.hovered, s.selected, s.planeVisible]),
+    useShallow((s) => [
+      s.items,
+      s.clip,
+      s.cutSide,
+      s.alpha,
+      s.hidden,
+      s.hovered,
+      s.selected,
+      s.planeVisible,
+      s.lock,
+      s.labels,
+    ]),
   )
   const lastFocus = useRef(focus)
   // When the full CT replaces the preview, the model/grid stay unchanged.

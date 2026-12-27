@@ -47,7 +47,9 @@ export function fastSlice(canvas: HTMLCanvasElement, v: Volume) {
       dy = f.h / (h * px)
     const width = 255 / f.ww,
       level = 127.5 - f.wl * width
-    const paint = (f.selected || f.hovered) && labels.length > 0
+    const style = f.style
+    const paint =
+      (style ? style.mode !== 'off' && style.opacity > 0 : f.selected || f.hovered) && labels.length > 0
     const ox = 0.5 * dx - origin[0] / px,
       oy = 0.5 * dy - origin[1] / px
     const xx = u[0] * dx,
@@ -105,9 +107,27 @@ export function fastSlice(canvas: HTMLCanvasElement, v: Volume) {
       const d = Math.ceil(1.2 * k)
       for (let i = 0; i < mask.length; i++) {
         const id = mask[i]
-        if (id === 0 || (id !== f.hovered && id !== f.selected)) continue
+        const active = id === f.hovered || id === f.selected
+        if (id === 0 || (style ? !style.lut[4 * id + 3] : !active)) continue
+        const span = style ? (active ? Math.max(1, Math.round(2 * k)) : 1) : d
         const edge =
-          mask[i - d] !== id || mask[i + d] !== id || mask[i - w * d] !== id || mask[i + w * d] !== id
+          mask[i - span] !== id ||
+          mask[i + span] !== id ||
+          mask[i - w * span] !== id ||
+          mask[i + w * span] !== id
+        if (style) {
+          if (!edge && style.mode !== 'fill') continue
+          const opacity =
+            style.opacity * (edge ? 1 : active ? 0.54 : 0.38) * (style.dim && !active ? 0.38 : 1)
+          const gray = data[4 * i],
+            base = gray * (1 - opacity)
+          const dark = edge && gray > 163,
+            hot = id === f.hovered
+          data[4 * i] = base + opacity * (active ? (dark ? 10 : hot ? 242 : 69) : style.lut[id * 4])
+          data[4 * i + 1] = base + opacity * (active ? (dark ? 176 : hot ? 255 : 252) : style.lut[id * 4 + 1])
+          data[4 * i + 2] = base + opacity * (active ? (dark ? 150 : hot ? 240 : 209) : style.lut[id * 4 + 2])
+          continue
+        }
         const alpha = edge ? 0.96 : id === f.hovered ? 0.32 : 0.18
         const base = data[i * 4] * (1 - alpha)
         data[4 * i] = base + alpha * 42

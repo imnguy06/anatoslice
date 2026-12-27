@@ -8,8 +8,9 @@ import { get, shownames } from '../stores/study'
 import { volumeCredit } from './pathology'
 import { drawOverlay } from './overlay'
 import { paintMarks, markKey } from './marks'
+import { paintLeaders, noLeaders, type LeaderPage } from './section'
 
-export function exportSlice(scan: HTMLCanvasElement, f: Frame) {
+export function exportSlice(scan: HTMLCanvasElement, f: Frame, tags: LeaderPage = noLeaders) {
   const s = get(),
     v = f.v,
     vi = s.lang === 'vi'
@@ -32,6 +33,21 @@ export function exportSlice(scan: HTMLCanvasElement, f: Frame) {
           : 'Slice exported with the selected plane, window and overlays.',
       ]
     : [vi ? 'Tệp riêng tại máy' : 'Local file']
+  if (tags.entries.length)
+    lines.push((vi ? 'Chú thích: ' : 'Labels: ') + tags.entries.map((l) => l.id + ' ' + l.name).join(' · '))
+  if (entry && s.dataset.transferred?.includes(v.window?.presetId ?? '')) {
+    const mask = s.projectLabels && shownames(s) ? volumeCredit(v, true) : undefined
+    if (mask && mask.id !== entry.id)
+      lines.push(
+        vi
+          ? 'Nhãn chiếu từ mẫu khác, không phải phân đoạn gốc của chuỗi này. Bờ có thể lệch.'
+          : 'Projected from a different template, not a native segmentation. Boundaries can differ.',
+        mask.author + ' · ' + mask.study + ' · ' + mask.accessed,
+        mask.source + ' · ' + mask.derivativeLicense + ' · ' + mask.licenseUrl,
+        mask.changes[s.lang],
+      )
+    else lines.push(vi ? 'Không có phân đoạn riêng của chuỗi này.' : 'No native mask for this series.')
+  }
   lines.push(
     (vi
       ? 'Chỉ dùng học tập, không thay thế chẩn đoán lâm sàng.'
@@ -58,6 +74,7 @@ export function exportSlice(scan: HTMLCanvasElement, f: Frame) {
   ctx.fillRect(0, 0, w, out.height)
   const overlay = document.createElement('canvas')
   drawOverlay(overlay, k, f)
+  paintLeaders(overlay.getContext('2d')!, tags, f.selected, 0)
   paintMarks(overlay, k, f, s.marks)
   ctx.drawImage(scan, 0, 42, w, h)
   ctx.drawImage(overlay, 0, 42, w, h)
@@ -79,7 +96,12 @@ export function exportSlice(scan: HTMLCanvasElement, f: Frame) {
   ctx.font = '600 17px "Inter Variable",sans-serif'
   ctx.fillText(title, 15, 27, w - 30)
   const item = s.items.find((i) => i.id === f.selected)
-  if (shownames(s) && item && f.selected === labelAt(v, f.point)) {
+  if (
+    shownames(s) &&
+    item &&
+    !tags.entries.some((x) => x.id === item.id) &&
+    f.selected === labelAt(v, f.point)
+  ) {
     const name = item[s.lang] + (item.latin ? '  /  ' + item.latin : '')
     const xy = toScreen(f.point, f),
       x = xy[0] * k,

@@ -6,10 +6,20 @@
   },
   "modality": "MRI",
   "manifest": "volumes/brain/manifest.json",
-  "initialPoint": [108, 112, 85],
+  "initialPoint": [
+    108,
+    112,
+    85
+  ],
   "initialLabel": 1,
   "defaultPreset": "T1",
-  "referenceId": ["cerebra", "mni-t2", "icbm", "cerebra-paper", "mr-signal"],
+  "referenceId": [
+    "cerebra",
+    "mni-t2",
+    "icbm",
+    "cerebra-paper",
+    "mr-signal"
+  ],
   "groups": [
     {
       "id": "nuclei",
@@ -42,840 +52,105 @@
       "opacity": 0.7
     }
   ],
-  "items": [
+  "transferred": [
+    "T2"
+  ],
+  "planes": [
     {
-      "dataset": "brain",
-      "id": 1,
-      "vi": "Đồi thị phải",
-      "en": "Right thalamus",
-      "latin": "Thalamus dexter",
-      "ta": 5678,
-      "part": 5,
-      "page": 235,
-      "group": "nuclei",
-      "color": "#cca581",
-      "description": {
-        "vi": "Mặt trong của đồi thị góp phần tạo thành bên não thất III.",
-        "en": "The medial surface of the thalamus contributes to the lateral wall of the third ventricle."
-      },
-      "clinical": {
-        "vi": "Trên lát ngang, tìm khe não thất III rồi so sánh hai khối đồi thị hai bên.",
-        "en": "Find the third ventricle on an axial image and compare the thalami on either side."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "deep", "cerebra-paper"]
+      "id": "basal-ganglia",
+      "anchor": 7,
+      "axis": "axial",
+      "vi": "Hạch nền",
+      "en": "Basal ganglia",
+      "preset": "T1",
+      "point": [
+        113,
+        132,
+        76
+      ],
+      "tilt": [
+        0,
+        0
+      ],
+      "referenceId": [
+        "hue",
+        "ta2",
+        "cerebra",
+        "deep",
+        "cerebra-paper"
+      ]
     },
     {
-      "dataset": "brain",
-      "id": 2,
-      "vi": "Đồi thị trái",
-      "en": "Left thalamus",
-      "latin": "Thalamus sinister",
-      "ta": 5678,
-      "part": 5,
-      "page": 235,
-      "group": "nuclei",
-      "color": "#cca581",
-      "description": {
-        "vi": "Mặt trong của đồi thị góp phần tạo thành bên não thất III.",
-        "en": "The medial surface of the thalamus contributes to the lateral wall of the third ventricle."
-      },
-      "clinical": {
-        "vi": "Trên lát ngang, tìm khe não thất III rồi so sánh hai khối đồi thị hai bên.",
-        "en": "Find the third ventricle on an axial image and compare the thalami on either side."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "deep", "cerebra-paper"]
+      "id": "lateral",
+      "anchor": 13,
+      "axis": "axial",
+      "vi": "Não thất bên",
+      "en": "Lateral ventricles",
+      "preset": "T1",
+      "point": [
+        116,
+        95,
+        94
+      ],
+      "tilt": [
+        0,
+        0
+      ],
+      "referenceId": [
+        "yhn",
+        "ta2",
+        "cerebra",
+        "mr-signal",
+        "cerebra-paper"
+      ]
     },
     {
-      "dataset": "brain",
-      "id": 3,
-      "vi": "Nhân đuôi phải",
-      "en": "Right caudate nucleus",
-      "latin": "Nucleus caudatus dexter",
-      "ta": 5561,
-      "part": 5,
-      "page": 240,
-      "group": "nuclei",
-      "color": "#c28679",
-      "description": {
-        "vi": "Nhân đuôi uốn cong quanh đồi thị, sát não thất bên.",
-        "en": "The caudate curves around the thalamus along the lateral ventricle."
-      },
-      "clinical": {
-        "vi": "Tìm đầu nhân đuôi trước, sau đó theo thân nhân trên các lát cao hơn.",
-        "en": "Identify the caudate head first and trace the body on higher slices."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "deep", "cerebra-paper"]
+      "id": "hippocampus",
+      "anchor": 9,
+      "axis": "coronal",
+      "vi": "Hải mã",
+      "en": "Hippocampus",
+      "preset": "T1",
+      "point": [
+        127,
+        113,
+        61
+      ],
+      "tilt": [
+        0,
+        0
+      ],
+      "referenceId": [
+        "temporal",
+        "ta2",
+        "cerebra",
+        "cerebra-paper",
+        "hippocampus-vi"
+      ]
     },
     {
-      "dataset": "brain",
-      "id": 4,
-      "vi": "Nhân đuôi trái",
-      "en": "Left caudate nucleus",
-      "latin": "Nucleus caudatus sinister",
-      "ta": 5561,
-      "part": 5,
-      "page": 240,
-      "group": "nuclei",
-      "color": "#c28679",
-      "description": {
-        "vi": "Nhân đuôi uốn cong quanh đồi thị, sát não thất bên.",
-        "en": "The caudate curves around the thalamus along the lateral ventricle."
-      },
-      "clinical": {
-        "vi": "Tìm đầu nhân đuôi trước, sau đó theo thân nhân trên các lát cao hơn.",
-        "en": "Identify the caudate head first and trace the body on higher slices."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "deep", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 5,
-      "vi": "Nhân bèo sẫm phải",
-      "en": "Right putamen",
-      "latin": "Putamen dextrum",
-      "ta": 5566,
-      "part": 5,
-      "group": "nuclei",
-      "color": "#bf7774",
-      "description": {
-        "vi": "Nhân bèo sẫm nằm ngoài nhân cầu nhạt. Hai nhân hợp thành nhân bèo.",
-        "en": "The putamen lies lateral to the globus pallidus. Together they form the lentiform nucleus."
-      },
-      "clinical": {
-        "vi": "Quan sát phần trước bao trong giữa nhân đuôi và nhân bèo sẫm trên mặt ngang.",
-        "en": "Look for the anterior limb of the internal capsule between the caudate and putamen on axial images."
-      },
-      "referenceId": ["hue", "ta2", "cerebra", "deep", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 6,
-      "vi": "Nhân bèo sẫm trái",
-      "en": "Left putamen",
-      "latin": "Putamen sinistrum",
-      "ta": 5566,
-      "part": 5,
-      "group": "nuclei",
-      "color": "#bf7774",
-      "description": {
-        "vi": "Nhân bèo sẫm nằm ngoài nhân cầu nhạt. Hai nhân hợp thành nhân bèo.",
-        "en": "The putamen lies lateral to the globus pallidus. Together they form the lentiform nucleus."
-      },
-      "clinical": {
-        "vi": "Quan sát phần trước bao trong giữa nhân đuôi và nhân bèo sẫm trên mặt ngang.",
-        "en": "Look for the anterior limb of the internal capsule between the caudate and putamen on axial images."
-      },
-      "referenceId": ["hue", "ta2", "cerebra", "deep", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 7,
-      "vi": "Nhân cầu nhạt phải",
-      "en": "Right globus pallidus",
-      "latin": "Globus pallidus dexter",
-      "ta": 5569,
-      "part": 5,
-      "group": "nuclei",
-      "color": "#ddaf8f",
-      "description": {
-        "vi": "Nằm giữa nhân bèo sẫm ở ngoài và trụ sau bao trong ở trong.",
-        "en": "It lies between the putamen laterally and the posterior limb of the internal capsule medially."
-      },
-      "clinical": {
-        "vi": "Đi từ ngoài vào trong qua nhân bèo sẫm rồi tìm nhân cầu nhạt trên cùng lát.",
-        "en": "Trace from lateral to medial through the putamen to find the globus pallidus on the same slice."
-      },
-      "referenceId": ["hue", "ta2", "cerebra", "deep", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 8,
-      "vi": "Nhân cầu nhạt trái",
-      "en": "Left globus pallidus",
-      "latin": "Globus pallidus sinister",
-      "ta": 5569,
-      "part": 5,
-      "group": "nuclei",
-      "color": "#ddaf8f",
-      "description": {
-        "vi": "Nằm giữa nhân bèo sẫm ở ngoài và trụ sau bao trong ở trong.",
-        "en": "It lies between the putamen laterally and the posterior limb of the internal capsule medially."
-      },
-      "clinical": {
-        "vi": "Đi từ ngoài vào trong qua nhân bèo sẫm rồi tìm nhân cầu nhạt trên cùng lát.",
-        "en": "Trace from lateral to medial through the putamen to find the globus pallidus on the same slice."
-      },
-      "referenceId": ["hue", "ta2", "cerebra", "deep", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 9,
-      "vi": "Hải mã phải",
-      "en": "Right hippocampus",
-      "latin": "Hippocampus dexter",
-      "ta": 5518,
-      "part": 5,
-      "group": "medial",
-      "color": "#d0929c",
-      "description": {
-        "vi": "Hải mã nằm ở mặt trong thùy thái dương và tạo một phần sàn sừng thái dương não thất bên.",
-        "en": "The hippocampus lies in the medial temporal lobe and forms part of the floor of the temporal horn."
-      },
-      "clinical": {
-        "vi": "Trên mặt trán, theo hải mã ra sau từ vị trí ngay dưới và sau thể hạnh nhân.",
-        "en": "On coronal images, follow the hippocampus posteriorly from just below and behind the amygdala."
-      },
-      "referenceId": ["temporal", "ta2", "cerebra", "cerebra-paper", "hippocampus-vi"]
-    },
-    {
-      "dataset": "brain",
-      "id": 10,
-      "vi": "Hải mã trái",
-      "en": "Left hippocampus",
-      "latin": "Hippocampus sinister",
-      "ta": 5518,
-      "part": 5,
-      "group": "medial",
-      "color": "#d0929c",
-      "description": {
-        "vi": "Hải mã nằm ở mặt trong thùy thái dương và tạo một phần sàn sừng thái dương não thất bên.",
-        "en": "The hippocampus lies in the medial temporal lobe and forms part of the floor of the temporal horn."
-      },
-      "clinical": {
-        "vi": "Trên mặt trán, theo hải mã ra sau từ vị trí ngay dưới và sau thể hạnh nhân.",
-        "en": "On coronal images, follow the hippocampus posteriorly from just below and behind the amygdala."
-      },
-      "referenceId": ["temporal", "ta2", "cerebra", "cerebra-paper", "hippocampus-vi"]
-    },
-    {
-      "dataset": "brain",
-      "id": 11,
-      "vi": "Thể hạnh nhân phải",
-      "en": "Right amygdala",
-      "latin": "Corpus amygdaloideum dextrum",
-      "ta": 5549,
-      "part": 5,
-      "page": 240,
-      "group": "medial",
-      "color": "#b57487",
-      "description": {
-        "vi": "Thể hạnh nhân nằm ở phía trước và trên đầu hải mã.",
-        "en": "The amygdala lies anterior and superior to the hippocampal head."
-      },
-      "clinical": {
-        "vi": "Cuộn từ trước ra sau trên mặt trán để so vị trí với đầu hải mã.",
-        "en": "Scroll from anterior to posterior on coronal images to compare it with the hippocampal head."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "temporal", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 12,
-      "vi": "Thể hạnh nhân trái",
-      "en": "Left amygdala",
-      "latin": "Corpus amygdaloideum sinistrum",
-      "ta": 5549,
-      "part": 5,
-      "page": 240,
-      "group": "medial",
-      "color": "#b57487",
-      "description": {
-        "vi": "Thể hạnh nhân nằm ở phía trước và trên đầu hải mã.",
-        "en": "The amygdala lies anterior and superior to the hippocampal head."
-      },
-      "clinical": {
-        "vi": "Cuộn từ trước ra sau trên mặt trán để so vị trí với đầu hải mã.",
-        "en": "Scroll from anterior to posterior on coronal images to compare it with the hippocampal head."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "temporal", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 13,
-      "vi": "Não thất bên phải",
-      "en": "Right lateral ventricle",
-      "latin": "Ventriculus lateralis dexter",
-      "ta": 5639,
-      "part": 5,
-      "page": 239,
-      "group": "csf",
-      "color": "#8da9be",
-      "description": {
-        "vi": "Mỗi bán cầu đại não có một não thất bên. Nhãn này gộp cả phần sừng dưới.",
-        "en": "There is one lateral ventricle in each cerebral hemisphere. This label includes its inferior horn."
-      },
-      "clinical": {
-        "vi": "So cùng vị trí trên T1 và T2. Dịch não tủy thường tối trên T1 và sáng trên T2.",
-        "en": "Compare the same point on T1 and T2. CSF is usually dark on T1 and bright on T2."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "mr-signal", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 14,
-      "vi": "Não thất bên trái",
-      "en": "Left lateral ventricle",
-      "latin": "Ventriculus lateralis sinister",
-      "ta": 5639,
-      "part": 5,
-      "page": 239,
-      "group": "csf",
-      "color": "#8da9be",
-      "description": {
-        "vi": "Mỗi bán cầu đại não có một não thất bên. Nhãn này gộp cả phần sừng dưới.",
-        "en": "There is one lateral ventricle in each cerebral hemisphere. This label includes its inferior horn."
-      },
-      "clinical": {
-        "vi": "So cùng vị trí trên T1 và T2. Dịch não tủy thường tối trên T1 và sáng trên T2.",
-        "en": "Compare the same point on T1 and T2. CSF is usually dark on T1 and bright on T2."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "mr-signal", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 15,
-      "vi": "Não thất III",
-      "en": "Third ventricle",
-      "latin": "Ventriculus tertius",
-      "ta": 5769,
-      "part": 5,
-      "page": 235,
-      "group": "csf",
-      "color": "#8da9be",
-      "description": {
-        "vi": "Khoang ở đường giữa, có một phần thành bên do đồi thị tạo nên.",
-        "en": "A midline cavity with part of its lateral wall formed by the thalamus."
-      },
-      "clinical": {
-        "vi": "Dùng T2 để tìm dải dịch sáng giữa hai đồi thị. Kiểm lại trên mặt trán.",
-        "en": "On T2, look for the bright CSF stripe between the thalami and confirm on a coronal image."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "mr-signal", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 16,
-      "vi": "Não thất IV",
-      "en": "Fourth ventricle",
-      "latin": "Ventriculus quartus",
-      "ta": 5966,
-      "part": 5,
-      "page": 240,
-      "group": "csf",
-      "color": "#8da9be",
-      "description": {
-        "vi": "Tiểu não, cầu não và hành não bao quanh não thất IV.",
-        "en": "The cerebellum, pons and medulla surround the fourth ventricle."
-      },
-      "clinical": {
-        "vi": "Mở lát dọc giữa, tìm khoang dịch giữa thân não và tiểu não rồi đổi T1 sang T2.",
-        "en": "Use a midsagittal view to find the fluid space between brainstem and cerebellum, then switch from T1 to T2."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "mr-signal", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 17,
+      "id": "stem",
+      "anchor": 17,
+      "axis": "sagittal",
       "vi": "Thân não",
       "en": "Brainstem",
-      "latin": "Truncus encephali",
-      "ta": 5856,
-      "part": 5,
-      "page": 232,
-      "group": "hind",
-      "color": "#d1a689",
-      "description": {
-        "vi": "Thân não gồm trung não, cầu não và hành não. Hành não liên tiếp với tủy sống.",
-        "en": "The midbrain, pons and medulla form the brainstem. The medulla continues as the spinal cord."
-      },
-      "clinical": {
-        "vi": "Dùng lát dọc xác định bờ sau cầu não trước não thất IV. Atlas gộp toàn thân não thành một nhãn.",
-        "en": "On a sagittal slice, find the dorsal pons anterior to the fourth ventricle. This atlas groups the brainstem into a single label."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "deep", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 18,
-      "vi": "Chất xám tiểu não",
-      "en": "Cerebellar gray matter",
-      "latin": "Substantia grisea cerebelli",
-      "ta": 5833,
-      "part": 5,
-      "page": 241,
-      "group": "hind",
-      "color": "#bd8e81",
-      "description": {
-        "vi": "Chất xám tiểu não gồm phần vỏ và các nhân nằm sâu. Atlas không tách riêng từng nhân sâu.",
-        "en": "Cerebellar gray matter comprises the cortex and deep nuclei. The atlas does not delineate individual deep nuclei."
-      },
-      "clinical": {
-        "vi": "Đối chiếu ranh giới chất xám và chất trắng trên T1 và T2. Không đồng nhất nhãn này với từng nhân riêng lẻ.",
-        "en": "Compare the gray-white interface on T1 and T2. Do not interpret the mask as a map of individual nuclei."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "mr-signal", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 19,
-      "vi": "Chất trắng tiểu não",
-      "en": "Cerebellar white matter",
-      "latin": "Substantia alba cerebelli",
-      "ta": 5841,
-      "part": 5,
-      "page": 241,
-      "group": "hind",
-      "color": "#e1c6ab",
-      "description": {
-        "vi": "Từ phần trung tâm, các lá chất trắng tỏa ra dưới lớp vỏ tiểu não.",
-        "en": "White matter branches from the central core beneath the cerebellar cortex."
-      },
-      "clinical": {
-        "vi": "Ẩn chất xám tiểu não để theo các nhánh chất trắng, sau đó kiểm tra trên lát dọc.",
-        "en": "Hide cerebellar gray matter to trace white matter branches, then check a sagittal slice."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "mr-signal", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 20,
-      "vi": "Thùy giun tiểu não",
-      "en": "Cerebellar vermis",
-      "latin": "Vermis cerebelli",
-      "ta": 5819,
-      "part": 5,
-      "page": 240,
-      "group": "hind",
-      "color": "#c89d86",
-      "description": {
-        "vi": "Thùy giun nằm giữa hai bán cầu tiểu não. Mô hình gộp các nhóm tiểu thùy I đến X.",
-        "en": "The vermis lies between the cerebellar hemispheres. The model combines vermal lobules I to X."
-      },
-      "clinical": {
-        "vi": "Tìm đường giữa trên mặt trán, sau đó xem tương quan với não thất IV trên lát dọc.",
-        "en": "Locate the midline on a coronal view, then check the relationship to the fourth ventricle on a sagittal slice."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 21,
-      "vi": "Hồi trước trung tâm phải",
-      "en": "Right precentral gyrus",
-      "latin": "Gyrus precentralis dexter",
-      "ta": 5458,
-      "part": 5,
-      "page": 238,
-      "group": "cortex",
-      "color": "#c38278",
-      "description": {
-        "vi": "Hồi thuộc thùy trán, nằm ngay trước rãnh trung tâm.",
-        "en": "A frontal gyrus immediately anterior to the central sulcus."
-      },
-      "clinical": {
-        "vi": "Trên mặt dọc đi từ trước ra sau, so hai hồi nằm hai bên rãnh trung tâm.",
-        "en": "Move from anterior to posterior on a sagittal view and compare the gyri on each side of the central sulcus."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 22,
-      "vi": "Hồi trước trung tâm trái",
-      "en": "Left precentral gyrus",
-      "latin": "Gyrus precentralis sinister",
-      "ta": 5458,
-      "part": 5,
-      "page": 238,
-      "group": "cortex",
-      "color": "#c38278",
-      "description": {
-        "vi": "Hồi thuộc thùy trán, nằm ngay trước rãnh trung tâm.",
-        "en": "A frontal gyrus immediately anterior to the central sulcus."
-      },
-      "clinical": {
-        "vi": "Trên mặt dọc đi từ trước ra sau, so hai hồi nằm hai bên rãnh trung tâm.",
-        "en": "Move from anterior to posterior on a sagittal view and compare the gyri on each side of the central sulcus."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 23,
-      "vi": "Hồi sau trung tâm phải",
-      "en": "Right postcentral gyrus",
-      "latin": "Gyrus postcentralis dexter",
-      "ta": 5469,
-      "part": 5,
-      "page": 238,
-      "group": "cortex",
-      "color": "#e0ac92",
-      "description": {
-        "vi": "Hồi thuộc thùy đỉnh, nằm ngay sau rãnh trung tâm.",
-        "en": "A parietal gyrus immediately posterior to the central sulcus."
-      },
-      "clinical": {
-        "vi": "Chọn lần lượt hồi trước và sau trung tâm để xác định rãnh ở giữa.",
-        "en": "Select the precentral and postcentral gyri in turn to find the sulcus between them."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 24,
-      "vi": "Hồi sau trung tâm trái",
-      "en": "Left postcentral gyrus",
-      "latin": "Gyrus postcentralis sinister",
-      "ta": 5469,
-      "part": 5,
-      "page": 238,
-      "group": "cortex",
-      "color": "#e0ac92",
-      "description": {
-        "vi": "Hồi thuộc thùy đỉnh, nằm ngay sau rãnh trung tâm.",
-        "en": "A parietal gyrus immediately posterior to the central sulcus."
-      },
-      "clinical": {
-        "vi": "Chọn lần lượt hồi trước và sau trung tâm để xác định rãnh ở giữa.",
-        "en": "Select the precentral and postcentral gyri in turn to find the sulcus between them."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 25,
-      "vi": "Hồi trán trên phải",
-      "en": "Right superior frontal gyrus",
-      "latin": "Gyrus frontalis superior dexter",
-      "ta": 5456,
-      "part": 5,
-      "page": 238,
-      "group": "cortex",
-      "color": "#dfb19f",
-      "description": {
-        "vi": "Một trong các hồi của mặt ngoài thùy trán, ở phía trên rãnh trán trên.",
-        "en": "A gyrus on the lateral frontal lobe above the superior frontal sulcus."
-      },
-      "clinical": {
-        "vi": "Xem giới hạn nhãn ở mặt trán rồi cuộn ra sau đến vùng trước trung tâm.",
-        "en": "Check the mask on coronal images and scroll posteriorly toward the precentral region."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 26,
-      "vi": "Hồi trán trên trái",
-      "en": "Left superior frontal gyrus",
-      "latin": "Gyrus frontalis superior sinister",
-      "ta": 5456,
-      "part": 5,
-      "page": 238,
-      "group": "cortex",
-      "color": "#dfb19f",
-      "description": {
-        "vi": "Một trong các hồi của mặt ngoài thùy trán, ở phía trên rãnh trán trên.",
-        "en": "A gyrus on the lateral frontal lobe above the superior frontal sulcus."
-      },
-      "clinical": {
-        "vi": "Xem giới hạn nhãn ở mặt trán rồi cuộn ra sau đến vùng trước trung tâm.",
-        "en": "Check the mask on coronal images and scroll posteriorly toward the precentral region."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 27,
-      "vi": "Thùy đảo phải",
-      "en": "Right insula",
-      "latin": "Insula dextra",
-      "ta": 5502,
-      "part": 5,
-      "page": 238,
-      "group": "cortex",
-      "color": "#a7797e",
-      "description": {
-        "vi": "Thùy đảo nằm sâu trong rãnh bên, bị các phần vỏ xung quanh phủ lên.",
-        "en": "The insula lies deep in the lateral sulcus beneath adjacent cortical tissue."
-      },
-      "clinical": {
-        "vi": "Cắt ngang qua mức nhân bèo sẫm. Theo đường từ nhân này ra ngoài để tìm vỏ đảo.",
-        "en": "At the level of the putamen, trace laterally on an axial slice to find the insular cortex."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 28,
-      "vi": "Thùy đảo trái",
-      "en": "Left insula",
-      "latin": "Insula sinistra",
-      "ta": 5502,
-      "part": 5,
-      "page": 238,
-      "group": "cortex",
-      "color": "#a7797e",
-      "description": {
-        "vi": "Thùy đảo nằm sâu trong rãnh bên, bị các phần vỏ xung quanh phủ lên.",
-        "en": "The insula lies deep in the lateral sulcus beneath adjacent cortical tissue."
-      },
-      "clinical": {
-        "vi": "Cắt ngang qua mức nhân bèo sẫm. Theo đường từ nhân này ra ngoài để tìm vỏ đảo.",
-        "en": "At the level of the putamen, trace laterally on an axial slice to find the insular cortex."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 29,
-      "vi": "Hồi trước chêm phải",
-      "en": "Right precuneus",
-      "latin": "Precuneus dexter",
-      "ta": 5479,
-      "part": 5,
-      "page": 238,
-      "group": "cortex",
-      "color": "#ca9785",
-      "description": {
-        "vi": "Phần của thùy đỉnh ở mặt trong bán cầu.",
-        "en": "Part of the parietal lobe on the medial surface of the hemisphere."
-      },
-      "clinical": {
-        "vi": "Trên lát dọc sát đường giữa, so hồi trước chêm với hồi chêm của thùy chẩm.",
-        "en": "On a parasagittal slice, compare the precuneus with the occipital cuneus."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 30,
-      "vi": "Hồi trước chêm trái",
-      "en": "Left precuneus",
-      "latin": "Precuneus sinister",
-      "ta": 5479,
-      "part": 5,
-      "page": 238,
-      "group": "cortex",
-      "color": "#ca9785",
-      "description": {
-        "vi": "Phần của thùy đỉnh ở mặt trong bán cầu.",
-        "en": "Part of the parietal lobe on the medial surface of the hemisphere."
-      },
-      "clinical": {
-        "vi": "Trên lát dọc sát đường giữa, so hồi trước chêm với hồi chêm của thùy chẩm.",
-        "en": "On a parasagittal slice, compare the precuneus with the occipital cuneus."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 31,
-      "vi": "Hồi chêm phải",
-      "en": "Right cuneus",
-      "latin": "Cuneus dexter",
-      "ta": 5485,
-      "part": 5,
-      "page": 238,
-      "group": "cortex",
-      "color": "#b68476",
-      "description": {
-        "vi": "Nằm ở mặt trong thùy chẩm.",
-        "en": "Located on the medial occipital surface."
-      },
-      "clinical": {
-        "vi": "Đặt lát dọc gần đường giữa và so vị trí với hồi trước chêm.",
-        "en": "Place a sagittal slice near the midline and compare its location to the precuneus."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 32,
-      "vi": "Hồi chêm trái",
-      "en": "Left cuneus",
-      "latin": "Cuneus sinister",
-      "ta": 5485,
-      "part": 5,
-      "page": 238,
-      "group": "cortex",
-      "color": "#b68476",
-      "description": {
-        "vi": "Nằm ở mặt trong thùy chẩm.",
-        "en": "Located on the medial occipital surface."
-      },
-      "clinical": {
-        "vi": "Đặt lát dọc gần đường giữa và so vị trí với hồi trước chêm.",
-        "en": "Place a sagittal slice near the midline and compare its location to the precuneus."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 33,
-      "vi": "Hồi lưỡi phải",
-      "en": "Right lingual gyrus",
-      "latin": "Gyrus lingualis dexter",
-      "ta": 5487,
-      "part": 5,
-      "page": 238,
-      "group": "cortex",
-      "color": "#d39e8e",
-      "description": {
-        "vi": "Hồi thuộc phần dưới của thùy chẩm, thấy rõ ở mặt trong bán cầu.",
-        "en": "An inferior occipital gyrus seen on the medial surface of the hemisphere."
-      },
-      "clinical": {
-        "vi": "Tìm hồi lưỡi và hồi chêm ở hai phía của rãnh cựa trên lát dọc.",
-        "en": "Find the lingual gyrus and cuneus on either side of the calcarine sulcus on a sagittal slice."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 34,
-      "vi": "Hồi lưỡi trái",
-      "en": "Left lingual gyrus",
-      "latin": "Gyrus lingualis sinister",
-      "ta": 5487,
-      "part": 5,
-      "page": 238,
-      "group": "cortex",
-      "color": "#d39e8e",
-      "description": {
-        "vi": "Hồi thuộc phần dưới của thùy chẩm, thấy rõ ở mặt trong bán cầu.",
-        "en": "An inferior occipital gyrus seen on the medial surface of the hemisphere."
-      },
-      "clinical": {
-        "vi": "Tìm hồi lưỡi và hồi chêm ở hai phía của rãnh cựa trên lát dọc.",
-        "en": "Find the lingual gyrus and cuneus on either side of the calcarine sulcus on a sagittal slice."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 35,
-      "vi": "Hồi cạnh hải mã phải",
-      "en": "Right parahippocampal gyrus",
-      "latin": "Gyrus parahippocampalis dexter",
-      "ta": 5515,
-      "part": 5,
-      "page": 239,
-      "group": "cortex",
-      "color": "#c18085",
-      "description": {
-        "vi": "Hồi nằm ở phần trong thùy thái dương, cạnh hải mã.",
-        "en": "A medial temporal gyrus adjacent to the hippocampus."
-      },
-      "clinical": {
-        "vi": "Đổi qua lại giữa nhãn hồi cạnh hải mã và hải mã trên mặt trán để tránh nhầm hai cấu trúc.",
-        "en": "Alternate between the parahippocampal and hippocampal labels on coronal views to distinguish them."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 36,
-      "vi": "Hồi cạnh hải mã trái",
-      "en": "Left parahippocampal gyrus",
-      "latin": "Gyrus parahippocampalis sinister",
-      "ta": 5515,
-      "part": 5,
-      "page": 239,
-      "group": "cortex",
-      "color": "#c18085",
-      "description": {
-        "vi": "Hồi nằm ở phần trong thùy thái dương, cạnh hải mã.",
-        "en": "A medial temporal gyrus adjacent to the hippocampus."
-      },
-      "clinical": {
-        "vi": "Đổi qua lại giữa nhãn hồi cạnh hải mã và hải mã trên mặt trán để tránh nhầm hai cấu trúc.",
-        "en": "Alternate between the parahippocampal and hippocampal labels on coronal views to distinguish them."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 37,
-      "vi": "Tiểu thùy đỉnh trên phải",
-      "en": "Right superior parietal lobule",
-      "latin": "Lobulus parietalis superior dexter",
-      "ta": 5476,
-      "part": 5,
-      "page": 238,
-      "group": "cortex",
-      "color": "#d9a68b",
-      "description": {
-        "vi": "Nằm trên rãnh nội đỉnh ở mặt ngoài của thùy đỉnh.",
-        "en": "On the lateral parietal surface above the intraparietal sulcus."
-      },
-      "clinical": {
-        "vi": "So phần đỉnh trên với hồi sau trung tâm ở phía trước trên các lát cao.",
-        "en": "Compare the superior parietal region with the postcentral gyrus anteriorly on high axial slices."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 38,
-      "vi": "Tiểu thùy đỉnh trên trái",
-      "en": "Left superior parietal lobule",
-      "latin": "Lobulus parietalis superior sinister",
-      "ta": 5476,
-      "part": 5,
-      "page": 238,
-      "group": "cortex",
-      "color": "#d9a68b",
-      "description": {
-        "vi": "Nằm trên rãnh nội đỉnh ở mặt ngoài của thùy đỉnh.",
-        "en": "On the lateral parietal surface above the intraparietal sulcus."
-      },
-      "clinical": {
-        "vi": "So phần đỉnh trên với hồi sau trung tâm ở phía trước trên các lát cao.",
-        "en": "Compare the superior parietal region with the postcentral gyrus anteriorly on high axial slices."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 39,
-      "vi": "Hồi thái dương trên phải",
-      "en": "Right superior temporal gyrus",
-      "latin": "Gyrus temporalis superior dexter",
-      "ta": 5489,
-      "part": 5,
-      "page": 236,
-      "group": "cortex",
-      "color": "#bb8b81",
-      "description": {
-        "vi": "Hồi ở phần trên mặt ngoài thùy thái dương, bên dưới rãnh bên.",
-        "en": "A gyrus on the upper lateral temporal surface below the lateral sulcus."
-      },
-      "clinical": {
-        "vi": "Cắt trán qua đảo, tìm phần vỏ bên dưới rãnh bên rồi đối chiếu hai bên.",
-        "en": "On a coronal slice through the insula find the cortex below the lateral sulcus, then compare sides."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
-    },
-    {
-      "dataset": "brain",
-      "id": 40,
-      "vi": "Hồi thái dương trên trái",
-      "en": "Left superior temporal gyrus",
-      "latin": "Gyrus temporalis superior sinister",
-      "ta": 5489,
-      "part": 5,
-      "page": 236,
-      "group": "cortex",
-      "color": "#bb8b81",
-      "description": {
-        "vi": "Hồi ở phần trên mặt ngoài thùy thái dương, bên dưới rãnh bên.",
-        "en": "A gyrus on the upper lateral temporal surface below the lateral sulcus."
-      },
-      "clinical": {
-        "vi": "Cắt trán qua đảo, tìm phần vỏ bên dưới rãnh bên rồi đối chiếu hai bên.",
-        "en": "On a coronal slice through the insula find the cortex below the lateral sulcus, then compare sides."
-      },
-      "referenceId": ["yhn", "ta2", "cerebra", "icbm", "cerebra-paper"]
+      "preset": "T1",
+      "point": [
+        92,
+        105,
+        45
+      ],
+      "tilt": [
+        0,
+        0
+      ],
+      "referenceId": [
+        "yhn",
+        "ta2",
+        "cerebra",
+        "deep",
+        "cerebra-paper"
+      ]
     }
   ]
 }

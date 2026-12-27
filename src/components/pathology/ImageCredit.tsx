@@ -1,7 +1,7 @@
 import { ChevronUp, ExternalLink } from 'lucide-react'
 import { credit, disease, type Credit, volumeCredit } from '../../lib/pathology'
 import type { Volume } from '../../lib/volume'
-import { useStudy, useText, isBlind } from '../../stores/study'
+import { useStudy, useText, isBlind, shownames } from '../../stores/study'
 import { byId } from '../../lib/references'
 
 export function CreditDetails({ entry: x }: { entry: Credit }) {
@@ -23,7 +23,8 @@ export function CreditDetails({ entry: x }: { entry: Credit }) {
       </p>
       {original && (
         <p>
-          {t('Phim gốc', 'Original scan')}: {original.author} ·{' '}
+          {x.id === 'thorax' ? t('Nhãn tim', 'Cardiac masks') : t('Phim gốc', 'Original scan')}:{' '}
+          {original.author} ·{' '}
           <a {...ext} href={original.url}>
             {original.publisher}
           </a>{' '}
@@ -49,8 +50,17 @@ export default function ImageCredit({ name, v }: { name: string; v: Volume }) {
     lang = useStudy((s) => s.lang),
     blind = useStudy(isBlind)
   const active = useStudy((s) => (s.mode === 'pathology' ? disease(s.caseId) : undefined))
+  const transferred = useStudy(
+    (s) =>
+      !s.isLocal &&
+      (s.mode === 'explore' || s.mode === 'check') &&
+      s.projectLabels &&
+      shownames(s) &&
+      s.dataset.transferred?.includes(v.window?.presetId ?? ''),
+  )
   const ref = name === 'reference'
   const image = active && ref ? credit(active.control) : volumeCredit(v, name === '3d')
+  const mask = transferred && name !== '3d' ? volumeCredit(v, true) : undefined
   if (!image || v.key === 'local') return null
   const author = image.author.split('; ')[0] + (image.author.includes('; ') ? t(' và cs.', ' et al.') : '')
   const short = author.startsWith('Staff at') ? 'UC San Diego Health' : author
@@ -73,6 +83,19 @@ export default function ImageCredit({ name, v }: { name: string; v: Volume }) {
       </summary>
       <div className="credit-content">
         <CreditDetails entry={image} />
+        {mask && mask.id !== image.id && (
+          <div data-projected-credit={mask.id}>
+            <p>
+              <b>
+                {t(
+                  'Nhãn chiếu từ mẫu khác, có thể lệch bờ',
+                  'Projected labels from another template; boundaries can differ',
+                )}
+              </b>
+            </p>
+            <CreditDetails entry={mask} />
+          </div>
+        )}
         {name === 'projection' && (
           <p>
             {t(

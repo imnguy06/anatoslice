@@ -71,19 +71,21 @@ function Locate({ entry: r, item }: { entry: Ref; item?: Structure }) {
 function Citation({ entry: r, brief = false, item }: { entry: Ref; brief?: boolean; item?: Structure }) {
   const t = useText()
   const level =
-    r.type === 'standard'
-      ? t('Tiêu chuẩn', 'Standard')
-      : r.type === 'textbook'
-        ? t('Giáo trình', 'Textbook')
-        : r.type === 'dataset'
-          ? t('Dữ liệu', 'Dataset')
-          : r.level === 'guideline'
-            ? t('Hướng dẫn hiệp hội', 'Society guideline')
-            : r.level === 'education'
-              ? t('Tài liệu giảng dạy', 'Teaching material')
-              : r.level === 'case'
-                ? t('Ca minh họa', 'Case report')
-                : t('Bài bình duyệt', 'Peer reviewed')
+    r.type === 'software'
+      ? t('Phần mềm', 'Software')
+      : r.type === 'standard'
+        ? t('Tiêu chuẩn', 'Standard')
+        : r.type === 'textbook'
+          ? t('Giáo trình', 'Textbook')
+          : r.type === 'dataset'
+            ? t('Dữ liệu', 'Dataset')
+            : r.level === 'guideline'
+              ? t('Hướng dẫn hiệp hội', 'Society guideline')
+              : r.level === 'education'
+                ? t('Tài liệu giảng dạy', 'Teaching material')
+                : r.level === 'case'
+                  ? t('Ca minh họa', 'Case report')
+                  : t('Bài bình duyệt', 'Peer reviewed')
   const receipt = proof[r.id as keyof typeof proof]
   const doi = r.doi ? 'https://doi.org/' + r.doi : ''
   const text = r.apa.replace(doi || r.url, '').trim()
@@ -281,6 +283,7 @@ export function Credits() {
               'normal-ap': t('Chậu thẳng đối chiếu', 'Reference AP pelvis'),
               'normal-hip': t('Háng trái đối chiếu', 'Reference left hip'),
               'brain-t2': t('Mẫu não T2', 'T2 brain template'),
+              'chest-pa': t('X-quang ngực PA · Đo tỷ số tim–lồng ngực', 'PA chest film · CTR practice'),
             }
             return (
               <details key={x.id} data-credit={x.id}>

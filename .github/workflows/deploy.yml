@@ -33,6 +33,8 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run check:refs
+      - name: Check the field-level source index, BibTeX and RIS against app data
+        run: node scripts/export-references.mjs --check
       - run: npm run build
       - name: Verify deployment paths and offline entry points
         run: |

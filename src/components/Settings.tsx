@@ -34,8 +34,8 @@ export default function Settings() {
       'Offline copy unavailable. Check HTTPS and browser storage.',
     ),
     atlas: t(
-      'Đã lưu CT ngực và bài học. CT bụng, MRI và các ca được lưu khi mở. Có thể tải phần còn lại ngay.',
-      'Chest CT and lessons saved. Abdomen CT, MRI and cases are cached on demand. You can save the rest now.',
+      'Đã lưu CT ngực và bài học. Các vùng khác và ca bệnh được lưu khi mở. Có thể tải phần còn lại ngay.',
+      'Chest CT and lessons saved. Other regions and cases are cached on demand. You can save the rest now.',
     ),
     all: t(
       'Đã lưu các atlas, chuỗi MRI, ca bệnh và phim đối chiếu trên trình duyệt này.',

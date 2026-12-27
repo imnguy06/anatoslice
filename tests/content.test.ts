@@ -12,7 +12,7 @@ import { allStructures } from '../src/lib/catalog'
 
 it('covers all atlas questions with unique choices and cited explanations', () => {
   const pool = questions.filter((x) => x.dataset === 'thorax')
-  expect(pool).toHaveLength(30)
+  expect(pool).toHaveLength(69)
   expect(questions).toHaveLength(allStructures.length)
   expect(new Set(questions.map((q) => q.dataset + ':' + q.answer)).size).toBe(questions.length)
   expect(new Set(questions.map((q) => q.id)).size).toBe(questions.length)
@@ -101,6 +101,24 @@ it('fails the reference gate for missing evidence, forged identifiers, repeats a
     mutate(refs.map((r, i) => (i === 1 ? { ...r, doi: '10.1234/not-the-article' } : r)))
     expect(check).toThrow(/DOI/)
     mutate(refs)
+    for (const name of ['structures', 'checklist', 'measurements']) {
+      const file = join(dir, 'src/data/' + name + '.json')
+      const source = readFileSync(file, 'utf8')
+      const items = JSON.parse(source)
+      items[0].referenceId = []
+      writeFileSync(file, JSON.stringify(items))
+      expect(check).toThrow(/missing referenceId/)
+      writeFileSync(file, source)
+    }
+    const config = join(dir, 'src/data/datasets/thorax.json')
+    const source = readFileSync(config, 'utf8')
+    const chest = JSON.parse(source)
+    chest.planes[0].point = [0, 0, 0]
+    chest.landmarks[0].referenceId = []
+    writeFileSync(config, JSON.stringify(chest))
+    expect(check).toThrow(/invalid anchor/)
+    expect(check).toThrow(/missing referenceId/)
+    writeFileSync(config, source)
     writeFileSync(
       join(dir, 'src/data/quiz.json'),
       JSON.stringify(questions.map((q, i) => (i === 0 ? { ...q, referenceId: [] } : q))),

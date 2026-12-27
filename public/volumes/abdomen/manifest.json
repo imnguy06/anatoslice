@@ -459,9 +459,9 @@
           272
         ]
       ],
-      "voxels": 28247,
-      "faces": 4882,
-      "rawFaces": 22196,
+      "voxels": 27895,
+      "faces": 4886,
+      "rawFaces": 22216,
       "sources": [
         "aorta"
       ],
@@ -488,9 +488,9 @@
           272
         ]
       ],
-      "voxels": 23294,
-      "faces": 4430,
-      "rawFaces": 20140,
+      "voxels": 23192,
+      "faces": 4428,
+      "rawFaces": 20136,
       "sources": [
         "inferior_vena_cava"
       ],
@@ -499,33 +499,29 @@
     {
       "id": 17,
       "point": [
-        131,
-        58,
-        192
+        130,
+        55,
+        216
       ],
       "bbox": [
         [
-          103,
-          165
+          111,
+          157
         ],
         [
           13,
-          77
+          69
         ],
         [
-          105,
+          194,
           228
         ]
       ],
-      "voxels": 91153,
-      "faces": 11000,
-      "rawFaces": 89864,
+      "voxels": 16569,
+      "faces": 3694,
+      "rawFaces": 16792,
       "sources": [
-        "vertebrae_L1",
-        "vertebrae_L2",
-        "vertebrae_L3",
-        "vertebrae_L4",
-        "vertebrae_L5"
+        "vertebrae_L1"
       ],
       "overlap": 0
     },
@@ -550,13 +546,13 @@
           118
         ]
       ],
-      "voxels": 47561,
-      "faces": 15802,
-      "rawFaces": 52674,
+      "voxels": 47511,
+      "faces": 15762,
+      "rawFaces": 52540,
       "sources": [
         "sacrum"
       ],
-      "overlap": 50
+      "overlap": 0
     },
     {
       "id": 19,
@@ -847,14 +843,275 @@
         "gluteus_medius_left"
       ],
       "overlap": 0
+    },
+    {
+      "id": 29,
+      "point": [
+        166,
+        101,
+        208
+      ],
+      "bbox": [
+        [
+          74,
+          179
+        ],
+        [
+          72,
+          132
+        ],
+        [
+          185,
+          225
+        ]
+      ],
+      "voxels": 8625,
+      "faces": 2898,
+      "rawFaces": 13180,
+      "sources": [
+        "portal_vein_and_splenic_vein"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 30,
+      "point": [
+        131,
+        58,
+        192
+      ],
+      "bbox": [
+        [
+          106,
+          160
+        ],
+        [
+          15,
+          73
+        ],
+        [
+          169,
+          204
+        ]
+      ],
+      "voxels": 17686,
+      "faces": 3986,
+      "rawFaces": 18126,
+      "sources": [
+        "vertebrae_L2"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 31,
+      "point": [
+        129,
+        60,
+        167
+      ],
+      "bbox": [
+        [
+          108,
+          163
+        ],
+        [
+          19,
+          77
+        ],
+        [
+          143,
+          180
+        ]
+      ],
+      "voxels": 19067,
+      "faces": 4248,
+      "rawFaces": 19312,
+      "sources": [
+        "vertebrae_L3"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 32,
+      "point": [
+        127,
+        62,
+        143
+      ],
+      "bbox": [
+        [
+          105,
+          162
+        ],
+        [
+          20,
+          76
+        ],
+        [
+          123,
+          158
+        ]
+      ],
+      "voxels": 19082,
+      "faces": 4160,
+      "rawFaces": 18910,
+      "sources": [
+        "vertebrae_L4"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 33,
+      "point": [
+        132,
+        64,
+        117
+      ],
+      "bbox": [
+        [
+          103,
+          165
+        ],
+        [
+          21,
+          75
+        ],
+        [
+          105,
+          135
+        ]
+      ],
+      "voxels": 18799,
+      "faces": 4184,
+      "rawFaces": 19024,
+      "sources": [
+        "vertebrae_L5"
+      ],
+      "overlap": 50
+    },
+    {
+      "id": 34,
+      "point": [
+        145,
+        90,
+        115
+      ],
+      "bbox": [
+        [
+          130,
+          183
+        ],
+        [
+          70,
+          111
+        ],
+        [
+          18,
+          129
+        ]
+      ],
+      "voxels": 5248,
+      "faces": 2126,
+      "rawFaces": 9668,
+      "sources": [
+        "iliac_artery_right"
+      ],
+      "overlap": 190
+    },
+    {
+      "id": 35,
+      "point": [
+        105,
+        79,
+        103
+      ],
+      "bbox": [
+        [
+          82,
+          137
+        ],
+        [
+          75,
+          111
+        ],
+        [
+          26,
+          128
+        ]
+      ],
+      "voxels": 5136,
+      "faces": 2040,
+      "rawFaces": 9280,
+      "sources": [
+        "iliac_artery_left"
+      ],
+      "overlap": 162
+    },
+    {
+      "id": 36,
+      "point": [
+        148,
+        78,
+        121
+      ],
+      "bbox": [
+        [
+          141,
+          180
+        ],
+        [
+          64,
+          108
+        ],
+        [
+          11,
+          126
+        ]
+      ],
+      "voxels": 10491,
+      "faces": 2892,
+      "rawFaces": 13148,
+      "sources": [
+        "iliac_vena_right"
+      ],
+      "overlap": 102
+    },
+    {
+      "id": 37,
+      "point": [
+        99,
+        83,
+        62
+      ],
+      "bbox": [
+        [
+          86,
+          144
+        ],
+        [
+          63,
+          109
+        ],
+        [
+          12,
+          123
+        ]
+      ],
+      "voxels": 10822,
+      "faces": 3050,
+      "rawFaces": 13872,
+      "sources": [
+        "iliac_vena_left"
+      ],
+      "overlap": 0
     }
   ],
   "labels": {
-    "url": "volumes/abdomen/labels.5897f84bb3.nii.gz",
-    "sha256": "5897f84bb386648f2c79f1e8e4dbd4abb861d1238448ecd67bb4700f057ed28e",
-    "bytes": 497653,
+    "url": "volumes/abdomen/labels.74c1766f2d.nii.gz",
+    "sha256": "74c1766f2d63bf87d42f56600ccdc79cf83b868d475396ebeaae5813865c30c0",
+    "bytes": 512300,
     "rawBytes": 12316049,
-    "rawSha256": "71479be822a58f38c8667f74c8ffd99b9a9c2b8ea914a9e247b3dd0e1a65c72f"
+    "rawSha256": "b249bf22ac6d4c5dea590d85de23cc5dbe2223f694ed64083d44c9594e558c4f"
   },
   "ct": {
     "url": "volumes/abdomen/ct.4a3cec3426.nii.gz",
@@ -876,8 +1133,8 @@
     185
   ],
   "model": {
-    "url": "models/abdomen/mesh.05f9c24197.glb",
-    "sha256": "05f9c241975dbc7e4c7ba9dfcb6afa49f36cfcc9d8472fa4ca903b7c13256da6",
-    "bytes": 1863216
+    "url": "models/abdomen/mesh.0719c8832b.glb",
+    "sha256": "0719c8832b051b842a6e8cb9e7ec1d548d3e2efa39f728c0d9b1288447bafda2",
+    "bytes": 2023544
   }
 }

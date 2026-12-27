@@ -1,9 +1,10 @@
 import { create } from 'zustand'
-import type { Dataset, Lang, Structure, Text } from '../lib/catalog'
+import type { Dataset, Lang, Structure, Text, SliceLayer } from '../lib/catalog'
 import { primary, structuresFor, defaultAlpha, preset } from '../lib/catalog'
 import { labelAt, nearestLabelPoint } from '../lib/volume'
 import type { Volume } from '../lib/volume'
 import type { Mark } from '../lib/marks'
+import type { Drill, Exam } from '../lib/drills'
 import { cases, loadStored, type Review } from '../lib/learning'
 import { plane, limit, voxelToWorld, slicePoint, clamp } from '../lib/space'
 import type { Angles, Axis, V } from '../lib/space'
@@ -11,7 +12,7 @@ import type { Angles, Axis, V } from '../lib/space'
 export type Tool = 'select' | 'pan' | 'zoom' | 'window' | 'measure' | 'hu' | 'arrow' | 'note'
 export type Mode = 'explore' | 'quiz' | 'cases' | 'check' | 'pathology'
 export type Layout = 'pair' | 'mpr' | 'compare' | 'projection'
-export type Modal = 'none' | 'sources' | 'credits' | 'files' | 'settings' | 'guide' | 'note' | 'marks'
+export type Modal = 'none' | 'sources' | 'credits' | 'files' | 'settings' | 'guide' | 'note' | 'marks' | 'pa'
 export type Clip = 'solid' | 'context' | 'cut'
 type View = {
   axis: Axis
@@ -38,6 +39,15 @@ type Display = {
   cutSide: 1 | -1
   planeVisible: boolean
   labels: boolean
+  leaders: boolean
+  sliceOnly: boolean
+  layer: SliceLayer
+  projectLabels: boolean
+  opacity: number
+  exclude: string[]
+  landmarks: boolean
+  infoTab: 'item' | 'slice' | 'measure'
+  lock: boolean
   showMarker: boolean
   showCross: boolean
   low: boolean
@@ -87,6 +97,11 @@ export type Study = View &
     fullMs: number
     sourceId: string
     answered: boolean
+    drill: Drill
+    quizPin?: V
+    quizTarget?: number
+    exam?: Exam
+    examSaved: boolean
     offline: 'preparing' | 'atlas' | 'saving' | 'failed' | 'all' | 'unavailable'
     offlineBytes: number
     offlineDone: number
@@ -112,10 +127,19 @@ export const initial = (d: Dataset, v?: Volume) => {
     projectionAngle: 0,
     projectionContrast: 1,
     projectionOutline: true,
-    axis: 'axial' as Axis,
+    axis: d.initialAxis ?? ('axial' as Axis),
     point: v ? voxelToWorld(d.initialPoint, v) : ([0, 0, 0] as V),
     tilt: [0, 0] as Angles,
     selected: d.initialLabel,
+    leaders: false,
+    layer: 'outline' as SliceLayer,
+    projectLabels: false,
+    opacity: 0.84,
+    exclude: [] as string[],
+    sliceOnly: false,
+    landmarks: false,
+    infoTab: 'item' as const,
+    lock: false,
     hovered: 0,
     tool: 'select' as Tool,
     hidden: [] as number[],
@@ -171,6 +195,8 @@ export const useStudy = create<Study>((set, get) => ({
   fullMs: 0,
   sourceId: '',
   answered: false,
+  drill: 'name',
+  examSaved: true,
   offline: 'preparing',
   offlineBytes: 0,
   offlineDone: 0,
@@ -201,22 +227,47 @@ export const useStudy = create<Study>((set, get) => ({
     if (!v) return
     const point = limit(select && id ? nearestLabelPoint(p, v, id) : p, v)
     const found = id ?? labelAt(v, point)
-    const selected =
-      select && !['quiz', 'cases', 'pathology'].includes(s.mode) && !s.hidden.includes(found)
+    const item = s.items.find((x) => x.id === found)
+    const canPick = select && !['quiz', 'cases', 'pathology'].includes(s.mode) && !s.isLocal
+    const selected = canPick
+      ? item &&
+        !s.hidden.includes(found) &&
+        s.alpha[item.group] !== 0 &&
+        !s.exclude.includes(item.category ?? '')
         ? found
-        : s.selected
-    set({ point, selected, showMarker: !v.meta?.illustration, frameTime: performance.now() })
+        : 0
+      : s.selected
+    set({
+      point,
+      selected,
+      showMarker: !v.meta?.illustration,
+      frameTime: performance.now(),
+      ...(canPick
+        ? {
+            lock: !!selected,
+            infoTab: 'item' as const,
+            ...(selected && s.labels && typeof window !== 'undefined' && innerWidth > 960
+              ? { right: true }
+              : {}),
+          }
+        : {}),
+    })
   },
   focus: (id) => {
     const s = get(),
       v = s.volume
     const item = v?.meta?.objects.find((m) => m.id === id)
     if (!item || !v) return
-    const group = s.items.find((it) => it.id === id)?.group
+    const chosen = s.items.find((it) => it.id === id)
+    const group = chosen?.group
     set({
       point: voxelToWorld(item.point, v),
       selected: id,
       hidden: s.hidden.filter((x) => x !== id),
+      exclude: s.exclude.filter((x) => x !== chosen?.category),
+      lock: true,
+      infoTab: 'item',
+      ...(s.mode === 'explore' && typeof window !== 'undefined' && innerWidth > 960 ? { right: true } : {}),
       hovered: 0,
       alpha: group && s.alpha[group] === 0 ? { ...s.alpha, [group]: 1 } : s.alpha,
       showMarker: true,
@@ -229,6 +280,23 @@ export const useStudy = create<Study>((set, get) => ({
   reset: () => {
     const s = get()
     const state = initial(s.dataset, s.volume)
+    if (isLocating(s)) {
+      set({
+        ...state,
+        axis: s.axis,
+        point: s.point,
+        tilt: s.tilt,
+        quizPin: undefined,
+        selected: 0,
+        showCross: false,
+        showMarker: false,
+        lock: false,
+        order: [],
+        max: '',
+        resetTick: s.resetTick + 1,
+      })
+      return
+    }
     if (s.mode === 'pathology') {
       const still = !!s.volume?.meta?.illustration
       set({
@@ -273,6 +341,10 @@ export const useStudy = create<Study>((set, get) => ({
   },
   setPreset: (id) => {
     const s = get()
+    if (!s.volume?.partner && s.volume?.window?.presetId === id) {
+      set(s.volume.window)
+      return
+    }
     if (s.volume?.partner && s.volume.meta?.sequences?.[id]) {
       const alternate = s.volume.partner.window?.presetId === id
       s.setSeries(alternate)
@@ -286,7 +358,7 @@ export const useStudy = create<Study>((set, get) => ({
   },
   setSeries: (alternate) => {
     const s = get()
-    if (!s.volume?.partner || s.alternate === alternate) return
+    if (!s.volume?.partner || s.alternate === alternate || (s.mode === 'quiz' && alternate)) return
     set({ alternate, ...s.second, second: { ww: s.ww, wl: s.wl, presetId: s.presetId } })
   },
   chooseDataset: (d) =>
@@ -311,6 +383,10 @@ export const useStudy = create<Study>((set, get) => ({
       caseReady: false,
       readMode: false,
       readPin: undefined,
+      quizPin: undefined,
+      quizTarget: undefined,
+      drill: 'name',
+      exam: undefined,
       pathSplit: false,
       refWindow: undefined,
       controlStatus: 'idle',
@@ -323,6 +399,7 @@ export const change = (delta: Partial<Study>) => get().update(delta)
 export const activeVolume = (s: Study, second = false) =>
   s.volume?.partner && s.alternate !== second ? s.volume.partner : s.volume
 export const isBlind = (s: Study) => s.mode === 'pathology' && s.readMode && !s.answered
+export const isLocating = (s: Study) => s.mode === 'quiz' && s.drill !== 'name' && !s.answered
 export const shownames = (s: Study) =>
   s.labels && !isBlind(s) && (!['quiz', 'cases'].includes(s.mode) || s.answered)
 export const activeItem = (s: Study) => s.items.find((x) => x.id === s.selected)

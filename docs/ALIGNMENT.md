@@ -1,8 +1,8 @@
 # AnatoSlice | Đối chiếu mô hình và ảnh cắt lớp
 
-[Biên bản kỹ thuật](MILESTONES.md)
+[Biên bản kỹ thuật](MILESTONES.md) · [30 mẫu ngực và nguồn nhãn](DIRECT.md) · [Bảng tra từng cấu trúc](SOURCES.md)
 
-Đường xanh ngọc là giao tuyến giữa các tam giác của mô hình đã giải nén và mặt phẳng ảnh. 27 hình tĩnh này dành riêng cho kiểm tra hình học của ba atlas và sáu ca CT/MRI. Trình xem nội suy volume, không lấy các hình này để giả lập lát cắt. **Chỉ dùng học tập, không thay thế chẩn đoán lâm sàng.**
+Đường xanh ngọc là giao tuyến giữa các tam giác của mô hình đã giải nén và mặt phẳng ảnh. 33 hình tĩnh này dành riêng cho kiểm tra hình học của năm atlas và sáu ca CT/MRI. Trình xem nội suy volume, không lấy các hình này để giả lập lát cắt. **Chỉ dùng học tập, không thay thế chẩn đoán lâm sàng.**
 
 ## Đọc bảng
 
@@ -12,13 +12,15 @@
 
 ## Kết quả hình học
 
-[Chương trình nén và đọc lại GLB](../scripts/prepare-data/compress.mjs) áp dụng phép biến đổi của từng nút trước khi [đo tại đỉnh và trọng tâm từng tam giác](../scripts/prepare-data/audit.py). Đã đối chiếu SHA-256 của chín GLB cắt được với từng báo cáo. Các số đo là khoảng cách tuyệt đối ước tính tới trường biên nhãn nội suy, không phải khoảng cách Hausdorff hay sai số giải phẫu. Một nhãn gốc sai vẫn có thể khớp với mô hình tạo từ nhãn đó.
+[Chương trình nén và đọc lại GLB](../scripts/prepare-data/compress.mjs) áp dụng phép biến đổi của từng nút trước khi [đo tại đỉnh và trọng tâm từng tam giác](../scripts/prepare-data/audit.py). Đã đối chiếu SHA-256 của 11 GLB cắt được với từng báo cáo. Các số đo là khoảng cách tuyệt đối ước tính tới trường biên nhãn nội suy, không phải khoảng cách Hausdorff hay sai số giải phẫu. Một nhãn gốc sai vẫn có thể khớp với mô hình tạo từ nhãn đó.
 
 | Bộ dữ liệu | Số nhãn | Mẫu đo | P95 (mm) | Lớn nhất (mm) |
 | --- | ---: | ---: | ---: | ---: |
-| [CT lồng ngực](qa/thorax.json) | 30 | 267.633 | 0,3617 | 0,8429 |
-| [CT bụng và chậu](qa/abdomen.json) | 28 | 423.026 | 0,3223 | 0,8717 |
+| [CT lồng ngực](qa/thorax.json) | 69 | 338.067 | 0,3374 | 0,8224 |
+| [CT bụng và chậu](qa/abdomen.json) | 37 | 456.437 | 0,3197 | 0,8118 |
 | [MRI não, ảnh nền T1](qa/brain.json) | 40 | 467.325 | 0,1916 | 0,4999 |
+| [CT cổ và cột sống cổ](qa/cervical.json) | 18 | 50.630 | 0,3251 | 0,7411 |
+| [MRI gối phải](qa/knee.json) | 4 | 64.198 | 0,1048 | 0,3499 |
 | [CT ca tràn dịch màng phổi](qa/pleural.json) | 2 | 75.129 | 0,5025 | 0,9281 |
 | [CT ca tràn dịch màng ngoài tim](qa/pericardial.json) | 2 | 56.070 | 0,4795 | 0,9312 |
 | [CT ca nang thận trái](qa/renal.json) | 2 | 21.757 | 0,3264 | 0,6774 |
@@ -26,7 +28,7 @@
 | [MRI u thần kinh đệm](qa/glioma.json) | 2 | 37.650 | 0,2762 | 0,5732 |
 | [CT ung thư biểu mô tuyến ống tụy](qa/pdac.json) | 2 | 35.831 | 0,4962 | 0,6913 |
 
-Tổng cộng **1.421.996 mẫu đo** cho 98 cấu trúc atlas và 12 nhãn của sáu ca. Nhãn 2 của mỗi ca là phần dùng để chấm vị trí. Hai báo cáo riêng cho [mô hình háng dùng trong bài gãy xương](qa/neck.json) và [bài thoái hóa](qa/cox.json) chỉ kiểm tra nén mesh so với vùng minh họa tạo trên s0193. Không đưa chúng vào tổng, không chiếu lên X-quang và không đo độ khớp với xương của người trên phim.
+Tổng cộng **1.640.669 mẫu đo** cho 168 nhãn atlas và 12 nhãn của sáu ca. Nhãn 2 của mỗi ca là phần dùng để chấm vị trí. Hai báo cáo riêng cho [mô hình háng dùng trong bài gãy xương](qa/neck.json) và [bài thoái hóa](qa/cox.json) chỉ kiểm tra nén mesh so với vùng minh họa tạo trên s0193. Không đưa chúng vào tổng, không chiếu lên X-quang và không đo độ khớp với xương của người trên phim.
 
 ## CT lồng ngực
 
@@ -36,7 +38,7 @@ Tổng cộng **1.421.996 mẫu đo** cho 98 cấu trúc atlas và 12 nhãn củ
 | --- | --- | --- |
 | [![CT lồng ngực, ngang 120 / 211](qa/qa2.png)](qa/qa2.png) | [![CT lồng ngực, trán 101 / 191](qa/qa1.png)](qa/qa1.png) | [![CT lồng ngực, dọc 115 / 237](qa/qa0.png)](qa/qa0.png) |
 
-Ảnh và nhãn: [Wasserthal, TotalSegmentator v2.0.1](https://zenodo.org/records/10047292), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Ảnh và nhãn: Wasserthal, [TotalSegmentator v2.0.1](https://zenodo.org/records/10047292) và [v1.0 cho tim và động mạch phổi](https://zenodo.org/records/6802614), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Hai bản s0372 có cùng dữ liệu CT. Cơ tim và thân động mạch phổi chỉ có nhãn một phần.
 
 ## CT bụng và chậu
 
@@ -57,6 +59,26 @@ Tổng cộng **1.421.996 mẫu đo** cho 98 cấu trúc atlas và 12 nhãn củ
 | [![MRI não, ảnh nền T1, ngang 87 / 193](qa/brain/qa2.png)](qa/brain/qa2.png) | [![MRI não, ảnh nền T1, trán 113 / 229](qa/brain/qa1.png)](qa/brain/qa1.png) | [![MRI não, ảnh nền T1, dọc 110 / 193](qa/brain/qa0.png)](qa/brain/qa0.png) |
 
 Ảnh T1 và nhãn: [Manera, Dadar, Fonov & Collins, CerebrA](https://doi.gin.g-node.org/10.12751/g-node.be5e62/), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Bản này dùng thêm T2 từ [Koutsouvelis 2009a](https://zenodo.org/records/15470657), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), tách sọ, đổi lưới, không dùng để tạo đường viền trong bảng. Hai mẫu là trung bình quần thể, không phải phim cùng người. Giữ [thông báo gốc MNI](../public/MNI-COPYING.txt).
+
+## CT cổ và cột sống cổ
+
+[s0021](../public/volumes/cervical/manifest.json) · 147 × 95 × 133 voxel, 1,5 mm đẳng hướng.
+
+| Ngang · 39 / 133 | Trán · 71 / 95 | Dọc · 76 / 147 |
+| --- | --- | --- |
+| [![CT cổ, ngang 39 / 133](qa/cervical/qa2.png)](qa/cervical/qa2.png) | [![CT cổ, trán 71 / 95](qa/cervical/qa1.png)](qa/cervical/qa1.png) | [![CT cổ, dọc 76 / 147](qa/cervical/qa0.png)](qa/cervical/qa0.png) |
+
+Ảnh và nhãn: [Wasserthal, TotalSegmentator v2.0.1](https://zenodo.org/records/10047292), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Giới hạn vào vùng cổ, bỏ vùng mặt. [18 mẫu với đường biên từng nhãn](qa/neck-review.png).
+
+## MRI gối phải
+
+[oks001, Cartilage](../public/volumes/knee/manifest.json) · 129 × 123 × 101 voxel, khoảng 0,700 × 0,703 × 0,703 mm. Vị trí kiểm tra giao tuyến không phải điểm bắt đầu của bài tập.
+
+| Ngang · 35 / 101 | Trán · 26 / 123 | Dọc · 33 / 129 |
+| --- | --- | --- |
+| [![MRI gối, ngang 35 / 101](qa/knee/qa2.png)](qa/knee/qa2.png) | [![MRI gối, trán 26 / 123](qa/knee/qa1.png)](qa/knee/qa1.png) | [![MRI gối, dọc 33 / 129](qa/knee/qa0.png)](qa/knee/qa0.png) |
+
+MRI mẫu vật T1 xóa mỡ của Erdemir và Chokhandre, [Open Knee(s)](https://doi.org/10.18735/4e78-1311), [bài mô tả](https://pmc.ncbi.nlm.nih.gov/articles/PMC7890148/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [AnatoSlice tách bán tự động](../scripts/prepare-data/knee.py) hai phần xương và các mẫu sừng sau sụn chêm trên ảnh đã cắt, không phải phân đoạn chuẩn do bộ dữ liệu cung cấp. [Bốn mẫu đối chiếu](qa/knee-review.png).
 
 ## CT ca tràn dịch màng phổi
 

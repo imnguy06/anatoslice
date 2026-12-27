@@ -116,6 +116,7 @@
       }
     ],
     "historyType": "separate",
+    "referenceIds": ["isles", "icd-vn", "glioma-guide", "icd-la", "stroke-history", "stroke-mimics", "stroke-mri", "cerebra", "icbm"],
     "referenceId": [
       "isles",
       "icd-vn",
@@ -256,6 +257,7 @@
         "en": "CNS lymphoma"
       }
     ],
+    "referenceIds": ["warsaw", "icd-vn", "icd-la", "glioma-guide", "glioma-clinic", "glioma-mri", "glioma-who", "cerebra", "icbm"],
     "referenceId": [
       "warsaw",
       "icd-vn",
@@ -395,6 +397,7 @@
       }
     ],
     "historyType": "separate",
+    "referenceIds": ["effusions", "icd-vn", "pericardium", "icd-la", "amini", "fleischner", "pleural-imaging", "pleural-hu", "ts2"],
     "referenceId": [
       "effusions",
       "icd-vn",
@@ -530,6 +533,7 @@
       }
     ],
     "historyType": "separate",
+    "referenceIds": ["effusions", "icd-vn", "icd-la", "sundberg", "pericardium", "recess", "pleural-imaging", "esc-pericardial", "ts2"],
     "referenceId": [
       "effusions",
       "icd-vn",
@@ -665,6 +669,7 @@
       }
     ],
     "historyType": "separate",
+    "referenceIds": ["ts2", "icd-vn", "pdac-ct", "icd-la", "kobayashi", "renal-review", "bosniak-pitfalls"],
     "referenceId": [
       "ts2",
       "icd-vn",
@@ -796,6 +801,7 @@
     ],
     "additionalSource": "cptac",
     "historyType": "separate",
+    "referenceIds": ["suman", "cptac", "icd-vn", "icd-la", "pdac-history", "pdac-mimics", "pdac-ct", "ts2"],
     "referenceId": [
       "suman",
       "cptac",
@@ -930,6 +936,7 @@
       }
     ],
     "historyType": "separate",
+    "referenceIds": ["fx-film", "icd-vn", "hip-review", "icd-la", "neck-history", "pelvis-lines", "garden", "hip-xray", "ap-film", "ts2"],
     "referenceId": [
       "fx-film",
       "icd-vn",
@@ -1061,6 +1068,7 @@
         "en": "Inflammatory arthropathy"
       }
     ],
+    "referenceIds": ["oa-film", "icd-vn", "garden", "icd-la", "hip-review", "hip-primer", "hip-xray", "ap-film", "ts2"],
     "referenceId": [
       "oa-film",
       "icd-vn",

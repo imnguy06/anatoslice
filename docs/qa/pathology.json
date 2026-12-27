@@ -1,6 +1,6 @@
 {
   "root": "http://127.0.0.1:4173/anatoslice/",
-  "checkedUTC": "2026-12-27T04:01:44.230Z",
+  "checkedUTC": "2026-12-27T05:27:11.141Z",
   "browser": "159.0.8154.6",
   "renderer": "CPU depth + Canvas 2D",
   "sizes": [
@@ -149,65 +149,54 @@
   "progress": {
     "stroke": {
       "streak": 1,
-      "due": 1798430472686,
+      "due": 1798435588565,
       "trials": 1,
       "hits": 1
     },
     "glioma": {
       "streak": 1,
-      "due": 1798430477436,
+      "due": 1798435594148,
       "trials": 1,
       "hits": 1
     },
     "pleural": {
       "streak": 1,
-      "due": 1798430498953,
+      "due": 1798435622714,
       "trials": 3,
       "hits": 2
     },
     "pericardial": {
       "streak": 1,
-      "due": 1798430484720,
+      "due": 1798435602214,
       "trials": 1,
       "hits": 1
     },
     "renal": {
       "streak": 1,
-      "due": 1798430488918,
+      "due": 1798435606381,
       "trials": 1,
       "hits": 1
     },
     "pdac": {
       "streak": 1,
-      "due": 1798430492885,
+      "due": 1798435611029,
       "trials": 1,
       "hits": 1
     },
     "neck": {
       "streak": 1,
-      "due": 1798430494101,
+      "due": 1798435613533,
       "trials": 1,
       "hits": 1
     },
     "cox": {
       "streak": 1,
-      "due": 1798430495201,
+      "due": 1798435615149,
       "trials": 1,
       "hits": 1
     }
   },
-  "uniqueStudyUrls": 99,
+  "uniqueStudyUrls": 110,
   "issues": [],
-  "shots": [
-    "docs/milestones/b8-mobile.png",
-    "docs/milestones/b8-tablet.png",
-    "docs/milestones/b8-d.png",
-    "docs/milestones/b8-d-result.png",
-    "docs/milestones/b8-c.png",
-    "docs/milestones/b8-a.png",
-    "docs/milestones/b8-d-checklist.png",
-    "docs/milestones/b8-b.png",
-    "docs/milestones/b8-e.png",
-    "docs/milestones/b8-f.png"
-  ]
+  "shots": []
 }

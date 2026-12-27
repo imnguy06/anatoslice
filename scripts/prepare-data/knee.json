@@ -1,0 +1,10 @@
+{
+  "id":"knee", "study":"oks001",
+  "mrDir":"oks", "mr":{"T1 FS":"knee.nii.gz"}, "signalFactor":1,
+  "crop":[[0,129],[0,123],[0,101]],
+  "segmentation":"masks.nii.gz","maxId":4,
+  "labelSource":"oks001-MRC-seeded-v1",
+  "auditPoint":[32,25,34],
+  "rightLeftPairs":[[4,3]],
+  "labels":{"1":[1],"2":[2],"3":[3],"4":[4]}
+}

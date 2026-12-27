@@ -9,13 +9,17 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "accessed": "2026-12-27",
     "changes": {
-      "vi": "Cắt vùng, đưa về RAS+, bỏ đầu tệp gốc, tạo ảnh xem nhanh. Mesh từ nhãn cùng CT, làm mượt và nén.",
-      "en": "Regional crop, RAS+, new headers, preview. Smoothed and compressed meshes from the same CT masks."
+      "vi": "Cắt CT, đổi RAS+, làm mới đầu tệp, tạo bản xem nhanh. Ghép nhãn tim v1 và giải phẫu v2.0.1 trên CT trùng từng voxel. Tách một đoạn thân ĐM phổi theo vùng liên thông. Dựng hình 3D và sơ đồ từ nhãn.",
+      "en": "RAS+ crop, new headers and preview. Matching v1 cardiac labels and v2.0.1 anatomy on identical CT voxels. Partial trunk via connected components. Mask-derived meshes and diagrams."
     },
     "derivativeLicense": "CC BY 4.0",
     "referenceId": [
-      "ts2"
-    ]
+      "ts2",
+      "ts1",
+      "ts-paper",
+      "scipy"
+    ],
+    "additionalSource": "ts1"
   },
   {
     "id": "abdomen",
@@ -129,5 +133,65 @@
       "ap-film"
     ],
     "image": "cases/xray/normal-hip.7477f0462b.webp"
+  },
+  {
+    "id": "cervical",
+    "sourceId": "ts2",
+    "study": "s0021",
+    "author": "Wasserthal, J.",
+    "source": "https://zenodo.org/records/10047292",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "accessed": "2026-12-27",
+    "changes": {
+      "vi": "Giới hạn vào cổ, bỏ vùng mặt. Đặt lại đầu tệp, đổi RAS+, tạo ảnh xem nhanh, sơ đồ và mô hình từ mặt nạ cùng CT.",
+      "en": "Neck crop with facial region removed. New headers, RAS+, preview, diagrams and meshes from the same CT masks."
+    },
+    "derivativeLicense": "CC BY 4.0",
+    "referenceId": [
+      "ts2"
+    ]
+  },
+  {
+    "id": "knee",
+    "sourceId": "oks",
+    "study": "oks001 · Cartilage",
+    "author": "Erdemir, A.; Chokhandre, S.",
+    "source": "https://doi.org/10.18735/4e78-1311",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "accessed": "2026-12-27",
+    "changes": {
+      "vi": "MRI gối phải T1 xóa mỡ, mẫu vật. Cắt vùng, lấy mẫu thưa, đặt lại đầu tệp. AnatoSlice tạo nhãn bán tự động, sơ đồ và mesh từ ảnh này, không dùng mặt nạ cung cấp riêng.",
+      "en": "Right knee specimen, T1 fat suppressed. Cropped, subsampled and reheadered. AnatoSlice semi-automatic masks, diagrams and meshes from this image, not separate model releases."
+    },
+    "derivativeLicense": "CC BY 4.0",
+    "referenceId": [
+      "oks",
+      "oks-paper",
+      "meniscus-mri",
+      "skimage",
+      "scipy"
+    ]
+  },
+  {
+    "id": "chest-pa",
+    "sourceId": "pa-film",
+    "study": "Commons 61738612",
+    "author": "Häggström, M.",
+    "source": "https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "accessed": "2026-12-27",
+    "changes": {
+      "vi": "Phim PA, chuyển mức xám, giảm kích thước, xóa siêu dữ liệu, nén WebP không mất dữ liệu. Giữ ký hiệu bên Dx/Sin. Đường đo do người học vẽ.",
+      "en": "PA, grayscale, resized, metadata removed, lossless WebP. Dx/Sin side markers preserved. Measurements drawn by the learner."
+    },
+    "derivativeLicense": "CC0 1.0",
+    "referenceId": [
+      "pa-film",
+      "ctr-pa"
+    ],
+    "image": "cases/xray/pa.168e2cb751.webp"
   }
 ]

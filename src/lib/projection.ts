@@ -98,7 +98,14 @@ export function includesLabel(r: Radiograph, i: number, id: number) {
     !!(r.visible[i * r.words + offset] & (1 << ((id - 1) & 31)))
   )
 }
-export function renderFilm(r: Radiograph, highlighted: number, contrast: number, invert: boolean) {
+export function renderFilm(
+  r: Radiograph,
+  highlighted: number,
+  contrast: number,
+  invert: boolean,
+  opacity = 1,
+  fill = true,
+) {
   const { width: w, height: h } = r.g
   const pixels = new Uint8ClampedArray(w * h * 4)
   const sum = new Float32Array((w + 1) * (h + 1))
@@ -132,7 +139,7 @@ export function renderFilm(r: Radiograph, highlighted: number, contrast: number,
           !includesLabel(r, p + 1, highlighted) ||
           !includesLabel(r, p - w, highlighted) ||
           !includesLabel(r, p + w, highlighted)
-        a = edge ? 0.96 : 0.14
+        a = opacity * (edge ? 0.96 : fill ? 0.22 : 0)
       }
       const base = 255 * (invert ? 1 - shade : shade) * (1 - a)
       pixels[4 * p] = base + 46 * a

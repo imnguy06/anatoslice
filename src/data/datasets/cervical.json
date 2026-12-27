@@ -1,0 +1,133 @@
+{
+  "id": "cervical",
+  "name": {
+    "vi": "Cổ và cột sống cổ",
+    "en": "Neck and cervical spine"
+  },
+  "modality": "CT",
+  "initialLabel": 9,
+  "defaultPreset": "soft",
+  "groups": [
+    {
+      "id": "bone",
+      "vi": "Cột sống",
+      "en": "Spine",
+      "opacity": 0.78
+    },
+    {
+      "id": "nerve",
+      "vi": "Thần kinh",
+      "en": "Nervous",
+      "opacity": 1
+    },
+    {
+      "id": "endocrine",
+      "vi": "Nội tiết",
+      "en": "Endocrine",
+      "opacity": 1
+    },
+    {
+      "id": "resp",
+      "vi": "Hô hấp",
+      "en": "Respiratory",
+      "opacity": 1
+    },
+    {
+      "id": "digest",
+      "vi": "Tiêu hóa",
+      "en": "Digestive",
+      "opacity": 1
+    },
+    {
+      "id": "cardiac",
+      "vi": "Mạch máu",
+      "en": "Vessels",
+      "opacity": 1
+    }
+  ],
+  "referenceId": [
+    "ts2",
+    "ts-paper",
+    "yhn",
+    "ta2"
+  ],
+  "manifest": "volumes/cervical/manifest.json",
+  "initialPoint": [
+    86,
+    79,
+    36
+  ],
+  "planes": [
+    {
+      "id": "c-spine",
+      "anchor": 4,
+      "axis": "sagittal",
+      "vi": "Cột sống cổ · C4",
+      "en": "Cervical spine · C4",
+      "preset": "bone",
+      "point": [
+        69,
+        70,
+        83
+      ],
+      "tilt": [
+        0,
+        0
+      ],
+      "referenceId": [
+        "yhn",
+        "ta2",
+        "ts2",
+        "ts-paper",
+        "wl-other"
+      ]
+    },
+    {
+      "id": "thyroid",
+      "anchor": 9,
+      "axis": "axial",
+      "vi": "Tuyến giáp",
+      "en": "Thyroid gland",
+      "preset": "soft",
+      "point": [
+        86,
+        79,
+        36
+      ],
+      "tilt": [
+        0,
+        0
+      ],
+      "referenceId": [
+        "yhn",
+        "ta2",
+        "ts2",
+        "ts-paper"
+      ]
+    },
+    {
+      "id": "atlas",
+      "anchor": 1,
+      "axis": "axial",
+      "vi": "Đốt sống C1",
+      "en": "C1 vertebra",
+      "preset": "bone",
+      "point": [
+        85,
+        65,
+        119
+      ],
+      "tilt": [
+        0,
+        0
+      ],
+      "referenceId": [
+        "yhn",
+        "ta2",
+        "ts2",
+        "ts-paper",
+        "wl-other"
+      ]
+    }
+  ]
+}

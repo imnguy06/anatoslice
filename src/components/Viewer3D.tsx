@@ -5,11 +5,22 @@ import type { OrbitControls as Orbit } from 'three-stdlib'
 import * as T from 'three'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { PointerEvent as PointEvent } from 'react'
-import { Box, Layers2, Eye, EyeOff, ChevronsUpDown, FlipVertical2, RotateCw, RotateCcw } from 'lucide-react'
+import {
+  Box,
+  Layers2,
+  Eye,
+  EyeOff,
+  ChevronsUpDown,
+  FlipVertical2,
+  RotateCw,
+  RotateCcw,
+  MapPin,
+} from 'lucide-react'
 import { change, coalesce, get, step, shownames, useStudy, useText } from '../stores/study'
 import { capVertex, capFragment, maskTexture, lut, rotation, unpackMesh, vec } from '../lib/mesh'
 import type { Part } from '../lib/mesh'
-import { add, sub, dot, scale, clamp, midpoint, bounds, plane, unproject } from '../lib/space'
+import { add, sub, dot, scale, clamp, midpoint, bounds, plane, unproject, voxelToWorld } from '../lib/space'
+import { navigateTo } from '../stores/section'
 import type { V, Angles, Plane } from '../lib/space'
 import type { Volume } from '../lib/volume'
 import { labelAt } from '../lib/volume'
@@ -107,6 +118,14 @@ function Parts({ parts, b }: { parts: Part[]; b: Plane }) {
     hidden = useStudy((s) => s.hidden)
   const hovered = useStudy((s) => s.hovered),
     selected = useStudy((s) => s.selected)
+  const dim = useStudy(
+    (s) =>
+      s.lock &&
+      !!s.selected &&
+      shownames(s) &&
+      (s.mode === 'explore' || s.mode === 'check') &&
+      !s.hidden.includes(s.selected),
+  )
   const c = useMemo(() => {
     const p = new T.Plane().setFromNormalAndCoplanarPoint(vec(b.n).multiplyScalar(side), vec(b.center))
     return [[p], [p.clone().negate()]]
@@ -125,7 +144,7 @@ function Parts({ parts, b }: { parts: Part[]; b: Plane }) {
           active = id === selected,
           hot = hovered === id
         if (!opacity) return null
-        const a = active || hot ? Math.max(0.85, opacity) : opacity
+        const a = active || hot ? Math.max(0.85, opacity) : opacity * (dim ? 0.43 : 1)
         // A translucent foreground (e.g. ribs) should not steal a click from
         // a solid organ on the same ray. Match the CPU depth picker.
         const stronger = (hits: ThreeEvent<MouseEvent>['intersections']) =>
@@ -281,6 +300,9 @@ function Overlay({ proj, b }: { proj: Projection; b: Plane }) {
     (s) => s.volume && labelAt(s.volume, s.point) === s.selected && !s.hidden.includes(s.selected),
   )
   const name = names && onLabel ? items.find((s) => s.id === selected)?.[lang] : ''
+  const pins = useStudy((s) =>
+    s.mode === 'explore' && s.landmarks && shownames(s) ? s.dataset.landmarks : undefined,
+  )
   const xy = (x: number, y: number) => project3(unproject((x * b.width) / 2, (y * b.height) / 2, b), proj)
   const pts = [xy(-1, -1), xy(1, -1), xy(1, 1), xy(-1, 1)]
   const [x, y] = project3(point, proj)
@@ -423,6 +445,33 @@ function Overlay({ proj, b }: { proj: Projection; b: Plane }) {
           {name}
         </span>
       )}
+      {pins?.map((m, i) => {
+        const [mx, my] = project3(voxelToWorld(m.point, b.g), proj)
+        if (mx < 0 || my < 0 || mx > proj.w || my > proj.h) return null
+        return (
+          <button
+            key={m.id}
+            title={m[lang] + ' ≈'}
+            aria-label={m[lang]}
+            data-pin={m.id}
+            className="surface-mark"
+            style={{ left: mx, top: my }}
+            onClick={() => navigateTo(m)}
+          >
+            {i + 1}
+          </button>
+        )
+      })}
+      {pins?.length && (
+        <div className="surface-index">
+          <span>{t('Mốc bề mặt · Xấp xỉ', 'Surface · Approximate')}</span>
+          {pins.map((m, i) => (
+            <button onClick={() => navigateTo(m)} key={m.id}>
+              {i + 1}. {m[lang]}
+            </button>
+          ))}
+        </div>
+      )}
       {visible && (
         <>
           {handle(xy(0, -1), 'slide')}
@@ -434,6 +483,10 @@ function Overlay({ proj, b }: { proj: Projection; b: Plane }) {
   )
 }
 export default function Viewer3D({ v }: { v: Volume }) {
+  const hasPins = useStudy(
+    (s) => s.mode === 'explore' && s.layout !== 'projection' && !!s.dataset.landmarks?.length,
+  )
+  const markers = useStudy((s) => s.landmarks && shownames(s))
   const t = useText(),
     point = useStudy((s) => s.point),
     tilt = useStudy((s) => s.tilt),
@@ -502,6 +555,16 @@ export default function Viewer3D({ v }: { v: Volume }) {
                 {t('Đảo phía cắt', 'Reverse cut')}
               </Button>
             </Pop>
+            {hasPins && (
+              <Button
+                icon={MapPin}
+                id="surface-toggle"
+                size={15}
+                label={t('Mốc giải phẫu bề mặt (xấp xỉ)', 'Surface landmarks (approximate)')}
+                active={markers}
+                onClick={() => change({ landmarks: !markers, labels: true })}
+              />
+            )}
             <Button
               label={t('Ẩn hoặc hiện mặt cắt', 'Toggle plane')}
               icon={planeVisible ? Eye : EyeOff}

@@ -5,6 +5,29 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync, existsSync, writeFileSync, mkdirSync } from 'node:fs'
 import { setTimeout as delay } from 'node:timers/promises'
 const papers = {
+  'heart-axes': [
+    '17707319',
+    '2706116',
+    'Step 1 · cardiac apex; step 2 · midpoint of the mitral valve; short-axis plane',
+  ],
+  'pulmonary-anatomy': [
+    '30057869',
+    '6039811',
+    'Pulmonary arterial anatomy · main pulmonary artery and bifurcation',
+  ],
+  'mpa-reference': [
+    '22178898',
+    '3275437',
+    'CT measurements · Figure 1 · healthy referent sample · Conclusions',
+  ],
+  'ctr-pa': ['34066783', '8125954', 'Cardiothoracic ratio measurement · PA projection · 0.42–0.50'],
+  'sternum-ct': ['27413263', '4931775', 'Normal anatomy · Figure 3 · Manubriosternal joint'],
+  'oks-paper': [
+    '33659588',
+    '7890148',
+    'Specimen ID / Side · MRI files by specimen · imaging protocol · oks001 (Cartilage)',
+  ],
+  'meniscus-mri': ['33101555', '7571514', 'Menisci · normal anatomy and MRI appearance'],
   'pleural-imaging': ['38482187', '10928554', 'Pleural thickening and pleural effusion · Fig. 1'],
   'pleural-hu': ['28289482', '5330209', 'Summary · Material and Methods · Discussion'],
   recess: ['36237707', '9431844', 'Fluid in pericardial recess and sinus · Superior aortic recess'],
@@ -48,6 +71,11 @@ const papers = {
   'hip-xray': ['27536615', '4972716', 'Standard radiographic techniques · Evaluation of images · Fig. 6'],
 }
 const data = {
+  ts1: [
+    '10.5281/zenodo.6802614',
+    'Version 1.0 · s0372 · ct.nii.gz, heart_{atrium,ventricle}_{left,right}, heart_myocardium, pulmonary_artery',
+  ],
+  oks: ['10.18735/4e78-1311', 'MRI_JointMech · license.txt · mri/mri-oks001 · Cartilage 3D T1 FS'],
   isles: [
     '10.5281/zenodo.7960856',
     'ISLES-2022.zip · sub-strokecase0102/ses-0001 · dwi, adc, derivatives/msk',
@@ -166,9 +194,11 @@ for (const [id, [doi, location]] of Object.entries(data)) {
       title = m.titles[0].title.replace(/\.$/, '')
     const publisher = m.publisher
     const url =
-      id === 'cptac'
-        ? 'https://www.cancerimagingarchive.net/collection/cptac-pda/'
-        : 'https://zenodo.org/records/' + doi.split('.').at(-1)
+      id === 'oks'
+        ? 'https://doi.org/' + doi
+        : id === 'cptac'
+          ? 'https://www.cancerimagingarchive.net/collection/cptac-pda/'
+          : 'https://zenodo.org/records/' + doi.split('.').at(-1)
     const apa =
       list(people) +
       ' (' +

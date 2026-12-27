@@ -1,5 +1,6 @@
 import { change, get, otherWindow } from './study'
 import type { Layout, Mode } from './study'
+import type { Drill } from '../lib/drills'
 import { cases } from '../lib/learning'
 import { structuresFor, defaultAlpha } from '../lib/catalog'
 import type { Dataset, Structure } from '../lib/catalog'
@@ -11,6 +12,8 @@ let request: AbortController | undefined
 export function setLayout(layout: Layout) {
   if (get().layout !== layout) {
     const s = get()
+    if (s.mode === 'quiz' && s.drill !== 'name' && layout !== 'pair') return
+    if (layout === 'compare' && !s.volume?.hu && !s.volume?.partner) return
     if (
       layout === 'projection' &&
       (!s.volume?.hu ||
@@ -42,7 +45,7 @@ export function setLayout(layout: Layout) {
     })
   }
 }
-export function switchMode(mode: Mode) {
+export function switchMode(mode: Mode, drill: Drill = 'name') {
   const s = get()
   if (s.mode === 'pathology' || mode === 'pathology') return
   if (s.isLocal || !s.volume || (mode === 'cases' && !cases.some((c) => c.dataset === s.dataset.id))) return
@@ -71,17 +74,39 @@ export function switchMode(mode: Mode) {
   const mobile = matchMedia('(max-width: 960px)').matches
   change({
     mode,
+    drill,
+    exam: undefined,
+    quizPin: undefined,
+    quizTarget: undefined,
     answered: false,
     labels: true,
+    leaders: false,
+    landmarks: false,
+    infoTab: 'item',
+    exclude: [],
     right: mode !== 'explore' || !mobile,
     left: mode === 'explore' && !matchMedia('(max-width: 1150px)').matches,
     hovered: 0,
     tool: 'select',
+    showCross: true,
+    showMarker: true,
     ...(s.layout === 'projection' && mode !== 'explore' ? { layout: 'pair', order: [] } : {}),
     max: '',
   })
   if (mode === 'cases') void startCase(cases.find((c) => c.dataset === s.dataset.id)!.id)
-  else if (mode === 'quiz' || mode === 'check') get().reset()
+  else if (mode === 'quiz') {
+    get().setSeries(false)
+    change({
+      layout: 'pair',
+      order: [],
+      max: '',
+      lock: false,
+      alpha: defaultAlpha(s.dataset),
+      hidden: [],
+      ...(drill === 'self' ? { selected: 0, showMarker: false, showCross: false, hovered: 0 } : {}),
+    })
+    if (drill !== 'self') get().reset()
+  } else if (mode === 'check') get().reset()
 }
 export async function startCase(id: string) {
   const c = cases.find((x) => x.id === id)

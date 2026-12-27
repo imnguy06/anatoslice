@@ -11,18 +11,22 @@ import {
   Contrast,
   ZoomIn,
   ZoomOut,
+  ChevronRight,
+  Ruler,
 } from 'lucide-react'
 import type { Volume } from '../lib/volume'
 import type { Radiograph as Plate } from '../lib/projection'
 import { includesLabel, projectPoint, renderFilm } from '../lib/projection'
-import { clamp, direction } from '../lib/space'
+import { clamp, direction, voxelToWorld } from '../lib/space'
+import { arrangeLeaders, paintLeaders, noLeaders, leaderAt, type Callout } from '../lib/section'
+import { useMaskStyle } from '../stores/section'
 import { get, change, useStudy, useText, shownames } from '../stores/study'
 import imaging from '../data/imaging.json'
 import { Button, PaneTitle, Pop, Split } from './ui'
 import { Notes } from './SourcesPanel'
 import { useSize } from './SliceViewer'
 import { byId, downloadBlob } from '../lib/references'
-import { updated } from '../lib/catalog'
+import { updated, getGroups } from '../lib/catalog'
 
 const note = imaging.find((i) => i.id === 'drr')!
 type Pick = { x: number; y: number; ids: number[] }
@@ -31,6 +35,7 @@ export function ProjectionTools() {
     contrast = useStudy((s) => s.projectionContrast),
     invert = useStudy((s) => s.invert)
   const zoom = useStudy((s) => s.zoom)
+  const pa = useStudy((s) => !s.isLocal && s.mode === 'explore' && s.dataset.radiograph)
   return (
     <>
       <Split />
@@ -67,6 +72,16 @@ export function ProjectionTools() {
         />
         <span className="num">{contrast.toFixed(2)}</span>
       </label>
+      {pa && (
+        <Button
+          id="pa-film"
+          label={t('Đo tỷ số tim trên phim PA thật', 'Measure CTR on a real PA film')}
+          icon={Ruler}
+          onClick={() => change({ modal: 'pa' })}
+        >
+          PA · CTR
+        </Button>
+      )}
     </>
   )
 }
@@ -119,6 +134,11 @@ export default function Radiograph({ v }: { v: Volume }) {
   const [failed, fail] = useState(false)
   const request = useRef<(n: number) => void>(() => {})
   const [pick, mark] = useState<Pick>()
+  const [tip, hover] = useState<Pick>()
+  const [page, pageTo] = useState(0)
+  const leaders = useStudy((s) => s.leaders)
+  const dataset = useStudy((s) => s.dataset)
+  const style = useMaskStyle()
   const items = useStudy((s) => s.items),
     names = useStudy(shownames)
   const point = useStudy((s) => s.point),
@@ -128,7 +148,13 @@ export default function Radiograph({ v }: { v: Volume }) {
     alpha = useStudy((s) => s.alpha)
   const outline = useStudy((s) => s.projectionOutline)
   const active =
-    outline && !hidden.includes(selected) && alpha[items.find((i) => i.id === selected)?.group ?? ''] !== 0
+    outline &&
+    names &&
+    style &&
+    style.mode !== 'off' &&
+    style.lut[selected * 4 + 3] &&
+    !hidden.includes(selected) &&
+    alpha[items.find((i) => i.id === selected)?.group ?? ''] !== 0
       ? selected
       : 0
   const contrast = useStudy((s) => s.projectionContrast),
@@ -184,9 +210,17 @@ export default function Radiograph({ v }: { v: Volume }) {
     surface.height = height
     surface
       .getContext('2d')!
-      .putImageData(new ImageData(renderFilm(result, active, contrast, invert), width, height), 0, 0)
+      .putImageData(
+        new ImageData(
+          renderFilm(result, active, contrast, invert, style?.opacity, style?.mode === 'fill'),
+          width,
+          height,
+        ),
+        0,
+        0,
+      )
     return surface
-  }, [result, active, contrast, invert])
+  }, [result, active, contrast, invert, style])
   const box = useMemo(() => {
     if (!result) return
     const { width, height, du, dz } = result.g
@@ -195,6 +229,26 @@ export default function Radiograph({ v }: { v: Volume }) {
       dh = height * dz * scale
     return { dw, dh, x: (w - dw) / 2 + pan[0], y: (h - dh) / 2 + pan[1] }
   }, [result, w, h, zoom, pan])
+  const tags = useMemo(() => {
+    if (!leaders || !style || !result || !box || local || !v.meta || angle !== result.g.angle)
+      return noLeaders
+    const list: Callout[] = []
+    const g = result.g
+    for (const s of items) {
+      if (!style.lut[4 * s.id + 3]) continue
+      const object = v.meta.objects.find((o) => o.id === s.id)
+      if (!object) continue
+      const p = voxelToWorld(object.point, v)
+      const [u, t] = projectPoint(g, p)
+      // A marker is allowed only on a detector pixel whose actual beam crosses this ID.
+      if (!includesLabel(result, Math.round(t) * g.width + Math.round(u), s.id)) continue
+      const x = box.x + ((u + 0.5) * box.dw) / g.width,
+        y = box.y + ((t + 0.5) * box.dh) / g.height
+      if (x < 3 || y < 3 || x >= w - 3 || y >= h - 3) continue
+      list.push({ id: s.id, point: p, color: s.color, name: s[lang], target: [x, y] })
+    }
+    return arrangeLeaders({ w, h }, list, page)
+  }, [leaders, style, result, box, local, v, angle, items, lang, w, h, page])
   useLayoutEffect(() => {
     if (!result || !box || !pixels || !w || !h) return
     const { g } = result,
@@ -240,31 +294,34 @@ export default function Radiograph({ v }: { v: Volume }) {
     write('I', w / 2, h - 12)
     write(direction([g.c, g.s, 0]), 14, h / 2)
     write(direction([-g.c, -g.s, 0]), w - 14, h / 2)
-    if (names && active) write(items.find((i) => i.id === active)?.[lang] ?? '', 12, h - 12, 'left')
+    if (names && active && !tags.entries.length)
+      write(items.find((i) => i.id === active)?.[lang] ?? '', 12, h - 12, 'left')
+    paintLeaders(ctx, tags, selected, active)
     el.dataset.angle = String(g.angle)
     el.dataset.highlight = String(active)
-  }, [result, box, pixels, w, h, show, point, v, zoom, names, active, items, lang])
+  }, [result, box, pixels, w, h, show, point, v, zoom, names, active, items, lang, tags, selected])
+  const ray = (e: PointerEvent<HTMLDivElement>): Pick | undefined => {
+    if (!result || !box || !style || local || angle !== result.g.angle) return
+    const rect = e.currentTarget.getBoundingClientRect(),
+      x = e.clientX - rect.x,
+      y = e.clientY - rect.y
+    const leader = leaderAt([x, y], tags)
+    if (leader) return { x, y, ids: [leader.id] }
+    const i = Math.floor(((x - box.x) / box.dw) * result.g.width)
+    const j = Math.floor(((y - box.y) / box.dh) * result.g.height)
+    if (i < 0 || j < 0 || i >= result.g.width || j >= result.g.height) return
+    const ids = items
+      .filter((o) => style.lut[4 * o.id + 3] && includesLabel(result, j * result.g.width + i, o.id))
+      .map((o) => o.id)
+    return ids.length ? { x, y, ids } : undefined
+  }
   const choose = (e: PointerEvent<HTMLDivElement>) => {
     const gesture = start.current
     start.current = null
     if (!gesture || gesture.moved || !result || angle !== result.g.angle || !box || local) return
-    const rect = e.currentTarget.getBoundingClientRect(),
-      x = e.clientX - rect.x,
-      y = e.clientY - rect.y
-    const i = Math.floor(((x - box.x) / box.dw) * result.g.width)
-    const j = Math.floor(((y - box.y) / box.dh) * result.g.height)
-    if (i < 0 || j < 0 || i >= result.g.width || j >= result.g.height) {
-      mark(undefined)
-      return
-    }
-    const ids = items
-      .filter(
-        (o) =>
-          !hidden.includes(o.id) &&
-          alpha[o.group] !== 0 &&
-          includesLabel(result, j * result.g.width + i, o.id),
-      )
-      .map((i) => i.id)
+    const hit = ray(e)
+    if (!hit) return mark(undefined)
+    const { x, y, ids } = hit
     if (ids.length === 1) {
       get().focus(ids[0])
       change({ projectionOutline: true })
@@ -356,12 +413,20 @@ export default function Radiograph({ v }: { v: Volume }) {
         ref={host}
         onPointerDown={(e) => {
           if (!e.isPrimary) return
+          hover(undefined)
+          change({ hovered: 0 })
           e.currentTarget.setPointerCapture(e.pointerId)
           mark(undefined)
           start.current = { x: e.clientX, y: e.clientY, pan, moved: false }
         }}
         onPointerMove={(e) => {
           const a = start.current
+          if (!a && e.isPrimary && !pick) {
+            const hit = ray(e)
+            const id = hit?.ids.length === 1 ? hit.ids[0] : 0
+            if (get().hovered !== id) change({ hovered: id })
+            hover(hit)
+          }
           if (!a || !e.isPrimary) return
           const dx = e.clientX - a.x,
             dy = e.clientY - a.y
@@ -369,12 +434,17 @@ export default function Radiograph({ v }: { v: Volume }) {
           if (a.moved) change({ pan: [a.pan[0] + dx, a.pan[1] + dy] })
         }}
         onPointerUp={choose}
+        onPointerLeave={() => {
+          hover(undefined)
+          change({ hovered: 0 })
+        }}
         onPointerCancel={() => {
           start.current = null
         }}
       >
         <canvas
           className="film-canvas"
+          data-leaders={tags.entries.map((x) => x.id).join(',')}
           ref={canvas}
           aria-label={t('Chiếu toàn bộ CT', 'Whole CT projection') + ' ' + (result?.g.angle ?? angle) + '°'}
         />
@@ -389,7 +459,56 @@ export default function Radiograph({ v }: { v: Volume }) {
             </span>
           )
         )}
-        {pick && (
+        {names && tip && !pick && result?.g.angle === angle && (
+          <span
+            role="tooltip"
+            className="tip slice-tip"
+            style={{
+              left: clamp(tip.x + 13, 4, Math.max(4, w - 237)),
+              top: clamp(tip.y + 14, 4, Math.max(4, h - 123)),
+            }}
+          >
+            {tip.ids.length === 1 ? (
+              items
+                .filter((s) => s.id === tip.ids[0])
+                .map((o) => (
+                  <span key={o.id}>
+                    <b>{o[lang]}</b>
+                    <br />
+                    {o.latin}
+                    <br />
+                    <small>{getGroups(dataset).find((g) => g.id === o.group)?.[lang]}</small>
+                  </span>
+                ))
+            ) : (
+              <>
+                <b>
+                  {tip.ids.length} {t('cấu trúc trên cùng tia', 'structures on this ray')}
+                </b>
+                <span>
+                  {tip.ids
+                    .slice(0, 3)
+                    .map((id) => items.find((o) => o.id === id)?.[lang])
+                    .join(', ')}
+                  {tip.ids.length > 3 ? '…' : ''}
+                </span>
+                <small>{t('Bấm để chọn theo tên', 'Click to choose by name')}</small>
+              </>
+            )}
+          </span>
+        )}
+        {tags.pages > 1 && (
+          <button
+            className="label-pages"
+            title={t('Trang chú thích tiếp', 'Next label page')}
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={() => pageTo((tags.page + 1) % tags.pages)}
+          >
+            {tags.page + 1} / {tags.pages}
+            <ChevronRight size={13} />
+          </button>
+        )}
+        {pick && names && (
           <div
             className="ray-choice"
             style={{

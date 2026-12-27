@@ -128,7 +128,7 @@ export async function openAtlas(
   const mr = m.sequences
   if (!!mr !== (d.modality === 'MRI')) throw Error('Modality mismatch')
   const ids = Object.keys(mr ?? {})
-  if (mr && (ids.length !== 2 || !ids.includes(d.defaultPreset))) throw Error('Missing sequence')
+  if (mr && (![1, 2].includes(ids.length) || !ids.includes(d.defaultPreset))) throw Error('Missing sequence')
   if (Boolean(m.illustration) !== (d.modality === 'X-ray')) throw Error('Invalid study type')
   const files = mr ? ids.map((k) => mr[k].preview) : m.illustration ? [] : [m.preview!]
   const bytes = m.model.bytes + m.labels.bytes + files.reduce((n, f) => n + f.bytes, 0)
@@ -172,8 +172,9 @@ export async function openAtlas(
     signalScale: mr[id].signalScale,
     window: { ww: mr[id].width, wl: mr[id].level, presetId: id },
   })
-  const first = sequence(ids[0], image),
-    second = sequence(ids[1], other)
+  const first = sequence(ids[0], image)
+  if (!other) return first
+  const second = sequence(ids[1], other)
   return d.defaultPreset === ids[1] ? { ...second, partner: first } : { ...first, partner: second }
 }
 export async function upgrade(v: Volume, signal: AbortSignal, tick: (p: number) => void): Promise<Volume> {

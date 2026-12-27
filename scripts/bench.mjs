@@ -19,7 +19,17 @@ const study = caseId
 assert.ok(study && !study.image, 'Choose a volume case, not a radiograph')
 const second = args.includes('--t2') || args.includes('--second')
 assert.ok(!second || study.modality === 'MRI', '--second requires paired MRI sequences')
-const series = study.modality !== 'MRI' ? [] : caseId ? Object.keys(study.sequences) : ['T1', 'T2']
+const series =
+  study.modality !== 'MRI'
+    ? []
+    : Object.keys(
+        caseId ? study.sequences : JSON.parse(await readFile('public/' + study.manifest, 'utf8')).sequences,
+      )
+assert.ok(!second || series.length > 1, 'No second series in this study')
+const axis = study.initialAxis ?? 'axial'
+const startIndex = study.initialPoint[{ sagittal: 0, coronal: 1, axial: 2 }[axis]]
+const labels = args.includes('--labels')
+assert.ok(!labels || (!caseId && !second), 'Measure callouts on a native atlas with a mask')
 const modality = series.length ? 'MRI ' + series[Number(second)] : 'CT'
 const launch =
   mode === 'swiftshader'
@@ -46,6 +56,8 @@ const result = {
   dataset,
   area: caseId ? 'pathology' : 'anatomy',
   modality,
+  axis,
+  labels,
   mode,
   viewport,
   browser: browser.version(),
@@ -75,7 +87,7 @@ try {
       await page.locator('#dataset').click()
       await page.locator('#dataset-' + dataset).click()
     }
-    await page.waitForSelector(ready + '.scan[data-drawn="' + study.initialPoint[2] + '"]', {
+    await page.waitForSelector(ready + '.scan[data-drawn="' + startIndex + '"]', {
       timeout: 90000,
     })
     await waitHandle()
@@ -86,14 +98,18 @@ try {
   const handle = page.locator('[data-handle=slide]')
   const startGrip = await handle.boundingBox()
   await page.keyboard.press('PageDown')
-  await page.waitForSelector(ready + '.scan[data-drawn="' + (study.initialPoint[2] + 10) + '"]')
+  await page.waitForSelector(ready + '.scan[data-drawn="' + (startIndex + 10) + '"]')
   const endGrip = await handle.boundingBox()
   const inc = { x: (endGrip.x - startGrip.x) / 10, y: (endGrip.y - startGrip.y) / 10 }
   for (const kind of ['wheel', 'drag']) {
     await page.keyboard.press('r')
     if (second) await page.locator(caseId ? '#case-series-1' : '#series-1').click()
+    if (labels) {
+      await page.locator('#leaders[aria-pressed=false]').click()
+      await page.waitForSelector('.scan:not([data-leaders=""])')
+    }
     await page.waitForSelector(
-      ready + '.scan[data-modality="' + modality + '"][data-drawn="' + study.initialPoint[2] + '"]',
+      ready + '.scan[data-modality="' + modality + '"][data-drawn="' + startIndex + '"]',
     )
     const r = await handle.boundingBox()
     const x = Math.round(r.x + r.width / 2),
@@ -118,7 +134,8 @@ try {
             delta = step < 20 ? 1 : -1,
             offset = step < 20 ? step + 1 : 39 - step
           const previous = img.dataset.drawn,
-            top = grip.style.top
+            top = grip.style.top,
+            left = grip.style.left
           const event =
             kind === 'wheel'
               ? new WheelEvent('wheel', { deltaY: delta * 90, bubbles: true, cancelable: true })
@@ -143,7 +160,7 @@ try {
                 k !== previous &&
                 k === img.dataset.index &&
                 Number(k) + 1 === Number(slider.value) &&
-                grip.style.top !== top &&
+                (grip.style.top !== top || grip.style.left !== left) &&
                 (!model || model.dataset.composed === k)
               ) {
                 observer.disconnect()
@@ -186,7 +203,11 @@ try {
   console.log(JSON.stringify(result, null, 2))
   if (args.includes('--save')) {
     const prefix = new URL(root).hostname.endsWith('.github.io') ? 'bench-live-' : 'bench-'
-    const suffix = dataset === 'thorax' ? '' : '-' + dataset + (second ? '-' + series[1].toLowerCase() : '')
+    const suffix =
+      (dataset === 'thorax'
+        ? ''
+        : '-' + dataset + (second ? '-' + series[1].toLowerCase().replaceAll(' ', '-') : '')) +
+      (labels ? '-labels' : '')
     await writeFile('docs/qa/' + prefix + mode + suffix + '.json', JSON.stringify(result, null, 2) + '\n')
   }
   if (args.includes('--strict'))

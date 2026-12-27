@@ -1,6 +1,278 @@
 {
-  "id":"thorax", "name":{"vi":"Lồng ngực","en":"Thorax"},
-  "modality":"CT", "manifest":"volumes/thorax/manifest.json",
-  "initialPoint":[115,112,114], "initialLabel":8, "defaultPreset":"lung",
-  "referenceId":["ts2","ts-paper"]
+  "id": "thorax",
+  "name": {
+    "vi": "Lồng ngực",
+    "en": "Thorax"
+  },
+  "modality": "CT",
+  "manifest": "volumes/thorax/manifest.json",
+  "initialPoint": [
+    115,
+    112,
+    114
+  ],
+  "initialLabel": 8,
+  "defaultPreset": "mediastinum",
+  "referenceId": [
+    "ts2",
+    "ts-paper",
+    "ts1",
+    "scipy"
+  ],
+  "radiograph": "chest-pa",
+  "visualSamples": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,31,32,33,34,35,69],
+  "planes": [
+    {
+      "id": "four-chamber",
+      "anchor": 31,
+      "axis": "axial",
+      "vi": "Bốn buồng tim",
+      "en": "Four chambers",
+      "preset": "mediastinum",
+      "point": [
+        91,
+        118,
+        87
+      ],
+      "tilt": [
+        30,
+        4
+      ],
+      "approximate": true,
+      "referenceId": [
+        "yhn",
+        "ta2",
+        "ts1",
+        "ts2",
+        "ts-paper",
+        "heart-axes"
+      ]
+    },
+    {
+      "id": "short-axis",
+      "anchor": 31,
+      "axis": "sagittal",
+      "vi": "Trục ngắn tim",
+      "en": "Cardiac short axis",
+      "preset": "mediastinum",
+      "point": [
+        91,
+        114,
+        89
+      ],
+      "tilt": [
+        37,
+        43
+      ],
+      "approximate": true,
+      "referenceId": [
+        "yhn",
+        "ta2",
+        "ts1",
+        "ts2",
+        "ts-paper",
+        "heart-axes"
+      ]
+    },
+    {
+      "id": "pulmonary-trunk",
+      "anchor": 69,
+      "axis": "axial",
+      "vi": "Thân động mạch phổi",
+      "en": "Pulmonary trunk",
+      "preset": "mediastinum",
+      "point": [
+        100,
+        114,
+        120
+      ],
+      "tilt": [
+        0,
+        0
+      ],
+      "referenceId": [
+        "yhn",
+        "ta2",
+        "ts1",
+        "ts2",
+        "ts-paper",
+        "heart-axes",
+        "pulmonary-anatomy",
+        "mpa-reference",
+        "scipy"
+      ]
+    },
+    {
+      "id": "bifurcation",
+      "anchor": 35,
+      "axis": "axial",
+      "vi": "Chỗ chia động mạch phổi",
+      "en": "Pulmonary bifurcation",
+      "preset": "mediastinum",
+      "point": [
+        105,
+        106,
+        131
+      ],
+      "tilt": [
+        0,
+        0
+      ],
+      "approximate": true,
+      "referenceId": [
+        "yhn",
+        "ta2",
+        "ts1",
+        "ts2",
+        "ts-paper",
+        "heart-axes",
+        "pulmonary-anatomy",
+        "mpa-reference"
+      ]
+    },
+    {
+      "id": "aorta",
+      "anchor": 8,
+      "axis": "axial",
+      "vi": "Động mạch chủ lên",
+      "en": "Ascending aorta",
+      "preset": "mediastinum",
+      "point": [
+        115,
+        112,
+        114
+      ],
+      "tilt": [
+        0,
+        0
+      ],
+      "referenceId": [
+        "yhn",
+        "ta2",
+        "ts2",
+        "blind",
+        "ts-paper"
+      ]
+    },
+    {
+      "id": "bases",
+      "anchor": 5,
+      "axis": "axial",
+      "vi": "Hai thùy dưới",
+      "en": "Lower lobes",
+      "preset": "lung",
+      "point": [
+        74,
+        63,
+        74
+      ],
+      "tilt": [
+        0,
+        0
+      ],
+      "referenceId": [
+        "yhn",
+        "ta2",
+        "ts2",
+        "blind",
+        "fleischner",
+        "ts-paper"
+      ]
+    },
+    {
+      "id": "thoracic-spine",
+      "anchor": 40,
+      "axis": "sagittal",
+      "vi": "Cột sống ngực · T6",
+      "en": "Thoracic spine · T6",
+      "preset": "bone",
+      "point": [
+        118,
+        64,
+        127
+      ],
+      "tilt": [
+        0,
+        0
+      ],
+      "referenceId": [
+        "yhn",
+        "ta2",
+        "ts2",
+        "ts-paper",
+        "wl-other"
+      ]
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "sternal-angle",
+      "vi": "Góc ức",
+      "en": "Sternal angle",
+      "ta": 1133,
+      "point": [
+        116,
+        138,
+        145
+      ],
+      "anchor": 23,
+      "referenceId": [
+        "ts2",
+        "ta2",
+        "sternum-ct"
+      ]
+    },
+    {
+      "id": "xiphoid",
+      "vi": "Mỏm mũi kiếm",
+      "en": "Xiphoid process",
+      "ta": 1135,
+      "point": [
+        116,
+        150,
+        80
+      ],
+      "anchor": 23,
+      "referenceId": [
+        "ts2",
+        "ta2",
+        "sternum-ct"
+      ]
+    },
+    {
+      "id": "interspace",
+      "vi": "Khoang liên sườn V trái",
+      "en": "Left fifth intercostal space",
+      "ta": 1102,
+      "point": [
+        60,
+        144,
+        79
+      ],
+      "anchor": 0,
+      "between": [
+        [
+          54,
+          [
+            60,
+            144,
+            90
+          ]
+        ],
+        [
+          56,
+          [
+            60,
+            144,
+            70
+          ]
+        ]
+      ],
+      "referenceId": [
+        "ts2",
+        "ta2",
+        "yhn"
+      ]
+    }
+  ]
 }

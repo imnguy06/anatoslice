@@ -14,7 +14,11 @@
     "preset": "lung",
     "axis": "coronal",
     "section": "Airway (trachea and bronchus)",
-    "referenceId": ["blind", "ts2", "wl-chest"]
+    "referenceId": [
+      "blind",
+      "ts2",
+      "wl-chest"
+    ]
   },
   {
     "id": "lungs",
@@ -31,7 +35,11 @@
     "preset": "lung",
     "axis": "axial",
     "section": "Lung",
-    "referenceId": ["blind", "ts2", "wl-chest"]
+    "referenceId": [
+      "blind",
+      "ts2",
+      "wl-chest"
+    ]
   },
   {
     "id": "pleura",
@@ -48,7 +56,12 @@
     "preset": "lung",
     "axis": "coronal",
     "section": "Pleura",
-    "referenceId": ["blind", "ts2", "wl-chest", "fleischner"]
+    "referenceId": [
+      "blind",
+      "ts2",
+      "wl-chest",
+      "fleischner"
+    ]
   },
   {
     "id": "heart",
@@ -65,7 +78,13 @@
     "preset": "mediastinum",
     "axis": "axial",
     "section": "Heart",
-    "referenceId": ["blind", "ts2", "wl-chest", "pericardium"]
+    "referenceId": [
+      "blind",
+      "ts2",
+      "wl-chest",
+      "pericardium",
+      "ts1"
+    ]
   },
   {
     "id": "vessels",
@@ -82,7 +101,11 @@
     "preset": "mediastinum",
     "axis": "axial",
     "section": "Vascular structure",
-    "referenceId": ["blind", "ts2", "wl-chest"]
+    "referenceId": [
+      "blind",
+      "ts2",
+      "wl-chest"
+    ]
   },
   {
     "id": "bones",
@@ -99,7 +122,11 @@
     "preset": "bone",
     "axis": "sagittal",
     "section": "Osseous structures",
-    "referenceId": ["blind", "ts2", "wl-other"]
+    "referenceId": [
+      "blind",
+      "ts2",
+      "wl-other"
+    ]
   },
   {
     "dataset": "abdomen",
@@ -116,7 +143,12 @@
     "preset": "soft",
     "axis": "coronal",
     "section": "Figs. 1–3 · tr. 204",
-    "referenceId": ["abd-pelvis", "yhn", "ts2", "wl-other"]
+    "referenceId": [
+      "abd-pelvis",
+      "yhn",
+      "ts2",
+      "wl-other"
+    ]
   },
   {
     "dataset": "abdomen",
@@ -133,7 +165,12 @@
     "preset": "soft",
     "axis": "axial",
     "section": "Fig. 4 · tr. 197, 206",
-    "referenceId": ["abd-pelvis", "yhn", "ts2", "wl-other"]
+    "referenceId": [
+      "abd-pelvis",
+      "yhn",
+      "ts2",
+      "wl-other"
+    ]
   },
   {
     "dataset": "abdomen",
@@ -150,7 +187,12 @@
     "preset": "soft",
     "axis": "coronal",
     "section": "Fig. 4 · tr. 211",
-    "referenceId": ["abd-pelvis", "yhn", "ts2", "wl-other"]
+    "referenceId": [
+      "abd-pelvis",
+      "yhn",
+      "ts2",
+      "wl-other"
+    ]
   },
   {
     "dataset": "abdomen",
@@ -167,7 +209,11 @@
     "preset": "soft",
     "axis": "axial",
     "section": "tr. 181–182",
-    "referenceId": ["yhn", "ts2", "wl-other"]
+    "referenceId": [
+      "yhn",
+      "ts2",
+      "wl-other"
+    ]
   },
   {
     "dataset": "abdomen",
@@ -184,7 +230,12 @@
     "preset": "soft",
     "axis": "coronal",
     "section": "Fig. 4 · tr. 198–202",
-    "referenceId": ["abd-pelvis", "yhn", "ts2", "wl-other"]
+    "referenceId": [
+      "abd-pelvis",
+      "yhn",
+      "ts2",
+      "wl-other"
+    ]
   },
   {
     "dataset": "abdomen",
@@ -201,7 +252,12 @@
     "preset": "soft",
     "axis": "sagittal",
     "section": "Figs. 5, 8 · tr. 215–216",
-    "referenceId": ["abd-pelvis", "yhn", "ts2", "wl-other"]
+    "referenceId": [
+      "abd-pelvis",
+      "yhn",
+      "ts2",
+      "wl-other"
+    ]
   },
   {
     "dataset": "abdomen",
@@ -218,7 +274,11 @@
     "preset": "bone",
     "axis": "coronal",
     "section": "s0193 · vertebrae_L1–L5, sacrum, hip, femur",
-    "referenceId": ["ts2", "ta2", "wl-other"]
+    "referenceId": [
+      "ts2",
+      "ta2",
+      "wl-other"
+    ]
   },
   {
     "dataset": "brain",
@@ -235,7 +295,12 @@
     "preset": "T1",
     "axis": "sagittal",
     "section": "Bài 18 · tr. 240–241",
-    "referenceId": ["yhn", "cerebra", "icbm", "mr-signal"]
+    "referenceId": [
+      "yhn",
+      "cerebra",
+      "icbm",
+      "mr-signal"
+    ]
   },
   {
     "dataset": "brain",
@@ -252,7 +317,11 @@
     "preset": "T2",
     "axis": "axial",
     "section": "Table 1 · T1/T2",
-    "referenceId": ["mr-signal", "icbm", "cerebra"]
+    "referenceId": [
+      "mr-signal",
+      "icbm",
+      "cerebra"
+    ]
   },
   {
     "dataset": "brain",
@@ -269,7 +338,12 @@
     "preset": "T2",
     "axis": "coronal",
     "section": "Thalamus · Fig. 2",
-    "referenceId": ["deep", "yhn", "cerebra", "icbm"]
+    "referenceId": [
+      "deep",
+      "yhn",
+      "cerebra",
+      "icbm"
+    ]
   },
   {
     "dataset": "brain",
@@ -286,7 +360,12 @@
     "preset": "T1",
     "axis": "axial",
     "section": "Striatum / Globus Pallidus · Fig. 1",
-    "referenceId": ["deep", "hue", "cerebra", "icbm"]
+    "referenceId": [
+      "deep",
+      "hue",
+      "cerebra",
+      "icbm"
+    ]
   },
   {
     "dataset": "brain",
@@ -303,7 +382,12 @@
     "preset": "T1",
     "axis": "coronal",
     "section": "Introduction · hippocampus / amygdala",
-    "referenceId": ["temporal", "cerebra", "icbm", "hippocampus-vi"]
+    "referenceId": [
+      "temporal",
+      "cerebra",
+      "icbm",
+      "hippocampus-vi"
+    ]
   },
   {
     "dataset": "brain",
@@ -320,7 +404,11 @@
     "preset": "T1",
     "axis": "sagittal",
     "section": "Bài 18 · tr. 236–238",
-    "referenceId": ["yhn", "cerebra", "icbm"]
+    "referenceId": [
+      "yhn",
+      "cerebra",
+      "icbm"
+    ]
   },
   {
     "dataset": "thorax",
@@ -337,7 +425,13 @@
     "preset": "lung",
     "axis": "axial",
     "section": "ABCDE · Airway / trachea",
-    "referenceId": ["cxr-study", "drr-chest", "ts2", "blind", "wl-chest"],
+    "referenceId": [
+      "cxr-study",
+      "drr-chest",
+      "ts2",
+      "blind",
+      "wl-chest"
+    ],
     "projection": 0
   },
   {
@@ -355,7 +449,13 @@
     "preset": "lung",
     "axis": "axial",
     "section": "ABCDE · Lung",
-    "referenceId": ["cxr-study", "drr-chest", "ts2", "blind", "wl-chest"],
+    "referenceId": [
+      "cxr-study",
+      "drr-chest",
+      "ts2",
+      "blind",
+      "wl-chest"
+    ],
     "projection": 0
   },
   {
@@ -373,7 +473,14 @@
     "preset": "lung",
     "axis": "axial",
     "section": "ABCDE · Heart",
-    "referenceId": ["cxr-study", "drr-chest", "ts2", "blind", "wl-chest"],
+    "referenceId": [
+      "cxr-study",
+      "drr-chest",
+      "ts2",
+      "blind",
+      "wl-chest",
+      "ts1"
+    ],
     "projection": 90
   },
   {
@@ -391,7 +498,13 @@
     "preset": "lung",
     "axis": "axial",
     "section": "ABCDE · Lung / pleura",
-    "referenceId": ["cxr-study", "drr-chest", "ts2", "blind", "wl-chest"],
+    "referenceId": [
+      "cxr-study",
+      "drr-chest",
+      "ts2",
+      "blind",
+      "wl-chest"
+    ],
     "projection": 0
   },
   {
@@ -409,7 +522,246 @@
     "preset": "lung",
     "axis": "axial",
     "section": "ABCDE · Osseous structures",
-    "referenceId": ["cxr-study", "drr-chest", "ts2", "blind", "wl-chest"],
+    "referenceId": [
+      "cxr-study",
+      "drr-chest",
+      "ts2",
+      "blind",
+      "wl-chest"
+    ],
     "projection": 30
+  },
+  {
+    "dataset": "thorax",
+    "id": "chambers",
+    "anchor": 31,
+    "title": {
+      "vi": "Quanh bốn buồng tim",
+      "en": "Cardiac chambers"
+    },
+    "instruction": {
+      "vi": "Phân biệt hai tâm thất và hai tâm nhĩ. Đối chiếu trên trục dài và trục ngắn, không suy ra tình trạng van từ nhãn.",
+      "en": "Distinguish both ventricles and both atria. Compare long and short axes. Do not infer valve status from these labels."
+    },
+    "preset": "mediastinum",
+    "axis": "axial",
+    "section": "Steps 1–4",
+    "referenceId": [
+      "heart-axes",
+      "ts1",
+      "ts2",
+      "yhn"
+    ]
+  },
+  {
+    "dataset": "thorax",
+    "id": "pulmonary",
+    "anchor": 69,
+    "title": {
+      "vi": "Đường ra thất phải",
+      "en": "Right ventricular outflow"
+    },
+    "instruction": {
+      "vi": "Lần theo thân động mạch phổi tới chỗ phân nhánh. Phân biệt với động mạch chủ lên.",
+      "en": "Follow the pulmonary trunk to the bifurcation and distinguish it from the ascending aorta."
+    },
+    "preset": "mediastinum",
+    "axis": "axial",
+    "section": "Pulmonary arterial anatomy",
+    "referenceId": [
+      "pulmonary-anatomy",
+      "ts1",
+      "ts2",
+      "scipy"
+    ]
+  },
+  {
+    "dataset": "abdomen",
+    "id": "portal",
+    "anchor": 29,
+    "title": {
+      "vi": "Rốn gan",
+      "en": "Porta hepatis"
+    },
+    "instruction": {
+      "vi": "Theo tĩnh mạch cửa về phía gan. Mặt nạ gộp cả tĩnh mạch lách, không tách ống mật.",
+      "en": "Trace the portal vein to the liver. This mask includes the splenic vein but does not delineate bile ducts."
+    },
+    "preset": "liver",
+    "axis": "axial",
+    "section": "Tr. 182, 204",
+    "referenceId": [
+      "yhn",
+      "ts2",
+      "wl-liver"
+    ]
+  },
+  {
+    "dataset": "cervical",
+    "id": "vertebrae",
+    "anchor": 4,
+    "title": {
+      "vi": "Đốt sống cổ",
+      "en": "Cervical vertebrae"
+    },
+    "instruction": {
+      "vi": "Đếm từ C1 tới C7 ở mặt dọc, đối chiếu thân và cung đốt trên lát ngang.",
+      "en": "Count C1 through C7 in sagittal view. Inspect the vertebral body and arch axially."
+    },
+    "preset": "bone",
+    "axis": "sagittal",
+    "section": "Tr. 142",
+    "referenceId": [
+      "yhn",
+      "ts2",
+      "wl-other"
+    ]
+  },
+  {
+    "dataset": "cervical",
+    "id": "canal",
+    "anchor": 8,
+    "title": {
+      "vi": "Ống sống",
+      "en": "Spinal canal"
+    },
+    "instruction": {
+      "vi": "Xác định vị trí tủy sống so với cung đốt. Không dùng viền mẫu để chẩn đoán tổn thương tủy.",
+      "en": "Locate the cord relative to the vertebral arch. Do not assess cord injury using this mask."
+    },
+    "preset": "soft",
+    "axis": "axial",
+    "section": "Tr. 142, 227",
+    "referenceId": [
+      "yhn",
+      "ts2",
+      "wl-other"
+    ]
+  },
+  {
+    "dataset": "cervical",
+    "id": "neck",
+    "anchor": 9,
+    "title": {
+      "vi": "Các cấu trúc trước cổ",
+      "en": "Anterior neck"
+    },
+    "instruction": {
+      "vi": "So sánh hai phần tuyến giáp và xác định khí quản ở các lát liên tiếp.",
+      "en": "Compare the two sides of the thyroid gland and find the trachea on consecutive sections."
+    },
+    "preset": "soft",
+    "axis": "axial",
+    "section": "Tr. 187, 189",
+    "referenceId": [
+      "yhn",
+      "ts2",
+      "wl-other"
+    ]
+  },
+  {
+    "dataset": "knee",
+    "id": "bone",
+    "anchor": 1,
+    "title": {
+      "vi": "Đầu xương và tủy",
+      "en": "Bone and marrow"
+    },
+    "instruction": {
+      "vi": "Xem đường viền lồi cầu xương đùi, mâm chày và tín hiệu tủy.",
+      "en": "Check femoral condyles, tibial plateaus and marrow signal."
+    },
+    "preset": "T1 FS",
+    "axis": "coronal",
+    "section": "Menisci · Ligaments · Cartilage · Extensor mechanism",
+    "referenceId": [
+      "meniscus-mri",
+      "oks",
+      "oks-paper"
+    ]
+  },
+  {
+    "dataset": "knee",
+    "id": "medial",
+    "anchor": 3,
+    "title": {
+      "vi": "Sụn chêm trong",
+      "en": "Medial meniscus"
+    },
+    "instruction": {
+      "vi": "Tìm sừng sau ở khe khớp trong rồi đối chiếu qua nhiều lát.",
+      "en": "Find the posterior horn in the medial compartment and compare adjacent slices."
+    },
+    "preset": "T1 FS",
+    "axis": "sagittal",
+    "section": "Menisci · Ligaments · Cartilage · Extensor mechanism",
+    "referenceId": [
+      "meniscus-mri",
+      "oks",
+      "oks-paper"
+    ]
+  },
+  {
+    "dataset": "knee",
+    "id": "lateral",
+    "anchor": 4,
+    "title": {
+      "vi": "Sụn chêm ngoài",
+      "en": "Lateral meniscus"
+    },
+    "instruction": {
+      "vi": "Đối chiếu hình dạng và tín hiệu sụn chêm ngoài. Viền chỉ minh họa một phần.",
+      "en": "Check the shape and signal of the lateral meniscus. Only a portion is outlined."
+    },
+    "preset": "T1 FS",
+    "axis": "sagittal",
+    "section": "Menisci · Ligaments · Cartilage · Extensor mechanism",
+    "referenceId": [
+      "meniscus-mri",
+      "oks",
+      "oks-paper"
+    ]
+  },
+  {
+    "dataset": "knee",
+    "id": "ligaments",
+    "anchor": 2,
+    "title": {
+      "vi": "Dây chằng và sụn khớp",
+      "en": "Ligaments and articular cartilage"
+    },
+    "instruction": {
+      "vi": "Tìm dây chằng chéo, dây chằng bên và bề mặt sụn trên ảnh gốc. Không có mặt nạ các cấu trúc này.",
+      "en": "Look for cruciate and collateral ligaments and cartilage surfaces on the original image. These are not segmented."
+    },
+    "preset": "T1 FS",
+    "axis": "coronal",
+    "section": "Menisci · Ligaments · Cartilage · Extensor mechanism",
+    "referenceId": [
+      "meniscus-mri",
+      "oks",
+      "oks-paper"
+    ]
+  },
+  {
+    "dataset": "knee",
+    "id": "extensor",
+    "anchor": 1,
+    "title": {
+      "vi": "Bộ máy duỗi và màng hoạt dịch",
+      "en": "Extensor mechanism and synovium"
+    },
+    "instruction": {
+      "vi": "Xem phần trước khớp và màng hoạt dịch trong giới hạn trường nhìn. Chỉ có một chuỗi T1 xóa mỡ.",
+      "en": "Review the anterior joint and synovium where included. Only a single fat-suppressed T1 series is available."
+    },
+    "preset": "T1 FS",
+    "axis": "sagittal",
+    "section": "Menisci · Ligaments · Cartilage · Extensor mechanism",
+    "referenceId": [
+      "meniscus-mri",
+      "oks",
+      "oks-paper"
+    ]
   }
 ]

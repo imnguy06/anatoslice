@@ -1,0 +1,16 @@
+{
+  "id":"cervical", "study":"s0021",
+  "crop":[[24,171],[42,137],[60,193]],
+  "exclude":[[[24,171],[121,137],[134,193]]],
+  "auditPoint":[75,70,38],
+  "rightLeftPairs":[[11,12],[13,14],[15,16]],
+  "labels":{
+    "1":"vertebrae_C1","2":"vertebrae_C2","3":"vertebrae_C3","4":"vertebrae_C4",
+    "5":"vertebrae_C5","6":"vertebrae_C6","7":"vertebrae_C7","8":"spinal_cord",
+    "9":"thyroid_gland","10":"trachea",
+    "11":"common_carotid_artery_right","12":"common_carotid_artery_left",
+    "13":"subclavian_artery_right","14":"subclavian_artery_left",
+    "15":"brachiocephalic_vein_right","16":"brachiocephalic_vein_left",
+    "17":"esophagus","18":"brachiocephalic_trunk"
+  }
+}

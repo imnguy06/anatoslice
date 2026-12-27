@@ -1,6 +1,6 @@
 {
   "tool": "tesseract 5.5.0",
-  "startedUTC": "2026-12-27T03:49:50.554278+00:00",
+  "startedUTC": "2026-12-27T04:39:56.397874+00:00",
   "screen": "Full published NIfTI axial planes and WebP stills. Grayscale, inverted, eng, PSM 11; flag words with confidence >=65 and >=4 alphanumeric characters or >=3 digits. Indices start at 1. No recognized text saved. Positive control passed.",
   "limits": "One window per sequence. Low contrast, other scripts and faint or small lettering can escape detection. Does not assess re-identifiability of anatomy. Human review is also required; no certification.",
   "files": [
@@ -26,6 +26,12 @@
       "file": "cases/xray/normal-hip.7477f0462b.webp",
       "planes": 1,
       "sha256": "7477f0462bb63aaa1315c5c6e8389dbab0c19a946f0b0e3ae341cea776e9adf9",
+      "flagged": []
+    },
+    {
+      "file": "cases/xray/pa.168e2cb751.webp",
+      "planes": 1,
+      "sha256": "168e2cb751a3c8e55cda36ce748de08e30ddc03f58c81626ac88bfb8a219121f",
       "flagged": []
     },
     {
@@ -55,6 +61,18 @@
       "flagged": [
         40
       ]
+    },
+    {
+      "file": "volumes/cervical/ct.35abe205f9.nii.gz",
+      "planes": 133,
+      "sha256": "35abe205f9f67391321e41c8075f44c2f60ac5e4491437719cca0b49764db2ab",
+      "flagged": []
+    },
+    {
+      "file": "volumes/knee/T1-FS.5011d2ae34.nii.gz",
+      "planes": 101,
+      "sha256": "5011d2ae340599dc2090ea15c3a01e2399bbdaffb67942e1328450b3fd135fa0",
+      "flagged": []
     },
     {
       "file": "volumes/pericardial/ct.d829eed1af.nii.gz",
@@ -116,7 +134,7 @@
       "flagged": []
     }
   ],
-  "completedUTC": "2026-12-27T03:51:23.533555+00:00",
-  "total": 1930,
+  "completedUTC": "2026-12-27T04:40:55.673281+00:00",
+  "total": 2165,
   "flagged": 11
 }

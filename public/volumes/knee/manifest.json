@@ -1,0 +1,190 @@
+{
+  "id": "knee",
+  "study": "oks001",
+  "convention": "RAS",
+  "sourceShape": [
+    129,
+    123,
+    101
+  ],
+  "crop": [
+    [
+      0,
+      129
+    ],
+    [
+      0,
+      123
+    ],
+    [
+      0,
+      101
+    ]
+  ],
+  "dims": [
+    129,
+    123,
+    101
+  ],
+  "spacing": [
+    0.6999970078468323,
+    0.703125,
+    0.703125
+  ],
+  "objects": [
+    {
+      "id": 1,
+      "point": [
+        81,
+        78,
+        75
+      ],
+      "bbox": [
+        [
+          6,
+          123
+        ],
+        [
+          12,
+          117
+        ],
+        [
+          34,
+          100
+        ]
+      ],
+      "voxels": 383370,
+      "faces": 20000,
+      "rawFaces": 91308,
+      "sources": [
+        "oks001-MRC-seeded-v1:1"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 2,
+      "point": [
+        78,
+        52,
+        19
+      ],
+      "bbox": [
+        [
+          6,
+          125
+        ],
+        [
+          8,
+          98
+        ],
+        [
+          0,
+          44
+        ]
+      ],
+      "voxels": 244517,
+      "faces": 20000,
+      "rawFaces": 69124,
+      "sources": [
+        "oks001-MRC-seeded-v1:2"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 3,
+      "point": [
+        30,
+        20,
+        35
+      ],
+      "bbox": [
+        [
+          22,
+          43
+        ],
+        [
+          17,
+          35
+        ],
+        [
+          29,
+          43
+        ]
+      ],
+      "voxels": 2134,
+      "faces": 1400,
+      "rawFaces": 3638,
+      "sources": [
+        "oks001-MRC-seeded-v1:3"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 4,
+      "point": [
+        101,
+        37,
+        43
+      ],
+      "bbox": [
+        [
+          81,
+          104
+        ],
+        [
+          33,
+          47
+        ],
+        [
+          40,
+          52
+        ]
+      ],
+      "voxels": 1565,
+      "faces": 1400,
+      "rawFaces": 3336,
+      "sources": [
+        "oks001-MRC-seeded-v1:4"
+      ],
+      "overlap": 0
+    }
+  ],
+  "labels": {
+    "url": "volumes/knee/labels.f2f26a43bb.nii.gz",
+    "sha256": "f2f26a43bb27b4f031b0cb17fe8ddd825995f8943b785e5a5a3ddb558bab57d5",
+    "bytes": 59323,
+    "rawBytes": 1602919,
+    "rawSha256": "dbaa4a8247dad91a62810c83a14955130949dfa8c63cf304ef7f8d2ba36cb65c"
+  },
+  "sequences": {
+    "T1 FS": {
+      "image": {
+        "url": "volumes/knee/T1-FS.5011d2ae34.nii.gz",
+        "sha256": "5011d2ae340599dc2090ea15c3a01e2399bbdaffb67942e1328450b3fd135fa0",
+        "bytes": 2135434,
+        "rawBytes": 3205486,
+        "rawSha256": "91d66e1ca6188ce38014ee6b14dcfe115139e1fb9fdf1c0d126a05dfdb14407a"
+      },
+      "preview": {
+        "url": "volumes/knee/T1-FS-preview.687deede9b.nii.gz",
+        "sha256": "687deede9b5eb010faab916fb5fcd32e5db9f4e6b691a943c2540ceea96f0ca8",
+        "bytes": 278747,
+        "rawBytes": 411412,
+        "rawSha256": "60e90aebfef115bf08570edff40d9bfda7d50c8c4b8290c9c830e03122ccc663"
+      },
+      "signalScale": 1,
+      "width": 659,
+      "level": 336
+    }
+  },
+  "auditPoint": [
+    32,
+    25,
+    34
+  ],
+  "model": {
+    "url": "models/knee/mesh.2ea75018ed.glb",
+    "sha256": "2ea75018ed6f0da1e701e20cf454d0ea2b0aacb90db4b22ba659662bd19413e6",
+    "bytes": 284340
+  }
+}

@@ -304,20 +304,20 @@ try {
   await click('#compare')
   await see('[data-pane=match] .scan')
   assert.deepEqual(await loc('.scan').evaluateAll((list) => list.map((c) => c.dataset.width)), [
-    '1500',
     '400',
+    '1500',
   ])
   await nextSlice()
   assert.deepEqual(await loc('.scan').evaluateAll((list) => list.map((c) => c.dataset.drawn)), ['115', '115'])
   await click('#window-b')
   await click('[data-pane=match] .preset:nth-child(4) .btn')
   assert.deepEqual(await loc('.scan').evaluateAll((list) => list.map((c) => c.dataset.width)), [
-    '1500',
+    '400',
     '2800',
   ])
   await drag('[data-pane=match] .image-area', 0.4, 0.4, 16, 18, 'right')
   assert.notEqual(await attr('[data-pane=match] .scan', 'data-width'), '2800')
-  assert.equal(await attr('[data-pane=slice] .scan', 'data-width'), '1500')
+  assert.equal(await attr('[data-pane=slice] .scan', 'data-width'), '400')
   pass('Synced dual windows with independent drag and preset W/L')
   await click('#pair')
   await key('r')

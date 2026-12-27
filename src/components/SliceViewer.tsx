@@ -1,9 +1,11 @@
 import { useEffect, useLayoutEffect, useState, useRef, useMemo } from 'react'
 import type { PointerEvent } from 'react'
 import { useShallow } from 'zustand/react/shallow'
-import { ScanLine, Crosshair, ImageDown } from 'lucide-react'
-import { axNames } from '../lib/catalog'
-import { step, change, get, shownames, useStudy, useText, isBlind } from '../stores/study'
+import { ScanLine, Crosshair, ImageDown, ChevronRight } from 'lucide-react'
+import { axNames, getGroups } from '../lib/catalog'
+import { useMaskStyle } from '../stores/section'
+import { leaderAt, leaderPage, noLeaders, paintLeaders, visibleMask } from '../lib/section'
+import { step, change, get, shownames, useStudy, useText, isBlind, isLocating } from '../stores/study'
 import type { Tool } from '../stores/study'
 import { identityTilt, linearIndex, clamp, relative, dot, sub, limit, add, scale } from '../lib/space'
 import { disease, mapControl } from '../lib/pathology'
@@ -17,12 +19,13 @@ import { drawOverlay } from '../lib/overlay'
 import { markKey, paintMarks } from '../lib/marks'
 import type { Mark } from '../lib/marks'
 import type { Frame } from '../lib/reslice'
-import { Button, PaneTitle, Tooltip } from './ui'
+import { Button, PaneTitle } from './ui'
 import CompareView from './CompareView'
 import { updateMarks } from '../stores/annotations'
 import { exportSlice } from '../lib/exportSlice'
 
 export type SliceProps = { v: Volume; axis: Axis; name: string }
+const noMarks: Mark[] = []
 export default function SliceViewer({ v, axis, name }: SliceProps) {
   const lang = useStudy((s) => s.lang),
     t = useText()
@@ -31,13 +34,31 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
     canvas = useRef<HTMLCanvasElement>(null)
   const renderer = useRef<ReturnType<typeof createRenderer> | null>(null)
   const [error, fail] = useState(false),
-    [hint, setHint] = useState<{ name: string; pos: XY } | null>(null)
-  const marks = useStudy((s) => s.marks)
+    [hint, setHint] = useState<{ id: number; pos: XY; ras: string } | null>(null)
+  const inQuiz = useStudy((s) => s.mode === 'quiz')
+  const spotting = useStudy(isLocating)
+  const prompt = useStudy((s) =>
+    isLocating(s) && !s.right ? (s.items.find((i) => i.id === s.quizTarget)?.[s.lang] ?? '') : undefined,
+  )
+  const marks = useStudy((s) => (s.mode === 'quiz' ? noMarks : s.marks))
   const path = useStudy((s) => (s.mode === 'pathology' ? disease(s.caseId) : undefined))
   const names = useStudy(shownames),
     blind = useStudy(isBlind),
-    pin = useStudy((s) => (s.mode === 'pathology' && s.readMode ? s.readPin : undefined))
+    pin = useStudy((s) =>
+      s.mode === 'pathology' && s.readMode ? s.readPin : s.mode === 'quiz' ? s.quizPin : undefined,
+    )
+  const pointing = blind || spotting
   const refWindow = useStudy((s) => s.refWindow)
+  const nativeStyle = useMaskStyle()
+  const dataset = useStudy((s) => s.dataset),
+    items = useStudy((s) => s.items)
+  const leaders = useStudy((s) => s.leaders),
+    [page, pageTo] = useState(0)
+  const atlas = useStudy((s) => !s.isLocal && (s.mode === 'explore' || s.mode === 'check'))
+  const transferred = atlas && dataset.transferred?.includes(v.window?.presetId ?? '')
+  const allowTransfer = useStudy((s) => s.projectLabels)
+  const noMask = transferred && !allowTransfer
+  const style = noMask ? undefined : nativeStyle
   const match = name === 'match',
     compare = useStudy((s) => s.layout === 'compare')
   const [draft, setDraft] = useState<Mark | null>(null)
@@ -52,11 +73,17 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
       ww: match ? s.second.ww : s.ww,
       wl: match ? s.second.wl : s.wl,
       invert: s.invert !== Boolean(v.mono1),
+      style,
       selected:
-        s.hidden.includes(s.selected) || s.alpha[s.items.find((i) => i.id === s.selected)?.group ?? ''] === 0
+        spotting ||
+        noMask ||
+        (atlas && !names) ||
+        (style && !visibleMask(style, s.selected)) ||
+        s.hidden.includes(s.selected) ||
+        s.alpha[s.items.find((i) => i.id === s.selected)?.group ?? ''] === 0
           ? 0
           : s.selected,
-      hovered: s.hidden.includes(s.hovered) ? 0 : s.hovered,
+      hovered: !names || noMask || s.hidden.includes(s.hovered) ? 0 : s.hovered,
       showCross: s.showCross,
     })),
   )
@@ -91,6 +118,11 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
   const pinHere =
     !ref && pin && Math.abs(dot(sub(pin, f.b.center), f.b.n)) < f.b.step * 0.51 ? toScreen(pin, f) : undefined
   const dpr = low ? 1 : Math.min(devicePixelRatio, 1.65)
+  const tags = useMemo(
+    () => (leaders && style && !ref ? leaderPage(f, items, lang, style, page) : noLeaders),
+    [leaders, style, ref, f, items, lang, page],
+  )
+  const highlighted = hint?.id === d.hovered ? items.find((it) => it.id === hint.id) : undefined
   useLayoutEffect(() => {
     const el = canvas.current!
     try {
@@ -116,8 +148,9 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
   useLayoutEffect(() => {
     if (!f.w || !f.h) return
     drawOverlay(overlay.current!, dpr, f)
+    paintLeaders(overlay.current!.getContext('2d')!, tags, f.selected, f.hovered)
     paintMarks(overlay.current!, dpr, f, draft ? [...marks, draft] : marks)
-  }, [dpr, f, marks, draft])
+  }, [dpr, f, marks, draft, tags])
   useEffect(() => {
     const container = h.current!
     const scroll = (e: WheelEvent) => {
@@ -140,13 +173,16 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
   }
   const down = useRef<{ xy: XY; tool: Tool; f: Frame; draft?: Mark } | null>(null)
   const pick = (e: PointerEvent<HTMLDivElement>) => {
-    const p = toWorld(pos(e), f)
+    const xy = pos(e),
+      l = leaderAt(xy, tags)
+    const p = l?.point ?? toWorld(xy, f)
     if (linearIndex(p, v) < 0) return
     if (!current && mpr) change({ axis, tilt: [0, 0] })
     if (ref && main) get().move(path ? mapControl(p, path, main, v, true) : relative(p, v, main))
     else {
-      get().move(p, true)
+      get().move(p, !noMask)
       if (blind) change({ readPin: p })
+      if (spotting) change({ quizPin: p })
     }
   }
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
@@ -196,11 +232,22 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
     }
     const [x, y] = pos(e),
       s = get()
-    const id = ref || blind ? 0 : labelAt(v, toWorld([x, y], f))
-    const item = s.items.find((it) => it.id === id && !s.hidden.includes(id) && s.alpha[it.group] !== 0)
+    const sample = leaderAt([x, y], tags)?.point ?? toWorld([x, y], f)
+    const id = ref || blind || !names || noMask ? 0 : labelAt(v, sample)
+    const item = s.items.find(
+      (it) =>
+        it.id === id &&
+        !s.hidden.includes(id) &&
+        s.alpha[it.group] !== 0 &&
+        (!style || visibleMask(style, id)),
+    )
     if (s.hovered !== (item?.id || 0)) change({ hovered: item?.id || 0 })
     if (item && shownames(s))
-      setHint({ name: item[lang], pos: [clamp(x + 10, 4, f.w - 166), Math.min(y + 14, f.h - 42)] })
+      setHint({
+        id,
+        pos: [clamp(x + 13, 4, Math.max(4, f.w - 238)), Math.max(4, Math.min(y + 16, f.h - 132))],
+        ras: sample.map((n) => n.toFixed(1)).join(' · '),
+      })
     else if (hint) setHint(null)
   }
   const end = (commit: boolean) => {
@@ -234,14 +281,14 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
         name={name}
       >
         {compare && <CompareView second={match} />}
-        {!blind && (
+        {!blind && !inQuiz && (
           <Button
             label={t('Xuất lát cắt kèm nhãn (PNG)', 'Export labeled slice (PNG)')}
             icon={ImageDown}
             size={16}
             className="export-slice"
             disabled={error}
-            onClick={() => exportSlice(canvas.current!, f)}
+            onClick={() => exportSlice(canvas.current!, f, tags)}
           />
         )}
         <Button
@@ -254,15 +301,15 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
       </PaneTitle>
       <div
         className={'image-area ' + tool}
-        tabIndex={blind && !ref ? 0 : undefined}
+        tabIndex={pointing && !ref ? 0 : undefined}
         aria-label={
-          blind && !ref
+          pointing && !ref
             ? t('Dùng các phím mũi tên rồi Enter để đánh dấu', 'Move with arrows, press Enter to mark')
             : undefined
         }
-        role={blind && !ref ? 'application' : undefined}
+        role={pointing && !ref ? 'application' : undefined}
         onKeyDown={(e) => {
-          if (!blind || ref) return
+          if (!pointing || ref) return
           const keys: Record<string, XY> = {
             ArrowUp: [0, -1],
             ArrowDown: [0, 1],
@@ -270,7 +317,8 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
             ArrowRight: [1, 0],
           }
           const xy = keys[e.key]
-          if (e.key === 'Enter' || e.key === ' ') change({ readPin: get().point })
+          if (e.key === 'Enter' || e.key === ' ')
+            change(spotting ? { quizPin: get().point } : { readPin: get().point })
           else if (xy) {
             const delta = add(scale(f.b.u, xy[0]), scale(f.b.v, xy[1]))
             get().move(limit(add(get().point, scale(delta, e.shiftKey ? 5 : 1)), v))
@@ -303,6 +351,9 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
           data-width={Math.round(f.ww)}
           data-level={Math.round(f.wl)}
           data-highlight={f.selected}
+          data-hover={f.hovered}
+          data-layer={f.style?.mode}
+          data-leaders={tags.entries.map((x) => x.id).join(',')}
         />
         <canvas
           className="overlay"
@@ -311,7 +362,18 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
           data-marks={marks.filter((m) => m.key === markKey(f)).length}
         />
         {pinHere && <span className="read-pin" style={{ left: pinHere[0], top: pinHere[1] }} aria-hidden />}
-        {names && !!d.hovered && hint && <Tooltip name={hint.name} x={hint.pos[0]} y={hint.pos[1]} />}
+        {names && highlighted && hint && (
+          <span role="tooltip" className="tip slice-tip" style={{ left: hint.pos[0], top: hint.pos[1] }}>
+            <b>{highlighted[lang]}</b>
+            {highlighted.latin && <span>{highlighted.latin}</span>}
+            {atlas && (
+              <small>
+                {getGroups(dataset).find((g) => g.id === highlighted.group)?.[lang]} · #{highlighted.id}
+              </small>
+            )}
+            {atlas && <span className="num">RAS {hint.ras} mm</span>}
+          </span>
+        )}
         {error && (
           <p role="alert" className="failure">
             {t(
@@ -321,6 +383,34 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
           </p>
         )}
       </div>
+      {prompt !== undefined && (
+        <button className="drill-return" id="return-drill" onClick={() => change({ right: true })}>
+          <span>{prompt || t('Tự đọc', 'Self-read')}</span>
+          {pin ? t('Đã đặt điểm', 'Point set') : t('Mở câu hỏi', 'Question')} <ChevronRight size={15} />
+        </button>
+      )}
+      {tags.pages > 1 && (
+        <button
+          className="label-pages"
+          title={t('Trang chú thích tiếp', 'Next label page')}
+          onClick={() => pageTo((tags.page + 1) % tags.pages)}
+        >
+          {tags.page + 1} / {tags.pages}
+          <ChevronRight size={13} />
+        </button>
+      )}
+      {transferred && (
+        <span className="transfer-note">
+          {t('T2 · Nhãn từ T1 có thể lệch', 'T2 · T1 labels may differ')}
+          <button
+            className="project-labels"
+            aria-pressed={allowTransfer}
+            onClick={() => change({ projectLabels: !allowTransfer, hovered: 0, labels: true })}
+          >
+            {allowTransfer ? t('Ẩn nhãn chiếu', 'Hide projection') : t('Chiếu nhãn T1', 'Project T1 labels')}
+          </button>
+        </span>
+      )}
     </section>
   )
 }

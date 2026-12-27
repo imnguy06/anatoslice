@@ -33,6 +33,8 @@ export default function PACS() {
   const wl = useStudy((s) => s.presetId),
     marks = useStudy((s) => s.marks)
   const vol = useStudy((s) => activeVolume(s))
+  const dataset = useStudy((s) => s.dataset)
+  const inQuiz = useStudy((s) => s.mode === 'quiz')
   const blind = useStudy(isBlind),
     path = useStudy((s) => (s.mode === 'pathology' ? disease(s.caseId) : undefined))
   const hu = vol?.hu ?? false,
@@ -58,7 +60,9 @@ export default function PACS() {
     <>
       <Split />
       {choices
-        .filter(([k]) => !blind || !['arrow', 'note'].includes(k))
+        .filter(([k]) =>
+          inQuiz ? !['arrow', 'note', 'measure', 'hu'].includes(k) : !blind || !['arrow', 'note'].includes(k),
+        )
         .map(([id, Icon, label]) => (
           <Button
             key={id}
@@ -100,6 +104,15 @@ export default function PACS() {
           )}{' '}
           {path ? (
             !blind && <Notes ids={[path.sourceId]} />
+          ) : !local && !hu && !vol?.partner && !get().volume?.partner ? (
+            <>
+              {vol?.modality} ·{' '}
+              {t(
+                'Tín hiệu tương đối của chuỗi này, không phải HU.',
+                'Relative signal in this sequence, not HU.',
+              )}
+              <Notes ids={dataset.referenceId} />
+            </>
           ) : (
             <>
               {note[lang]}
@@ -131,7 +144,7 @@ export default function PACS() {
         icon={Scan}
         onClick={() => change({ pan: [0, 0], zoom: 1, quarter: 0, flip: false })}
       />
-      {!!marks.length && !blind && (
+      {!!marks.length && !blind && !inQuiz && (
         <>
           <Button
             id="undo"

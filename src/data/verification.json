@@ -1,7 +1,7 @@
 {
   "ts2": {
-    "checked": "2026-12-27T03:50:37.794Z",
-    "fingerprint": "4e71c500987c2c80032a1bc88374042f6b1d4aacbbd36552b091743c32641a0d",
+    "checked": "2026-12-27T04:44:42.970Z",
+    "fingerprint": "ba0fb3fa6aab4486a413f9a2387e3c3ecb850c37fb60a371aa991bdcc1db0f59",
     "url": "https://zenodo.org/records/10047292",
     "crossref": {
       "url": "https://api.crossref.org/works/10.5281/zenodo.10047292",
@@ -42,8 +42,8 @@
     }
   },
   "yhn": {
-    "checked": "2026-12-27T03:50:40.922Z",
-    "fingerprint": "d5c3db3c89c68aa44efecb5527201d7ae3e2902542b3d700fea09946fe1627bf",
+    "checked": "2026-12-27T04:44:43.543Z",
+    "fingerprint": "c51c706188d5a3287c483c12be5af94ec5df22fa8a2539ad37b3b6db3b5fe75f",
     "url": "https://yhn.edu.vn/portals/0/tailieu/chung/cautaocothe/files/basic-html/page1.html",
     "web": {
       "bytes": 8273,
@@ -1106,6 +1106,194 @@
     "web": {
       "bytes": 84246,
       "sha256": "72d76b5e30cc4a4ccb0e5d5e5d61b651f668da89b0176d50299c892b182be9ad"
+    }
+  },
+  "heart-axes": {
+    "checked": "2026-12-27T04:44:45.630Z",
+    "fingerprint": "8cb333d2e09f305e91f46dd45f4fa414395821cac5a6a95c5da098b3d28334a9",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2706116/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.1016/j.acra.2007.05.019",
+      "status": 200
+    },
+    "doi": "10.1016/j.acra.2007.05.019",
+    "title": "Reformatted Four-Chamber and Short-Axis Views of the Heart Using Thin Section (≤2 mm) MDCT Images",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=17707319&retmode=json",
+      "pmid": "17707319",
+      "title": "Reformatted Four-Chamber and Short-Axis Views of the Heart Using Thin Section (</=2 mm) MDCT Images.",
+      "doi": "10.1016/j.acra.2007.05.019"
+    }
+  },
+  "pulmonary-anatomy": {
+    "checked": "2026-12-27T04:44:47.872Z",
+    "fingerprint": "f36ee9dd7d16b82165473bfd67a93dc676e4345fca76a22a13e606ef2cad7797",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6039811/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.21037/cdt.2018.01.04",
+      "status": 200
+    },
+    "doi": "10.21037/cdt.2018.01.04",
+    "title": "Pulmonary vascular anatomy &amp; anatomical variants",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=30057869&retmode=json",
+      "pmid": "30057869",
+      "title": "Pulmonary vascular anatomy & anatomical variants.",
+      "doi": "10.21037/cdt.2018.01.04"
+    }
+  },
+  "mpa-reference": {
+    "checked": "2026-12-27T04:44:50.094Z",
+    "fingerprint": "26f7ac05d73a751fe2fc58a791597ce6a9e064c047be990ce77984b217d59699",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3275437/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.1161/CIRCIMAGING.111.968610",
+      "status": 200,
+      "subtitle": "The Framingham Heart Study"
+    },
+    "doi": "10.1161/circimaging.111.968610",
+    "title": "Reference Values for Normal Pulmonary Artery Dimensions by Noncontrast Cardiac Computed Tomography: The Framingham Heart Study",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=22178898&retmode=json",
+      "pmid": "22178898",
+      "title": "Reference values for normal pulmonary artery dimensions by noncontrast cardiac computed tomography: the Framingham Heart Study.",
+      "doi": "10.1161/CIRCIMAGING.111.968610"
+    }
+  },
+  "ctr-pa": {
+    "checked": "2026-12-27T04:44:52.329Z",
+    "fingerprint": "480a4e32311f20e8b7798430ab2a0e652c1170e6fa5849df043d12d1ad8c0459",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8125954/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.3390/jcm10092016",
+      "status": 200
+    },
+    "doi": "10.3390/jcm10092016",
+    "title": "Radiological Cardiothoracic Ratio in Evidence-Based Medicine",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=34066783&retmode=json",
+      "pmid": "34066783",
+      "title": "Radiological Cardiothoracic Ratio in Evidence-Based Medicine.",
+      "doi": "10.3390/jcm10092016"
+    }
+  },
+  "sternum-ct": {
+    "checked": "2026-12-27T04:44:54.568Z",
+    "fingerprint": "6514d84f5321cf4f81f96bef1d5de247b5323f70c3babdde41082941a38b7d2b",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4931775/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.4103/0971-3026.184407",
+      "status": 200
+    },
+    "doi": "10.4103/0971-3026.184407",
+    "title": "MDCT evaluation of sternal variations: Pictorial essay",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=27413263&retmode=json",
+      "pmid": "27413263",
+      "title": "MDCT evaluation of sternal variations: Pictorial essay.",
+      "doi": "10.4103/0971-3026.184407"
+    }
+  },
+  "oks-paper": {
+    "checked": "2026-12-27T04:44:56.812Z",
+    "fingerprint": "e3c2b0784aafe5c200d4093f622af7641c173a963210fc3c212d0e1144d009e4",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7890148/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.1016/j.dib.2021.106824",
+      "status": 200
+    },
+    "doi": "10.1016/j.dib.2021.106824",
+    "title": "Specimen specific imaging and joint mechanical testing data for next generation virtual knees",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=33659588&retmode=json",
+      "pmid": "33659588",
+      "title": "Specimen specific imaging and joint mechanical testing data for next generation virtual knees.",
+      "doi": "10.1016/j.dib.2021.106824"
+    }
+  },
+  "meniscus-mri": {
+    "checked": "2026-12-27T04:44:59.079Z",
+    "fingerprint": "646a2be5b4ab0830e34aef0d232ce106c1b76a3db5fee66010fda4da37534358",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7571514/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.5114/pjr.2020.99415",
+      "status": 200
+    },
+    "doi": "10.5114/pjr.2020.99415",
+    "title": "Magnetic resonance imaging of the knee",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=33101555&retmode=json",
+      "pmid": "33101555",
+      "title": "Magnetic resonance imaging of the knee.",
+      "doi": "10.5114/pjr.2020.99415"
+    }
+  },
+  "ts1": {
+    "checked": "2026-12-27T04:45:01.346Z",
+    "fingerprint": "58d1b78ec5c74949e549f034df82a9049e92f9164a5d26d6625fbc6bcb2ce0d0",
+    "url": "https://zenodo.org/records/6802614",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.5281/zenodo.6802614",
+      "status": 404
+    },
+    "datacite": {
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.6802614",
+      "status": 200,
+      "license": "https://creativecommons.org/licenses/by/4.0/legalcode"
+    },
+    "doi": "10.5281/zenodo.6802614",
+    "title": "Dataset with segmentations of 104 important anatomical structures in 1204 CT images"
+  },
+  "oks": {
+    "checked": "2026-12-27T04:45:02.887Z",
+    "fingerprint": "76b8c65d133eae974b884a05aaa85ad40a5696424743e984f011fb2d056bf841",
+    "url": "https://doi.org/10.18735/4e78-1311",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.18735/4e78-1311",
+      "status": 404
+    },
+    "datacite": {
+      "url": "https://api.datacite.org/dois/10.18735/4e78-1311",
+      "status": 200,
+      "license": "https://creativecommons.org/licenses/by/4.0/legalcode"
+    },
+    "doi": "10.18735/4e78-1311",
+    "title": "Open Knee(s): Virtual Biomechanical Representations of the Knee Joint"
+  },
+  "pa-film": {
+    "checked": "2026-12-27T04:45:03.440Z",
+    "fingerprint": "a4d3dd60c0139da5a835cf320aafe7f98913b157e9d426952600d987fb07e67b",
+    "url": "https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg",
+    "web": {
+      "bytes": 105222,
+      "sha256": "598c52bb485ef969ad7e555df51e416d3f6b4569836fe83146eeec830d5c96ff"
+    }
+  },
+  "yhn-knee": {
+    "checked": "2026-12-27T04:45:03.515Z",
+    "fingerprint": "bd7fb018308cef633b585b872b4aed9b48c118e88c390ee5c87f4712720f22f3",
+    "url": "https://yhn.edu.vn/portals/0/tailieu/PHCN/giaiphauchucnang/files/basic-html/page124.html",
+    "web": {
+      "bytes": 10176,
+      "sha256": "0ff2312ba7b1882aa162e83f6f98fb5190087caf917851737ea05efb91cab0e5"
+    }
+  },
+  "skimage": {
+    "checked": "2026-12-27T04:45:06.044Z",
+    "fingerprint": "ec821c8a03a3bf35cd7df93f9b9fd8a305f440c0e8a9f65e851dc6da7cd0324f",
+    "url": "https://scikit-image.org/docs/stable/license.html",
+    "web": {
+      "bytes": 27078,
+      "sha256": "40478a9abf15dffc549298aa6dfd445de8fc187e17293181035235f5774957d7"
+    }
+  },
+  "scipy": {
+    "checked": "2026-12-27T04:45:06.074Z",
+    "fingerprint": "49a3f63982f29d83da7387abf2358ec3a5cb31530f5d4772473b1e4cc6f144ef",
+    "url": "https://scipy.org/about/",
+    "web": {
+      "bytes": 22526,
+      "sha256": "05aaed6aa9496e844714f7683de592ce678e3b076be46256119072c71acb7715"
     }
   }
 }

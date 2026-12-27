@@ -64,6 +64,12 @@ export function validateCases(ctx) {
     const release = reviewed.releases.find((x) => x.id === credit.sourceId)
     const what = credit.id
     verify(clean(credit), what + ' contains a patient identifier or prohibited source')
+    if (credit.additionalSource)
+      verify(
+        credit.referenceId?.includes(credit.additionalSource) &&
+          reviewed.releases.some((x) => x.id === credit.additionalSource),
+        what + ' unknown additional source',
+      )
     verify(
       r?.type === 'dataset' &&
         release &&
@@ -146,6 +152,10 @@ export function validateCases(ctx) {
   }
   for (const c of cases) {
     const key = 'pathology ' + c.id
+    verify(
+      Array.isArray(c.referenceIds) && JSON.stringify(c.referenceIds) === JSON.stringify(c.referenceId),
+      key + ' referenceIds must match referenceId',
+    )
     verify(
       bilingual(c.name) &&
         c.name.latin?.trim() &&

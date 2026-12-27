@@ -1,0 +1,37 @@
+[
+  {
+    "id": "mpa",
+    "dataset": "thorax",
+    "labels": [
+      35,
+      69
+    ],
+    "plane": "bifurcation",
+    "title": {
+      "vi": "Đường kính thân động mạch phổi",
+      "en": "Main pulmonary artery diameter"
+    },
+    "vi": "Mốc P90 làm tròn ở người khỏe: nam 29 mm, nữ 27 mm. Nghiên cứu dùng CT tim không cản quang có đồng bộ ECG, đo ngang ở mức chia nhánh động mạch phổi phải. Chưa xác nhận cùng kỹ thuật trên phim này. Không phải ngưỡng chẩn đoán.",
+    "en": "Rounded healthy P90: 29 mm in men, 27 mm in women. The study measured transverse diameter at the right pulmonary artery bifurcation on noncontrast ECG-gated cardiac CT. This scan is not confirmed to match the protocol. Not a diagnostic threshold.",
+    "referenceId": [
+      "mpa-reference",
+      "pulmonary-anatomy",
+      "ts1",
+      "ts2"
+    ]
+  },
+  {
+    "id": "ctr",
+    "dataset": "thorax",
+    "title": {
+      "vi": "Tỷ số tim–lồng ngực",
+      "en": "Cardiothoracic ratio"
+    },
+    "vi": "Trên phim ngực PA: bề ngang lớn nhất của bóng tim chia cho bề ngang trong lớn nhất của lồng ngực. Khoảng tham khảo 0,42–0,50. Không áp dụng cho phim AP hoặc ảnh chiếu mô phỏng; không dùng riêng lẻ để kết luận bệnh.",
+    "en": "PA chest film: divide maximum transverse cardiac width by maximum inner thoracic width. Reference interval 0.42–0.50. Not applicable to AP or simulated projections. Not diagnostic in isolation.",
+    "referenceId": [
+      "ctr-pa",
+      "pa-film"
+    ]
+  }
+]

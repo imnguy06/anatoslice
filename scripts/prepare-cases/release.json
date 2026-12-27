@@ -1,14 +1,29 @@
 {
   "checked": "2026-12-27",
-  "scope": "Public, de-identified releases only. Build checks NIfTI headers/extensions, mesh attributes, lossless WebP chunks, hashes and the pixel screen. Visual spot check: ten levels per full sequence including end planes, all four stills, plus every candidate in docs/qa/pixels.json. No visible identifying text in those views. OCR misses are possible. Not a clinical privacy certification.",
+  "scope": "Public, de-identified releases only. Build checks NIfTI headers/extensions, mesh attributes, lossless WebP chunks, hashes and the pixel screen. Visual spot check: ten levels per full sequence including end planes, all five stills (PA has Dx/Sin side markers), plus every candidate in docs/qa/pixels.json. No visible identifying text in those views. OCR misses are possible. Not a clinical privacy certification.",
   "pixelReview": {
     "reviewed": "2026-12-27",
     "disposition": "Inspected the 11 flagged frames in grayscale, including the edges. No burned-in names, IDs, dates or other text visible. No redaction needed. Only the one-based slice indices are retained.",
     "cleared": {
-      "volumes/brain/T1.e2a9770a8f.nii.gz": [17, 65, 101, 105, 109, 113, 117],
-      "volumes/brain/T2.8805d1b7ef.nii.gz": [40],
-      "volumes/thorax/ct.0fd9707726.nii.gz": [151],
-      "cases/glioma/t1_c.2e83be9f55.nii.gz": [70, 74]
+      "volumes/brain/T1.e2a9770a8f.nii.gz": [
+        17,
+        65,
+        101,
+        105,
+        109,
+        113,
+        117
+      ],
+      "volumes/brain/T2.8805d1b7ef.nii.gz": [
+        40
+      ],
+      "volumes/thorax/ct.0fd9707726.nii.gz": [
+        151
+      ],
+      "cases/glioma/t1_c.2e83be9f55.nii.gz": [
+        70,
+        74
+      ]
     }
   },
   "releases": [
@@ -77,13 +92,31 @@
       "license": "Public domain",
       "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_the_pelvis_of_an_18_year_old_male_-_case_3_-_anteroposterior.jpg",
       "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "ts1",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/6802614",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "oks",
+      "license": "CC BY 4.0",
+      "url": "https://doi.org/10.18735/4e78-1311",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "pa-film",
+      "license": "CC0 1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     }
   ],
   "files": {
     "abdomen": {
       "study": "s0193",
       "type": "volume",
-      "manifestSha256": "7a804c77e7631b2c5362e4bdde6fbdd58549fa367b6704b305ce7ae9a5952441"
+      "manifestSha256": "135239da0c80ecbb3d88e14ec1c9a136de1a9de3ae06acb35e921e2b560c33d9"
     },
     "brain": {
       "study": "ICBM152-2009c-sym",
@@ -108,7 +141,7 @@
     "thorax": {
       "study": "s0372",
       "type": "volume",
-      "manifestSha256": "3c9b26756a86ca7b03bdc0dcd28e9bdc7da58db2be7927448dae353fd861227f"
+      "manifestSha256": "601b205cdf8085b27188ac4fe722b9018c30a31fbfc631da83b2c01027c95b9f"
     },
     "cox": {
       "study": "s0193",
@@ -150,6 +183,21 @@
     "xray/normal-hip": {
       "type": "still",
       "sha256": "7477f0462bb63aaa1315c5c6e8389dbab0c19a946f0b0e3ae341cea776e9adf9"
+    },
+    "cervical": {
+      "study": "s0021",
+      "type": "volume",
+      "manifestSha256": "7468c13410f106e15e27d8c7c25fa8fcf4b2995df41e0f57d5849e91ae916cc7"
+    },
+    "knee": {
+      "study": "oks001",
+      "type": "volume",
+      "manifestSha256": "dc583fa89a09ed2c7ace6c38a22a62fb80f8c09142b9640e10c2f4fca225b704"
+    },
+    "xray/pa": {
+      "study": "Commons 61738612",
+      "type": "PA",
+      "sha256": "168e2cb751a3c8e55cda36ce748de08e30ddc03f58c81626ac88bfb8a219121f"
     }
   }
 }
