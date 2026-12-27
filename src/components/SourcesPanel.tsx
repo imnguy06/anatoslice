@@ -382,8 +382,8 @@ export function Credits() {
         </p>
         <h3>{t('Mã nguồn và thiết kế', 'Software and design')}</h3>
         <p>
-          AnatoSlice · MIT. React, Three.js, NiiVue, dicom-parser, Lucide. Inter &amp; IBM Plex Mono · SIL
-          Open Font License.{' '}
+          AnatoSlice · MIT. Cornerstone3D 5.29.8 · MIT. vtk.js 36.4.1 · BSD-3-Clause. React, Three.js, NiiVue,
+          dicom-parser, Lucide. Inter &amp; IBM Plex Mono · SIL Open Font License.{' '}
           {import.meta.env.PROD && (
             <a {...ext} href={asset('third-party.txt')}>
               {t('Toàn văn giấy phép', 'Full license text')}

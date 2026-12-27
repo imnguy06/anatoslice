@@ -1,0 +1,33 @@
+{
+  "id": "cases-webgl",
+  "args": [
+    "npm",
+    "run",
+    "check:pathology",
+    "--",
+    "http://127.0.0.1:4173/anatoslice/",
+    "--webgl"
+  ],
+  "startedUTC": "2026-12-27T13:32:31.277Z",
+  "endedUTC": "2026-12-27T13:36:46.846Z",
+  "indexSha256": "f3705ac4352ce4a5c4a32075af014e633a5e9163b0872e8e596ae44df99a6f53",
+  "code": 0,
+  "lines": [
+    "> anatoslice@1.0.0 check:pathology",
+    "> node scripts/check-pathology.mjs http://127.0.0.1:4173/anatoslice/ --webgl",
+    "",
+    "PASS: Organ groups, accents, modality, difficulty, no matches, reset, VI and EN",
+    "PASS: stroke: plane drag, wheel, W/L, measurement, lesion layer, control, checklist, self-read and return",
+    "PASS: glioma: plane drag, wheel, W/L, measurement, lesion layer, control, checklist, self-read and return",
+    "PASS: pleural: plane drag, wheel, W/L, measurement, lesion layer, control, checklist, self-read and return",
+    "PASS: pericardial: plane drag, wheel, W/L, measurement, lesion layer, control, checklist, self-read and return",
+    "PASS: renal: plane drag, wheel, W/L, measurement, lesion layer, control, checklist, self-read and return",
+    "PASS: pdac: plane drag, wheel, W/L, measurement, lesion layer, control, checklist, self-read and return",
+    "PASS: neck: real still, 3D illustration, zoom only, lesion hint, control, checklist, self-read and return",
+    "PASS: cox: real still, 3D illustration, zoom only, lesion hint, control, checklist, self-read and return",
+    "PASS: All primary and control credits: author, original, ID, edits, license, access date",
+    "PASS: Miss and 10-minute review record, checklist persisted, reload, errors-only retry, correct answer clears queue",
+    "PASS: Blind practice opens from header and returns to the original atlas",
+    "OK: 12 checks; 8 cases; 0 issues"
+  ]
+}

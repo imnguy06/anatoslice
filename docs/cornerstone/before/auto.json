@@ -1,0 +1,56 @@
+{
+  "root": "http://127.0.0.1:4230/anatoslice/",
+  "dataset": "thorax",
+  "area": "anatomy",
+  "modality": "CT",
+  "axis": "axial",
+  "labels": false,
+  "mode": "native",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "browser": "159.0.8154.6",
+  "measuredUTC": "2026-12-27T14:02:22.044Z",
+  "homeToFullMs": 2315,
+  "renderer": "CPU depth + Canvas 2D",
+  "loadToFullMs": 2315,
+  "wheel": {
+    "synchronizedUpdates": 80,
+    "slicesPerUpdate": 1,
+    "commitMs": {
+      "median": 10.9,
+      "p95": 19.5,
+      "max": 24.9,
+      "atLeast50ms": 0
+    },
+    "throughNextRafMs": {
+      "median": 16.6,
+      "p95": 22.1,
+      "max": 33,
+      "atLeast50ms": 0
+    },
+    "updatesPerSecond": 56.99,
+    "minIndex": 114,
+    "maxIndex": 134
+  },
+  "drag": {
+    "synchronizedUpdates": 80,
+    "slicesPerUpdate": 1,
+    "commitMs": {
+      "median": 11.7,
+      "p95": 18.7,
+      "max": 32.4,
+      "atLeast50ms": 0
+    },
+    "throughNextRafMs": {
+      "median": 16.6,
+      "p95": 23.2,
+      "max": 46,
+      "atLeast50ms": 0
+    },
+    "updatesPerSecond": 56.66,
+    "minIndex": 114,
+    "maxIndex": 134
+  }
+}

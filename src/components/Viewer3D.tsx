@@ -1,9 +1,5 @@
-import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import type { ThreeEvent } from '@react-three/fiber'
-import { OrbitControls, DragControls } from '@react-three/drei'
-import type { OrbitControls as Orbit } from 'three-stdlib'
-import * as T from 'three'
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import type * as T from 'three'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { PointerEvent as PointEvent } from 'react'
 import {
   Box,
@@ -17,15 +13,15 @@ import {
   MapPin,
 } from 'lucide-react'
 import { change, coalesce, get, step, shownames, useStudy, useText } from '../stores/study'
-import { capVertex, capFragment, maskTexture, lut, rotation, unpackMesh, vec } from '../lib/mesh'
+import { unpackMesh, vec } from '../lib/mesh'
 import type { Part } from '../lib/mesh'
-import { add, sub, dot, scale, clamp, midpoint, bounds, plane, unproject, voxelToWorld } from '../lib/space'
+import { add, scale, clamp, plane, unproject, voxelToWorld } from '../lib/space'
 import { navigateTo } from '../stores/section'
 import type { V, Angles, Plane } from '../lib/space'
 import type { Volume } from '../lib/volume'
 import { labelAt } from '../lib/volume'
 import { Button, Pop, PaneTitle, Tooltip } from './ui'
-import CpuModel from './CpuModel'
+import ModelCanvas from './CpuModel'
 
 type Camera = T.OrthographicCamera
 type Projection = { cam: Camera; w: number; h: number }
@@ -33,259 +29,6 @@ type XY = [number, number]
 const project3 = (p: V, { cam, w, h }: Projection): XY => {
   const r = vec(p).project(cam)
   return [(1 + r.x) * 0.5 * w, (1 - r.y) * 0.5 * h]
-}
-const vec3 = (v: T.Vector3): V => v.toArray() as V
-function CameraRig({ v, onFrame }: { v: Volume; onFrame: (p: Projection) => void }) {
-  const controls = useRef<Orbit>(null)
-  const { camera, size, invalidate } = useThree()
-  const cam = camera as Camera
-  const reset = useStudy((s) => s.resetTick),
-    focus = useStudy((s) => s.focusTick)
-  const flying = useRef<{ from: T.Vector3; to: T.Vector3; zoom: number; t0: number } | null>(null)
-  const mid = useMemo(() => vec(midpoint(v)), [v])
-  const last = useRef('')
-  const fit = Math.min(size.width / (bounds(v)[0] * 1.215), size.height / (bounds(v)[2] * 1.28))
-  useLayoutEffect(() => {
-    cam.up.set(0, 0, 1)
-    cam.position.copy(mid).add(new T.Vector3(194, 820, 305))
-    cam.zoom = fit
-    cam.lookAt(mid)
-    cam.updateProjectionMatrix()
-    cam.updateMatrixWorld()
-    controls.current?.target.copy(mid)
-    controls.current?.update()
-    flying.current = null
-    invalidate()
-  }, [mid, reset, fit, cam, invalidate])
-  const lastFocus = useRef(focus)
-  useLayoutEffect(() => {
-    if (lastFocus.current === focus || !controls.current) return
-    lastFocus.current = focus
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    flying.current = {
-      from: controls.current.target.clone(),
-      to: vec(get().point),
-      zoom: cam.zoom,
-      t0: performance.now() - (motion ? 500 : 0),
-    }
-    invalidate()
-  }, [focus, invalidate, cam])
-  useFrame(() => {
-    const fly = flying.current,
-      o = controls.current
-    if (fly && o) {
-      const t = clamp((performance.now() - fly.t0) / 200, 0, 1)
-      const eased = 1 - Math.pow(1 - t, 3)
-      const target = fly.from.clone().lerp(fly.to, eased)
-      cam.position.add(target.clone().sub(o.target))
-      o.target.copy(target)
-      cam.zoom = T.MathUtils.lerp(fly.zoom, fit * 1.35, eased)
-      cam.updateProjectionMatrix()
-      o.update()
-      if (t < 1) invalidate()
-      else flying.current = null
-    }
-    cam.updateMatrixWorld()
-    const key = cam.matrixWorld.elements.join(',') + ':' + cam.zoom + ':' + size.width + ':' + size.height
-    if (last.current !== key) {
-      last.current = key
-      onFrame({ cam: cam.clone(), w: size.width, h: size.height })
-    }
-  })
-  return (
-    <OrbitControls
-      ref={controls}
-      makeDefault
-      enableDamping
-      dampingFactor={0.22}
-      onStart={() => {
-        flying.current = null
-      }}
-      minZoom={fit * 0.4}
-      maxZoom={fit * 6}
-      zoomSpeed={0.88}
-      rotateSpeed={0.78}
-      touches={{ ONE: T.TOUCH.ROTATE, TWO: T.TOUCH.DOLLY_PAN }}
-      mouseButtons={{ LEFT: T.MOUSE.ROTATE, MIDDLE: T.MOUSE.DOLLY, RIGHT: T.MOUSE.PAN }}
-    />
-  )
-}
-function Parts({ parts, b }: { parts: Part[]; b: Plane }) {
-  const items = useStudy((s) => s.items),
-    clip = useStudy((s) => s.clip),
-    side = useStudy((s) => s.cutSide)
-  const alpha = useStudy((s) => s.alpha),
-    hidden = useStudy((s) => s.hidden)
-  const hovered = useStudy((s) => s.hovered),
-    selected = useStudy((s) => s.selected)
-  const dim = useStudy(
-    (s) =>
-      s.lock &&
-      !!s.selected &&
-      shownames(s) &&
-      (s.mode === 'explore' || s.mode === 'check') &&
-      !s.hidden.includes(s.selected),
-  )
-  const c = useMemo(() => {
-    const p = new T.Plane().setFromNormalAndCoplanarPoint(vec(b.n).multiplyScalar(side), vec(b.center))
-    return [[p], [p.clone().negate()]]
-  }, [b, side])
-  const visible = (p: V) => clip !== 'cut' || dot(sub(p, b.center), b.n) * side >= -0.1
-  return (
-    <group>
-      <hemisphereLight args={['#fffcf9', '#666575', 1.2]} />
-      <directionalLight position={[420, 750, 870]} intensity={1.68} color="#fff6ef" />
-      <directionalLight position={[-360, 240, 250]} intensity={0.57} color="#e8f3ff" />
-      <directionalLight position={[85, -200, 560]} intensity={1.6} />
-      {parts.map(({ geometry, id }) => {
-        const item = items.find((s) => s.id === id)
-        if (!item || hidden.includes(id)) return null
-        const opacity = alpha[item.group] ?? 1,
-          active = id === selected,
-          hot = hovered === id
-        if (!opacity) return null
-        const a = active || hot ? Math.max(0.85, opacity) : opacity * (dim ? 0.43 : 1)
-        // A translucent foreground (e.g. ribs) should not steal a click from
-        // a solid organ on the same ray. Match the CPU depth picker.
-        const stronger = (hits: ThreeEvent<MouseEvent>['intersections']) =>
-          opacity < 0.5 &&
-          !active &&
-          hits.some((hit) => hit.object.userData.pickAlpha >= 0.5 && visible(vec3(hit.point)))
-        const emission = hot
-          ? '#237668'
-          : active
-            ? item.dataset === 'thorax'
-              ? '#7b3d25'
-              : '#0c4b41'
-            : '#000000'
-        return (
-          <group
-            key={id}
-            onClick={(e: ThreeEvent<MouseEvent>) => {
-              if (e.delta > 4 || e.button !== 0 || !visible(vec3(e.point)) || stronger(e.intersections))
-                return
-              e.stopPropagation()
-              get().move(vec3(e.point), true, id)
-            }}
-            onPointerMove={(e: ThreeEvent<PointerEvent>) => {
-              if (e.buttons || !visible(vec3(e.point)) || stronger(e.intersections)) return
-              e.stopPropagation()
-              if (get().hovered !== id) change({ hovered: id })
-            }}
-            onPointerOut={() => {
-              if (get().hovered === id) change({ hovered: 0 })
-            }}
-          >
-            <mesh
-              geometry={geometry}
-              userData={{ pickAlpha: active ? 1 : opacity }}
-              renderOrder={a === 1 ? 0 : 3}
-            >
-              <meshPhongMaterial
-                color={item.color}
-                side={T.DoubleSide}
-                forceSinglePass
-                clippingPlanes={clip === 'solid' ? null : c[0]}
-                shininess={20}
-                specular="#25282b"
-                transparent={a < 1}
-                depthWrite={a === 1}
-                opacity={a}
-                emissive={emission}
-                emissiveIntensity={hot ? 0.7 : 1}
-              />
-            </mesh>
-            {clip === 'context' && (
-              <mesh
-                geometry={geometry}
-                userData={{ pickAlpha: active ? 1 : opacity }}
-                renderOrder={active ? 6 : a < 1 ? 5 : 4}
-              >
-                <meshPhongMaterial
-                  color={item.color}
-                  side={T.FrontSide}
-                  shininess={22}
-                  specular="#29272a"
-                  clippingPlanes={c[1]}
-                  transparent
-                  depthWrite={false}
-                  opacity={a * (active || hot ? 0.94 : 0.64)}
-                  emissive={emission}
-                />
-              </mesh>
-            )}
-          </group>
-        )
-      })}
-    </group>
-  )
-}
-function Section({ v, b }: { v: Volume; b: Plane }) {
-  const items = useStudy((s) => s.items),
-    hidden = useStudy((s) => s.hidden),
-    alpha = useStudy((s) => s.alpha)
-  const clip = useStudy((s) => s.clip),
-    selected = useStudy((s) => s.selected)
-  const visible = useStudy((s) => s.planeVisible)
-  const map = useMemo(() => maskTexture(v), [v])
-  const colors = useMemo(() => lut(items, hidden, alpha, selected), [items, hidden, alpha, selected])
-  useEffect(() => () => map.dispose(), [map])
-  useEffect(() => () => colors.dispose(), [colors])
-  const params = useMemo(
-    () => ({
-      mask: { value: map },
-      colors: { value: colors },
-      spacing: { value: vec(v.spacing) },
-      dims: { value: vec(v.dims) },
-      cut: { value: clip === 'solid' ? 0 : 1 },
-    }),
-    [map, colors, v, clip],
-  )
-  const q = rotation(b)
-  const drag = useRef({ p: b.index, moving: false })
-  const move = useMemo(() => coalesce((i: number) => get().setSlice(i)), [])
-  useEffect(() => () => move.cancel(), [move])
-  // Drei translates in the camera plane. Project its motion on n for arbitrary obliques.
-  if (!visible) return null
-  return (
-    <DragControls
-      autoTransform={false}
-      onDragStart={() => {
-        drag.current = { p: b.index, moving: false }
-      }}
-      onDrag={(_m, _d, _w, delta) => {
-        const d = dot(vec3(new T.Vector3().setFromMatrixPosition(delta)), b.n)
-        if (Math.abs(d) > 0.5) drag.current.moving = true
-        move(Math.round(drag.current.p + d / b.step))
-      }}
-    >
-      <mesh
-        position={b.center}
-        quaternion={q}
-        renderOrder={2}
-        onClick={(e) => {
-          if (e.delta > 4 || e.button !== 0) return
-          const p = vec3(e.point),
-            id = labelAt(v, p)
-          if (id && !get().hidden.includes(id)) {
-            e.stopPropagation()
-            get().move(p, true, id)
-          }
-        }}
-      >
-        <planeGeometry args={[b.width, b.height]} />
-        <shaderMaterial
-          transparent
-          side={T.DoubleSide}
-          forceSinglePass
-          depthWrite={false}
-          uniforms={params}
-          vertexShader={capVertex}
-          fragmentShader={capFragment}
-        />
-      </mesh>
-    </DragControls>
-  )
 }
 function Overlay({ proj, b }: { proj: Projection; b: Plane }) {
   const t = useText(),
@@ -581,7 +324,7 @@ export default function Viewer3D({ v }: { v: Volume }) {
         />
       </PaneTitle>
       <div
-        className="stage3"
+        className="stage3 viewport-element"
         onContextMenu={(e) => e.preventDefault()}
         onPointerLeave={() => {
           change({ hovered: 0 })
@@ -593,30 +336,7 @@ export default function Viewer3D({ v }: { v: Volume }) {
           setCursor([clamp(e.clientX - rect.left + 10, 5, rect.width - 174), e.clientY - rect.top + 14])
         }}
       >
-        {low ? (
-          <CpuModel v={v} parts={parts} b={b} onFrame={onFrame} />
-        ) : (
-          <Canvas
-            orthographic
-            frameloop="demand"
-            dpr={[1, 1.55]}
-            camera={{ near: 0.5, far: 3000, up: [0, 0, 1] }}
-            gl={{
-              alpha: true,
-              antialias: true,
-              powerPreference: 'high-performance',
-              localClippingEnabled: true,
-            }}
-            onCreated={({ gl }) => {
-              gl.localClippingEnabled = true
-              gl.toneMapping = T.NoToneMapping
-            }}
-          >
-            <CameraRig v={v} onFrame={onFrame} />
-            <Parts parts={parts} b={b} />
-            <Section v={v} b={b} />
-          </Canvas>
-        )}
+        <ModelCanvas key={low ? 'cpu' : 'gpu'} v={v} parts={parts} b={b} onFrame={onFrame} low={low} />
         {proj && <Overlay proj={proj} b={b} />}
         {hover && cursor[0] > 0 && <Tooltip name={hover} x={cursor[0]} y={cursor[1]} />}
         {!v.meta?.illustration && (

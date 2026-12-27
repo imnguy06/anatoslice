@@ -1,7 +1,7 @@
 // Check one real browser pick for every atlas label, without importing the
 // viewer or its store. A successful match is not a clinical validation.
 import assert from 'node:assert/strict'
-import { readFile, readdir, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { gunzipSync } from 'node:zlib'
 import { chromium } from 'playwright'
 
@@ -14,8 +14,19 @@ const studies = await Promise.all(files.map((f) => json(dir + f)))
 const labels = (await json('src/data/structures.json')).concat(studies.flatMap((d) => d.items ?? []))
 const sources = await json('src/data/references.json')
 const viewport = { width: 1680, height: 990 }
-const browser = await chromium.launch({ args: ['--disable-gpu', '--no-sandbox'] })
+const cornerstone = args.includes('--cornerstone')
+const browser = await chromium.launch({
+  args: cornerstone
+    ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox']
+    : ['--disable-gpu', '--no-sandbox'],
+})
 const page = await browser.newPage({ viewport, reducedMotion: 'reduce' })
+if (cornerstone) {
+  // Software WebGL can block several frames in a row on a two-vCPU VM.
+  // This checks correctness, not latency; use check-migration for timings.
+  page.setDefaultTimeout(90000)
+  await page.addInitScript(() => localStorage.setItem('anato.v1.renderer', '"gpu"'))
+}
 const errors = []
 page.on('pageerror', (err) => errors.push(err.message))
 page.on('request', (r) => {
@@ -25,7 +36,7 @@ page.on('response', (r) => {
   if (r.status() >= 400) errors.push(r.status() + ' ' + r.url())
 })
 const loc = (s) => page.locator(s).first()
-const visible = (s, timeout = 15000) => loc(s).waitFor({ state: 'visible', timeout })
+const visible = (s, timeout = cornerstone ? 90000 : 15000) => loc(s).waitFor({ state: 'visible', timeout })
 const read = (s) => loc(s).textContent()
 const result = {
   root,
@@ -33,7 +44,9 @@ const result = {
   viewport,
   startedUTC: new Date().toISOString(),
   scope:
-    'Automated CPU browser test. One anchor per dataset/ID, not all boundaries or voxels. No medical review implied.',
+    'Automated ' +
+    (cornerstone ? 'Cornerstone3D (SwiftShader)' : 'CPU') +
+    ' browser test. One anchor per dataset/ID, not all boundaries or voxels. No medical review implied.',
   assertions: [
     'Manifest point belongs to this label in the packaged uint8 NIfTI mask.',
     'Search and focus by name; complete set of IDs in the current section equals a direct voxel scan.',
@@ -123,6 +136,10 @@ async function check(d, first) {
       assert.equal(number, '[' + (idx + 1) + ']', key + ' inline number')
     }
     assert.equal(await read('.marker-label'), item.vi, key + ' 3D')
+    if (cornerstone) {
+      await visible('.scan[data-engine=cornerstone][data-quality=full][data-drawn="' + index + '"]')
+      await visible('.stage3 canvas[data-engine=cornerstone][data-composed="' + index + '"]')
+    }
     rows.push({
       labelId: o.id,
       point: o.point,
@@ -146,7 +163,13 @@ try {
   result.passed = result.studies.reduce((n, d) => n + d.rows.length, 0)
   assert.equal(result.passed, labels.length)
   result.completedUTC = new Date().toISOString()
-  if (args.includes('--save')) {
+  if (cornerstone) {
+    const baseline = await json('docs/qa/live-anchors.json')
+    assert.deepEqual(result.studies, baseline.studies, 'Mismatch with the approved per-label browser record')
+    await mkdir('.cache/cs3d/post', { recursive: true })
+    await writeFile('.cache/cs3d/post/picks.json', JSON.stringify(result, null, 2) + '\n')
+    console.log('PASS all Cornerstone anchors match docs/qa/live-anchors.json')
+  } else if (args.includes('--save')) {
     const live = new URL(root).hostname.endsWith('.github.io')
     await writeFile(
       'docs/qa/' + (live ? 'live-' : '') + 'anchors.json',

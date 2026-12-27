@@ -18,6 +18,8 @@ for (const path of [
   'node_modules/dicom-parser/LICENSE',
   'node_modules/jpeg-lossless-decoder-js/LICENSE',
   'node_modules/@cornerstonejs/codec-charls/LICENSE',
+  'licenses/Cornerstone3D.txt',
+  'node_modules/@kitware/vtk.js/LICENSE',
   ...'Inter IBM-Plex-Mono NiiVue react-three-fiber maath Apache-2.0 CornerstoneCodecs CharLS OpenJPEG libjpeg-turbo IJG'
     .split(' ')
     .map((id) => 'licenses/' + id + '.txt'),

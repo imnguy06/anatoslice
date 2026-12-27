@@ -1,0 +1,111 @@
+{
+  "chromium": "159.0.8154.6",
+  "timeUTC": "2026-12-27T14:03:26.988Z",
+  "ct": "volumes/thorax/ct.0fd9707726.nii.gz",
+  "total": 12425067,
+  "steps": [
+    {
+      "name": "00-preview",
+      "bytes": 0,
+      "slices": 0,
+      "quality": "low",
+      "drawn": "114",
+      "selected": "8",
+      "engine": "cornerstone",
+      "hash": "515cd018419dd9fe0c06e7de61d92574f6ad5b95d95ecef0eceafebfff2e2f7c"
+    },
+    {
+      "name": "01-before-target",
+      "bytes": 2485013,
+      "slices": 43,
+      "quality": "low",
+      "drawn": "114",
+      "selected": "8",
+      "engine": "cornerstone",
+      "hash": "515cd018419dd9fe0c06e7de61d92574f6ad5b95d95ecef0eceafebfff2e2f7c"
+    },
+    {
+      "name": "02-after-target",
+      "bytes": 9940054,
+      "slices": 167,
+      "quality": "low",
+      "drawn": "114",
+      "selected": "8",
+      "engine": "cornerstone",
+      "hash": "d4fc8100095f3fa06f4fef80cf3695a8d9a6ac8339fecb71b1870a4b611fb543"
+    },
+    {
+      "name": "03-complete",
+      "bytes": 12425067,
+      "slices": 211,
+      "quality": "full",
+      "drawn": "114",
+      "selected": "8",
+      "engine": "cornerstone",
+      "hash": "f233abfa4ae04b40aab7c80e4398275517a835cd69669872464b58dde3e24b8d"
+    }
+  ],
+  "expectedContextLossWarnings": [
+    "CornerstoneRender: WebGL context lost (renderingEngine=anatoslice, context=0)",
+    "Cornerstone3D: switching to the CPU renderer Error: WebGL context lost"
+  ],
+  "errors": [],
+  "partialDifferenceBytes": 0,
+  "uploads": [
+    {
+      "start": 0,
+      "depth": 211
+    },
+    {
+      "start": 0,
+      "depth": 211
+    },
+    {
+      "start": 11,
+      "depth": 32
+    },
+    {
+      "start": 43,
+      "depth": 29
+    },
+    {
+      "start": 72,
+      "depth": 69
+    },
+    {
+      "start": 141,
+      "depth": 26
+    },
+    {
+      "start": 0,
+      "depth": 211
+    }
+  ],
+  "aborted": true,
+  "gridsAfterSwitch": 2,
+  "runtime": [
+    "volume3d",
+    "orthographic"
+  ],
+  "gridContextsThroughLessonSwitch": 1,
+  "planes": [
+    "volume3d",
+    "axial",
+    "coronal",
+    "sagittal"
+  ],
+  "attributes": {
+    "alpha": true,
+    "antialias": true,
+    "depth": true,
+    "desynchronized": false,
+    "failIfMajorPerformanceCaveat": false,
+    "powerPreference": "high-performance",
+    "premultipliedAlpha": true,
+    "preserveDrawingBuffer": false,
+    "stencil": false,
+    "xrCompatible": false
+  },
+  "cpuAfterLoss": "181",
+  "resumed": "181"
+}

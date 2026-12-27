@@ -1,0 +1,34 @@
+{
+  "id": "pacs-cpu",
+  "args": [
+    "npm",
+    "run",
+    "smoke",
+    "--",
+    "http://127.0.0.1:4173/anatoslice/"
+  ],
+  "startedUTC": "2026-12-27T14:02:46.604Z",
+  "endedUTC": "2026-12-27T14:03:24.628Z",
+  "indexSha256": "f3705ac4352ce4a5c4a32075af014e633a5e9163b0872e8e596ae44df99a6f53",
+  "code": 0,
+  "lines": [
+    "> anatoslice@1.0.0 smoke",
+    "> node scripts/smoke.mjs http://127.0.0.1:4173/anatoslice/",
+    "",
+    "PASS: CT changes on wheel, handle on scroll, true oblique and keyboard axis changes",
+    "PASS: CT to 3D and 3D to CT selection, labels, clipping mode",
+    "PASS: MPR, Latin search, debug overlay, VI/EN",
+    "PASS: Synced dual windows with independent drag and preset W/L",
+    "PASS: Measurements, HU, notes, arrows, undo, PNG, persistent marks and relocation",
+    "PASS: Quiz, saved progress, checklist, 83 references, PubMed search, credits",
+    "PASS: Offline reload and both lesion CTs with independent reference volume",
+    "PASS: Whole-volume CT projections at 0/45/90 degrees, overlapping labels and DRR checklist",
+    "PASS: MRI T1/T2 matched grid, units, W/L swap and reset, scroll and signal checklist",
+    "PASS: Abdomen/pelvis CT, renal lesion, separate control study, return to thorax",
+    "PASS: Local CT/MR: refused insufficient overlap, required registration consent, swapped and reset paired windows",
+    "PASS: Browser worker: RLE, JPEG-LS, JPEG 2000, JPEG Lossless, baseline, NIfTI-2 and paired NIfTI-1; no persisted files",
+    "PASS: Offline drag/drop, explicit consent, no atlas on private film, no persisted local notes",
+    "PASS: Phone, tablet and desktop bounds, panels and guide",
+    "OK: 113 unique HTTP URLs, no status >=400, page errors, third-party requests or uploads"
+  ]
+}

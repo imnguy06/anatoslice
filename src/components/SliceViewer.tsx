@@ -11,8 +11,10 @@ import { identityTilt, linearIndex, clamp, relative, dot, sub, limit, add, scale
 import { disease, mapControl } from '../lib/pathology'
 import type { Axis } from '../lib/space'
 import { labelAt, scalar, units } from '../lib/volume'
+import { observeSlices, sourceAt } from '../lib/slices'
 import type { Volume } from '../lib/volume'
-import { createRenderer, frame, toWorld, toScreen } from '../lib/reslice'
+import { frame, toWorld, toScreen } from '../lib/reslice'
+import { useCore } from '../lib/cornerstone/load'
 import { fastSlice } from '../lib/fast'
 import type { XY } from '../lib/reslice'
 import { drawOverlay } from '../lib/overlay'
@@ -32,7 +34,7 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
   const [w, h] = useSize()
   const overlay = useRef<HTMLCanvasElement>(null),
     canvas = useRef<HTMLCanvasElement>(null)
-  const renderer = useRef<ReturnType<typeof createRenderer> | null>(null)
+  const renderer = useRef<{ render: (f: Frame, dpr: number) => void; dispose: () => void } | null>(null)
   const [error, fail] = useState(false),
     [hint, setHint] = useState<{ id: number; pos: XY; ras: string } | null>(null)
   const inQuiz = useStudy((s) => s.mode === 'quiz')
@@ -91,6 +93,7 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
     tool = useStudy((s) => s.tool),
     low = useStudy((s) => s.low)
   const mpr = useStudy((s) => s.layout === 'mpr')
+  const core = useCore(low)
   const isCase = useStudy((s) => s.mode === 'cases' && s.caseReady)
   const main = useStudy((s) => s.volume)
   const ref = name === 'reference'
@@ -126,10 +129,10 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
   useLayoutEffect(() => {
     const el = canvas.current!
     try {
-      renderer.current = low ? fastSlice(el, v) : createRenderer(el, v)
+      renderer.current = low ? fastSlice(el, v) : (core?.film(el, name, f) ?? null)
       fail(false)
     } catch (err) {
-      if (!low) change({ low: true })
+      if (!low) core?.fallback(err)
       else {
         console.error(err)
         fail(true)
@@ -139,18 +142,35 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
       renderer.current?.dispose()
       renderer.current = null
     }
-  }, [v, low])
+  }, [v, low, core, name, axis])
   useLayoutEffect(() => {
     if (!f.w || !f.h || !renderer.current) return
-    renderer.current.render(f, dpr)
-    canvas.current!.dataset.drawn = String(f.b.index)
-  }, [dpr, f, low])
+    try {
+      renderer.current.render(f, dpr)
+      if (low) canvas.current!.dataset.drawn = String(f.b.index)
+    } catch (error) {
+      if (core) core.fallback(error)
+      else throw error
+    }
+  }, [dpr, f, low, core])
   useLayoutEffect(() => {
     if (!f.w || !f.h) return
-    drawOverlay(overlay.current!, dpr, f)
-    paintLeaders(overlay.current!.getContext('2d')!, tags, f.selected, f.hovered)
-    paintMarks(overlay.current!, dpr, f, draft ? [...marks, draft] : marks)
-  }, [dpr, f, marks, draft, tags])
+    const draw = () => {
+      drawOverlay(overlay.current!, dpr, f)
+      paintLeaders(overlay.current!.getContext('2d')!, tags, f.selected, f.hovered)
+      paintMarks(overlay.current!, dpr, f, draft ? [...marks, draft] : marks)
+    }
+    draw()
+    if (low || v.quality === 'full') return
+    let current = sourceAt(v.image, f.point)
+    return observeSlices(v.image, () => {
+      const next = sourceAt(v.image, f.point)
+      if (current !== next) {
+        current = next
+        draw()
+      }
+    })
+  }, [dpr, f, marks, draft, tags, v, low])
   useEffect(() => {
     const container = h.current!
     const scroll = (e: WheelEvent) => {
@@ -300,7 +320,7 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
         />
       </PaneTitle>
       <div
-        className={'image-area ' + tool}
+        className={'image-area viewport-element ' + tool}
         tabIndex={pointing && !ref ? 0 : undefined}
         aria-label={
           pointing && !ref
@@ -340,7 +360,7 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
       >
         <canvas
           key={low ? 'cpu' : 'gpu'}
-          className="scan"
+          className="scan cornerstone-canvas"
           ref={canvas}
           aria-label={v.modality + ' ' + axNames[axis][lang] + ' ' + (f.b.index + 1)}
           data-index={f.b.index}

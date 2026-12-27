@@ -1,0 +1,26 @@
+{
+  "id": "tablet-webkit",
+  "args": [
+    "npm",
+    "run",
+    "check:tablet",
+    "--",
+    "http://127.0.0.1:4173/anatoslice/",
+    "--webkit"
+  ],
+  "startedUTC": "2026-12-27T13:29:16.416Z",
+  "endedUTC": "2026-12-27T13:31:11.099Z",
+  "indexSha256": "f3705ac4352ce4a5c4a32075af014e633a5e9163b0872e8e596ae44df99a6f53",
+  "code": 0,
+  "lines": [
+    "> anatoslice@1.0.0 check:tablet",
+    "> node scripts/check-tablet.mjs http://127.0.0.1:4173/anatoslice/ --webkit",
+    "",
+    "PASS: Landscape: touch Next, CT and grip change together",
+    "PASS: Tap MPR, return to paired view, switch to lateral DRR",
+    "PASS: Matched MRI T1/T2 advance and swap while retaining slice",
+    "PASS: MRI fits portrait after rotation",
+    "PASS: Pathology on touch: switch DWI / ADC, hide lesion, mark, select diagnosis and score",
+    "webkit 27.2 WebGL { touchstarts: 23, touchends: 23, touchPointers: 23, clicks: 24 }"
+  ]
+}

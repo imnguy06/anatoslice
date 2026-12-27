@@ -1,0 +1,1468 @@
+{
+  "numTotalTestSuites": 18,
+  "numPassedTestSuites": 18,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 132,
+  "numPassedTests": 132,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1798379708986,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "all mesh IDs are present at the indicated anchor, after compression",
+          "status": "passed",
+          "title": "all mesh IDs are present at the indicated anchor, after compression",
+          "duration": 10.169070999999974,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "right lung and right-sided bones are on screen left",
+          "status": "passed",
+          "title": "right lung and right-sided bones are on screen left",
+          "duration": 0.7731029999999919,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "full CT, labels and preview share one physical extent and no header text",
+          "status": "passed",
+          "title": "full CT, labels and preview share one physical extent and no header text",
+          "duration": 135.42789,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "matches digests, no substituted CT or model",
+          "status": "passed",
+          "title": "matches digests, no substituted CT or model",
+          "duration": 21.552661999999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798379729839,
+      "endTime": 1798379730006.5527,
+      "status": "passed",
+      "message": "",
+      "name": "/home/user/workspace/anatoslice/tests/atlas.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "covers all atlas questions with unique choices and cited explanations",
+          "status": "passed",
+          "title": "covers all atlas questions with unique choices and cited explanations",
+          "duration": 35.16097300000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "each structure has a glossary entry, image attribution, question and explicit locator",
+          "status": "passed",
+          "title": "each structure has a glossary entry, image attribution, question and explicit locator",
+          "duration": 30.02437299999997,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "schedules incorrect answers after 10 min and lengthens subsequent intervals",
+          "status": "passed",
+          "title": "schedules incorrect answers after 10 min and lengthens subsequent intervals",
+          "duration": 1.8810330000000022,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "filters by system and exports real identifiers without guessing missing ones",
+          "status": "passed",
+          "title": "filters by system and exports real identifiers without guessing missing ones",
+          "duration": 9.691601999999989,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "pleural uses a real positive mask and independent matched fraction, not registration",
+          "status": "passed",
+          "title": "pleural uses a real positive mask and independent matched fraction, not registration",
+          "duration": 23.196586000000025,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "pericardial uses a real positive mask and independent matched fraction, not registration",
+          "status": "passed",
+          "title": "pericardial uses a real positive mask and independent matched fraction, not registration",
+          "duration": 29.932135000000017,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "renal uses a real positive mask and independent matched fraction, not registration",
+          "status": "passed",
+          "title": "renal uses a real positive mask and independent matched fraction, not registration",
+          "duration": 24.056685000000016,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "fails the reference gate for missing evidence, forged identifiers, repeats and orphan records",
+          "status": "passed",
+          "title": "fails the reference gate for missing evidence, forged identifiers, repeats and orphan records",
+          "duration": 4262.680652,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798379709791,
+      "endTime": 1798379714208.6807,
+      "status": "passed",
+      "message": "",
+      "name": "/home/user/workspace/anatoslice/tests/content.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Mask-based practice"],
+          "fullName": "Mask-based practice accepts all three names with accents, casing, punctuation or spacing normalized; no substring matches",
+          "status": "passed",
+          "title": "accepts all three names with accents, casing, punctuation or spacing normalized; no substring matches",
+          "duration": 23.84681900000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Mask-based practice"],
+          "fullName": "Mask-based practice the 30 visual samples are fixed to real non-empty objects",
+          "status": "passed",
+          "title": "the 30 visual samples are fixed to real non-empty objects",
+          "duration": 18.867706999999996,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Mask-based practice"],
+          "fullName": "Mask-based practice thorax: start on a slice that really contains the target, no pointer at its centre",
+          "status": "passed",
+          "title": "thorax: start on a slice that really contains the target, no pointer at its centre",
+          "duration": 23.340876999999978,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Mask-based practice"],
+          "fullName": "Mask-based practice abdomen: start on a slice that really contains the target, no pointer at its centre",
+          "status": "passed",
+          "title": "abdomen: start on a slice that really contains the target, no pointer at its centre",
+          "duration": 20.142492000000004,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Mask-based practice"],
+          "fullName": "Mask-based practice brain: start on a slice that really contains the target, no pointer at its centre",
+          "status": "passed",
+          "title": "brain: start on a slice that really contains the target, no pointer at its centre",
+          "duration": 11.967675999999983,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Mask-based practice"],
+          "fullName": "Mask-based practice cervical: start on a slice that really contains the target, no pointer at its centre",
+          "status": "passed",
+          "title": "cervical: start on a slice that really contains the target, no pointer at its centre",
+          "duration": 4.288522999999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Mask-based practice"],
+          "fullName": "Mask-based practice knee: start on a slice that really contains the target, no pointer at its centre",
+          "status": "passed",
+          "title": "knee: start on a slice that really contains the target, no pointer at its centre",
+          "duration": 3.923501999999985,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Mask-based practice"],
+          "fullName": "Mask-based practice mixed exams are balanced, random draws without replacement, small banks are not padded",
+          "status": "passed",
+          "title": "mixed exams are balanced, random draws without replacement, small banks are not padded",
+          "duration": 6.148519999999962,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Mask-based practice"],
+          "fullName": "Mask-based practice grade one correct, a background pick and a timeout exactly once, preserving due dates",
+          "status": "passed",
+          "title": "grade one correct, a background pick and a timeout exactly once, preserving due dates",
+          "duration": 1.0919079999999894,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Mask-based practice"],
+          "fullName": "Mask-based practice invalid partial results or stale question IDs cannot be resumed",
+          "status": "passed",
+          "title": "invalid partial results or stale question IDs cannot be resumed",
+          "duration": 0.876656999999966,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Mask-based practice"],
+          "fullName": "Mask-based practice a submitted point scores its native voxel; saving a mixed exam never stores an image or text",
+          "status": "passed",
+          "title": "a submitted point scores its native voxel; saving a mixed exam never stores an image or text",
+          "duration": 15.566172999999992,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Manual measurements"],
+          "fullName": "Manual measurements nearby calipers stay individually reachable at a corner and centrally without changing pixel widths",
+          "status": "passed",
+          "title": "nearby calipers stay individually reachable at a corner and centrally without changing pixel widths",
+          "duration": 2.953382999999974,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Manual measurements"],
+          "fullName": "Manual measurements CTR only uses horizontal widths in the same image, agnostic to direction and y",
+          "status": "passed",
+          "title": "CTR only uses horizontal widths in the same image, agnostic to direction and y",
+          "duration": 0.41446999999999434,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Manual measurements"],
+          "fullName": "Manual measurements the side readout only reuses a valid ruler from the nominated plane and scan",
+          "status": "passed",
+          "title": "the side readout only reuses a valid ruler from the nominated plane and scan",
+          "duration": 14.359440000000006,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798379730252,
+      "endTime": 1798379730400.3594,
+      "status": "passed",
+      "message": "",
+      "name": "/home/user/workspace/anatoslice/tests/drills.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "CPU samples an affine intensity phantom with no left/right inversion: axial",
+          "status": "passed",
+          "title": "CPU samples an affine intensity phantom with no left/right inversion: axial",
+          "duration": 7.0259829999999965,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "CPU samples an affine intensity phantom with no left/right inversion: coronal",
+          "status": "passed",
+          "title": "CPU samples an affine intensity phantom with no left/right inversion: coronal",
+          "duration": 2.420519000000013,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "CPU samples an affine intensity phantom with no left/right inversion: sagittal",
+          "status": "passed",
+          "title": "CPU samples an affine intensity phantom with no left/right inversion: sagittal",
+          "duration": 2.0475400000000263,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "depth peeling, picking, clip side and a mask-based cap use patient millimetres",
+          "status": "passed",
+          "title": "depth peeling, picking, clip side and a mask-based cap use patient millimetres",
+          "duration": 5.200873000000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "surface selections snap across a sub-voxel gap only to a neighboring voxel of that label",
+          "status": "passed",
+          "title": "surface selections snap across a sub-voxel gap only to a neighboring voxel of that label",
+          "duration": 0.6802720000000022,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "marks remain in mm when zoomed or flipped and do not bleed across slices",
+          "status": "passed",
+          "title": "marks remain in mm when zoomed or flipped and do not bleed across slices",
+          "duration": 1.2750310000000127,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "only built-in data may save marks, and undo updates persisted marks",
+          "status": "passed",
+          "title": "only built-in data may save marks, and undo updates persisted marks",
+          "duration": 2.2881310000000212,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798379730936,
+      "endTime": 1798379730957.288,
+      "status": "passed",
+      "message": "",
+      "name": "/home/user/workspace/anatoslice/tests/fallback.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "decodes all multi frames with reversed z, per-frame slope, and shared oblique geometry",
+          "status": "passed",
+          "title": "decodes all multi frames with reversed z, per-frame slope, and shared oblique geometry",
+          "duration": 23.578606000000036,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "decodes all rle frames with reversed z, per-frame slope, and shared oblique geometry",
+          "status": "passed",
+          "title": "decodes all rle frames with reversed z, per-frame slope, and shared oblique geometry",
+          "duration": 12.44505700000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "decodes all jls frames with reversed z, per-frame slope, and shared oblique geometry",
+          "status": "passed",
+          "title": "decodes all jls frames with reversed z, per-frame slope, and shared oblique geometry",
+          "duration": 64.5295910000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "decodes all j2k frames with reversed z, per-frame slope, and shared oblique geometry",
+          "status": "passed",
+          "title": "decodes all j2k frames with reversed z, per-frame slope, and shared oblique geometry",
+          "duration": 94.96047500000009,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "matches the JPEG lossless SV1 raster to the explicit VR source exactly",
+          "status": "passed",
+          "title": "matches the JPEG lossless SV1 raster to the explicit VR source exactly",
+          "duration": 44.473014000000035,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "decodes 8-bit baseline JPEG with a small lossy tolerance",
+          "status": "passed",
+          "title": "decodes 8-bit baseline JPEG with a small lossy tolerance",
+          "duration": 20.849016000000006,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects corrupt RLE offsets, literal overflows and undersized frames",
+          "status": "passed",
+          "title": "rejects corrupt RLE offsets, literal overflows and undersized frames",
+          "duration": 9.138911000000007,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "reads scalar oblique NIfTI sform or qform, scaling and physical coordinates",
+          "status": "passed",
+          "title": "reads scalar oblique NIfTI sform or qform, scaling and physical coordinates",
+          "duration": 101.57031399999994,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "reads scalar oblique2 NIfTI sform or qform, scaling and physical coordinates",
+          "status": "passed",
+          "title": "reads scalar oblique2 NIfTI sform or qform, scaling and physical coordinates",
+          "duration": 4.1046359999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "refuses unknown spatial units, 4D NIfTI, missing transforms and truncated pixels",
+          "status": "passed",
+          "title": "refuses unknown spatial units, 4D NIfTI, missing transforms and truncated pixels",
+          "duration": 2.9183620000001156,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "holds both the native and resampled grids to the voxel limit",
+          "status": "passed",
+          "title": "holds both the native and resampled grids to the voxel limit",
+          "duration": 2.7676080000001093,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "resamples a second grid in patient mm, not by matching fractional position",
+          "status": "passed",
+          "title": "resamples a second grid in patient mm, not by matching fractional position",
+          "duration": 1.4950860000001285,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects the same series, unrelated subjects/studies, missing UIDs and non-overlap",
+          "status": "passed",
+          "title": "rejects the same series, unrelated subjects/studies, missing UIDs and non-overlap",
+          "duration": 2.5797969999998713,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "requires explicit consent even for compatible frames; no identifiers survive import",
+          "status": "passed",
+          "title": "requires explicit consent even for compatible frames; no identifiers survive import",
+          "duration": 20.995939000000135,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "pairs matching NIfTI transforms only; never cross-pairs DICOM and NIfTI",
+          "status": "passed",
+          "title": "pairs matching NIfTI transforms only; never cross-pairs DICOM and NIfTI",
+          "duration": 40.602801,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "exposes exact DICOM positions only until canonicalization",
+          "status": "passed",
+          "title": "exposes exact DICOM positions only until canonicalization",
+          "duration": 1.727241000000049,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798379729012,
+      "endTime": 1798379729483.7273,
+      "status": "passed",
+      "message": "",
+      "name": "/home/user/workspace/anatoslice/tests/import.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "sorts by plane position and converts patient LPS to RAS, not file name order",
+          "status": "passed",
+          "title": "sorts by plane position and converts patient LPS to RAS, not file name order",
+          "duration": 3.333835000000022,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "reorients sagittal acquisitions and keeps millimetres attached to their axes",
+          "status": "passed",
+          "title": "reorients sagittal acquisitions and keeps millimetres attached to their axes",
+          "duration": 0.5760300000000029,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "refuses gaps, gantry tilt, duplicates and mixing different series",
+          "status": "passed",
+          "title": "refuses gaps, gantry tilt, duplicates and mixing different series",
+          "duration": 1.2128849999999716,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "reformats an oriented oblique plane but refuses missing direction information",
+          "status": "passed",
+          "title": "reformats an oriented oblique plane but refuses missing direction information",
+          "duration": 0.5111169999999561,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "measures patient mm, including through-plane components",
+          "status": "passed",
+          "title": "measures patient mm, including through-plane components",
+          "duration": 0.21488099999999122,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "reads an explicit VR little-endian DICOM and rescales signed 12-bit data",
+          "status": "passed",
+          "title": "reads an explicit VR little-endian DICOM and rescales signed 12-bit data",
+          "duration": 1.9953100000000177,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798379731516,
+      "endTime": 1798379731523.9954,
+      "status": "passed",
+      "message": "",
+      "name": "/home/user/workspace/anatoslice/tests/local.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "abdomen matches the decoded mesh, cropped orientations, initial label and every anchor in MPR",
+          "status": "passed",
+          "title": "abdomen matches the decoded mesh, cropped orientations, initial label and every anchor in MPR",
+          "duration": 10.068390999999963,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "abdomen has patient right on screen left in axial and coronal images",
+          "status": "passed",
+          "title": "abdomen has patient right on screen left in axial and coronal images",
+          "duration": 0.7121200000000272,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "volumes/abdomen/ct.4a3cec3426.nii.gz has a matching RAS preview and unmodified grid metadata",
+          "status": "passed",
+          "title": "volumes/abdomen/ct.4a3cec3426.nii.gz has a matching RAS preview and unmodified grid metadata",
+          "duration": 331.943864,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "brain matches the decoded mesh, cropped orientations, initial label and every anchor in MPR",
+          "status": "passed",
+          "title": "brain matches the decoded mesh, cropped orientations, initial label and every anchor in MPR",
+          "duration": 5.565185000000042,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "brain has patient right on screen left in axial and coronal images",
+          "status": "passed",
+          "title": "brain has patient right on screen left in axial and coronal images",
+          "duration": 0.8703759999999647,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "volumes/brain/T1.e2a9770a8f.nii.gz has a matching RAS preview and unmodified grid metadata",
+          "status": "passed",
+          "title": "volumes/brain/T1.e2a9770a8f.nii.gz has a matching RAS preview and unmodified grid metadata",
+          "duration": 473.9161919999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "volumes/brain/T2.8805d1b7ef.nii.gz has a matching RAS preview and unmodified grid metadata",
+          "status": "passed",
+          "title": "volumes/brain/T2.8805d1b7ef.nii.gz has a matching RAS preview and unmodified grid metadata",
+          "duration": 331.43963899999994,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "cervical matches the decoded mesh, cropped orientations, initial label and every anchor in MPR",
+          "status": "passed",
+          "title": "cervical matches the decoded mesh, cropped orientations, initial label and every anchor in MPR",
+          "duration": 48.87202000000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "cervical has patient right on screen left in axial and coronal images",
+          "status": "passed",
+          "title": "cervical has patient right on screen left in axial and coronal images",
+          "duration": 0.4462469999998575,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "volumes/cervical/ct.35abe205f9.nii.gz has a matching RAS preview and unmodified grid metadata",
+          "status": "passed",
+          "title": "volumes/cervical/ct.35abe205f9.nii.gz has a matching RAS preview and unmodified grid metadata",
+          "duration": 143.77050499999996,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "knee matches the decoded mesh, cropped orientations, initial label and every anchor in MPR",
+          "status": "passed",
+          "title": "knee matches the decoded mesh, cropped orientations, initial label and every anchor in MPR",
+          "duration": 12.874618000000055,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "knee has patient right on screen left in axial and coronal images",
+          "status": "passed",
+          "title": "knee has patient right on screen left in axial and coronal images",
+          "duration": 0.44458000000008724,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "volumes/knee/T1-FS.5011d2ae34.nii.gz has a matching RAS preview and unmodified grid metadata",
+          "status": "passed",
+          "title": "volumes/knee/T1-FS.5011d2ae34.nii.gz has a matching RAS preview and unmodified grid metadata",
+          "duration": 44.98634799999991,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "MRI switches without moving the plane or confusing units and retains two independent windows",
+          "status": "passed",
+          "title": "MRI switches without moving the plane or confusing units and retains two independent windows",
+          "duration": 211.06297900000004,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "DRR integrates through the entire CT depth, with R at left, S at top and all labels on the ray",
+          "status": "passed",
+          "title": "DRR integrates through the entire CT depth, with R at left, S at top and all labels on the ray",
+          "duration": 1.591765000000123,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "lateral DRR has A at left, reversing the angle mirrors the field, and oblique rays are different",
+          "status": "passed",
+          "title": "lateral DRR has A at left, reversing the angle mirrors the field, and oblique rays are different",
+          "duration": 0.9549079999997048,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "path length in millimetres, no projection on a mismatched mask",
+          "status": "passed",
+          "title": "path length in millimetres, no projection on a mismatched mask",
+          "duration": 0.602893999999651,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798379725208,
+      "endTime": 1798379726837.6028,
+      "status": "passed",
+      "message": "",
+      "name": "/home/user/workspace/anatoslice/tests/modalities.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "loads the exact same labels whether the server serves gzip or the browser has already inflated it",
+          "status": "passed",
+          "title": "loads the exact same labels whether the server serves gzip or the browser has already inflated it",
+          "duration": 107.015425,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects truncated asset downloads, not just HTTP errors",
+          "status": "passed",
+          "title": "rejects truncated asset downloads, not just HTTP errors",
+          "duration": 1.902653999999984,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "accepts a config-only atlas extension and blocks missing sources or mismatched labels in that config",
+          "status": "passed",
+          "title": "accepts a config-only atlas extension and blocks missing sources or mismatched labels in that config",
+          "duration": 2558.777164,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798379722017,
+      "endTime": 1798379724684.777,
+      "status": "passed",
+      "message": "",
+      "name": "/home/user/workspace/anatoslice/tests/packaging.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "has four balanced systems, separately sourced steps, and at least two clinical papers per case",
+          "status": "passed",
+          "title": "has four balanced systems, separately sourced steps, and at least two clinical papers per case",
+          "duration": 3.4780549999999835,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "stroke: verifies the GLB audit, image attribution and the exact scoring space",
+          "status": "passed",
+          "title": "stroke: verifies the GLB audit, image attribution and the exact scoring space",
+          "duration": 49.881039999999985,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "glioma: verifies the GLB audit, image attribution and the exact scoring space",
+          "status": "passed",
+          "title": "glioma: verifies the GLB audit, image attribution and the exact scoring space",
+          "duration": 75.40937300000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "pleural: verifies the GLB audit, image attribution and the exact scoring space",
+          "status": "passed",
+          "title": "pleural: verifies the GLB audit, image attribution and the exact scoring space",
+          "duration": 49.79981899999996,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "pericardial: verifies the GLB audit, image attribution and the exact scoring space",
+          "status": "passed",
+          "title": "pericardial: verifies the GLB audit, image attribution and the exact scoring space",
+          "duration": 16.781127999999967,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "renal: verifies the GLB audit, image attribution and the exact scoring space",
+          "status": "passed",
+          "title": "renal: verifies the GLB audit, image attribution and the exact scoring space",
+          "duration": 22.20440199999996,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "pdac: verifies the GLB audit, image attribution and the exact scoring space",
+          "status": "passed",
+          "title": "pdac: verifies the GLB audit, image attribution and the exact scoring space",
+          "duration": 15.747705999999994,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "neck: verifies the GLB audit, image attribution and the exact scoring space",
+          "status": "passed",
+          "title": "neck: verifies the GLB audit, image attribution and the exact scoring space",
+          "duration": 21.983469000000014,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "cox: verifies the GLB audit, image attribution and the exact scoring space",
+          "status": "passed",
+          "title": "cox: verifies the GLB audit, image attribution and the exact scoring space",
+          "duration": 5.758715999999936,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "assigns the T2 pane to its own release, not the T1 model or the current lesson",
+          "status": "passed",
+          "title": "assigns the T2 pane to its own release, not the T1 model or the current lesson",
+          "duration": 7.751389999999901,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "offers due cases before unseen ones and only unresolved errors in review mode",
+          "status": "passed",
+          "title": "offers due cases before unseen ones and only unresolved errors in review mode",
+          "duration": 1.2748659999999745,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "blocks gaps in the case record, license, PHI, source integrity and control mapping",
+          "status": "passed",
+          "title": "blocks gaps in the case record, license, PHI, source integrity and control mapping",
+          "duration": 2684.447206,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798379718842,
+      "endTime": 1798379721797.4473,
+      "status": "passed",
+      "message": "",
+      "name": "/home/user/workspace/anatoslice/tests/pathology.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "thorax | section navigation changes physical plane and clears conflicting filters",
+          "status": "passed",
+          "title": "thorax | section navigation changes physical plane and clears conflicting filters",
+          "duration": 8.551275000000032,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "thorax | all axial members match raw NIfTI voxels and anchors lie inside the mask",
+          "status": "passed",
+          "title": "thorax | all axial members match raw NIfTI voxels and anchors lie inside the mask",
+          "duration": 198.90402299999994,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "thorax | named sections cut the nominated mask, not just its bounding box",
+          "status": "passed",
+          "title": "thorax | named sections cut the nominated mask, not just its bounding box",
+          "duration": 101.30898300000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "thorax | labels stay inside film, cannot overlap, paginate without loss, pick the right ID",
+          "status": "passed",
+          "title": "thorax | labels stay inside film, cannot overlap, paginate without loss, pick the right ID",
+          "duration": 93.82346000000007,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "abdomen | section navigation changes physical plane and clears conflicting filters",
+          "status": "passed",
+          "title": "abdomen | section navigation changes physical plane and clears conflicting filters",
+          "duration": 1.3621100000000297,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "abdomen | all axial members match raw NIfTI voxels and anchors lie inside the mask",
+          "status": "passed",
+          "title": "abdomen | all axial members match raw NIfTI voxels and anchors lie inside the mask",
+          "duration": 71.05546400000003,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "abdomen | named sections cut the nominated mask, not just its bounding box",
+          "status": "passed",
+          "title": "abdomen | named sections cut the nominated mask, not just its bounding box",
+          "duration": 17.930104999999912,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "abdomen | labels stay inside film, cannot overlap, paginate without loss, pick the right ID",
+          "status": "passed",
+          "title": "abdomen | labels stay inside film, cannot overlap, paginate without loss, pick the right ID",
+          "duration": 40.71718899999996,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "brain | section navigation changes physical plane and clears conflicting filters",
+          "status": "passed",
+          "title": "brain | section navigation changes physical plane and clears conflicting filters",
+          "duration": 1.1740400000001046,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "brain | all axial members match raw NIfTI voxels and anchors lie inside the mask",
+          "status": "passed",
+          "title": "brain | all axial members match raw NIfTI voxels and anchors lie inside the mask",
+          "duration": 54.99378199999978,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "brain | named sections cut the nominated mask, not just its bounding box",
+          "status": "passed",
+          "title": "brain | named sections cut the nominated mask, not just its bounding box",
+          "duration": 11.53969700000016,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "brain | labels stay inside film, cannot overlap, paginate without loss, pick the right ID",
+          "status": "passed",
+          "title": "brain | labels stay inside film, cannot overlap, paginate without loss, pick the right ID",
+          "duration": 49.91215699999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "cervical | section navigation changes physical plane and clears conflicting filters",
+          "status": "passed",
+          "title": "cervical | section navigation changes physical plane and clears conflicting filters",
+          "duration": 0.8456539999999677,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "cervical | all axial members match raw NIfTI voxels and anchors lie inside the mask",
+          "status": "passed",
+          "title": "cervical | all axial members match raw NIfTI voxels and anchors lie inside the mask",
+          "duration": 12.252678999999944,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "cervical | named sections cut the nominated mask, not just its bounding box",
+          "status": "passed",
+          "title": "cervical | named sections cut the nominated mask, not just its bounding box",
+          "duration": 1.530268999999862,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "cervical | labels stay inside film, cannot overlap, paginate without loss, pick the right ID",
+          "status": "passed",
+          "title": "cervical | labels stay inside film, cannot overlap, paginate without loss, pick the right ID",
+          "duration": 4.9824049999999716,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "knee | section navigation changes physical plane and clears conflicting filters",
+          "status": "passed",
+          "title": "knee | section navigation changes physical plane and clears conflicting filters",
+          "duration": 0.6256920000000719,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "knee | all axial members match raw NIfTI voxels and anchors lie inside the mask",
+          "status": "passed",
+          "title": "knee | all axial members match raw NIfTI voxels and anchors lie inside the mask",
+          "duration": 9.581071000000065,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "knee | named sections cut the nominated mask, not just its bounding box",
+          "status": "passed",
+          "title": "knee | named sections cut the nominated mask, not just its bounding box",
+          "duration": 0.3079619999998613,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "knee | labels stay inside film, cannot overlap, paginate without loss, pick the right ID",
+          "status": "passed",
+          "title": "knee | labels stay inside film, cannot overlap, paginate without loss, pick the right ID",
+          "duration": 3.226789999999937,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "links are case-insensitive, choose the longest known name and never invent a side",
+          "status": "passed",
+          "title": "links are case-insensitive, choose the longest known name and never invent a side",
+          "duration": 28.764392999999927,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798379727609,
+      "endTime": 1798379728324.7644,
+      "status": "passed",
+      "message": "",
+      "name": "/home/user/workspace/anatoslice/tests/section.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "publishes only verified complete slices and never reads a padded voxel",
+          "status": "passed",
+          "title": "publishes only verified complete slices and never reads a padded voxel",
+          "duration": 75.76385999999997,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "does not publish corrupt slices, malformed headers, truncated bodies or extra bytes",
+          "status": "passed",
+          "title": "does not publish corrupt slices, malformed headers, truncated bodies or extra bytes",
+          "duration": 23.521006,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "cancels a pending reader when changing lessons",
+          "status": "passed",
+          "title": "cancels a pending reader when changing lessons",
+          "duration": 1.6764390000000162,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "the original compressed and HTTP-decoded thorax CT both reproduce every native sample",
+          "status": "passed",
+          "title": "the original compressed and HTTP-decoded thorax CT both reproduce every native sample",
+          "duration": 2937.685766,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "publishes paired T1 and T2 only through the last slice verified in both",
+          "status": "passed",
+          "title": "publishes paired T1 and T2 only through the last slice verified in both",
+          "duration": 435.6154230000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "withdraws native data and keeps the preview on whole-file verification failure",
+          "status": "passed",
+          "title": "withdraws native data and keeps the preview on whole-file verification failure",
+          "duration": 383.16621699999996,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798379714578,
+      "endTime": 1798379718435.1663,
+      "status": "passed",
+      "message": "",
+      "name": "/home/user/workspace/anatoslice/tests/slices.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "preserves RAS centres on anisotropic grids",
+          "status": "passed",
+          "title": "preserves RAS centres on anisotropic grids",
+          "duration": 1.8686670000000163,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["axial"],
+          "fullName": "axial respects radiological left, right, top, bottom",
+          "status": "passed",
+          "title": "respects radiological left, right, top, bottom",
+          "duration": 0.36527699999999186,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["axial"],
+          "fullName": "axial clamps both at the first and last slice without wrapping",
+          "status": "passed",
+          "title": "clamps both at the first and last slice without wrapping",
+          "duration": 1.0523520000000133,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["axial"],
+          "fullName": "axial roundtrips click through a rotated or mirrored image at 0,0",
+          "status": "passed",
+          "title": "roundtrips click through a rotated or mirrored image at 0,0",
+          "duration": 4.099123999999989,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["axial"],
+          "fullName": "axial roundtrips click through a rotated or mirrored image at 28,-39",
+          "status": "passed",
+          "title": "roundtrips click through a rotated or mirrored image at 28,-39",
+          "duration": 5.8299559999999815,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["coronal"],
+          "fullName": "coronal respects radiological left, right, top, bottom",
+          "status": "passed",
+          "title": "respects radiological left, right, top, bottom",
+          "duration": 0.22727899999998158,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["coronal"],
+          "fullName": "coronal clamps both at the first and last slice without wrapping",
+          "status": "passed",
+          "title": "clamps both at the first and last slice without wrapping",
+          "duration": 0.291119000000009,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["coronal"],
+          "fullName": "coronal roundtrips click through a rotated or mirrored image at 0,0",
+          "status": "passed",
+          "title": "roundtrips click through a rotated or mirrored image at 0,0",
+          "duration": 2.828386999999992,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["coronal"],
+          "fullName": "coronal roundtrips click through a rotated or mirrored image at 28,-39",
+          "status": "passed",
+          "title": "roundtrips click through a rotated or mirrored image at 28,-39",
+          "duration": 3.5804569999999956,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["sagittal"],
+          "fullName": "sagittal respects radiological left, right, top, bottom",
+          "status": "passed",
+          "title": "respects radiological left, right, top, bottom",
+          "duration": 0.2408049999999946,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["sagittal"],
+          "fullName": "sagittal clamps both at the first and last slice without wrapping",
+          "status": "passed",
+          "title": "clamps both at the first and last slice without wrapping",
+          "duration": 0.3719739999999945,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["sagittal"],
+          "fullName": "sagittal roundtrips click through a rotated or mirrored image at 0,0",
+          "status": "passed",
+          "title": "roundtrips click through a rotated or mirrored image at 0,0",
+          "duration": 2.4034169999999904,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["sagittal"],
+          "fullName": "sagittal roundtrips click through a rotated or mirrored image at 28,-39",
+          "status": "passed",
+          "title": "roundtrips click through a rotated or mirrored image at 28,-39",
+          "duration": 2.5623840000000087,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798379730610,
+      "endTime": 1798379730635.5625,
+      "status": "passed",
+      "message": "",
+      "name": "/home/user/workspace/anatoslice/tests/space.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "the initial CT voxel is aorta and the handle starts on slice 115",
+          "status": "passed",
+          "title": "the initial CT voxel is aorta and the handle starts on slice 115",
+          "duration": 2.478320999999994,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "drag, scroll and crosshairs in all three MPR views share one patient point",
+          "status": "passed",
+          "title": "drag, scroll and crosshairs in all three MPR views share one patient point",
+          "duration": 2.180657999999994,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "all tree targets hit the same voxel on the CT and 3D planes",
+          "status": "passed",
+          "title": "all tree targets hit the same voxel on the CT and 3D planes",
+          "duration": 16.252499999999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "clicking a voxel updates the selection without quantizing the 3D point",
+          "status": "passed",
+          "title": "clicking a voxel updates the selection without quantizing the 3D point",
+          "duration": 0.5395699999999692,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "oblique scrolling preserves a single in-bounds point at both extremes",
+          "status": "passed",
+          "title": "oblique scrolling preserves a single in-bounds point at both extremes",
+          "duration": 0.8173170000000027,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798379731205,
+      "endTime": 1798379731227.8174,
+      "status": "passed",
+      "message": "",
+      "name": "/home/user/workspace/anatoslice/tests/sync.test.ts"
+    }
+  ]
+}

@@ -1,0 +1,503 @@
+{
+  "root": "http://127.0.0.1:4173/anatoslice/",
+  "cpu": false,
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "tag": "after",
+  "measuredUTC": "2026-12-27T13:20:59.233Z",
+  "machine": {
+    "vcpu": 2,
+    "model": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "memoryBytes": 8344281088
+  },
+  "runs": [
+    {
+      "run": 1,
+      "errors": [],
+      "timings": {
+        "firstScanMs": 1648.7000000029802,
+        "fullAndHandleMs": 4664.9000000059605,
+        "nextFrameMs": 4669.5
+      },
+      "initialContexts": {
+        "1": [
+          4,
+          1
+        ],
+        "2": [
+          908,
+          649
+        ]
+      },
+      "captures": [
+        {
+          "name": "01-axial",
+          "states": [
+            {
+              "k": "slice",
+              "index": "114",
+              "drawn": "114",
+              "highlight": "8",
+              "hover": "0",
+              "layer": "outline",
+              "leaders": "",
+              "width": "400",
+              "level": "40",
+              "inverted": "false",
+              "modality": "CT"
+            }
+          ],
+          "list": "1,2,3,4,5,7,8,9,10,12,20,21,23,26,27,28,32,33,34,35,40,41,51,52,53,54,55,56,57,58",
+          "marker": "Động mạch chủ",
+          "angles": "U 0°   V 0°"
+        },
+        {
+          "name": "02-hover",
+          "states": [
+            {
+              "k": "slice",
+              "index": "114",
+              "drawn": "114",
+              "highlight": "8",
+              "hover": "8",
+              "layer": "outline",
+              "leaders": "",
+              "width": "400",
+              "level": "40",
+              "inverted": "false",
+              "modality": "CT"
+            }
+          ],
+          "list": "1,2,3,4,5,7,8,9,10,12,20,21,23,26,27,28,32,33,34,35,40,41,51,52,53,54,55,56,57,58",
+          "marker": "Động mạch chủ",
+          "tooltip": "Động mạch chủAortaTim mạch · #8RAS 173.4 · 169.7 · 171.0 mm",
+          "angles": "U 0°   V 0°"
+        },
+        {
+          "name": "03-locked",
+          "states": [
+            {
+              "k": "slice",
+              "index": "114",
+              "drawn": "114",
+              "highlight": "8",
+              "hover": "0",
+              "layer": "outline",
+              "leaders": "",
+              "width": "400",
+              "level": "40",
+              "inverted": "false",
+              "modality": "CT"
+            }
+          ],
+          "list": "1,2,3,4,5,7,8,9,10,12,20,21,23,26,27,28,32,33,34,35,40,41,51,52,53,54,55,56,57,58",
+          "marker": "Động mạch chủ",
+          "angles": "U 0°   V 0°"
+        },
+        {
+          "name": "04-labels",
+          "states": [
+            {
+              "k": "slice",
+              "index": "114",
+              "drawn": "114",
+              "highlight": "8",
+              "hover": "0",
+              "layer": "outline",
+              "leaders": "23,26,51,1,34,10,53,2,9,55,27,41,3,21,57,40,52,32,7,8,54,12,4,33,56,20,35,28,5,58",
+              "width": "400",
+              "level": "40",
+              "inverted": "false",
+              "modality": "CT"
+            }
+          ],
+          "list": "1,2,3,4,5,7,8,9,10,12,20,21,23,26,27,28,32,33,34,35,40,41,51,52,53,54,55,56,57,58",
+          "marker": "Động mạch chủ",
+          "angles": "U 0°   V 0°"
+        },
+        {
+          "name": "05-step",
+          "states": [
+            {
+              "k": "slice",
+              "index": "104",
+              "drawn": "104",
+              "highlight": "8",
+              "hover": "0",
+              "layer": "outline",
+              "leaders": "51,23,26,1,32,53,2,34,55,3,42,21,57,41,40,52,54,7,31,4,56,33,9,20,8,5,58",
+              "width": "400",
+              "level": "40",
+              "inverted": "false",
+              "modality": "CT"
+            }
+          ],
+          "list": "1,2,3,4,5,7,8,9,20,21,23,26,31,32,33,34,40,41,42,51,52,53,54,55,56,57,58",
+          "marker": "Động mạch chủ",
+          "angles": "U 0°   V 0°"
+        },
+        {
+          "name": "06-fill",
+          "states": [
+            {
+              "k": "slice",
+              "index": "114",
+              "drawn": "114",
+              "highlight": "8",
+              "hover": "0",
+              "layer": "fill",
+              "leaders": "23,26,51,1,34,10,53,2,9,55,27,41,3,21,57,40,52,32,7,8,54,12,4,33,56,20,35,28,5,58",
+              "width": "400",
+              "level": "40",
+              "inverted": "false",
+              "modality": "CT"
+            }
+          ],
+          "list": "1,2,3,4,5,7,8,9,10,12,20,21,23,26,27,28,32,33,34,35,40,41,51,52,53,54,55,56,57,58",
+          "marker": "Động mạch chủ",
+          "angles": "U 0°   V 0°"
+        },
+        {
+          "name": "07-oblique",
+          "states": [
+            {
+              "k": "slice",
+              "index": "144",
+              "drawn": "144",
+              "highlight": "31",
+              "hover": "0",
+              "layer": "fill",
+              "leaders": "32,34,2,1,27,3,21,39,55,26,56,7,31,4,33,9,20,35,8,41,28,5,40",
+              "width": "400",
+              "level": "40",
+              "inverted": "false",
+              "modality": "CT"
+            }
+          ],
+          "list": "1,2,3,4,5,7,8,9,20,21,26,27,28,31,32,33,34,35,39,40,41,55,56",
+          "marker": "Tâm thất trái",
+          "angles": "U 30°   V 4°"
+        },
+        {
+          "name": "08-mpr",
+          "states": [
+            {
+              "k": "axial",
+              "index": "114",
+              "drawn": "114",
+              "highlight": "8",
+              "hover": "0",
+              "layer": "outline",
+              "leaders": "",
+              "width": "400",
+              "level": "40",
+              "inverted": "false",
+              "modality": "CT"
+            },
+            {
+              "k": "coronal",
+              "index": "112",
+              "drawn": "112",
+              "highlight": "8",
+              "hover": "0",
+              "layer": "outline",
+              "leaders": "",
+              "width": "400",
+              "level": "40",
+              "inverted": "false",
+              "modality": "CT"
+            },
+            {
+              "k": "sagittal",
+              "index": "115",
+              "drawn": "115",
+              "highlight": "8",
+              "hover": "0",
+              "layer": "outline",
+              "leaders": "",
+              "width": "400",
+              "level": "40",
+              "inverted": "false",
+              "modality": "CT"
+            }
+          ],
+          "list": "1,2,3,4,5,7,8,9,10,12,20,21,23,26,27,28,32,33,34,35,40,41,51,52,53,54,55,56,57,58",
+          "marker": "Động mạch chủ",
+          "angles": "U 0°   V 0°"
+        },
+        {
+          "name": "09-coronal-pick",
+          "states": [
+            {
+              "k": "axial",
+              "index": "105",
+              "drawn": "105",
+              "highlight": "8",
+              "hover": "0",
+              "layer": "outline",
+              "leaders": "",
+              "width": "400",
+              "level": "40",
+              "inverted": "false",
+              "modality": "CT"
+            },
+            {
+              "k": "coronal",
+              "index": "112",
+              "drawn": "112",
+              "highlight": "8",
+              "hover": "0",
+              "layer": "outline",
+              "leaders": "",
+              "width": "400",
+              "level": "40",
+              "inverted": "false",
+              "modality": "CT"
+            },
+            {
+              "k": "sagittal",
+              "index": "118",
+              "drawn": "118",
+              "highlight": "8",
+              "hover": "0",
+              "layer": "outline",
+              "leaders": "",
+              "width": "400",
+              "level": "40",
+              "inverted": "false",
+              "modality": "CT"
+            }
+          ],
+          "list": "1,2,3,4,5,6,7,8,11,18,19,24,25,26,29,30,31,32,34,35,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,69",
+          "marker": "Động mạch chủ",
+          "angles": "U 0°   V 0°"
+        },
+        {
+          "name": "10-pick-3d",
+          "states": [
+            {
+              "k": "slice",
+              "index": "181",
+              "drawn": "181",
+              "highlight": "1",
+              "hover": "0",
+              "layer": "outline",
+              "leaders": "",
+              "width": "400",
+              "level": "40",
+              "inverted": "false",
+              "modality": "CT"
+            }
+          ],
+          "list": "1,4,6,14,15,16,17,20,21,24,25,27,28,29,30,36,37,38,47,48,49,50",
+          "marker": "Thùy trên phổi phải",
+          "angles": "U 0°   V 0°"
+        },
+        {
+          "name": "11-abdomen",
+          "states": [
+            {
+              "k": "slice",
+              "index": "178",
+              "drawn": "178",
+              "highlight": "4",
+              "hover": "0",
+              "layer": "outline",
+              "leaders": "3,8,2,6,4,1,16,15,9,23,30,7,10,24,31",
+              "width": "350",
+              "level": "50",
+              "inverted": "false",
+              "modality": "CT"
+            }
+          ],
+          "list": "1,2,3,4,6,7,8,9,10,15,16,23,24,30,31",
+          "marker": "Tụy",
+          "angles": "U 0°   V 0°"
+        },
+        {
+          "name": "11-cervical",
+          "states": [
+            {
+              "k": "slice",
+              "index": "36",
+              "drawn": "36",
+              "highlight": "9",
+              "hover": "0",
+              "layer": "outline",
+              "leaders": "10,11,17,8,9,12",
+              "width": "350",
+              "level": "50",
+              "inverted": "false",
+              "modality": "CT"
+            }
+          ],
+          "list": "8,9,10,11,12,17",
+          "marker": "Tuyến giáp",
+          "angles": "U 0°   V 0°"
+        },
+        {
+          "name": "11-knee",
+          "states": [
+            {
+              "k": "slice",
+              "index": "30",
+              "drawn": "30",
+              "highlight": "3",
+              "hover": "0",
+              "layer": "outline",
+              "leaders": "2,1,3",
+              "width": "659",
+              "level": "336",
+              "inverted": "false",
+              "modality": "MRI T1 FS"
+            }
+          ],
+          "list": "1,2,3",
+          "marker": "Sụn chêm trong · sừng sau",
+          "angles": "U 0°   V 0°"
+        },
+        {
+          "name": "11-brain",
+          "states": [
+            {
+              "k": "slice",
+              "index": "85",
+              "drawn": "85",
+              "highlight": "1",
+              "hover": "0",
+              "layer": "outline",
+              "leaders": "25,3,5,21,23,27,1,15,39,13,29,33,31,26,4,6,22,24,28,2,40,14,30,34,32",
+              "width": "9266",
+              "level": "4665",
+              "inverted": "false",
+              "modality": "MRI T1"
+            }
+          ],
+          "list": "1,2,3,4,5,6,13,14,15,21,22,23,24,25,26,27,28,29,30,31,32,33,34,39,40",
+          "marker": "Đồi thị phải",
+          "angles": "U 0°   V 0°"
+        },
+        {
+          "name": "11-thorax",
+          "states": [
+            {
+              "k": "slice",
+              "index": "114",
+              "drawn": "114",
+              "highlight": "8",
+              "hover": "0",
+              "layer": "outline",
+              "leaders": "23,26,51,1,34,10,53,2,9,55,27,41,3,21,57,40,52,32,7,8,54,12,4,33,56,20,35,28,5,58",
+              "width": "400",
+              "level": "40",
+              "inverted": "false",
+              "modality": "CT"
+            }
+          ],
+          "list": "1,2,3,4,5,7,8,9,10,12,20,21,23,26,27,28,32,33,34,35,40,41,51,52,53,54,55,56,57,58",
+          "marker": "Động mạch chủ",
+          "angles": "U 0°   V 0°"
+        }
+      ],
+      "end": {
+        "app": {
+          "ready": "yes",
+          "offline": "unavailable",
+          "quality": "full"
+        },
+        "images": [
+          {
+            "engine": "cornerstone",
+            "viewport": "volume3d",
+            "tiles": "2",
+            "composed": "114",
+            "meshes": "69"
+          },
+          {
+            "index": "114",
+            "modality": "CT",
+            "resampled": "false",
+            "inverted": "false",
+            "units": "HU",
+            "width": "400",
+            "level": "40",
+            "highlight": "8",
+            "hover": "0",
+            "layer": "outline",
+            "leaders": "23,26,51,1,34,10,53,2,9,55,27,41,3,21,57,40,52,32,7,8,54,12,4,33,56,20,35,28,5,58",
+            "viewport": "orthographic",
+            "tiles": "2",
+            "slices": "211",
+            "grids": "2",
+            "axis": "axial",
+            "engine": "cornerstone",
+            "drawn": "114",
+            "quality": "full"
+          }
+        ],
+        "handles": 1,
+        "perf": {
+          "contexts": {
+            "1": [
+              4,
+              1
+            ],
+            "2": [
+              908,
+              649
+            ]
+          },
+          "timings": {
+            "firstScanMs": 1648.7000000029802,
+            "fullAndHandleMs": 4664.9000000059605,
+            "nextFrameMs": 4669.5
+          },
+          "draws": 4121,
+          "geometry": 0
+        }
+      },
+      "afterSwitch": {
+        "heap": {
+          "usedSize": 46272232,
+          "totalSize": 48525312,
+          "embedderHeapUsedSize": 4162496,
+          "backingStorageSize": 56566564
+        },
+        "pssKiB": 934043,
+        "processes": [
+          [
+            "browser",
+            102022
+          ],
+          [
+            "renderer",
+            17150
+          ],
+          [
+            "renderer",
+            318943
+          ],
+          [
+            "renderer",
+            44837
+          ],
+          [
+            "GPU",
+            377975
+          ],
+          [
+            "network.mojom.NetworkService",
+            62621
+          ],
+          [
+            "storage.mojom.StorageService",
+            10495
+          ]
+        ]
+      }
+    }
+  ],
+  "chromium": "159.0.8154.6"
+}

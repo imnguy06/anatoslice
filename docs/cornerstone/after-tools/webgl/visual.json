@@ -1,0 +1,473 @@
+{
+  "root": "http://127.0.0.1:4173/anatoslice/",
+  "cpu": false,
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "tag": "after-tools",
+  "measuredUTC": "2026-12-27T13:42:32.037Z",
+  "machine": {
+    "vcpu": 2,
+    "model": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "memoryBytes": 8344281088
+  },
+  "runs": [
+    {
+      "run": 1,
+      "errors": [],
+      "timings": {
+        "firstScanMs": 3073.2999999970198,
+        "fullAndHandleMs": 11239.79999999702,
+        "nextFrameMs": 11243.59999999404
+      },
+      "initialContexts": {
+        "1": [
+          4,
+          1
+        ],
+        "2": [
+          908,
+          649
+        ]
+      },
+      "tools": {
+        "images": [
+          {
+            "id": "t00-normal",
+            "pixels": "f233abfa4ae04b40aab7c80e4398275517a835cd69669872464b58dde3e24b8d",
+            "width": 453.609375,
+            "height": 649
+          },
+          {
+            "id": "t01-invert",
+            "pixels": "79e537437a3f17a05c6ae5513cd6e818fd9f593dd7ead80ae517fc570be2d376",
+            "width": 453.609375,
+            "height": 649
+          },
+          {
+            "id": "t02-preset",
+            "pixels": "bebd996aa9a52e587ea68e264adda6a149434e5404acaad1ded68b2bf24d92a3",
+            "width": 453.609375,
+            "height": 649
+          },
+          {
+            "id": "t03-window",
+            "pixels": "078c668549407afb8ef236464a77a354dd234a5c115cce5f889f3db714120574",
+            "width": 453.609375,
+            "height": 649
+          },
+          {
+            "id": "t04-flip",
+            "pixels": "bb536d53143566c2460eb0222e4a819f1a7d3290af87130e333a9bf8a6885c0c",
+            "width": 453.609375,
+            "height": 649
+          },
+          {
+            "id": "t05-rotate",
+            "pixels": "674a20728bb3c052382a88d6073ae3807b93f84e4d83d4ec9cade22f905239d8",
+            "width": 453.609375,
+            "height": 649
+          },
+          {
+            "id": "t06-zoom",
+            "pixels": "6e2faff2be7ea6bf437f9c53d264df8472d187c496236404e26d4cdcf74a7379",
+            "width": 453.609375,
+            "height": 649
+          },
+          {
+            "id": "t07-pan",
+            "pixels": "1bdd0580227f96f95b209854eb0674172361c3303231e561d4694b286b26131a",
+            "width": 453.609375,
+            "height": 649
+          },
+          {
+            "id": "t08-fit",
+            "pixels": "078c668549407afb8ef236464a77a354dd234a5c115cce5f889f3db714120574",
+            "width": 453.609375,
+            "height": 649
+          },
+          {
+            "id": "t09-leaders",
+            "pixels": "078c668549407afb8ef236464a77a354dd234a5c115cce5f889f3db714120574",
+            "width": 453.609375,
+            "height": 649
+          },
+          {
+            "id": "t10-max",
+            "pixels": "70aef5e865db122b30581b33698b378dad9491fd887d302fe140eca6436ee09d",
+            "width": 907.203125,
+            "height": 649
+          },
+          {
+            "id": "t11-resize",
+            "pixels": "7e147886d832e154eefac869fee631966d4957ee5595a9f96833ab261066d578",
+            "width": 435.46875,
+            "height": 649
+          },
+          {
+            "id": "t12-swap",
+            "pixels": "8016dac692a8847d38e1f85b90f6ad3d1810a4914373a94271ebc4e18dfc7a0f",
+            "width": 471.734375,
+            "height": 649
+          }
+        ],
+        "model": [
+          {
+            "id": "t13-ghost",
+            "pixels": "7bc7665645bbd5b63e71db71932cf914e6760508d33cd683fd7e41d45064d4ec"
+          },
+          {
+            "id": "t14-cut",
+            "pixels": "6b70f7c2ce06c5148f6ba145790695a014b75b09b390cfc0d2e99f45591b31ad"
+          },
+          {
+            "id": "t15-reverse",
+            "pixels": "1d6e73256817098f5037e037d2540160c3deea7ce5562b0507923d9a94af1a6f"
+          },
+          {
+            "id": "t16-solid",
+            "pixels": "26ccffbfbd1cc6102e39278e69872d4d352dc85b1d5eccac548b7b3a1762b45d"
+          },
+          {
+            "id": "t17-hidden",
+            "pixels": "3ceef3a4273b69699e3214c746a153e8103ee0e258f7ab2e119ae83252d4e4b8"
+          }
+        ]
+      },
+      "captures": [
+        {
+          "name": "t00-normal",
+          "states": [
+            {
+              "k": "slice",
+              "index": "114",
+              "drawn": "114",
+              "highlight": "8",
+              "hover": "0",
+              "layer": "outline",
+              "leaders": "",
+              "width": "400",
+              "level": "40",
+              "inverted": "false",
+              "modality": "CT"
+            }
+          ],
+          "list": "1,2,3,4,5,7,8,9,10,12,20,21,23,26,27,28,32,33,34,35,40,41,51,52,53,54,55,56,57,58",
+          "marker": "Động mạch chủ",
+          "angles": "U 0°   V 0°"
+        },
+        {
+          "name": "t01-invert",
+          "states": [
+            {
+              "k": "slice",
+              "index": "114",
+              "drawn": "114",
+              "highlight": "8",
+              "hover": "0",
+              "layer": "outline",
+              "leaders": "",
+              "width": "400",
+              "level": "40",
+              "inverted": "true",
+              "modality": "CT"
+            }
+          ],
+          "list": "1,2,3,4,5,7,8,9,10,12,20,21,23,26,27,28,32,33,34,35,40,41,51,52,53,54,55,56,57,58",
+          "marker": "Động mạch chủ",
+          "angles": "U 0°   V 0°"
+        },
+        {
+          "name": "t02-preset",
+          "states": [
+            {
+              "k": "slice",
+              "index": "114",
+              "drawn": "114",
+              "highlight": "8",
+              "hover": "0",
+              "layer": "outline",
+              "leaders": "",
+              "width": "1500",
+              "level": "-600",
+              "inverted": "true",
+              "modality": "CT"
+            }
+          ],
+          "list": "1,2,3,4,5,7,8,9,10,12,20,21,23,26,27,28,32,33,34,35,40,41,51,52,53,54,55,56,57,58",
+          "marker": "Động mạch chủ",
+          "angles": "U 0°   V 0°"
+        },
+        {
+          "name": "t03-window",
+          "states": [
+            {
+              "k": "slice",
+              "index": "114",
+              "drawn": "114",
+              "highlight": "8",
+              "hover": "0",
+              "layer": "outline",
+              "leaders": "",
+              "width": "1740",
+              "level": "-487",
+              "inverted": "true",
+              "modality": "CT"
+            }
+          ],
+          "list": "1,2,3,4,5,7,8,9,10,12,20,21,23,26,27,28,32,33,34,35,40,41,51,52,53,54,55,56,57,58",
+          "marker": "Động mạch chủ",
+          "angles": "U 0°   V 0°"
+        },
+        {
+          "name": "t04-flip",
+          "states": [
+            {
+              "k": "slice",
+              "index": "114",
+              "drawn": "114",
+              "highlight": "8",
+              "hover": "0",
+              "layer": "outline",
+              "leaders": "",
+              "width": "1740",
+              "level": "-487",
+              "inverted": "true",
+              "modality": "CT"
+            }
+          ],
+          "list": "1,2,3,4,5,7,8,9,10,12,20,21,23,26,27,28,32,33,34,35,40,41,51,52,53,54,55,56,57,58",
+          "marker": "Động mạch chủ",
+          "angles": "U 0°   V 0°"
+        },
+        {
+          "name": "t05-rotate",
+          "states": [
+            {
+              "k": "slice",
+              "index": "114",
+              "drawn": "114",
+              "highlight": "8",
+              "hover": "0",
+              "layer": "outline",
+              "leaders": "",
+              "width": "1740",
+              "level": "-487",
+              "inverted": "true",
+              "modality": "CT"
+            }
+          ],
+          "list": "1,2,3,4,5,7,8,9,10,12,20,21,23,26,27,28,32,33,34,35,40,41,51,52,53,54,55,56,57,58",
+          "marker": "Động mạch chủ",
+          "angles": "U 0°   V 0°"
+        },
+        {
+          "name": "t06-zoom",
+          "states": [
+            {
+              "k": "slice",
+              "index": "114",
+              "drawn": "114",
+              "highlight": "8",
+              "hover": "0",
+              "layer": "outline",
+              "leaders": "",
+              "width": "1740",
+              "level": "-487",
+              "inverted": "true",
+              "modality": "CT"
+            }
+          ],
+          "list": "1,2,3,4,5,7,8,9,10,12,20,21,23,26,27,28,32,33,34,35,40,41,51,52,53,54,55,56,57,58",
+          "marker": "Động mạch chủ",
+          "angles": "U 0°   V 0°"
+        },
+        {
+          "name": "t07-pan",
+          "states": [
+            {
+              "k": "slice",
+              "index": "114",
+              "drawn": "114",
+              "highlight": "8",
+              "hover": "0",
+              "layer": "outline",
+              "leaders": "",
+              "width": "1740",
+              "level": "-487",
+              "inverted": "true",
+              "modality": "CT"
+            }
+          ],
+          "list": "1,2,3,4,5,7,8,9,10,12,20,21,23,26,27,28,32,33,34,35,40,41,51,52,53,54,55,56,57,58",
+          "marker": "Động mạch chủ",
+          "angles": "U 0°   V 0°"
+        },
+        {
+          "name": "t08-fit",
+          "states": [
+            {
+              "k": "slice",
+              "index": "114",
+              "drawn": "114",
+              "highlight": "8",
+              "hover": "0",
+              "layer": "outline",
+              "leaders": "",
+              "width": "1740",
+              "level": "-487",
+              "inverted": "true",
+              "modality": "CT"
+            }
+          ],
+          "list": "1,2,3,4,5,7,8,9,10,12,20,21,23,26,27,28,32,33,34,35,40,41,51,52,53,54,55,56,57,58",
+          "marker": "Động mạch chủ",
+          "angles": "U 0°   V 0°"
+        },
+        {
+          "name": "t09-leaders",
+          "states": [
+            {
+              "k": "slice",
+              "index": "114",
+              "drawn": "114",
+              "highlight": "8",
+              "hover": "0",
+              "layer": "outline",
+              "leaders": "23,26,51,1,34,10,53,2,9,55,27,41,3,21,57,40,52,32,7,8,54,12,4,33,56,20,35,28,5,58",
+              "width": "1740",
+              "level": "-487",
+              "inverted": "true",
+              "modality": "CT"
+            }
+          ],
+          "list": "1,2,3,4,5,7,8,9,10,12,20,21,23,26,27,28,32,33,34,35,40,41,51,52,53,54,55,56,57,58",
+          "marker": "Động mạch chủ",
+          "angles": "U 0°   V 0°"
+        },
+        {
+          "name": "t10-max",
+          "states": [
+            {
+              "k": "slice",
+              "index": "114",
+              "drawn": "114",
+              "highlight": "8",
+              "hover": "0",
+              "layer": "outline",
+              "leaders": "23,26,51,1,34,10,53,2,9,55,27,41,3,21,57,40,52,32,7,8,54,12,4,33,56,20,35,28,5,58",
+              "width": "1740",
+              "level": "-487",
+              "inverted": "true",
+              "modality": "CT"
+            }
+          ],
+          "list": "1,2,3,4,5,7,8,9,10,12,20,21,23,26,27,28,32,33,34,35,40,41,51,52,53,54,55,56,57,58",
+          "marker": "Động mạch chủ",
+          "angles": "U 0°   V 0°"
+        },
+        {
+          "name": "t11-resize",
+          "states": [
+            {
+              "k": "slice",
+              "index": "114",
+              "drawn": "114",
+              "highlight": "8",
+              "hover": "0",
+              "layer": "outline",
+              "leaders": "23,26,51,1,34,10,53,2,9,55,27,41,3,21,57,40,52,32,7,8,54,12,4,33,56,20,35,28,5,58",
+              "width": "1740",
+              "level": "-487",
+              "inverted": "true",
+              "modality": "CT"
+            }
+          ],
+          "list": "1,2,3,4,5,7,8,9,10,12,20,21,23,26,27,28,32,33,34,35,40,41,51,52,53,54,55,56,57,58",
+          "marker": "Động mạch chủ",
+          "angles": "U 0°   V 0°"
+        },
+        {
+          "name": "t12-swap",
+          "states": [
+            {
+              "k": "slice",
+              "index": "114",
+              "drawn": "114",
+              "highlight": "8",
+              "hover": "0",
+              "layer": "outline",
+              "leaders": "23,26,51,1,34,10,53,2,9,55,27,41,3,21,57,40,52,32,7,8,54,12,4,33,56,20,35,28,5,58",
+              "width": "1740",
+              "level": "-487",
+              "inverted": "true",
+              "modality": "CT"
+            }
+          ],
+          "list": "1,2,3,4,5,7,8,9,10,12,20,21,23,26,27,28,32,33,34,35,40,41,51,52,53,54,55,56,57,58",
+          "marker": "Động mạch chủ",
+          "angles": "U 0°   V 0°"
+        }
+      ],
+      "end": {
+        "app": {
+          "ready": "yes",
+          "offline": "unavailable",
+          "quality": "full"
+        },
+        "images": [
+          {
+            "index": "114",
+            "modality": "CT",
+            "resampled": "false",
+            "inverted": "true",
+            "units": "HU",
+            "width": "1740",
+            "level": "-487",
+            "highlight": "8",
+            "hover": "0",
+            "layer": "outline",
+            "leaders": "23,26,51,1,34,10,53,2,9,55,27,41,3,21,57,40,52,32,7,8,54,12,4,33,56,20,35,28,5,58",
+            "viewport": "orthographic",
+            "tiles": "2",
+            "slices": "211",
+            "grids": "2",
+            "axis": "axial",
+            "engine": "cornerstone",
+            "drawn": "114",
+            "quality": "full"
+          },
+          {
+            "engine": "cornerstone",
+            "viewport": "volume3d",
+            "tiles": "2",
+            "composed": "114",
+            "meshes": "69"
+          }
+        ],
+        "handles": 1,
+        "perf": {
+          "contexts": {
+            "1": [
+              4,
+              1
+            ],
+            "2": [
+              907,
+              649
+            ]
+          },
+          "timings": {
+            "firstScanMs": 3073.2999999970198,
+            "fullAndHandleMs": 11239.79999999702,
+            "nextFrameMs": 11243.59999999404
+          },
+          "draws": 2373,
+          "geometry": 0
+        }
+      }
+    }
+  ],
+  "chromium": "159.0.8154.6"
+}

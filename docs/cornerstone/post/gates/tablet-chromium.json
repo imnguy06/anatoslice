@@ -1,0 +1,27 @@
+{
+  "id": "tablet-chromium",
+  "args": [
+    "npm",
+    "run",
+    "check:tablet",
+    "--",
+    "http://127.0.0.1:4173/anatoslice/"
+  ],
+  "startedUTC": "2026-12-27T13:39:31.263Z",
+  "endedUTC": "2026-12-27T13:39:46.814Z",
+  "indexSha256": "f3705ac4352ce4a5c4a32075af014e633a5e9163b0872e8e596ae44df99a6f53",
+  "code": 0,
+  "lines": [
+    "> anatoslice@1.0.0 check:tablet",
+    "> node scripts/check-tablet.mjs http://127.0.0.1:4173/anatoslice/",
+    "",
+    "PASS: Landscape: touch Next, CT and grip change together",
+    "PASS: Touch drag on 3D grip changes CT and slice counter",
+    "PASS: Tap MPR, return to paired view, switch to lateral DRR",
+    "PASS: Matched MRI T1/T2 advance and swap while retaining slice",
+    "PASS: MRI fits portrait after rotation",
+    "PASS: One finger rotates the camera, two fingers zoom, MRI slice stays fixed",
+    "PASS: Pathology on touch: switch DWI / ADC, hide lesion, mark, select diagnosis and score",
+    "chromium 159.0.8154.6 CPU { touchstarts: 27, touchends: 27, touchPointers: 27, clicks: 24 }"
+  ]
+}

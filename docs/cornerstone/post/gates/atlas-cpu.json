@@ -1,0 +1,35 @@
+{
+  "id": "atlas-cpu",
+  "args": [
+    "npm",
+    "run",
+    "check:atlas",
+    "--",
+    "http://127.0.0.1:4173/anatoslice/"
+  ],
+  "startedUTC": "2026-12-27T13:25:20.488Z",
+  "endedUTC": "2026-12-27T13:26:17.121Z",
+  "indexSha256": "f3705ac4352ce4a5c4a32075af014e633a5e9163b0872e8e596ae44df99a6f53",
+  "code": 0,
+  "lines": [
+    "> anatoslice@1.0.0 check:atlas",
+    "> node scripts/check-atlas.mjs http://127.0.0.1:4173/anatoslice/",
+    "",
+    "References OK: 83 verified; 412 items; 5 atlas dataset(s); no duplicates or orphans. 8 pathology cases. Credits, privacy, assets and lesion anchors OK.",
+    "PASS 1 Film hover (VI / Latin / system), lock, release, interior slice anchor, 3D name, physical scroll and slice-specific list",
+    "PASS 1 Three overlay modes, opacity, groups, organ branch, no callouts while names are hidden",
+    "PASS 1 Projected detector rays, multi-structure pick and CT-derived DRR labels",
+    "PASS 2 Four chambers, angled short axis, inline VI link, active mask diagram and section-specific referenced prompts",
+    "PASS 2 Three projected surface markers, sternal plane and unlabelled space between two rib anchors",
+    "PASS 2 Hepatic hilum, cervical spine, partial medial meniscus and basal ganglia: actual preset navigation and matching ID",
+    "PASS 2 T1/T2 linked scroll; no T2 mask until explicit label transfer with a warning and both credits",
+    "PASS 3 Unaided self-read at the aorta, accent-free answer, 3D and references after reveal, unlabelled pixel not graded",
+    "PASS 3 Ask me: name outlined region, point at the correct structure, miss on background, see correction and review schedule",
+    "PASS 3 Randomized exam over all five studies, masks scored by native ID, reload/resume, inspect a result, retry only misses",
+    "PASS 3 Exam expiration closes the attempt, unsubmitted items reappear after ten minutes with exactly one additional trial",
+    "PASS 3 CT physical distance and slice isolation; attributed PA, transverse CTR, drag, keyboard and endpoint correction",
+    "PASS 3 Native PNG download with references, labels, arrow and note; annotations persist but stay hidden during practice",
+    "PASS 3 Phone self-read, preserve guess while picking a point, return to scored answer; PA dialog bounds at 320 to 1366 CSS pixels",
+    "PASS 14 checks, 21 captures, no script, third-party request or HTTP error."
+  ]
+}

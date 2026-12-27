@@ -1,0 +1,359 @@
+{
+  "machine": {
+    "vcpu": 2,
+    "model": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "memoryBytes": 8344281088
+  },
+  "chromium": "159.0.8154.6",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "indexSha256": "f3705ac4352ce4a5c4a32075af014e633a5e9163b0872e8e596ae44df99a6f53",
+  "performance": {
+    "before/webgl": {
+      "freshProfiles": 3,
+      "firstScanMs": 686,
+      "fullAndHandleMs": 3043.3,
+      "pair": {
+        "stepsPerRun": 16,
+        "activeContexts": 2,
+        "fps": 1.04,
+        "p95ms": 1900.1,
+        "pssMiB": 604.5
+      },
+      "mpr": {
+        "stepsPerRun": 16,
+        "activeContexts": 4,
+        "fps": 1.27,
+        "p95ms": 1635.4,
+        "pssMiB": 767.52
+      },
+      "continuousOneSliceDrag": {
+        "freshProfiles": 3,
+        "samples": 60,
+        "under50ms": 2,
+        "p50ms": 909.9,
+        "p95ms": 1450.4,
+        "maxMs": 1894.7,
+        "updatesPerSecond": 1.14
+      },
+      "drag": {
+        "freshProfiles": 1,
+        "samples": 20,
+        "under50ms": 20,
+        "p50ms": 8.3,
+        "p95ms": 17.3,
+        "maxMs": 21.4
+      }
+    },
+    "after/webgl": {
+      "freshProfiles": 3,
+      "firstScanMs": 1616.7,
+      "fullAndHandleMs": 4762.3,
+      "pair": {
+        "stepsPerRun": 16,
+        "activeContexts": 1,
+        "fps": 1.58,
+        "p95ms": 1093.2,
+        "pssMiB": 680.98
+      },
+      "mpr": {
+        "stepsPerRun": 16,
+        "activeContexts": 1,
+        "fps": 1.7,
+        "p95ms": 838.1,
+        "pssMiB": 702.62
+      },
+      "continuousOneSliceDrag": {
+        "freshProfiles": 3,
+        "samples": 60,
+        "under50ms": 0,
+        "p50ms": 657.5,
+        "p95ms": 792.9,
+        "maxMs": 1611.5,
+        "updatesPerSecond": 1.52
+      },
+      "drag": {
+        "freshProfiles": 1,
+        "samples": 20,
+        "under50ms": 20,
+        "p50ms": 25.3,
+        "p95ms": 40.5,
+        "maxMs": 42.2
+      }
+    },
+    "before/cpu": {
+      "freshProfiles": 3,
+      "firstScanMs": 548.4,
+      "fullAndHandleMs": 1642.4,
+      "pair": {
+        "stepsPerRun": 60,
+        "activeContexts": 0,
+        "fps": 59.6,
+        "p95ms": 19.4,
+        "pssMiB": 443.42
+      },
+      "mpr": {
+        "stepsPerRun": 60,
+        "activeContexts": 0,
+        "fps": 51.16,
+        "p95ms": 22.6,
+        "pssMiB": 448.37
+      },
+      "continuousOneSliceDrag": {
+        "freshProfiles": 3,
+        "samples": 60,
+        "under50ms": 59,
+        "p50ms": 16.6,
+        "p95ms": 32.9,
+        "maxMs": 52.5,
+        "updatesPerSecond": 53.29
+      },
+      "drag": {
+        "freshProfiles": 1,
+        "samples": 20,
+        "under50ms": 20,
+        "p50ms": 11,
+        "p95ms": 14.8,
+        "maxMs": 15.1
+      }
+    },
+    "after/cpu": {
+      "freshProfiles": 3,
+      "firstScanMs": 537.2,
+      "fullAndHandleMs": 1734.2,
+      "pair": {
+        "stepsPerRun": 60,
+        "activeContexts": 0,
+        "fps": 60.16,
+        "p95ms": 17.7,
+        "pssMiB": 441.3
+      },
+      "mpr": {
+        "stepsPerRun": 60,
+        "activeContexts": 0,
+        "fps": 48.38,
+        "p95ms": 26.2,
+        "pssMiB": 448
+      },
+      "continuousOneSliceDrag": {
+        "freshProfiles": 3,
+        "samples": 60,
+        "under50ms": 60,
+        "p50ms": 16.6,
+        "p95ms": 29.7,
+        "maxMs": 36.1,
+        "updatesPerSecond": 54.85
+      },
+      "drag": {
+        "freshProfiles": 1,
+        "samples": 20,
+        "under50ms": 20,
+        "p50ms": 10.8,
+        "p95ms": 12.2,
+        "maxMs": 17.7
+      }
+    }
+  },
+  "direct": {
+    "webgl": {
+      "identicalTests": 14,
+      "pairedScenes": 21
+    },
+    "cpu": {
+      "identicalTests": 14,
+      "pairedScenes": 21
+    }
+  },
+  "imageTotals": {
+    "webgl": {
+      "pairedFilms": 32,
+      "scanPixels": 8757724,
+      "changedScanPixels": 21392,
+      "colorMaskBefore": 239535,
+      "colorMaskAfter": 239535,
+      "colorMaskXor": 0,
+      "changedColorPixels": 486,
+      "changedOverlayRGB": 0,
+      "changedAlpha": 0
+    },
+    "cpu": {
+      "pairedFilms": 32,
+      "scanPixels": 7939885,
+      "changedScanPixels": 0,
+      "colorMaskBefore": 221317,
+      "colorMaskAfter": 221317,
+      "colorMaskXor": 0,
+      "changedColorPixels": 0,
+      "changedOverlayRGB": 0,
+      "changedAlpha": 0
+    }
+  },
+  "comparisons": {
+    "after/compare-webgl": {
+      "checkpoints": 15,
+      "pairedFilms": 19,
+      "scanPixels": 4633978,
+      "changedScanPixels": 12575,
+      "colorMaskBefore": 159116,
+      "colorMaskAfter": 159116,
+      "colorMaskXor": 0,
+      "changedColorPixels": 484,
+      "peakColorDelta": 47,
+      "farthestPixel": 0,
+      "changedOverlayRGB": 0,
+      "changedAlpha": 0,
+      "exports": [
+        {
+          "file": "04-export.png",
+          "width": 960,
+          "height": 1676,
+          "pixels": 1608960,
+          "changed": 4413,
+          "alphaChanged": 0,
+          "meanAbsoluteChannelError": 0.015276327565632459,
+          "peak": 111
+        }
+      ],
+      "issues": []
+    },
+    "after-tools/compare-webgl": {
+      "checkpoints": 13,
+      "pairedFilms": 13,
+      "scanPixels": 4123746,
+      "changedScanPixels": 8817,
+      "colorMaskBefore": 80419,
+      "colorMaskAfter": 80419,
+      "colorMaskXor": 0,
+      "changedColorPixels": 2,
+      "peakColorDelta": 1,
+      "farthestPixel": 0,
+      "changedOverlayRGB": 0,
+      "changedAlpha": 0,
+      "exports": [
+        {
+          "file": "04-export.png",
+          "width": 960,
+          "height": 1676,
+          "pixels": 1608960,
+          "changed": 7999,
+          "alphaChanged": 0,
+          "meanAbsoluteChannelError": 0.1533361094537258,
+          "peak": 100
+        }
+      ],
+      "issues": []
+    },
+    "after/compare-cpu": {
+      "checkpoints": 15,
+      "pairedFilms": 19,
+      "scanPixels": 4102532,
+      "changedScanPixels": 0,
+      "colorMaskBefore": 149663,
+      "colorMaskAfter": 149663,
+      "colorMaskXor": 0,
+      "changedColorPixels": 0,
+      "peakColorDelta": 0,
+      "farthestPixel": 0,
+      "changedOverlayRGB": 0,
+      "changedAlpha": 0,
+      "exports": [
+        {
+          "file": "04-export.png",
+          "width": 960,
+          "height": 1676,
+          "pixels": 1608960,
+          "changed": 0,
+          "alphaChanged": 0,
+          "meanAbsoluteChannelError": 0,
+          "peak": 0
+        }
+      ],
+      "issues": []
+    },
+    "after-tools/compare-cpu": {
+      "checkpoints": 13,
+      "pairedFilms": 13,
+      "scanPixels": 3837353,
+      "changedScanPixels": 0,
+      "colorMaskBefore": 71654,
+      "colorMaskAfter": 71654,
+      "colorMaskXor": 0,
+      "changedColorPixels": 0,
+      "peakColorDelta": 0,
+      "farthestPixel": 0,
+      "changedOverlayRGB": 0,
+      "changedAlpha": 0,
+      "exports": [
+        {
+          "file": "04-export.png",
+          "width": 960,
+          "height": 1676,
+          "pixels": 1608960,
+          "changed": 0,
+          "alphaChanged": 0,
+          "meanAbsoluteChannelError": 0,
+          "peak": 0
+        }
+      ],
+      "issues": []
+    }
+  },
+  "picksByStudy": {
+    "thorax": 69,
+    "abdomen": 37,
+    "brain": 40,
+    "cervical": 18,
+    "knee": 4
+  },
+  "nativeSlices": [
+    0,
+    43,
+    167,
+    211
+  ],
+  "partialDifferenceBytes": 0,
+  "lessonChangeAborted": true,
+  "gridsAfterSwitch": 2,
+  "gridContextsThroughLessonSwitch": 1,
+  "gates": {
+    "atlas-cpu": 0,
+    "atlas-webgl": 0,
+    "pacs-cpu": 0,
+    "pacs-webgl": 0,
+    "cases-cpu": 0,
+    "cases-webgl": 0,
+    "anchors": 0,
+    "anchors-webgl": 0,
+    "tablet-chromium": 0,
+    "tablet-webkit": 0,
+    "access": 0
+  },
+  "localHosts": {
+    "vercel": {
+      "urls": 114,
+      "views": [
+        "volume3d",
+        "axial",
+        "coronal",
+        "sagittal"
+      ],
+      "linkedScroll": true,
+      "offlineHomeFromSW": true,
+      "offlineCT": true
+    },
+    "cloudflare": {
+      "urls": 114,
+      "views": [
+        "volume3d",
+        "axial",
+        "coronal",
+        "sagittal"
+      ],
+      "linkedScroll": true,
+      "offlineHomeFromSW": true,
+      "offlineCT": true
+    }
+  }
+}

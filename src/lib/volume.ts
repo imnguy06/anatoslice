@@ -3,6 +3,7 @@ import type { FileInfo, Manifest, Dataset } from './catalog'
 import type { Grid, V } from './space'
 import { linearIndex, worldToVoxel, clamp } from './space'
 import { gunzip } from './inflate'
+import { digest, publishBatch, readSlices, sliceProofs, sourceAt, type PartialImage } from './slices'
 
 export type SourceVolume = Grid & { values: Int16Array | Float32Array }
 export type Windowing = { ww: number; wl: number; presetId: string }
@@ -29,7 +30,10 @@ export const units = (v: Volume) => (v.hu ? 'HU' : v.modality === 'MRI ADC' ? 'Â
 export function sameGrid(a: Grid, b: Grid) {
   return a.dims.every((n, k) => b.dims[k] === n && Math.abs(a.spacing[k] - b.spacing[k]) < 0.0001)
 }
-export const scalar = (v: Volume, p: V) => v.image.values[linearIndex(p, v.image)]
+export function scalar(v: Volume, p: V) {
+  const image = sourceAt(v.image, p)
+  return image.values[linearIndex(p, image)]
+}
 export const labelAt = (v: Volume, p: V) => v.labels[linearIndex(p, v)] || 0
 /** Marching-cubes surfaces lie between voxel centres. Preserve the picked
  * geometry unless it fell just outside the matching nearest-neighbor cell. */
@@ -88,9 +92,16 @@ export async function nifti(buffer: ArrayBuffer): Promise<SourceVolume> {
 export async function download(file: FileInfo, signal: AbortSignal, onBytes: (delta: number) => void) {
   const response = await fetch(asset(file.url), { signal })
   if (!response.ok || !response.body) throw Error(file.url + ' HTTP ' + response.status)
+  return checked(response.body, file, onBytes)
+}
+async function checked(
+  body: ReadableStream<Uint8Array<ArrayBuffer>>,
+  file: FileInfo,
+  onBytes: (n: number) => void,
+) {
   // Some hosts serve *.nii.gz as bytes, others attach Content-Encoding and
   // return an already-inflated body. Check the body itself, not just the header.
-  const reader = response.body.getReader()
+  const reader = body.getReader()
   let data = new Uint8Array(file.bytes)
   let offset = 0
   for (;;) {
@@ -108,9 +119,7 @@ export async function download(file: FileInfo, signal: AbortSignal, onBytes: (de
   if (offset !== data.length) throw Error('Incomplete ' + file.url)
   const decoded = file.rawBytes && data.length === file.rawBytes
   if (crypto.subtle) {
-    const sha = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', data.buffer)), (v) =>
-      v.toString(16).padStart(2, '0'),
-    ).join('')
+    const sha = await digest(data)
     if (sha !== (decoded ? file.rawSha256 : file.sha256)) throw Error('Digest mismatch: ' + file.url)
   }
   return data.buffer
@@ -183,18 +192,71 @@ export async function upgrade(v: Volume, signal: AbortSignal, tick: (p: number) 
   let n = 0
   const file = (volume: Volume) => (m.sequences ? m.sequences[volume.window!.presetId].image : m.ct!)
   const size = file(v).bytes + (v.partner ? file(v.partner).bytes : 0)
+  const proofs = await sliceProofs()
+  signal.throwIfAborted()
+  const pair = v.partner ? [v, v.partner] : [v]
+  const streaming = proofs && pair.every((vol) => proofs[file(vol).sha256])
+  const transfer = streaming ? new AbortController() : undefined
+  const cancel = () => transfer?.abort()
+  if (transfer) signal.addEventListener('abort', cancel, { once: true })
+  const stages = new Map<Volume, PartialImage>()
+  let shown = 0
+  let closed = false
+  const update = (vol: Volume, value: PartialImage) => {
+    if (closed) return
+    stages.set(vol, value)
+    const ready = Math.min(...pair.map((p) => stages.get(p)?.ready ?? 0))
+    if (!ready || ready === shown || signal.aborted) return
+    shown = ready
+    publishBatch(pair.map((p) => [p.image, { image: stages.get(p)!.image, ready }]))
+  }
   const load = async (vol: Volume): Promise<Volume> => {
-    const image = await nifti(
-      await download(file(vol), signal, (k) => {
-        n += k
-        tick(Math.floor((98 * n) / size))
-      }),
-    )
+    const info = file(vol)
+    const progress = (k: number) => {
+      n += k
+      tick(Math.floor((98 * n) / size))
+    }
+    let image: SourceVolume
+    if (streaming && transfer) {
+      const response = await fetch(asset(info.url), { signal: transfer.signal })
+      if (!response.ok || !response.body) throw Error(info.url + ' HTTP ' + response.status)
+      const [whole, partial] = response.body.tee()
+      // Use the magic byte rather than Content-Encoding. CDNs may remove
+      // that header even when the received bytes are already decompressed.
+      const reader = partial.getReader()
+      const first = await reader.read()
+      if (!first.value) throw Error('Empty ' + info.url)
+      const combined = new ReadableStream<Uint8Array<ArrayBuffer>>({
+        start(controller) {
+          controller.enqueue(first.value!)
+        },
+        async pull(controller) {
+          const chunk = await reader.read()
+          if (chunk.done) controller.close()
+          else controller.enqueue(chunk.value)
+        },
+        cancel: () => reader.cancel(),
+      })
+      const raw = first.value[0] === 31 ? combined.pipeThrough(new DecompressionStream('gzip')) : combined
+      const [decoded] = await Promise.all([
+        readSlices(raw, vol, proofs[info.sha256], transfer.signal, (value) => update(vol, value)),
+        checked(whole, info, progress),
+      ])
+      image = decoded
+    } else image = await nifti(await download(info, signal, progress))
     if (!sameGrid(m, image)) throw Error('Wrong volume grid')
     return { ...vol, image, quality: 'full' }
   }
-  if (!v.partner) return load(v)
-  // Upgrade both views atomically; a full study is never compared with a preview.
-  const [main, partner] = await Promise.all([load(v), load(v.partner)])
-  return { ...main, partner }
+  try {
+    const [main, partner] = await Promise.all(pair.map(load))
+    return partner ? { ...main, partner } : main
+  } finally {
+    closed = true
+    if (transfer) {
+      // A failure in either sequence invalidates the whole upgrade.
+      signal.removeEventListener('abort', cancel)
+      cancel()
+      publishBatch(pair.map((p) => [p.image]))
+    }
+  }
 }

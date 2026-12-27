@@ -1,0 +1,2241 @@
+{
+  "root": "http://127.0.0.1:4173/anatoslice/",
+  "chromium": "159.0.8154.6",
+  "viewport": {
+    "width": 1680,
+    "height": 990
+  },
+  "startedUTC": "2026-12-27T13:40:05.183Z",
+  "scope": "Automated Cornerstone3D (SwiftShader) browser test. One anchor per dataset/ID, not all boundaries or voxels. No medical review implied.",
+  "assertions": [
+    "Manifest point belongs to this label in the packaged uint8 NIfTI mask.",
+    "Search and focus by name; complete set of IDs in the current section equals a direct voxel scan.",
+    "Unlock, hover over projected voxel: ID, Vietnamese and Latin tooltip, group and RAS display.",
+    "Click on the film: selected ID, information heading and visible 3D marker agree.",
+    "Each label reference has its own matching title in the source panel; inline citations agree with their numbers."
+  ],
+  "studies": [
+    {
+      "id": "thorax",
+      "axis": "axial",
+      "mask": "volumes/thorax/labels.325f8d0cc5.nii.gz",
+      "rows": [
+        {
+          "labelId": 1,
+          "point": [
+            156,
+            80,
+            159
+          ],
+          "vi": "Thùy trên phổi phải",
+          "latin": "Lobus superior pulmonis dextri",
+          "group": "Hô hấp · #1",
+          "labelsOnSlice": 22,
+          "references": 6
+        },
+        {
+          "labelId": 2,
+          "point": [
+            171,
+            130,
+            94
+          ],
+          "vi": "Thùy giữa phổi phải",
+          "latin": "Lobus medius pulmonis dextri",
+          "group": "Hô hấp · #2",
+          "labelsOnSlice": 25,
+          "references": 6
+        },
+        {
+          "labelId": 3,
+          "point": [
+            164,
+            65,
+            83
+          ],
+          "vi": "Thùy dưới phổi phải",
+          "latin": "Lobus inferior pulmonis dextri",
+          "group": "Hô hấp · #3",
+          "labelsOnSlice": 26,
+          "references": 6
+        },
+        {
+          "labelId": 4,
+          "point": [
+            73,
+            75,
+            152
+          ],
+          "vi": "Thùy trên phổi trái",
+          "latin": "Lobus superior pulmonis sinistri",
+          "group": "Hô hấp · #4",
+          "labelsOnSlice": 22,
+          "references": 6
+        },
+        {
+          "labelId": 5,
+          "point": [
+            74,
+            63,
+            74
+          ],
+          "vi": "Thùy dưới phổi trái",
+          "latin": "Lobus inferior pulmonis sinistri",
+          "group": "Hô hấp · #5",
+          "labelsOnSlice": 23,
+          "references": 6
+        },
+        {
+          "labelId": 6,
+          "point": [
+            118,
+            93,
+            164
+          ],
+          "vi": "Khí quản",
+          "latin": "Trachea",
+          "group": "Hô hấp · #6",
+          "labelsOnSlice": 25,
+          "references": 5
+        },
+        {
+          "labelId": 7,
+          "point": [
+            100,
+            122,
+            104
+          ],
+          "vi": "Cơ tim",
+          "latin": "Myocardium",
+          "group": "Tim mạch · #7",
+          "labelsOnSlice": 27,
+          "references": 6
+        },
+        {
+          "labelId": 8,
+          "point": [
+            115,
+            112,
+            114
+          ],
+          "vi": "Động mạch chủ",
+          "latin": "Aorta",
+          "group": "Tim mạch · #8",
+          "labelsOnSlice": 30,
+          "references": 5
+        },
+        {
+          "labelId": 9,
+          "point": [
+            137,
+            97,
+            112
+          ],
+          "vi": "Tĩnh mạch phổi",
+          "latin": "Venae pulmonales",
+          "group": "Tim mạch · #9",
+          "labelsOnSlice": 30,
+          "references": 5
+        },
+        {
+          "labelId": 10,
+          "point": [
+            131,
+            102,
+            128
+          ],
+          "vi": "Tĩnh mạch chủ trên",
+          "latin": "Vena cava superior",
+          "group": "Tim mạch · #10",
+          "labelsOnSlice": 24,
+          "references": 5
+        },
+        {
+          "labelId": 11,
+          "point": [
+            130,
+            101,
+            80
+          ],
+          "vi": "Tĩnh mạch chủ dưới",
+          "latin": "Vena cava inferior",
+          "group": "Tim mạch · #11",
+          "labelsOnSlice": 24,
+          "references": 5
+        },
+        {
+          "labelId": 12,
+          "point": [
+            98,
+            99,
+            119
+          ],
+          "vi": "Tiểu nhĩ trái",
+          "latin": "Auricula sinistra cordis",
+          "group": "Tim mạch · #12",
+          "labelsOnSlice": 28,
+          "references": 5
+        },
+        {
+          "labelId": 13,
+          "point": [
+            119,
+            107,
+            158
+          ],
+          "vi": "Thân động mạch cánh tay đầu",
+          "latin": "Truncus brachiocephalicus",
+          "group": "Tim mạch · #13",
+          "labelsOnSlice": 23,
+          "references": 5
+        },
+        {
+          "labelId": 14,
+          "point": [
+            127,
+            101,
+            178
+          ],
+          "vi": "Động mạch dưới đòn phải",
+          "latin": "Arteria subclavia dextra",
+          "group": "Tim mạch · #14",
+          "labelsOnSlice": 22,
+          "references": 5
+        },
+        {
+          "labelId": 15,
+          "point": [
+            106,
+            87,
+            162
+          ],
+          "vi": "Động mạch dưới đòn trái",
+          "latin": "Arteria subclavia sinistra",
+          "group": "Tim mạch · #15",
+          "labelsOnSlice": 22,
+          "references": 5
+        },
+        {
+          "labelId": 16,
+          "point": [
+            131,
+            103,
+            209
+          ],
+          "vi": "Động mạch cảnh chung phải",
+          "latin": "Arteria carotis communis dextra",
+          "group": "Tim mạch · #16",
+          "labelsOnSlice": 9,
+          "references": 5
+        },
+        {
+          "labelId": 17,
+          "point": [
+            113,
+            103,
+            158
+          ],
+          "vi": "Động mạch cảnh chung trái",
+          "latin": "Arteria carotis communis sinistra",
+          "group": "Tim mạch · #17",
+          "labelsOnSlice": 23,
+          "references": 5
+        },
+        {
+          "labelId": 18,
+          "point": [
+            133,
+            108,
+            165
+          ],
+          "vi": "Tĩnh mạch cánh tay đầu phải",
+          "latin": "Vena brachiocephalica dextra",
+          "group": "Tim mạch · #18",
+          "labelsOnSlice": 26,
+          "references": 5
+        },
+        {
+          "labelId": 19,
+          "point": [
+            106,
+            105,
+            170
+          ],
+          "vi": "Tĩnh mạch cánh tay đầu trái",
+          "latin": "Vena brachiocephalica sinistra",
+          "group": "Tim mạch · #19",
+          "labelsOnSlice": 25,
+          "references": 5
+        },
+        {
+          "labelId": 20,
+          "point": [
+            111,
+            98,
+            68
+          ],
+          "vi": "Thực quản",
+          "latin": "Oesophagus",
+          "group": "Tiêu hóa · #20",
+          "labelsOnSlice": 24,
+          "references": 4
+        },
+        {
+          "labelId": 21,
+          "point": [
+            119,
+            67,
+            12
+          ],
+          "vi": "Tủy sống",
+          "latin": "Medulla spinalis",
+          "group": "Thần kinh · #21",
+          "labelsOnSlice": 13,
+          "references": 4
+        },
+        {
+          "labelId": 22,
+          "point": [
+            118,
+            85,
+            196
+          ],
+          "vi": "Đốt sống T1",
+          "latin": "Vertebra thoracica T1",
+          "group": "Xương và sụn · #22",
+          "labelsOnSlice": 17,
+          "references": 5
+        },
+        {
+          "labelId": 23,
+          "point": [
+            113,
+            123,
+            164
+          ],
+          "vi": "Xương ức",
+          "latin": "Sternum",
+          "group": "Xương và sụn · #23",
+          "labelsOnSlice": 25,
+          "references": 5
+        },
+        {
+          "labelId": 24,
+          "point": [
+            145,
+            78,
+            202
+          ],
+          "vi": "Xương sườn 1 phải",
+          "latin": "Costa I dextra",
+          "group": "Xương và sụn · #24",
+          "labelsOnSlice": 12,
+          "references": 6
+        },
+        {
+          "labelId": 25,
+          "point": [
+            86,
+            77,
+            197
+          ],
+          "vi": "Xương sườn 1 trái",
+          "latin": "Costa I sinistra",
+          "group": "Xương và sụn · #25",
+          "labelsOnSlice": 15,
+          "references": 6
+        },
+        {
+          "labelId": 26,
+          "point": [
+            88,
+            149,
+            76
+          ],
+          "vi": "Sụn sườn",
+          "latin": "Cartilagines costales",
+          "group": "Xương và sụn · #26",
+          "labelsOnSlice": 23,
+          "references": 4
+        },
+        {
+          "labelId": 27,
+          "point": [
+            204,
+            83,
+            189
+          ],
+          "vi": "Xương vai phải",
+          "latin": "Scapula",
+          "group": "Xương và sụn · #27",
+          "labelsOnSlice": 20,
+          "references": 5
+        },
+        {
+          "labelId": 28,
+          "point": [
+            31,
+            78,
+            188
+          ],
+          "vi": "Xương vai trái",
+          "latin": "Scapula",
+          "group": "Xương và sụn · #28",
+          "labelsOnSlice": 20,
+          "references": 5
+        },
+        {
+          "labelId": 29,
+          "point": [
+            134,
+            117,
+            176
+          ],
+          "vi": "Xương đòn phải",
+          "latin": "Clavicula",
+          "group": "Xương và sụn · #29",
+          "labelsOnSlice": 23,
+          "references": 5
+        },
+        {
+          "labelId": 30,
+          "point": [
+            102,
+            115,
+            176
+          ],
+          "vi": "Xương đòn trái",
+          "latin": "Clavicula",
+          "group": "Xương và sụn · #30",
+          "labelsOnSlice": 23,
+          "references": 5
+        },
+        {
+          "labelId": 31,
+          "point": [
+            89,
+            114,
+            91
+          ],
+          "vi": "Tâm thất trái",
+          "latin": "Ventriculus sinister",
+          "group": "Tim mạch · #31",
+          "labelsOnSlice": 26,
+          "references": 6
+        },
+        {
+          "labelId": 32,
+          "point": [
+            120,
+            128,
+            82
+          ],
+          "vi": "Tâm thất phải",
+          "latin": "Ventriculus dexter",
+          "group": "Tim mạch · #32",
+          "labelsOnSlice": 25,
+          "references": 7
+        },
+        {
+          "labelId": 33,
+          "point": [
+            115,
+            94,
+            106
+          ],
+          "vi": "Tâm nhĩ trái",
+          "latin": "Atrium sinistrum",
+          "group": "Tim mạch · #33",
+          "labelsOnSlice": 27,
+          "references": 7
+        },
+        {
+          "labelId": 34,
+          "point": [
+            132,
+            110,
+            97
+          ],
+          "vi": "Tâm nhĩ phải",
+          "latin": "Atrium dextrum",
+          "group": "Tim mạch · #34",
+          "labelsOnSlice": 25,
+          "references": 6
+        },
+        {
+          "labelId": 35,
+          "point": [
+            105,
+            106,
+            131
+          ],
+          "vi": "Động mạch phổi",
+          "latin": "Truncus pulmonalis · Aa. pulmonales",
+          "group": "Tim mạch · #35",
+          "labelsOnSlice": 24,
+          "references": 8
+        },
+        {
+          "labelId": 36,
+          "point": [
+            121,
+            79,
+            182
+          ],
+          "vi": "Đốt sống T2",
+          "latin": "Vertebra thoracica T2",
+          "group": "Xương và sụn · #36",
+          "labelsOnSlice": 21,
+          "references": 5
+        },
+        {
+          "labelId": 37,
+          "point": [
+            121,
+            74,
+            169
+          ],
+          "vi": "Đốt sống T3",
+          "latin": "Vertebra thoracica T3",
+          "group": "Xương và sụn · #37",
+          "labelsOnSlice": 25,
+          "references": 5
+        },
+        {
+          "labelId": 38,
+          "point": [
+            119,
+            70,
+            155
+          ],
+          "vi": "Đốt sống T4",
+          "latin": "Vertebra thoracica T4",
+          "group": "Xương và sụn · #38",
+          "labelsOnSlice": 21,
+          "references": 5
+        },
+        {
+          "labelId": 39,
+          "point": [
+            118,
+            66,
+            142
+          ],
+          "vi": "Đốt sống T5",
+          "latin": "Vertebra thoracica T5",
+          "group": "Xương và sụn · #39",
+          "labelsOnSlice": 20,
+          "references": 5
+        },
+        {
+          "labelId": 40,
+          "point": [
+            118,
+            64,
+            127
+          ],
+          "vi": "Đốt sống T6",
+          "latin": "Vertebra thoracica T6",
+          "group": "Xương và sụn · #40",
+          "labelsOnSlice": 23,
+          "references": 5
+        },
+        {
+          "labelId": 41,
+          "point": [
+            121,
+            62,
+            112
+          ],
+          "vi": "Đốt sống T7",
+          "latin": "Vertebra thoracica T7",
+          "group": "Xương và sụn · #41",
+          "labelsOnSlice": 30,
+          "references": 5
+        },
+        {
+          "labelId": 42,
+          "point": [
+            121,
+            64,
+            97
+          ],
+          "vi": "Đốt sống T8",
+          "latin": "Vertebra thoracica T8",
+          "group": "Xương và sụn · #42",
+          "labelsOnSlice": 25,
+          "references": 5
+        },
+        {
+          "labelId": 43,
+          "point": [
+            123,
+            67,
+            81
+          ],
+          "vi": "Đốt sống T9",
+          "latin": "Vertebra thoracica T9",
+          "group": "Xương và sụn · #43",
+          "labelsOnSlice": 25,
+          "references": 5
+        },
+        {
+          "labelId": 44,
+          "point": [
+            117,
+            70,
+            64
+          ],
+          "vi": "Đốt sống T10",
+          "latin": "Vertebra thoracica T10",
+          "group": "Xương và sụn · #44",
+          "labelsOnSlice": 20,
+          "references": 5
+        },
+        {
+          "labelId": 45,
+          "point": [
+            115,
+            74,
+            46
+          ],
+          "vi": "Đốt sống T11",
+          "latin": "Vertebra thoracica T11",
+          "group": "Xương và sụn · #45",
+          "labelsOnSlice": 18,
+          "references": 5
+        },
+        {
+          "labelId": 46,
+          "point": [
+            123,
+            81,
+            27
+          ],
+          "vi": "Đốt sống T12",
+          "latin": "Vertebra thoracica T12",
+          "group": "Xương và sụn · #46",
+          "labelsOnSlice": 15,
+          "references": 5
+        },
+        {
+          "labelId": 47,
+          "point": [
+            147,
+            65,
+            193
+          ],
+          "vi": "Xương sườn 2 phải",
+          "latin": "Costa II dextra",
+          "group": "Xương và sụn · #47",
+          "labelsOnSlice": 18,
+          "references": 6
+        },
+        {
+          "labelId": 48,
+          "point": [
+            93,
+            62,
+            193
+          ],
+          "vi": "Xương sườn 2 trái",
+          "latin": "Costa II sinistra",
+          "group": "Xương và sụn · #48",
+          "labelsOnSlice": 18,
+          "references": 6
+        },
+        {
+          "labelId": 49,
+          "point": [
+            147,
+            57,
+            179
+          ],
+          "vi": "Xương sườn 3 phải",
+          "latin": "Costa III dextra",
+          "group": "Xương và sụn · #49",
+          "labelsOnSlice": 21,
+          "references": 6
+        },
+        {
+          "labelId": 50,
+          "point": [
+            53,
+            65,
+            168
+          ],
+          "vi": "Xương sườn 3 trái",
+          "latin": "Costa III sinistra",
+          "group": "Xương và sụn · #50",
+          "labelsOnSlice": 25,
+          "references": 6
+        },
+        {
+          "labelId": 51,
+          "point": [
+            158,
+            46,
+            163
+          ],
+          "vi": "Xương sườn 4 phải",
+          "latin": "Costa IV dextra",
+          "group": "Xương và sụn · #51",
+          "labelsOnSlice": 24,
+          "references": 6
+        },
+        {
+          "labelId": 52,
+          "point": [
+            48,
+            63,
+            155
+          ],
+          "vi": "Xương sườn 4 trái",
+          "latin": "Costa IV sinistra",
+          "group": "Xương và sụn · #52",
+          "labelsOnSlice": 21,
+          "references": 6
+        },
+        {
+          "labelId": 53,
+          "point": [
+            164,
+            41,
+            148
+          ],
+          "vi": "Xương sườn 5 phải",
+          "latin": "Costa V dextra",
+          "group": "Xương và sụn · #53",
+          "labelsOnSlice": 22,
+          "references": 6
+        },
+        {
+          "labelId": 54,
+          "point": [
+            37,
+            87,
+            128
+          ],
+          "vi": "Xương sườn 5 trái",
+          "latin": "Costa V sinistra",
+          "group": "Xương và sụn · #54",
+          "labelsOnSlice": 24,
+          "references": 6
+        },
+        {
+          "labelId": 55,
+          "point": [
+            170,
+            39,
+            129
+          ],
+          "vi": "Xương sườn 6 phải",
+          "latin": "Costa VI dextra",
+          "group": "Xương và sụn · #55",
+          "labelsOnSlice": 24,
+          "references": 6
+        },
+        {
+          "labelId": 56,
+          "point": [
+            47,
+            136,
+            79
+          ],
+          "vi": "Xương sườn 6 trái",
+          "latin": "Costa VI sinistra",
+          "group": "Xương và sụn · #56",
+          "labelsOnSlice": 24,
+          "references": 6
+        },
+        {
+          "labelId": 57,
+          "point": [
+            175,
+            153,
+            43
+          ],
+          "vi": "Xương sườn 7 phải",
+          "latin": "Costa VII dextra",
+          "group": "Xương và sụn · #57",
+          "labelsOnSlice": 18,
+          "references": 6
+        },
+        {
+          "labelId": 58,
+          "point": [
+            96,
+            36,
+            114
+          ],
+          "vi": "Xương sườn 7 trái",
+          "latin": "Costa VII sinistra",
+          "group": "Xương và sụn · #58",
+          "labelsOnSlice": 30,
+          "references": 6
+        },
+        {
+          "labelId": 59,
+          "point": [
+            145,
+            42,
+            96
+          ],
+          "vi": "Xương sườn 8 phải",
+          "latin": "Costa VIII dextra",
+          "group": "Xương và sụn · #59",
+          "labelsOnSlice": 25,
+          "references": 6
+        },
+        {
+          "labelId": 60,
+          "point": [
+            46,
+            139,
+            28
+          ],
+          "vi": "Xương sườn 8 trái",
+          "latin": "Costa VIII sinistra",
+          "group": "Xương và sụn · #60",
+          "labelsOnSlice": 16,
+          "references": 6
+        },
+        {
+          "labelId": 61,
+          "point": [
+            164,
+            40,
+            74
+          ],
+          "vi": "Xương sườn 9 phải",
+          "latin": "Costa IX dextra",
+          "group": "Xương và sụn · #61",
+          "labelsOnSlice": 23,
+          "references": 6
+        },
+        {
+          "labelId": 62,
+          "point": [
+            72,
+            38,
+            68
+          ],
+          "vi": "Xương sườn 9 trái",
+          "latin": "Costa IX sinistra",
+          "group": "Xương và sụn · #62",
+          "labelsOnSlice": 24,
+          "references": 6
+        },
+        {
+          "labelId": 63,
+          "point": [
+            143,
+            50,
+            64
+          ],
+          "vi": "Xương sườn 10 phải",
+          "latin": "Costa X dextra",
+          "group": "Xương và sụn · #63",
+          "labelsOnSlice": 20,
+          "references": 6
+        },
+        {
+          "labelId": 64,
+          "point": [
+            77,
+            41,
+            51
+          ],
+          "vi": "Xương sườn 10 trái",
+          "latin": "Costa X sinistra",
+          "group": "Xương và sụn · #64",
+          "labelsOnSlice": 17,
+          "references": 6
+        },
+        {
+          "labelId": 65,
+          "point": [
+            159,
+            50,
+            27
+          ],
+          "vi": "Xương sườn 11 phải",
+          "latin": "Costa XI dextra",
+          "group": "Xương và sụn · #65",
+          "labelsOnSlice": 15,
+          "references": 6
+        },
+        {
+          "labelId": 66,
+          "point": [
+            79,
+            46,
+            28
+          ],
+          "vi": "Xương sườn 11 trái",
+          "latin": "Costa XI sinistra",
+          "group": "Xương và sụn · #66",
+          "labelsOnSlice": 16,
+          "references": 6
+        },
+        {
+          "labelId": 67,
+          "point": [
+            140,
+            61,
+            16
+          ],
+          "vi": "Xương sườn 12 phải",
+          "latin": "Costa XII dextra",
+          "group": "Xương và sụn · #67",
+          "labelsOnSlice": 13,
+          "references": 6
+        },
+        {
+          "labelId": 68,
+          "point": [
+            85,
+            57,
+            2
+          ],
+          "vi": "Xương sườn 12 trái",
+          "latin": "Costa XII sinistra",
+          "group": "Xương và sụn · #68",
+          "labelsOnSlice": 10,
+          "references": 6
+        },
+        {
+          "labelId": 69,
+          "point": [
+            100,
+            114,
+            120
+          ],
+          "vi": "Thân động mạch phổi",
+          "latin": "Truncus pulmonalis",
+          "group": "Tim mạch · #69",
+          "labelsOnSlice": 28,
+          "references": 9
+        }
+      ]
+    },
+    {
+      "id": "abdomen",
+      "axis": "axial",
+      "mask": "volumes/abdomen/labels.74c1766f2d.nii.gz",
+      "rows": [
+        {
+          "labelId": 1,
+          "point": [
+            193,
+            71,
+            223
+          ],
+          "vi": "Gan",
+          "latin": "Hepar",
+          "group": "Tiêu hóa · #1",
+          "labelsOnSlice": 9,
+          "references": 7
+        },
+        {
+          "labelId": 2,
+          "point": [
+            199,
+            125,
+            183
+          ],
+          "vi": "Túi mật",
+          "latin": "Vesica biliaris",
+          "group": "Tiêu hóa · #2",
+          "labelsOnSlice": 12,
+          "references": 5
+        },
+        {
+          "labelId": 3,
+          "point": [
+            101,
+            120,
+            217
+          ],
+          "vi": "Dạ dày",
+          "latin": "Gaster",
+          "group": "Tiêu hóa · #3",
+          "labelsOnSlice": 10,
+          "references": 5
+        },
+        {
+          "labelId": 4,
+          "point": [
+            155,
+            110,
+            178
+          ],
+          "vi": "Tụy",
+          "latin": "Pancreas",
+          "group": "Tiêu hóa · #4",
+          "labelsOnSlice": 15,
+          "references": 5
+        },
+        {
+          "labelId": 5,
+          "point": [
+            67,
+            71,
+            217
+          ],
+          "vi": "Lách",
+          "latin": "Splen",
+          "group": "Lách · #5",
+          "labelsOnSlice": 10,
+          "references": 5
+        },
+        {
+          "labelId": 6,
+          "point": [
+            155,
+            113,
+            138
+          ],
+          "vi": "Tá tràng",
+          "latin": "Duodenum",
+          "group": "Tiêu hóa · #6",
+          "labelsOnSlice": 10,
+          "references": 5
+        },
+        {
+          "labelId": 7,
+          "point": [
+            93,
+            130,
+            114
+          ],
+          "vi": "Các quai ruột non",
+          "latin": "Intestinum tenue",
+          "group": "Tiêu hóa · #7",
+          "labelsOnSlice": 14,
+          "references": 5
+        },
+        {
+          "labelId": 8,
+          "point": [
+            129,
+            51,
+            47
+          ],
+          "vi": "Đại tràng",
+          "latin": "Colon",
+          "group": "Tiêu hóa · #8",
+          "labelsOnSlice": 17,
+          "references": 5
+        },
+        {
+          "labelId": 9,
+          "point": [
+            191,
+            85,
+            155
+          ],
+          "vi": "Thận phải",
+          "latin": "Ren dexter",
+          "group": "Tiết niệu và sinh dục · #9",
+          "labelsOnSlice": 12,
+          "references": 5
+        },
+        {
+          "labelId": 10,
+          "point": [
+            75,
+            85,
+            162
+          ],
+          "vi": "Thận trái",
+          "latin": "Ren sinister",
+          "group": "Tiết niệu và sinh dục · #10",
+          "labelsOnSlice": 12,
+          "references": 5
+        },
+        {
+          "labelId": 11,
+          "point": [
+            156,
+            81,
+            208
+          ],
+          "vi": "Tuyến thượng thận phải",
+          "latin": "Glandula suprarenalis dextra",
+          "group": "Nội tiết · #11",
+          "labelsOnSlice": 11,
+          "references": 5
+        },
+        {
+          "labelId": 12,
+          "point": [
+            113,
+            93,
+            203
+          ],
+          "vi": "Tuyến thượng thận trái",
+          "latin": "Glandula suprarenalis sinistra",
+          "group": "Nội tiết · #12",
+          "labelsOnSlice": 13,
+          "references": 5
+        },
+        {
+          "labelId": 13,
+          "point": [
+            125,
+            101,
+            35
+          ],
+          "vi": "Bàng quang",
+          "latin": "Vesica urinaria",
+          "group": "Tiết niệu và sinh dục · #13",
+          "labelsOnSlice": 18,
+          "references": 5
+        },
+        {
+          "labelId": 14,
+          "point": [
+            133,
+            73,
+            26
+          ],
+          "vi": "Tuyến tiền liệt",
+          "latin": "Prostata",
+          "group": "Tiết niệu và sinh dục · #14",
+          "labelsOnSlice": 17,
+          "references": 5
+        },
+        {
+          "labelId": 15,
+          "point": [
+            129,
+            78,
+            215
+          ],
+          "vi": "Động mạch chủ",
+          "latin": "Aorta",
+          "group": "Tim mạch · #15",
+          "labelsOnSlice": 10,
+          "references": 5
+        },
+        {
+          "labelId": 16,
+          "point": [
+            150,
+            89,
+            218
+          ],
+          "vi": "Tĩnh mạch chủ dưới",
+          "latin": "Vena cava inferior",
+          "group": "Tim mạch · #16",
+          "labelsOnSlice": 10,
+          "references": 5
+        },
+        {
+          "labelId": 17,
+          "point": [
+            130,
+            55,
+            216
+          ],
+          "vi": "Đốt sống L1",
+          "latin": "Vertebra lumbalis L1",
+          "group": "Xương và sụn · #17",
+          "labelsOnSlice": 10,
+          "references": 5
+        },
+        {
+          "labelId": 18,
+          "point": [
+            160,
+            49,
+            93
+          ],
+          "vi": "Xương cùng",
+          "latin": "Os sacrum",
+          "group": "Xương và sụn · #18",
+          "labelsOnSlice": 15,
+          "references": 5
+        },
+        {
+          "labelId": 19,
+          "point": [
+            187,
+            70,
+            58
+          ],
+          "vi": "Xương chậu phải",
+          "latin": "Os coxae dextrum",
+          "group": "Xương và sụn · #19",
+          "labelsOnSlice": 15,
+          "references": 5
+        },
+        {
+          "labelId": 20,
+          "point": [
+            81,
+            68,
+            58
+          ],
+          "vi": "Xương chậu trái",
+          "latin": "Os coxae sinistrum",
+          "group": "Xương và sụn · #20",
+          "labelsOnSlice": 15,
+          "references": 5
+        },
+        {
+          "labelId": 21,
+          "point": [
+            191,
+            74,
+            31
+          ],
+          "vi": "Xương đùi phải",
+          "latin": "Os femoris dextrum",
+          "group": "Xương và sụn · #21",
+          "labelsOnSlice": 17,
+          "references": 5
+        },
+        {
+          "labelId": 22,
+          "point": [
+            78,
+            71,
+            32
+          ],
+          "vi": "Xương đùi trái",
+          "latin": "Os femoris sinistrum",
+          "group": "Xương và sụn · #22",
+          "labelsOnSlice": 17,
+          "references": 5
+        },
+        {
+          "labelId": 23,
+          "point": [
+            163,
+            61,
+            144
+          ],
+          "vi": "Cơ thắt lưng chậu phải",
+          "latin": "Iliopsoas dexter",
+          "group": "Cơ · #23",
+          "labelsOnSlice": 11,
+          "references": 5
+        },
+        {
+          "labelId": 24,
+          "point": [
+            82,
+            81,
+            78
+          ],
+          "vi": "Cơ thắt lưng chậu trái",
+          "latin": "Iliopsoas sinister",
+          "group": "Cơ · #24",
+          "labelsOnSlice": 15,
+          "references": 5
+        },
+        {
+          "labelId": 25,
+          "point": [
+            199,
+            33,
+            57
+          ],
+          "vi": "Cơ mông lớn phải",
+          "latin": "Musculus gluteus maximus dexter",
+          "group": "Cơ · #25",
+          "labelsOnSlice": 15,
+          "references": 5
+        },
+        {
+          "labelId": 26,
+          "point": [
+            76,
+            29,
+            53
+          ],
+          "vi": "Cơ mông lớn trái",
+          "latin": "Musculus gluteus maximus sinister",
+          "group": "Cơ · #26",
+          "labelsOnSlice": 15,
+          "references": 5
+        },
+        {
+          "labelId": 27,
+          "point": [
+            227,
+            68,
+            61
+          ],
+          "vi": "Cơ mông nhỡ phải",
+          "latin": "Musculus gluteus medius dexter",
+          "group": "Cơ · #27",
+          "labelsOnSlice": 15,
+          "references": 5
+        },
+        {
+          "labelId": 28,
+          "point": [
+            42,
+            59,
+            57
+          ],
+          "vi": "Cơ mông nhỡ trái",
+          "latin": "Musculus gluteus medius sinister",
+          "group": "Cơ · #28",
+          "labelsOnSlice": 15,
+          "references": 5
+        },
+        {
+          "labelId": 29,
+          "point": [
+            166,
+            101,
+            208
+          ],
+          "vi": "Tĩnh mạch cửa và lách",
+          "latin": "Vena portae hepatis · Vena splenica",
+          "group": "Tim mạch · #29",
+          "labelsOnSlice": 11,
+          "references": 5
+        },
+        {
+          "labelId": 30,
+          "point": [
+            131,
+            58,
+            192
+          ],
+          "vi": "Đốt sống L2",
+          "latin": "Vertebra lumbalis L2",
+          "group": "Xương và sụn · #30",
+          "labelsOnSlice": 12,
+          "references": 5
+        },
+        {
+          "labelId": 31,
+          "point": [
+            129,
+            60,
+            167
+          ],
+          "vi": "Đốt sống L3",
+          "latin": "Vertebra lumbalis L3",
+          "group": "Xương và sụn · #31",
+          "labelsOnSlice": 12,
+          "references": 5
+        },
+        {
+          "labelId": 32,
+          "point": [
+            127,
+            62,
+            143
+          ],
+          "vi": "Đốt sống L4",
+          "latin": "Vertebra lumbalis L4",
+          "group": "Xương và sụn · #32",
+          "labelsOnSlice": 11,
+          "references": 5
+        },
+        {
+          "labelId": 33,
+          "point": [
+            132,
+            64,
+            117
+          ],
+          "vi": "Đốt sống L5",
+          "latin": "Vertebra lumbalis L5",
+          "group": "Xương và sụn · #33",
+          "labelsOnSlice": 14,
+          "references": 5
+        },
+        {
+          "labelId": 34,
+          "point": [
+            145,
+            90,
+            115
+          ],
+          "vi": "Động mạch chậu phải",
+          "latin": "Arteria iliaca dextra",
+          "group": "Tim mạch · #34",
+          "labelsOnSlice": 14,
+          "references": 5
+        },
+        {
+          "labelId": 35,
+          "point": [
+            105,
+            79,
+            103
+          ],
+          "vi": "Động mạch chậu trái",
+          "latin": "Arteria iliaca sinistra",
+          "group": "Tim mạch · #35",
+          "labelsOnSlice": 14,
+          "references": 5
+        },
+        {
+          "labelId": 36,
+          "point": [
+            148,
+            78,
+            121
+          ],
+          "vi": "Tĩnh mạch chậu phải",
+          "latin": "Vena iliaca dextra",
+          "group": "Tim mạch · #36",
+          "labelsOnSlice": 13,
+          "references": 5
+        },
+        {
+          "labelId": 37,
+          "point": [
+            99,
+            83,
+            62
+          ],
+          "vi": "Tĩnh mạch chậu trái",
+          "latin": "Vena iliaca sinistra",
+          "group": "Tim mạch · #37",
+          "labelsOnSlice": 15,
+          "references": 5
+        }
+      ]
+    },
+    {
+      "id": "brain",
+      "axis": "axial",
+      "mask": "volumes/brain/labels.c72491ebb9.nii.gz",
+      "rows": [
+        {
+          "labelId": 1,
+          "point": [
+            108,
+            112,
+            85
+          ],
+          "vi": "Đồi thị phải",
+          "latin": "Thalamus dexter",
+          "group": "Nhân sâu và đồi thị · #1",
+          "labelsOnSlice": 25,
+          "references": 5
+        },
+        {
+          "labelId": 2,
+          "point": [
+            84,
+            112,
+            85
+          ],
+          "vi": "Đồi thị trái",
+          "latin": "Thalamus sinister",
+          "group": "Nhân sâu và đồi thị · #2",
+          "labelsOnSlice": 25,
+          "references": 5
+        },
+        {
+          "labelId": 3,
+          "point": [
+            108,
+            148,
+            84
+          ],
+          "vi": "Nhân đuôi phải",
+          "latin": "Nucleus caudatus dexter",
+          "group": "Nhân sâu và đồi thị · #3",
+          "labelsOnSlice": 25,
+          "references": 5
+        },
+        {
+          "labelId": 4,
+          "point": [
+            84,
+            148,
+            84
+          ],
+          "vi": "Nhân đuôi trái",
+          "latin": "Nucleus caudatus sinister",
+          "group": "Nhân sâu và đồi thị · #4",
+          "labelsOnSlice": 25,
+          "references": 5
+        },
+        {
+          "labelId": 5,
+          "point": [
+            119,
+            143,
+            75
+          ],
+          "vi": "Nhân bèo sẫm phải",
+          "latin": "Putamen dextrum",
+          "group": "Nhân sâu và đồi thị · #5",
+          "labelsOnSlice": 25,
+          "references": 5
+        },
+        {
+          "labelId": 6,
+          "point": [
+            73,
+            143,
+            75
+          ],
+          "vi": "Nhân bèo sẫm trái",
+          "latin": "Putamen sinistrum",
+          "group": "Nhân sâu và đồi thị · #6",
+          "labelsOnSlice": 25,
+          "references": 5
+        },
+        {
+          "labelId": 7,
+          "point": [
+            113,
+            132,
+            76
+          ],
+          "vi": "Nhân cầu nhạt phải",
+          "latin": "Globus pallidus dexter",
+          "group": "Nhân sâu và đồi thị · #7",
+          "labelsOnSlice": 25,
+          "references": 5
+        },
+        {
+          "labelId": 8,
+          "point": [
+            79,
+            132,
+            76
+          ],
+          "vi": "Nhân cầu nhạt trái",
+          "latin": "Globus pallidus sinister",
+          "group": "Nhân sâu và đồi thị · #8",
+          "labelsOnSlice": 25,
+          "references": 5
+        },
+        {
+          "labelId": 9,
+          "point": [
+            127,
+            113,
+            61
+          ],
+          "vi": "Hải mã phải",
+          "latin": "Hippocampus dexter",
+          "group": "Thái dương trong · #9",
+          "labelsOnSlice": 21,
+          "references": 5
+        },
+        {
+          "labelId": 10,
+          "point": [
+            65,
+            113,
+            61
+          ],
+          "vi": "Hải mã trái",
+          "latin": "Hippocampus sinister",
+          "group": "Thái dương trong · #10",
+          "labelsOnSlice": 21,
+          "references": 5
+        },
+        {
+          "labelId": 11,
+          "point": [
+            121,
+            128,
+            57
+          ],
+          "vi": "Thể hạnh nhân phải",
+          "latin": "Corpus amygdaloideum dextrum",
+          "group": "Thái dương trong · #11",
+          "labelsOnSlice": 15,
+          "references": 5
+        },
+        {
+          "labelId": 12,
+          "point": [
+            71,
+            128,
+            57
+          ],
+          "vi": "Thể hạnh nhân trái",
+          "latin": "Corpus amygdaloideum sinistrum",
+          "group": "Thái dương trong · #12",
+          "labelsOnSlice": 15,
+          "references": 5
+        },
+        {
+          "labelId": 13,
+          "point": [
+            116,
+            95,
+            94
+          ],
+          "vi": "Não thất bên phải",
+          "latin": "Ventriculus lateralis dexter",
+          "group": "Hệ não thất · #13",
+          "labelsOnSlice": 22,
+          "references": 5
+        },
+        {
+          "labelId": 14,
+          "point": [
+            76,
+            95,
+            94
+          ],
+          "vi": "Não thất bên trái",
+          "latin": "Ventriculus lateralis sinister",
+          "group": "Hệ não thất · #14",
+          "labelsOnSlice": 22,
+          "references": 5
+        },
+        {
+          "labelId": 15,
+          "point": [
+            96,
+            109,
+            79
+          ],
+          "vi": "Não thất III",
+          "latin": "Ventriculus tertius",
+          "group": "Hệ não thất · #15",
+          "labelsOnSlice": 27,
+          "references": 5
+        },
+        {
+          "labelId": 16,
+          "point": [
+            96,
+            88,
+            47
+          ],
+          "vi": "Não thất IV",
+          "latin": "Ventriculus quartus",
+          "group": "Hệ não thất · #16",
+          "labelsOnSlice": 15,
+          "references": 5
+        },
+        {
+          "labelId": 17,
+          "point": [
+            92,
+            105,
+            45
+          ],
+          "vi": "Thân não",
+          "latin": "Truncus encephali",
+          "group": "Thân não và tiểu não · #17",
+          "labelsOnSlice": 7,
+          "references": 5
+        },
+        {
+          "labelId": 18,
+          "point": [
+            60,
+            59,
+            43
+          ],
+          "vi": "Chất xám tiểu não",
+          "latin": "Substantia grisea cerebelli",
+          "group": "Thân não và tiểu não · #18",
+          "labelsOnSlice": 7,
+          "references": 5
+        },
+        {
+          "labelId": 19,
+          "point": [
+            75,
+            79,
+            38
+          ],
+          "vi": "Chất trắng tiểu não",
+          "latin": "Substantia alba cerebelli",
+          "group": "Thân não và tiểu não · #19",
+          "labelsOnSlice": 7,
+          "references": 5
+        },
+        {
+          "labelId": 20,
+          "point": [
+            96,
+            76,
+            67
+          ],
+          "vi": "Thùy giun tiểu não",
+          "latin": "Vermis cerebelli",
+          "group": "Thân não và tiểu não · #20",
+          "labelsOnSlice": 23,
+          "references": 4
+        },
+        {
+          "labelId": 21,
+          "point": [
+            151,
+            134,
+            118
+          ],
+          "vi": "Hồi trước trung tâm phải",
+          "latin": "Gyrus precentralis dexter",
+          "group": "Vỏ đại não · #21",
+          "labelsOnSlice": 12,
+          "references": 5
+        },
+        {
+          "labelId": 22,
+          "point": [
+            41,
+            134,
+            118
+          ],
+          "vi": "Hồi trước trung tâm trái",
+          "latin": "Gyrus precentralis sinister",
+          "group": "Vỏ đại não · #22",
+          "labelsOnSlice": 12,
+          "references": 5
+        },
+        {
+          "labelId": 23,
+          "point": [
+            149,
+            111,
+            132
+          ],
+          "vi": "Hồi sau trung tâm phải",
+          "latin": "Gyrus postcentralis dexter",
+          "group": "Vỏ đại não · #23",
+          "labelsOnSlice": 10,
+          "references": 5
+        },
+        {
+          "labelId": 24,
+          "point": [
+            30,
+            115,
+            98
+          ],
+          "vi": "Hồi sau trung tâm trái",
+          "latin": "Gyrus postcentralis sinister",
+          "group": "Vỏ đại não · #24",
+          "labelsOnSlice": 22,
+          "references": 5
+        },
+        {
+          "labelId": 25,
+          "point": [
+            104,
+            185,
+            78
+          ],
+          "vi": "Hồi trán trên phải",
+          "latin": "Gyrus frontalis superior dexter",
+          "group": "Vỏ đại não · #25",
+          "labelsOnSlice": 27,
+          "references": 5
+        },
+        {
+          "labelId": 26,
+          "point": [
+            88,
+            185,
+            78
+          ],
+          "vi": "Hồi trán trên trái",
+          "latin": "Gyrus frontalis superior sinister",
+          "group": "Vỏ đại não · #26",
+          "labelsOnSlice": 27,
+          "references": 5
+        },
+        {
+          "labelId": 27,
+          "point": [
+            134,
+            145,
+            66
+          ],
+          "vi": "Thùy đảo phải",
+          "latin": "Insula dextra",
+          "group": "Vỏ đại não · #27",
+          "labelsOnSlice": 23,
+          "references": 5
+        },
+        {
+          "labelId": 28,
+          "point": [
+            56,
+            125,
+            74
+          ],
+          "vi": "Thùy đảo trái",
+          "latin": "Insula sinistra",
+          "group": "Vỏ đại não · #28",
+          "labelsOnSlice": 25,
+          "references": 5
+        },
+        {
+          "labelId": 29,
+          "point": [
+            101,
+            59,
+            119
+          ],
+          "vi": "Hồi trước chêm phải",
+          "latin": "Precuneus dexter",
+          "group": "Vỏ đại não · #29",
+          "labelsOnSlice": 12,
+          "references": 5
+        },
+        {
+          "labelId": 30,
+          "point": [
+            91,
+            59,
+            119
+          ],
+          "vi": "Hồi trước chêm trái",
+          "latin": "Precuneus sinister",
+          "group": "Vỏ đại não · #30",
+          "labelsOnSlice": 12,
+          "references": 5
+        },
+        {
+          "labelId": 31,
+          "point": [
+            101,
+            48,
+            95
+          ],
+          "vi": "Hồi chêm phải",
+          "latin": "Cuneus dexter",
+          "group": "Vỏ đại não · #31",
+          "labelsOnSlice": 22,
+          "references": 5
+        },
+        {
+          "labelId": 32,
+          "point": [
+            91,
+            48,
+            95
+          ],
+          "vi": "Hồi chêm trái",
+          "latin": "Cuneus sinister",
+          "group": "Vỏ đại não · #32",
+          "labelsOnSlice": 22,
+          "references": 5
+        },
+        {
+          "labelId": 33,
+          "point": [
+            103,
+            63,
+            78
+          ],
+          "vi": "Hồi lưỡi phải",
+          "latin": "Gyrus lingualis dexter",
+          "group": "Vỏ đại não · #33",
+          "labelsOnSlice": 27,
+          "references": 5
+        },
+        {
+          "labelId": 34,
+          "point": [
+            86,
+            70,
+            81
+          ],
+          "vi": "Hồi lưỡi trái",
+          "latin": "Gyrus lingualis sinister",
+          "group": "Vỏ đại não · #34",
+          "labelsOnSlice": 25,
+          "references": 5
+        },
+        {
+          "labelId": 35,
+          "point": [
+            115,
+            95,
+            64
+          ],
+          "vi": "Hồi cạnh hải mã phải",
+          "latin": "Gyrus parahippocampalis dexter",
+          "group": "Vỏ đại não · #35",
+          "labelsOnSlice": 21,
+          "references": 5
+        },
+        {
+          "labelId": 36,
+          "point": [
+            77,
+            95,
+            64
+          ],
+          "vi": "Hồi cạnh hải mã trái",
+          "latin": "Gyrus parahippocampalis sinister",
+          "group": "Vỏ đại não · #36",
+          "labelsOnSlice": 21,
+          "references": 5
+        },
+        {
+          "labelId": 37,
+          "point": [
+            125,
+            77,
+            145
+          ],
+          "vi": "Tiểu thùy đỉnh trên phải",
+          "latin": "Lobulus parietalis superior dexter",
+          "group": "Vỏ đại não · #37",
+          "labelsOnSlice": 10,
+          "references": 5
+        },
+        {
+          "labelId": 38,
+          "point": [
+            66,
+            77,
+            145
+          ],
+          "vi": "Tiểu thùy đỉnh trên trái",
+          "latin": "Lobulus parietalis superior sinister",
+          "group": "Vỏ đại não · #38",
+          "labelsOnSlice": 10,
+          "references": 5
+        },
+        {
+          "labelId": 39,
+          "point": [
+            162,
+            98,
+            92
+          ],
+          "vi": "Hồi thái dương trên phải",
+          "latin": "Gyrus temporalis superior dexter",
+          "group": "Vỏ đại não · #39",
+          "labelsOnSlice": 23,
+          "references": 5
+        },
+        {
+          "labelId": 40,
+          "point": [
+            30,
+            98,
+            92
+          ],
+          "vi": "Hồi thái dương trên trái",
+          "latin": "Gyrus temporalis superior sinister",
+          "group": "Vỏ đại não · #40",
+          "labelsOnSlice": 23,
+          "references": 5
+        }
+      ]
+    },
+    {
+      "id": "cervical",
+      "axis": "axial",
+      "mask": "volumes/cervical/labels.0c30f428f1.nii.gz",
+      "rows": [
+        {
+          "labelId": 1,
+          "point": [
+            85,
+            65,
+            119
+          ],
+          "vi": "Đốt sống C1",
+          "latin": "Vertebra cervicalis C1",
+          "group": "Cột sống · #1",
+          "labelsOnSlice": 3,
+          "references": 5
+        },
+        {
+          "labelId": 2,
+          "point": [
+            68,
+            65,
+            109
+          ],
+          "vi": "Đốt sống C2",
+          "latin": "Vertebra cervicalis C2",
+          "group": "Cột sống · #2",
+          "labelsOnSlice": 2,
+          "references": 5
+        },
+        {
+          "labelId": 3,
+          "point": [
+            75,
+            66,
+            95
+          ],
+          "vi": "Đốt sống C3",
+          "latin": "Vertebra cervicalis C3",
+          "group": "Cột sống · #3",
+          "labelsOnSlice": 2,
+          "references": 5
+        },
+        {
+          "labelId": 4,
+          "point": [
+            69,
+            70,
+            83
+          ],
+          "vi": "Đốt sống C4",
+          "latin": "Vertebra cervicalis C4",
+          "group": "Cột sống · #4",
+          "labelsOnSlice": 3,
+          "references": 5
+        },
+        {
+          "labelId": 5,
+          "point": [
+            67,
+            68,
+            71
+          ],
+          "vi": "Đốt sống C5",
+          "latin": "Vertebra cervicalis C5",
+          "group": "Cột sống · #5",
+          "labelsOnSlice": 3,
+          "references": 5
+        },
+        {
+          "labelId": 6,
+          "point": [
+            76,
+            65,
+            59
+          ],
+          "vi": "Đốt sống C6",
+          "latin": "Vertebra cervicalis C6",
+          "group": "Cột sống · #6",
+          "labelsOnSlice": 5,
+          "references": 5
+        },
+        {
+          "labelId": 7,
+          "point": [
+            71,
+            62,
+            45
+          ],
+          "vi": "Đốt sống C7",
+          "latin": "Vertebra cervicalis C7",
+          "group": "Cột sống · #7",
+          "labelsOnSlice": 5,
+          "references": 5
+        },
+        {
+          "labelId": 8,
+          "point": [
+            70,
+            52,
+            116
+          ],
+          "vi": "Tủy sống",
+          "latin": "Medulla spinalis",
+          "group": "Thần kinh · #8",
+          "labelsOnSlice": 3,
+          "references": 4
+        },
+        {
+          "labelId": 9,
+          "point": [
+            86,
+            79,
+            36
+          ],
+          "vi": "Tuyến giáp",
+          "latin": "Glandula thyreoidea",
+          "group": "Nội tiết · #9",
+          "labelsOnSlice": 6,
+          "references": 4
+        },
+        {
+          "labelId": 10,
+          "point": [
+            74,
+            69,
+            20
+          ],
+          "vi": "Khí quản",
+          "latin": "Trachea",
+          "group": "Hô hấp · #10",
+          "labelsOnSlice": 8,
+          "references": 5
+        },
+        {
+          "labelId": 11,
+          "point": [
+            89,
+            73,
+            20
+          ],
+          "vi": "Động mạch cảnh chung phải",
+          "latin": "Arteria carotis communis dextra",
+          "group": "Mạch máu · #11",
+          "labelsOnSlice": 8,
+          "references": 5
+        },
+        {
+          "labelId": 12,
+          "point": [
+            59,
+            64,
+            2
+          ],
+          "vi": "Động mạch cảnh chung trái",
+          "latin": "Arteria carotis communis sinistra",
+          "group": "Mạch máu · #12",
+          "labelsOnSlice": 8,
+          "references": 5
+        },
+        {
+          "labelId": 13,
+          "point": [
+            92,
+            66,
+            20
+          ],
+          "vi": "Động mạch dưới đòn phải",
+          "latin": "Arteria subclavia dextra",
+          "group": "Mạch máu · #13",
+          "labelsOnSlice": 8,
+          "references": 5
+        },
+        {
+          "labelId": 14,
+          "point": [
+            53,
+            54,
+            3
+          ],
+          "vi": "Động mạch dưới đòn trái",
+          "latin": "Arteria subclavia sinistra",
+          "group": "Mạch máu · #14",
+          "labelsOnSlice": 8,
+          "references": 5
+        },
+        {
+          "labelId": 15,
+          "point": [
+            94,
+            67,
+            6
+          ],
+          "vi": "Tĩnh mạch cánh tay đầu phải",
+          "latin": "Vena brachiocephalica dextra",
+          "group": "Mạch máu · #15",
+          "labelsOnSlice": 8,
+          "references": 5
+        },
+        {
+          "labelId": 16,
+          "point": [
+            49,
+            64,
+            8
+          ],
+          "vi": "Tĩnh mạch cánh tay đầu trái",
+          "latin": "Vena brachiocephalica sinistra",
+          "group": "Mạch máu · #16",
+          "labelsOnSlice": 8,
+          "references": 5
+        },
+        {
+          "labelId": 17,
+          "point": [
+            65,
+            49,
+            4
+          ],
+          "vi": "Thực quản",
+          "latin": "Oesophagus",
+          "group": "Tiêu hóa · #17",
+          "labelsOnSlice": 8,
+          "references": 4
+        },
+        {
+          "labelId": 18,
+          "point": [
+            71,
+            69,
+            3
+          ],
+          "vi": "Thân động mạch cánh tay đầu",
+          "latin": "Truncus brachiocephalicus",
+          "group": "Mạch máu · #18",
+          "labelsOnSlice": 8,
+          "references": 5
+        }
+      ]
+    },
+    {
+      "id": "knee",
+      "axis": "sagittal",
+      "mask": "volumes/knee/labels.f2f26a43bb.nii.gz",
+      "rows": [
+        {
+          "labelId": 1,
+          "point": [
+            81,
+            78,
+            75
+          ],
+          "vi": "Đầu dưới xương đùi",
+          "latin": "Os femoris",
+          "group": "Xương · #1",
+          "labelsOnSlice": 3,
+          "references": 7
+        },
+        {
+          "labelId": 2,
+          "point": [
+            78,
+            52,
+            19
+          ],
+          "vi": "Đầu trên xương chày",
+          "latin": "Tibia",
+          "group": "Xương · #2",
+          "labelsOnSlice": 2,
+          "references": 7
+        },
+        {
+          "labelId": 3,
+          "point": [
+            30,
+            20,
+            35
+          ],
+          "vi": "Sụn chêm trong · sừng sau",
+          "latin": "Meniscus medialis",
+          "group": "Khớp gối · #3",
+          "labelsOnSlice": 3,
+          "references": 7
+        },
+        {
+          "labelId": 4,
+          "point": [
+            101,
+            37,
+            43
+          ],
+          "vi": "Sụn chêm ngoài · sừng sau",
+          "latin": "Meniscus lateralis",
+          "group": "Khớp gối · #4",
+          "labelsOnSlice": 3,
+          "references": 7
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": 168,
+  "completedUTC": "2026-12-27T13:54:46.199Z"
+}

@@ -34,6 +34,15 @@ self.addEventListener('fetch', (event) => {
     (async () => {
       const cache = await caches.open(key)
       const hit = await cache.match(path)
+      // Pages hosts may canonicalize /index.html to / with a 308. A
+      // navigation cannot consume a redirected Response from respondWith.
+      // Keep the cached, same-origin HTML and its headers, not the redirect.
+      if (home && hit?.redirected && hit.type === 'basic' && hit.url === scope)
+        return new Response(hit.body, {
+          status: hit.status,
+          statusText: hit.statusText,
+          headers: hit.headers,
+        })
       if (hit) return hit
       const res = await fetch(req)
       if (res.status === 200 && res.type === 'basic')
