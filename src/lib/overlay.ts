@@ -1,7 +1,7 @@
 import { direction, scale } from './space'
 import { toScreen } from './reslice'
 import type { Frame } from './reslice'
-import { intensity, scalar } from './volume'
+import { intensity, scalar, units } from './volume'
 export function drawOverlay(canvas: HTMLCanvasElement, dpr: number, f: Frame) {
   const c = canvas.getContext('2d')!,
     { w, h, b } = f
@@ -69,7 +69,7 @@ export function drawOverlay(canvas: HTMLCanvasElement, dpr: number, f: Frame) {
   const wl = (n: number) => (f.v.signalScale ? (n * f.v.signalScale).toFixed(1) : Math.round(n))
   write('W ' + wl(f.ww) + '  L ' + wl(f.wl), w - inset, inset + 5 + (compact ? lh : 0), 'right')
   if (!small) write('×' + f.zoom.toFixed(2), w - inset, inset + 5 + lh, 'right')
-  if (Number.isFinite(raw)) write(intensity(f.v, raw) + (f.v.hu ? ' HU' : ' a.u.'), inset, h - inset - 5)
+  if (Number.isFinite(raw)) write(intensity(f.v, raw) + ' ' + units(f.v), inset, h - inset - 5)
   if (!small) {
     const span = [100, 50, 20, 10, 5, 2, 1].find((m) => m * f.px < w * 0.205) ?? 1
     const x2 = w - inset,

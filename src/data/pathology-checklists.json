@@ -1,0 +1,273 @@
+[
+  {
+    "id": "diffusion",
+    "vi": "MRI não · Khuếch tán",
+    "en": "Brain MRI · Diffusion",
+    "steps": [
+      {
+        "id": "diffusion-1",
+        "vi": "Đọc DWI từ dưới lên trên, so sánh hai bán cầu.",
+        "en": "Review DWI from bottom to top, comparing the two hemispheres.",
+        "referenceId": [
+          "stroke-mri",
+          "stroke-mimics"
+        ]
+      },
+      {
+        "id": "diffusion-2",
+        "vi": "Đổi sang ADC tại cùng tọa độ và so tín hiệu với bên đối diện.",
+        "en": "Switch to ADC at the same coordinates and compare with the opposite side.",
+        "referenceId": [
+          "stroke-mimics"
+        ]
+      },
+      {
+        "id": "diffusion-3",
+        "vi": "Đối chiếu vùng tín hiệu bất thường với lãnh thổ cấp máu.",
+        "en": "Compare abnormal signal with arterial territories.",
+        "referenceId": [
+          "stroke-mimics"
+        ]
+      },
+      {
+        "id": "diffusion-4",
+        "vi": "Đánh giá khả năng xuyên sáng T2 và các nguyên nhân hạn chế khuếch tán khác.",
+        "en": "Consider T2 shine-through and other causes of diffusion restriction.",
+        "referenceId": [
+          "stroke-mri",
+          "stroke-mimics"
+        ]
+      }
+    ],
+    "referenceId": [
+      "stroke-mri",
+      "stroke-mimics"
+    ]
+  },
+  {
+    "id": "tumour",
+    "vi": "MRI não · Cấu trúc",
+    "en": "Brain MRI · Structural",
+    "steps": [
+      {
+        "id": "tumour-1",
+        "vi": "Định vị bên, thùy và đường giữa. So sánh hai bán cầu.",
+        "en": "Identify the side, lobe and midline. Compare both hemispheres.",
+        "referenceId": [
+          "glioma-clinic",
+          "glioma-guide"
+        ]
+      },
+      {
+        "id": "tumour-2",
+        "vi": "Xem T1 sau tiêm. Theo bờ và kiểm tra vùng trung tâm có ngấm thuốc không.",
+        "en": "Inspect postcontrast T1. Trace the margins and check for central enhancement.",
+        "referenceId": [
+          "glioma-guide",
+          "glioma-mri"
+        ]
+      },
+      {
+        "id": "tumour-3",
+        "vi": "Đối chiếu FLAIR cùng vị trí và xác định phạm vi tăng tín hiệu.",
+        "en": "Compare FLAIR at the same level and assess the extent of high signal.",
+        "referenceId": [
+          "glioma-mri",
+          "glioma-guide"
+        ]
+      },
+      {
+        "id": "tumour-4",
+        "vi": "Quan sát não thất, đường giữa và nhu mô lân cận để đánh giá hiệu ứng khối.",
+        "en": "Inspect the ventricles, midline and adjacent brain for mass effect.",
+        "referenceId": [
+          "glioma-mri",
+          "glioma-guide"
+        ]
+      }
+    ],
+    "referenceId": [
+      "glioma-clinic",
+      "glioma-guide",
+      "glioma-mri"
+    ]
+  },
+  {
+    "id": "thoracic",
+    "vi": "CT ngực",
+    "en": "Chest CT",
+    "steps": [
+      {
+        "id": "thoracic-1",
+        "vi": "Cuộn qua hai phổi trên cửa sổ phổi, so sánh hai bên.",
+        "en": "Scroll through both lungs on the lung window, comparing sides.",
+        "referenceId": [
+          "fleischner",
+          "wl-chest"
+        ]
+      },
+      {
+        "id": "thoracic-2",
+        "vi": "Theo bề mặt màng phổi, rãnh liên thùy và hai ngách sườn hoành.",
+        "en": "Trace the pleural surfaces, fissures and both costophrenic recesses.",
+        "referenceId": [
+          "pleural-imaging",
+          "fleischner"
+        ]
+      },
+      {
+        "id": "thoracic-3",
+        "vi": "Đổi sang cửa sổ trung thất và lần theo bờ tim, màng ngoài tim và gốc mạch lớn.",
+        "en": "Switch to the mediastinal window and trace the heart, pericardium and great vessel roots.",
+        "referenceId": [
+          "wl-chest",
+          "recess",
+          "pericardium"
+        ]
+      },
+      {
+        "id": "thoracic-4",
+        "vi": "Kiểm tra tính liên tục qua nhiều lát trước khi quy vùng dịch cho một khoang.",
+        "en": "Check continuity across slices before assigning fluid to a compartment.",
+        "referenceId": [
+          "recess",
+          "pleural-imaging"
+        ]
+      },
+      {
+        "id": "thoracic-5",
+        "vi": "Mô tả phân bố, không suy ra thành phần dịch chỉ từ đậm độ.",
+        "en": "Describe the distribution. Do not infer fluid composition from attenuation alone.",
+        "referenceId": [
+          "pleural-hu",
+          "pericardium"
+        ]
+      }
+    ],
+    "referenceId": [
+      "fleischner",
+      "wl-chest",
+      "pleural-imaging",
+      "recess",
+      "pericardium",
+      "pleural-hu"
+    ]
+  },
+  {
+    "id": "abdominal",
+    "vi": "CT bụng · Tụy và thận",
+    "en": "Abdominal CT · Pancreas and kidneys",
+    "steps": [
+      {
+        "id": "abdominal-1",
+        "vi": "Xem phạm vi chuỗi CT. Phân biệt thì chụp đã biết với thông tin chưa có.",
+        "en": "Check CT coverage. Distinguish a documented acquisition phase from an unknown one.",
+        "referenceId": [
+          "pdac-ct",
+          "renal-review"
+        ]
+      },
+      {
+        "id": "abdominal-2",
+        "vi": "Lần theo tụy từ đầu đến đuôi trong phạm vi phim. Đối chiếu đậm độ nhu mô và khẩu kính ống tụy.",
+        "en": "Follow the visible pancreas from head to tail. Compare parenchymal attenuation and duct calibre.",
+        "referenceId": [
+          "pdac-mimics",
+          "pdac-ct"
+        ]
+      },
+      {
+        "id": "abdominal-3",
+        "vi": "So sánh hai thận trong phạm vi ảnh. Theo đường bờ và tìm biến đổi khu trú.",
+        "en": "Compare the visible portions of both kidneys. Trace the margins for focal changes.",
+        "referenceId": [
+          "renal-review",
+          "ts2"
+        ]
+      },
+      {
+        "id": "abdominal-4",
+        "vi": "Đối với vùng dạng nang, kiểm tra thành, vách, nốt và tính đồng nhất của dịch.",
+        "en": "For a cystic area, inspect the wall, septa, nodules and fluid homogeneity.",
+        "referenceId": [
+          "renal-review",
+          "bosniak-pitfalls"
+        ]
+      },
+      {
+        "id": "abdominal-5",
+        "vi": "Đối chiếu thêm mặt phẳng khác. Ghi nhận giới hạn khi chỉ có một thì CT.",
+        "en": "Cross-check another plane and note the limits of a single CT phase.",
+        "referenceId": [
+          "bosniak-pitfalls",
+          "pdac-ct"
+        ]
+      }
+    ],
+    "referenceId": [
+      "pdac-ct",
+      "renal-review",
+      "pdac-mimics",
+      "ts2",
+      "bosniak-pitfalls"
+    ]
+  },
+  {
+    "id": "pelvic",
+    "vi": "X-quang · Khung chậu và háng",
+    "en": "X-ray · Pelvis and hip",
+    "steps": [
+      {
+        "id": "pelvic-1",
+        "vi": "Xác định tư thế và phạm vi ảnh. Phân biệt toàn bộ khung chậu với ảnh chỉ có một bên háng.",
+        "en": "Identify the projection and field of view. Distinguish the full pelvis from a single hip view.",
+        "referenceId": [
+          "hip-xray",
+          "ap-film"
+        ]
+      },
+      {
+        "id": "pelvic-2",
+        "vi": "Nếu thấy đủ khung chậu, kiểm tra đối xứng hai lỗ bịt và vị trí đường giữa.",
+        "en": "If the whole pelvis is visible, check obturator foramen symmetry and midline position.",
+        "referenceId": [
+          "hip-xray"
+        ]
+      },
+      {
+        "id": "pelvic-3",
+        "vi": "Lần theo vỏ xương và cung Shenton từ bờ dưới ngành trên xương mu tới bờ trong cổ đùi.",
+        "en": "Trace the cortex and Shenton arc from the inferior edge of the superior pubic ramus to the medial femoral neck.",
+        "referenceId": [
+          "pelvis-lines"
+        ]
+      },
+      {
+        "id": "pelvic-4",
+        "vi": "Quan sát chỏm, cổ và vùng mấu chuyển. So sánh bên đối diện nếu có.",
+        "en": "Inspect the head, neck and trochanteric region. Compare the other side if shown.",
+        "referenceId": [
+          "hip-xray",
+          "garden"
+        ]
+      },
+      {
+        "id": "pelvic-5",
+        "vi": "Đánh giá bề rộng khe khớp, bờ ổ cối, gai xương và xương dưới sụn.",
+        "en": "Review joint space width, acetabular margins, osteophytes and subchondral bone.",
+        "referenceId": [
+          "hip-review",
+          "hip-primer"
+        ]
+      }
+    ],
+    "referenceId": [
+      "hip-xray",
+      "ap-film",
+      "pelvis-lines",
+      "garden",
+      "hip-review",
+      "hip-primer"
+    ]
+  }
+]

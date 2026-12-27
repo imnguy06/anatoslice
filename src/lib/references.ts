@@ -1,5 +1,7 @@
 import refs from '../data/references.json'
 import cases from '../data/cases.json'
+import pathology from '../data/pathology.json'
+import reading from '../data/pathology-checklists.json'
 import { allStructures, fold } from './catalog'
 export type Ref = (typeof refs)[number]
 export { refs }
@@ -8,8 +10,10 @@ export const byId = (id: string) => refs[refNumber(id) - 1]
 
 export function filterRefs(q: string, group: string) {
   const ids = new Set(
-    [...allStructures, ...cases].filter((s) => s.group === group).flatMap((x) => x.referenceId),
+    [...allStructures, ...cases, ...pathology].filter((s) => s.group === group).flatMap((x) => x.referenceId),
   )
+  for (const c of pathology.filter((c) => c.group === group))
+    for (const id of reading.find((r) => r.id === c.checklist)?.referenceId ?? []) ids.add(id)
   return refs.filter(
     (r) =>
       (!group || ids.has(r.id)) &&

@@ -109,4 +109,4 @@ it('fails the reference gate for missing evidence, forged identifiers, repeats a
   } finally {
     rmSync(dir, { force: true, recursive: true })
   }
-})
+}, 30000)

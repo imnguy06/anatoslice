@@ -14,7 +14,8 @@ import {
   MessageSquarePlus,
   NotebookPen,
 } from 'lucide-react'
-import { activeVolume, useStudy, change, useText, get } from '../stores/study'
+import { activeVolume, useStudy, change, useText, get, isBlind } from '../stores/study'
+import { disease } from '../lib/pathology'
 import type { Tool } from '../stores/study'
 import { presets } from '../lib/catalog'
 import { Button, Pop, Split } from './ui'
@@ -32,6 +33,8 @@ export default function PACS() {
   const wl = useStudy((s) => s.presetId),
     marks = useStudy((s) => s.marks)
   const vol = useStudy((s) => activeVolume(s))
+  const blind = useStudy(isBlind),
+    path = useStudy((s) => (s.mode === 'pathology' ? disease(s.caseId) : undefined))
   const hu = vol?.hu ?? false,
     local = useStudy((s) => s.isLocal)
   const note = imaging.find(
@@ -54,16 +57,18 @@ export default function PACS() {
   return (
     <>
       <Split />
-      {choices.map(([id, Icon, label]) => (
-        <Button
-          key={id}
-          icon={Icon}
-          id={id}
-          label={label}
-          active={tool === id}
-          onClick={() => change({ tool: id })}
-        />
-      ))}
+      {choices
+        .filter(([k]) => !blind || !['arrow', 'note'].includes(k))
+        .map(([id, Icon, label]) => (
+          <Button
+            key={id}
+            icon={Icon}
+            id={id}
+            label={label}
+            active={tool === id}
+            onClick={() => change({ tool: id })}
+          />
+        ))}
       <Pop
         id="wl"
         text={
@@ -93,8 +98,14 @@ export default function PACS() {
             'Kéo chuột phải: ngang đổi W, dọc đổi L. Giá trị điểm lấy từ voxel gần nhất.',
             'Right drag: horizontal W, vertical L. Values use the nearest voxel.',
           )}{' '}
-          {note[lang]}
-          <Notes ids={note.referenceId} />
+          {path ? (
+            !blind && <Notes ids={[path.sourceId]} />
+          ) : (
+            <>
+              {note[lang]}
+              <Notes ids={note.referenceId} />
+            </>
+          )}
         </p>
       </Pop>
       <Split />
@@ -120,7 +131,7 @@ export default function PACS() {
         icon={Scan}
         onClick={() => change({ pan: [0, 0], zoom: 1, quarter: 0, flip: false })}
       />
-      {!!marks.length && (
+      {!!marks.length && !blind && (
         <>
           <Button
             id="undo"

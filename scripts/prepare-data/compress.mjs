@@ -41,7 +41,7 @@ for (const code of codes.length ? codes : ['thorax']) {
   await doc.transform(meshopt({ encoder: MeshoptEncoder, level: 'medium', quantizePosition: 16 }))
   const data = await io.writeBinary(doc)
   const sha256 = createHash('sha256').update(data).digest('hex')
-  const url = 'models/' + code + '/mesh.' + sha256.slice(0, 10) + '.glb'
+  const url = (manifest.casePack ? 'cases/' : 'models/') + code + '/mesh.' + sha256.slice(0, 10) + '.glb'
   if (data.byteLength > 5_000_000) throw Error('GLB exceeds 5 MB')
   await fs.writeFile(path.join('public', url), data)
   manifest.model = { url, sha256, bytes: data.byteLength }
@@ -65,6 +65,6 @@ for (const code of codes.length ? codes : ['thorax']) {
     await fs.writeFile(path.join(dir, object.id + '.xyz'), vertices)
     await fs.writeFile(path.join(dir, object.id + '.faces'), new Uint32Array(prim.getIndices().getArray()))
   }
-  await fs.writeFile('public/volumes/' + code + '/manifest.json', JSON.stringify(manifest, null, 2) + '\n')
+  await fs.writeFile('public/' + (manifest.casePack ? 'cases/' : 'volumes/') + code + '/manifest.json', JSON.stringify(manifest, null, 2) + '\n')
   console.log(code, 'meshopt GLB:', data.length, 'bytes;', manifest.objects.length, 'structures')
 }

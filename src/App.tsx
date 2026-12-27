@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { CSSProperties } from 'react'
-import { ShieldCheck, RefreshCcw, HardDriveDownload, ClipboardCheck } from 'lucide-react'
-import { activeVolume, change, get, useStudy, useText } from './stores/study'
+import { ShieldCheck, RefreshCcw, HardDriveDownload } from 'lucide-react'
+import { activeVolume, change, get, useStudy, useText, isBlind } from './stores/study'
 import { updated, disclaimer } from './lib/catalog'
 import { voxelToWorld } from './lib/space'
 import { openAtlas, upgrade } from './lib/volume'
@@ -16,11 +16,17 @@ import { Library, Credits } from './components/SourcesPanel'
 import { restoreMarks } from './stores/annotations'
 import Annotations from './components/Annotations'
 import Settings, { Meter } from './components/Settings'
-import { visitReview, placeReviewAnchor } from './stores/faculty'
+import DiseaseList from './components/pathology/DiseaseList'
+import CaseViewer, { CaseTools } from './components/pathology/CaseViewer'
+import { ComparisonNote, StillZoom } from './components/pathology/CompareSplit'
+import { openDisease } from './stores/pathology'
+import { pathWarning } from './lib/pathology'
 function Workbench({ v }: { v: Volume }) {
   const left = useStudy((s) => s.left),
     right = useStudy((s) => s.right)
   const local = useStudy((s) => s.isLocal)
+  const path = useStudy((s) => s.mode === 'pathology')
+  const blind = useStudy(isBlind)
   const [l, setL] = useState(0),
     [r, setR] = useState(0),
     t = useText()
@@ -31,9 +37,8 @@ function Workbench({ v }: { v: Volume }) {
       const s = get()
       if (!s.isLocal)
         change({
-          left: !small.matches && !s.reviewKey && s.mode === 'explore',
-          // Preserve an open review (including the active note field) on rotation.
-          right: !narrow.matches || (!!s.reviewKey && s.right),
+          left: !small.matches && (s.mode === 'explore' || (s.mode === 'pathology' && !s.readMode)),
+          right: !narrow.matches,
         })
     }
     narrow.addEventListener('change', adapt)
@@ -50,7 +55,7 @@ function Workbench({ v }: { v: Volume }) {
       {left && !local && (
         <button
           className="veil veil-left"
-          aria-label={t('Đóng cây cấu trúc', 'Dismiss tree')}
+          aria-label={path ? t('Đóng danh mục', 'Dismiss case list') : t('Đóng cây cấu trúc', 'Dismiss tree')}
           onClick={() => change({ left: false })}
         />
       )}
@@ -61,7 +66,7 @@ function Workbench({ v }: { v: Volume }) {
           onClick={() => change({ right: false })}
         />
       )}
-      {left && !local && <StructureTree />}
+      {path ? !blind && <DiseaseList /> : left && !local && <StructureTree />}
       {left && !local && (
         <Divider
           panel="left"
@@ -74,7 +79,8 @@ function Workbench({ v }: { v: Volume }) {
       )}
       <div className="workspace">
         <Panes v={v} />
-        <Transport v={v} />
+        {path && <ComparisonNote />}
+        {v.meta?.illustration ? <StillZoom /> : <Transport v={v} />}
       </div>
       {right && !local && (
         <Divider
@@ -86,14 +92,13 @@ function Workbench({ v }: { v: Volume }) {
           max={395}
         />
       )}
-      {!local && <InfoPanel />}
+      {path ? <CaseViewer key={v.key} /> : !local && <InfoPanel />}
     </main>
   )
 }
 function QuickGuide() {
   const t = useText(),
     lang = useStudy((s) => s.lang)
-  const canReview = useStudy((s) => !s.isLocal && !s.reviewKey)
   return (
     <Modal title={t('Hướng dẫn nhanh', 'Quick guide')} small>
       <ol className="steps">
@@ -117,23 +122,13 @@ function QuickGuide() {
         </li>
         <li>
           {t(
-            'Chọn cấu trúc hoặc tìm bằng Ctrl+K. Phím L ẩn nhãn, R đặt lại.',
-            'Choose a structure or search with Ctrl+K. L hides labels, R resets.',
+            'Tìm bằng Ctrl+K. L ẩn nhãn, R đặt lại. Trong Bệnh học hình ảnh, chọn Tự đọc phim, đánh dấu bất thường và chọn chẩn đoán trước khi xem đáp án.',
+            'Ctrl+K searches, L hides labels, R resets. In Imaging pathology, choose Self-read, mark the abnormality and select a diagnosis before revealing the answer.',
           )}
         </li>
       </ol>
       <p className="notice">{disclaimer[lang]}</p>
       <div className="guide-actions">
-        {canReview && (
-          <Button
-            id="review-start"
-            icon={ClipboardCheck}
-            label={t('Rà soát cho giảng viên', 'Faculty review')}
-            onClick={() => visitReview()}
-          >
-            {t('Rà soát cho giảng viên', 'Faculty review')}
-          </Button>
-        )}
         <Button
           className="primary"
           label={t('Tiếp tục', 'Continue')}
@@ -163,15 +158,17 @@ export default function App() {
   useKeys()
   const display = useStudy((s) => activeVolume(s))
   const projection = useStudy((s) => s.layout === 'projection')
-  const reviewing = useStudy((s) => (s.reviewPending ? s.reviewKey : ''))
-  useEffect(() => {
-    if (reviewing && ready && v?.quality === 'full') placeReviewAnchor()
-  }, [reviewing, ready, v])
+  const path = useStudy((s) => s.mode === 'pathology')
+  const reading = useStudy((s) => s.readMode)
+  const caseProgress = useStudy((s) => s.caseProgress)
+  const failed = path ? caseProgress < 0 : error
+  const percent = path ? caseProgress : progress
+  const retryStudy = () => (path ? void openDisease(get().caseId, get().readMode) : again(retry + 1))
   useEffect(() => {
     document.documentElement.lang = lang
   }, [lang])
   useEffect(() => {
-    if (local) return
+    if (local || path) return
     const controller = new AbortController(),
       signal = controller.signal
     const start = performance.now()
@@ -181,7 +178,7 @@ export default function App() {
     ;(async () => {
       try {
         const preview = await openAtlas(d, signal, setProgress)
-        if (signal.aborted) return
+        if (signal.aborted || get().mode === 'pathology') return
         change({
           volume: preview,
           alternate: false,
@@ -207,29 +204,29 @@ export default function App() {
       }
     })()
     return () => controller.abort()
-  }, [d, local, retry])
+  }, [d, local, retry, path])
   const warning = t(
     'Chỉ dùng học tập, không thay thế chẩn đoán lâm sàng.',
     'For study only, not a substitute for clinical diagnosis.',
   )
   return (
     <div
-      className="app"
+      className={'app' + (path ? ' path-app' : '')}
       data-ready={v && ready ? 'yes' : 'no'}
       data-quality={v?.quality}
       data-offline={offline}
     >
       <Head />
-      <Toolbar />
+      {path ? <CaseTools /> : <Toolbar />}
       {v ? (
-        <Workbench v={v} />
+        <Workbench key={path ? v.key + (reading ? ':read' : ':study') : 'atlas'} v={v} />
       ) : (
         <main className="loading">
           <div className="skeleton" />
           <div className="skeleton" />
           <div className="loading-box" role="status">
             <Brand />
-            {error ? (
+            {failed ? (
               <>
                 <p>
                   {t(
@@ -237,19 +234,19 @@ export default function App() {
                     'Failed to load. Check your connection and retry.',
                   )}
                 </p>
-                <Button icon={RefreshCcw} label={t('Thử lại', 'Retry')} onClick={() => again(retry + 1)}>
+                <Button icon={RefreshCcw} label={t('Thử lại', 'Retry')} onClick={retryStudy}>
                   {t('Thử lại', 'Retry')}
                 </Button>
               </>
             ) : (
               <>
                 <p>
-                  {t('Đang tải mô hình và ảnh', 'Loading 3D model and images')} · {progress}%
+                  {t('Đang tải mô hình và ảnh', 'Loading 3D model and images')} · {percent}%
                 </p>
                 <progress
                   aria-label={t('Tải mô hình và ảnh', 'Load model and images')}
                   max="100"
-                  value={progress}
+                  value={percent}
                 />
               </>
             )}
@@ -267,7 +264,7 @@ export default function App() {
           {warning}
         </span>
         <div className="footer-status">
-          {['atlas', 'all'].includes(offline) && !local && (
+          {['atlas', 'all'].includes(offline) && !local && !path && (
             <button
               className="cached"
               title={t('Đã lưu atlas ngoại tuyến', 'Atlas cached offline')}
@@ -279,15 +276,16 @@ export default function App() {
           )}
           {v?.quality === 'low' && !local && (
             <span>
-              {error
+              {failed
                 ? t('Chỉ có bản xem nhanh', 'Preview only')
-                : t('Đang tải', 'Loading') + ' ' + full + '%'}
+                : t('Đang tải', 'Loading') + ' ' + (path ? caseProgress : full) + '%'}
             </span>
           )}
-          {v && (
+          {path && <span className="path-footer">{pathWarning[lang]}</span>}
+          {v && !v.meta?.illustration && (
             <span className="num">
               {projection ? t('X-quang mô phỏng', 'Simulated X-ray') : display?.modality}
-              {v.meta?.sequences ? t(' · Mẫu trung bình', ' · Average template') : ''}
+              {v.key === 'brain' ? t(' · Mẫu trung bình', ' · Average template') : ''}
               {display?.resampled ? t(' · Tái tạo RAS', ' · RAS reslice') : ''}
               {' · '}
               {v.dims.join(' × ')} · {v.spacing[2].toFixed(1)} mm

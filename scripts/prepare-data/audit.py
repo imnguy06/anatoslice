@@ -13,7 +13,8 @@ root = Path(__file__).resolve().parents[2]
 
 def run(code):
     tmp = root/'.cache'/'mesh'/code
-    manifest = json.loads((root/'public'/'volumes'/code/'manifest.json').read_text())
+    pack = 'cases' if (root/'public'/'cases'/code/'manifest.json').is_file() else 'volumes'
+    manifest = json.loads((root/'public'/pack/code/'manifest.json').read_text())
     seq = manifest.get('sequences', {})
     def volume(entry):
         return nib.load(root/'public'/entry['url'])
@@ -23,9 +24,12 @@ def run(code):
         assert full.shape == labels.shape and np.array_equal(full.affine, labels.affine)
         np.testing.assert_array_equal(np.asanyarray(full.dataobj)[::2, ::2, ::2],
                                       np.asanyarray(volume(item['preview']).dataobj))
-    ct = np.asanyarray(volume(seq['T1']['image'] if seq else manifest['ct']).dataobj)
     seg = np.asanyarray(labels.dataobj)
-    assert ct.shape == seg.shape == tuple(manifest['dims'])
+    assert seg.shape == tuple(manifest['dims'])
+    if not manifest.get('illustration'):
+        scan = volume(next(iter(seq.values()))['image'] if seq else manifest['ct'])
+        assert scan.shape == labels.shape and np.array_equal(scan.affine, labels.affine)
+        ct = np.asanyarray(scan.dataobj)
     spacing = np.array(manifest['spacing'])
     checks, samples, surfaces = [], [], []
     for entry in manifest['objects']:
@@ -57,19 +61,28 @@ def run(code):
     (dest/f'{code}.json').write_text(json.dumps(result,indent=2)+'\n')
     print(code,len(dist),'samples; distance to interpolated mask interface (mm)',
           result['p95mm'],'P95;',result['maxMm'],'max')
+    # An illustrative hip label is not a CT of the radiograph subject.
+    # Audit the mesh against the teaching zone but never fabricate scan views.
+    if manifest.get('illustration'):
+        return
     # Exact intersections of each GLB triangle with three radiological planes.
     target = manifest.get('auditPoint', [114,100,119] if code=='thorax' else manifest['objects'][-1]['point'])
     for axis, u, v, su, sv in [(2,0,1,-1,-1),(1,0,2,-1,-1),(0,1,2,-1,-1)]:
         pos = target[axis]
         a = np.take(ct,pos,axis=axis).T[::sv,::su]
-        gray = np.clip(a* (255./9500) if seq else (a.astype(float)+1200)*255/1700,0,255).astype('uint8')
-        scale = 5
-        image = Image.fromarray(gray).convert('RGB').resize((gray.shape[1]*scale,gray.shape[0]*scale), Image.Resampling.BILINEAR)
+        high = next(iter(seq.values()))['width'] if seq else 0
+        gray = np.clip(a * (255./high) if seq else (a.astype(float)+1200)*255/1700,0,255).astype('uint8')
+        # Preserve physical proportions in sagittal/coronal reformats, e.g.
+        # 0.875 x 0.875 x 2 mm DWI. Use the same pixel-centre map for lines.
+        dims = np.array([ct.shape[u], ct.shape[v]])
+        size = np.rint(5 * dims * spacing[[u, v]] / min(spacing)).astype(int)
+        scale = size / dims
+        image = Image.fromarray(gray).convert('RGB').resize(tuple(size), Image.Resampling.BILINEAR)
         draw = ImageDraw.Draw(image, 'RGBA')
         offset = np.array([ct.shape[u]-.5,ct.shape[v]-.5])
         for mesh in surfaces:
             lines = trimesh.intersections.mesh_plane(mesh,np.eye(3)[axis],target*spacing)
-            for line in (offset-(lines/spacing)[:,:,[u,v]])*scale:
+            for line in (offset-(lines/spacing)[:,:,[u,v]])*scale - .5:
                 draw.line(line.ravel().tolist(),fill=(43,220,194,220),width=2)
         image.resize((image.width*3//5,image.height*3//5),Image.Resampling.LANCZOS).save(tmp/f'qa{axis}.png')
 

@@ -1,6 +1,6 @@
 {
   "root": "http://127.0.0.1:4173/anatoslice/",
-  "checkedUTC": "2026-12-26T19:24:30.727Z",
+  "checkedUTC": "2026-12-27T03:59:06.265Z",
   "browser": "159.0.8154.6",
   "axe": "4.14.1",
   "tags": [
@@ -16,7 +16,8 @@
     "3D grip receives arrow keys, synchronized CT slice advances and returns",
     "Enter opens the dataset chooser, Escape restores trigger focus",
     "Open and dismiss five dialogs with focus return",
-    "Editing feedback suppresses viewer shortcuts, Tab reaches export"
+    "Blind MRI: mark with arrows and Enter, choose diagnosis with Space, reveal with Enter",
+    "Blind radiograph: arrow places a mark without pointer input"
   ],
   "states": [
     {
@@ -80,7 +81,7 @@
         "width": 1440,
         "height": 900
       },
-      "passedRules": 15,
+      "passedRules": 16,
       "reviewManually": [],
       "violations": []
     },
@@ -160,22 +161,7 @@
       "violations": []
     },
     {
-      "label": "Abdomen source locators",
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "passedRules": 30,
-      "reviewManually": [
-        {
-          "id": "color-contrast",
-          "nodes": 11
-        }
-      ],
-      "violations": []
-    },
-    {
-      "label": "Case review",
+      "label": "Pathology CT",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -184,46 +170,16 @@
       "reviewManually": [
         {
           "id": "color-contrast",
-          "nodes": 12
+          "nodes": 17
         }
       ],
       "violations": []
     },
     {
-      "label": "Faculty answer key",
+      "label": "Two subjects",
       "viewport": {
         "width": 1440,
         "height": 900
-      },
-      "passedRules": 30,
-      "reviewManually": [
-        {
-          "id": "color-contrast",
-          "nodes": 11
-        }
-      ],
-      "violations": []
-    },
-    {
-      "label": "MRI comparison",
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "passedRules": 27,
-      "reviewManually": [
-        {
-          "id": "color-contrast",
-          "nodes": 4
-        }
-      ],
-      "violations": []
-    },
-    {
-      "label": "English review on phone",
-      "viewport": {
-        "width": 390,
-        "height": 844
       },
       "passedRules": 28,
       "reviewManually": [
@@ -232,6 +188,121 @@
           "nodes": 13
         }
       ],
+      "violations": []
+    },
+    {
+      "label": "Pathology checklist",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 30,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 11
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "Pathology MRI",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 28,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 15
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "Blind MRI",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 23,
+      "reviewManually": [],
+      "violations": []
+    },
+    {
+      "label": "MRI score and explanation",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 26,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 13
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "Illustrative film and 3D",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 28,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 18
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "Blind radiograph",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passedRules": 23,
+      "reviewManually": [],
+      "violations": []
+    },
+    {
+      "label": "Self-read on phone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "passedRules": 23,
+      "reviewManually": [],
+      "violations": []
+    },
+    {
+      "label": "Mobile diagnosis drawer",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "passedRules": 23,
+      "reviewManually": [
+        {
+          "id": "color-contrast",
+          "nodes": 7
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "English guide on phone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "passedRules": 14,
+      "reviewManually": [],
       "violations": []
     }
   ],

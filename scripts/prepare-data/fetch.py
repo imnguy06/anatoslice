@@ -22,9 +22,12 @@ ARCHIVES = {
 
 
 class ZipReader(io.RawIOBase):
-    def __init__(self, kind):
-        record, filename, self.size = ARCHIVES[kind]
-        self.url = f'https://zenodo.org/records/{record}/files/{filename}?download=1'
+    def __init__(self, kind, *, external=None):
+        if external:
+            record, self.url, self.size = external
+        else:
+            record, filename, self.size = ARCHIVES[kind]
+            self.url = f'https://zenodo.org/records/{record}/files/{filename}?download=1'
         self.cache = CACHE / record
         self.cache.mkdir(parents=True, exist_ok=True)
         self.pos = 0

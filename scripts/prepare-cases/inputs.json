@@ -1,0 +1,32 @@
+{
+  "stroke": {
+    "record": "7960856", "license": "CC BY 4.0", "study": "sub-strokecase0102", "mask": "msk",
+    "sources": ["isles"], "query": "strokecase0102_.+_(dwi|msk|adc).nii",
+    "sequences": {"DWI":"dwi","ADC":"adc"}
+  },
+  "glioma": {
+    "record": "22205631", "license": "CC BY 4.0", "study": "127", "mask": "tumor_mask_pre",
+    "sources": ["warsaw","warsaw-seg"], "query": "/127/.+(t1c|t2f|mask_pre).nii",
+    "sequences": {"T1+C":"t1c","FLAIR":"t2f"}
+  },
+  "pdac": {
+    "record": "5510650", "license": "CC BY 4.0", "study": "C3N_00249", "mask": "tumor",
+    "sources": ["pda","pda-seg","pda-gland"], "query": "C3N[-_]00249",
+    "crop": [[70,451],[50,431],[0,85]]
+  },
+  "neck": {
+    "record": "98752965", "license": "CC BY-SA 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Mediale_Schenkelhalsfraktur_links_83W_-_CR_ap_-_001.jpg",
+    "sha256": "e0453b4e19c6e61fc43d4177ba320cea50e76f72aed38b5044924bfa55213c84"
+  },
+  "cox": {
+    "record": "57548679", "license": "CC0 1.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Severe_%28T%C3%B6nnis_grade_3%29_osteoarthritis_of_the_hip.jpg",
+    "sha256": "fe02505260508c2371c8faa6570b2432aeccbcea5d2087bb9cb1a710e1adfeaa"
+  },
+  "normal-pelvis": {
+    "record": "77440817", "license": "Public domain",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/X-ray_of_the_pelvis_of_an_18_year_old_male_-_case_3_-_anteroposterior.jpg",
+    "sha256": "95839809a4dbb1bfaec2115e1a4ebf1738474c0f4fc601fc5a8c375d66a4d085"
+  }
+}

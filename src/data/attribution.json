@@ -1,0 +1,133 @@
+[
+  {
+    "id": "thorax",
+    "sourceId": "ts2",
+    "study": "s0372",
+    "author": "Wasserthal, J.",
+    "source": "https://zenodo.org/records/10047292",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "accessed": "2026-12-27",
+    "changes": {
+      "vi": "Cắt vùng, đưa về RAS+, bỏ đầu tệp gốc, tạo ảnh xem nhanh. Mesh từ nhãn cùng CT, làm mượt và nén.",
+      "en": "Regional crop, RAS+, new headers, preview. Smoothed and compressed meshes from the same CT masks."
+    },
+    "derivativeLicense": "CC BY 4.0",
+    "referenceId": [
+      "ts2"
+    ]
+  },
+  {
+    "id": "abdomen",
+    "sourceId": "ts2",
+    "study": "s0193",
+    "author": "Wasserthal, J.",
+    "source": "https://zenodo.org/records/10047292",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "accessed": "2026-12-27",
+    "changes": {
+      "vi": "Cắt vùng, đưa về RAS+, bỏ đầu tệp gốc, tạo ảnh xem nhanh. Mesh từ nhãn cùng CT, làm mượt và nén.",
+      "en": "Regional crop, RAS+, new headers, preview. Smoothed and compressed meshes from the same CT masks."
+    },
+    "derivativeLicense": "CC BY 4.0",
+    "referenceId": [
+      "ts2"
+    ]
+  },
+  {
+    "id": "brain",
+    "sourceId": "cerebra",
+    "study": "CerebrA · 2009c sym",
+    "author": "Manera, A.; Dadar, M.; Fonov, V.; Collins, D. L.",
+    "source": "https://doi.gin.g-node.org/10.12751/g-node.be5e62/",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0",
+    "accessed": "2026-12-27",
+    "changes": {
+      "vi": "T1 2009c và nhãn: MINC → NIfTI, đưa về RAS+, gộp nhãn và dựng mesh. Mẫu trung bình, không phải phim cá nhân.",
+      "en": "2009c T1 and labels: MINC to NIfTI, RAS+, merged labels and meshing. Population average, not an individual scan."
+    },
+    "derivativeLicense": "CC0 1.0",
+    "referenceId": [
+      "cerebra",
+      "icbm"
+    ]
+  },
+  {
+    "id": "brain-t2",
+    "sourceId": "mni-t2",
+    "study": "09a_sym_bet",
+    "author": "Koutsouvelis, P.",
+    "source": "https://zenodo.org/records/15470657",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "accessed": "2026-12-27",
+    "changes": {
+      "vi": "T2 2009a tách sọ, đổi lưới theo tọa độ MNI của T1 2009c. Bờ não có thể khác. Không dùng CT hoặc HU.",
+      "en": "Brain-extracted T2 2009a resampled to T1 2009c MNI coordinates. Margins may differ. Not CT or HU."
+    },
+    "derivativeLicense": "CC BY 4.0",
+    "referenceId": [
+      "mni-t2",
+      "icbm"
+    ]
+  },
+  {
+    "id": "hip-model",
+    "sourceId": "ts2",
+    "study": "s0193",
+    "author": "Wasserthal, J.",
+    "source": "https://zenodo.org/records/10047292",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "accessed": "2026-12-27",
+    "changes": {
+      "vi": "Tách xương chậu và đoạn gần xương đùi trái, dựng mesh, thêm vùng màu minh họa. Không tái tạo từ X-quang.",
+      "en": "Left hip and proximal femur surfaces with an illustrative highlight. Not reconstructed from the radiograph."
+    },
+    "derivativeLicense": "CC BY 4.0",
+    "referenceId": [
+      "ts2",
+      "hip-xray"
+    ]
+  },
+  {
+    "id": "normal-ap",
+    "sourceId": "ap-film",
+    "study": "77440817",
+    "author": "Staff at the Department of Radiology, UC San Diego Health",
+    "source": "https://commons.wikimedia.org/wiki/File:X-ray_of_the_pelvis_of_an_18_year_old_male_-_case_3_-_anteroposterior.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "accessed": "2026-12-27",
+    "changes": {
+      "vi": "Bỏ dải biên trái, thu nhỏ, chuyển xám, xóa siêu dữ liệu, nén WebP không mất dữ liệu.",
+      "en": "Trimmed left border, resized, grayscale, metadata removed, lossless WebP."
+    },
+    "derivativeLicense": "Public domain",
+    "referenceId": [
+      "ap-film"
+    ],
+    "image": "cases/xray/normal-ap.e5e444b4cb.webp"
+  },
+  {
+    "id": "normal-hip",
+    "sourceId": "ap-film",
+    "study": "77440817",
+    "author": "Staff at the Department of Radiology, UC San Diego Health",
+    "source": "https://commons.wikimedia.org/wiki/File:X-ray_of_the_pelvis_of_an_18_year_old_male_-_case_3_-_anteroposterior.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "accessed": "2026-12-27",
+    "changes": {
+      "vi": "Cắt vùng háng trái từ phim chậu thẳng, chuyển xám, bỏ siêu dữ liệu, WebP không mất dữ liệu.",
+      "en": "Left hip crop from the AP pelvis, grayscale, metadata removed, lossless WebP."
+    },
+    "derivativeLicense": "Public domain",
+    "referenceId": [
+      "ap-film"
+    ],
+    "image": "cases/xray/normal-hip.7477f0462b.webp"
+  }
+]

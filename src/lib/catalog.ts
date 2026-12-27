@@ -33,7 +33,8 @@ export type Manifest = Grid & {
   convention: 'RAS'
   preview?: FileInfo
   ct?: FileInfo
-  sequences?: Record<'T1' | 'T2', Sequence>
+  sequences?: Record<string, Sequence>
+  illustration?: boolean
   labels: FileInfo
   model: FileInfo
   objects: Array<{ id: number; point: V; bbox: Array<[number, number]>; voxels: number; sources: string[] }>

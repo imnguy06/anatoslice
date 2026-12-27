@@ -1,0 +1,161 @@
+{
+  "root": "http://127.0.0.1:4173/anatoslice/",
+  "checkedUTC": "2026-12-27T04:00:11.223Z",
+  "browser": "159.0.8154.6",
+  "renderer": "WebGL 2 (SwiftShader)",
+  "sizes": [
+    {
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "checks": [
+    "Organ groups, accents, modality, difficulty, no matches, reset, VI and EN",
+    "stroke: plane drag, wheel, W/L, measurement, lesion layer, control, checklist, self-read and return",
+    "glioma: plane drag, wheel, W/L, measurement, lesion layer, control, checklist, self-read and return",
+    "pleural: plane drag, wheel, W/L, measurement, lesion layer, control, checklist, self-read and return",
+    "pericardial: plane drag, wheel, W/L, measurement, lesion layer, control, checklist, self-read and return",
+    "renal: plane drag, wheel, W/L, measurement, lesion layer, control, checklist, self-read and return",
+    "pdac: plane drag, wheel, W/L, measurement, lesion layer, control, checklist, self-read and return",
+    "neck: real still, 3D illustration, zoom only, lesion hint, control, checklist, self-read and return",
+    "cox: real still, 3D illustration, zoom only, lesion hint, control, checklist, self-read and return",
+    "All primary and control credits: author, original, ID, edits, license, access date",
+    "Miss and 10-minute review record, checklist persisted, reload, errors-only retry, correct answer clears queue",
+    "Blind practice opens from header and returns to the original atlas"
+  ],
+  "cases": [
+    {
+      "id": "stroke",
+      "modality": "MRI",
+      "type": "volume",
+      "checklistSteps": 4,
+      "study": "sub-strokecase0102",
+      "control": "brain",
+      "pin": "hit",
+      "diagnosis": "correct"
+    },
+    {
+      "id": "glioma",
+      "modality": "MRI",
+      "type": "volume",
+      "checklistSteps": 4,
+      "study": "127",
+      "control": "brain",
+      "pin": "hit",
+      "diagnosis": "correct"
+    },
+    {
+      "id": "pleural",
+      "modality": "CT",
+      "type": "volume",
+      "checklistSteps": 5,
+      "study": "2zHKMjiC9JcwK4Fc",
+      "control": "thorax",
+      "pin": "hit",
+      "diagnosis": "correct"
+    },
+    {
+      "id": "pericardial",
+      "modality": "CT",
+      "type": "volume",
+      "checklistSteps": 5,
+      "study": "4aNzm3bJxzZGwh1O",
+      "control": "thorax",
+      "pin": "hit",
+      "diagnosis": "correct"
+    },
+    {
+      "id": "renal",
+      "modality": "CT",
+      "type": "volume",
+      "checklistSteps": 5,
+      "study": "s0150",
+      "control": "abdomen",
+      "pin": "hit",
+      "diagnosis": "correct"
+    },
+    {
+      "id": "pdac",
+      "modality": "CT",
+      "type": "volume",
+      "checklistSteps": 5,
+      "study": "C3N_00249",
+      "control": "abdomen",
+      "pin": "hit",
+      "diagnosis": "correct"
+    },
+    {
+      "id": "neck",
+      "modality": "X-ray",
+      "type": "still",
+      "checklistSteps": 5,
+      "study": "98752965",
+      "control": "normal-ap",
+      "pin": "hit",
+      "diagnosis": "correct"
+    },
+    {
+      "id": "cox",
+      "modality": "X-ray",
+      "type": "still",
+      "checklistSteps": 5,
+      "study": "57548679",
+      "control": "normal-hip",
+      "pin": "hit",
+      "diagnosis": "correct"
+    }
+  ],
+  "progress": {
+    "stroke": {
+      "streak": 1,
+      "due": 1798430195132,
+      "trials": 1,
+      "hits": 1
+    },
+    "glioma": {
+      "streak": 1,
+      "due": 1798430244138,
+      "trials": 1,
+      "hits": 1
+    },
+    "pleural": {
+      "streak": 1,
+      "due": 1798430403860,
+      "trials": 3,
+      "hits": 2
+    },
+    "pericardial": {
+      "streak": 1,
+      "due": 1798430318810,
+      "trials": 1,
+      "hits": 1
+    },
+    "renal": {
+      "streak": 1,
+      "due": 1798430343335,
+      "trials": 1,
+      "hits": 1
+    },
+    "pdac": {
+      "streak": 1,
+      "due": 1798430362391,
+      "trials": 1,
+      "hits": 1
+    },
+    "neck": {
+      "streak": 1,
+      "due": 1798430371942,
+      "trials": 1,
+      "hits": 1
+    },
+    "cox": {
+      "streak": 1,
+      "due": 1798430380042,
+      "trials": 1,
+      "hits": 1
+    }
+  },
+  "uniqueStudyUrls": 98,
+  "issues": [],
+  "shots": []
+}

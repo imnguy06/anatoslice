@@ -3,10 +3,10 @@
   "study": "ICBM152-2009c-sym",
   "crop": [[0,193],[0,229],[0,193]],
   "mr": {
-    "T1": "mni_icbm152_nlin_sym_09c/mni_icbm152_t1_tal_nlin_sym_09c.nii",
-    "T2": "mni_icbm152_nlin_sym_09c/mni_icbm152_t2_tal_nlin_sym_09c.nii"
+    "T1": "cc/T1.nii",
+    "T2": "cc/T2.nii"
   },
-  "segmentation": "mni_icbm152_CerebrA_tal_nlin_sym_09c.nii",
+  "segmentation": "cc/CerebrA.nii",
   "auditPoint": [109,112,86],
   "rightLeftPairs": [[1,2],[3,4],[5,6],[7,8],[9,10],[11,12],[13,14],[21,22],[23,24],[25,26],[27,28],[29,30],[31,32],[33,34],[35,36],[37,38],[39,40]],
   "labels": {

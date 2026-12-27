@@ -1,0 +1,107 @@
+{
+  "id": "cox",
+  "casePack": true,
+  "study": "s0193",
+  "convention": "RAS",
+  "dims": [
+    115,
+    113,
+    113
+  ],
+  "spacing": [
+    1.5,
+    1.5,
+    1.5
+  ],
+  "objects": [
+    {
+      "id": 1,
+      "point": [
+        57,
+        62,
+        32
+      ],
+      "bbox": [
+        [
+          16,
+          114
+        ],
+        [
+          4,
+          97
+        ],
+        [
+          0,
+          112
+        ]
+      ],
+      "voxels": 134764,
+      "faces": 20000,
+      "rawFaces": 85214,
+      "sources": [
+        "hip_left",
+        "femur_left"
+      ]
+    },
+    {
+      "id": 2,
+      "point": [
+        43,
+        57,
+        45
+      ],
+      "bbox": [
+        [
+          43,
+          62
+        ],
+        [
+          44,
+          83
+        ],
+        [
+          41,
+          51
+        ]
+      ],
+      "voxels": 426,
+      "faces": 740,
+      "rawFaces": 2468,
+      "sources": [
+        "teaching-zone-only"
+      ]
+    }
+  ],
+  "sourceShape": [
+    257,
+    173,
+    277
+  ],
+  "crop": [
+    [
+      20,
+      135
+    ],
+    [
+      10,
+      123
+    ],
+    [
+      0,
+      113
+    ]
+  ],
+  "labels": {
+    "url": "cases/cox/labels.5816598640.nii.gz",
+    "sha256": "581659864081cc8f7fb09910c20dec76a12bb920a1e6c35c9b8bd64ca6cd9e43",
+    "bytes": 38534,
+    "rawBytes": 1468787,
+    "rawSha256": "7813aa23c0437ba7bb112a805d0434ae2a1e1eecb0450533c21f195f22335bc4"
+  },
+  "illustration": true,
+  "model": {
+    "url": "cases/cox/mesh.d5d01f0e82.glb",
+    "sha256": "d5d01f0e82d243d59d42694d6eb04074a441cb973ef02b0f63fbbb3f7815f64e",
+    "bytes": 137732
+  }
+}

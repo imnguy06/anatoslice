@@ -477,27 +477,39 @@ export default function Viewer3D({ v }: { v: Volume }) {
   }
   return (
     <section className="pane viewer3" data-pane="3d">
-      <PaneTitle title={t('Mô hình 3D', '3D model')} name="3d" icon={Box}>
-        <Pop icon={Layers2} label={t('Kiểu cắt', 'Clipping')} text={cutModes[clip]} side="end">
-          {(Object.keys(cutModes) as (keyof typeof cutModes)[]).map((k) => (
-            <Button key={k} label={cutModes[k]} active={clip === k} onClick={() => change({ clip: k })}>
-              {cutModes[k]}
-            </Button>
-          ))}
-          <Button
-            icon={FlipVertical2}
-            label={t('Đảo phía cắt', 'Reverse cut')}
-            onClick={() => change({ cutSide: get().cutSide === 1 ? -1 : 1 })}
-          >
-            {t('Đảo phía cắt', 'Reverse cut')}
-          </Button>
-        </Pop>
-        <Button
-          label={t('Ẩn hoặc hiện mặt cắt', 'Toggle plane')}
-          icon={planeVisible ? Eye : EyeOff}
-          size={16}
-          onClick={() => change({ planeVisible: !planeVisible })}
-        />
+      <PaneTitle
+        title={
+          <span>
+            {v.meta?.illustration ? t('Minh họa 3D', '3D illustration') : t('Mô hình 3D', '3D model')}
+          </span>
+        }
+        name="3d"
+        icon={Box}
+      >
+        {!v.meta?.illustration && (
+          <>
+            <Pop icon={Layers2} label={t('Kiểu cắt', 'Clipping')} text={cutModes[clip]} side="end">
+              {(Object.keys(cutModes) as (keyof typeof cutModes)[]).map((k) => (
+                <Button key={k} label={cutModes[k]} active={clip === k} onClick={() => change({ clip: k })}>
+                  {cutModes[k]}
+                </Button>
+              ))}
+              <Button
+                icon={FlipVertical2}
+                label={t('Đảo phía cắt', 'Reverse cut')}
+                onClick={() => change({ cutSide: get().cutSide === 1 ? -1 : 1 })}
+              >
+                {t('Đảo phía cắt', 'Reverse cut')}
+              </Button>
+            </Pop>
+            <Button
+              label={t('Ẩn hoặc hiện mặt cắt', 'Toggle plane')}
+              icon={planeVisible ? Eye : EyeOff}
+              size={16}
+              onClick={() => change({ planeVisible: !planeVisible })}
+            />
+          </>
+        )}
         <Button
           label={t('Đặt lại góc nhìn', 'Reset camera')}
           icon={RotateCcw}
@@ -544,9 +556,11 @@ export default function Viewer3D({ v }: { v: Volume }) {
         )}
         {proj && <Overlay proj={proj} b={b} />}
         {hover && cursor[0] > 0 && <Tooltip name={hover} x={cursor[0]} y={cursor[1]} />}
-        <div className="angles">
-          U {tilt[0]}° &nbsp; V {tilt[1]}°
-        </div>
+        {!v.meta?.illustration && (
+          <div className="angles">
+            U {tilt[0]}° &nbsp; V {tilt[1]}°
+          </div>
+        )}
         {failed && <span className="failure">{t('Không mở được mô hình', 'Unable to decode model')}</span>}
       </div>
     </section>

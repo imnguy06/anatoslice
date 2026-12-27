@@ -7,7 +7,8 @@ import { refs, refNumber, byId, bibtex, ris, filterRefs, downloadBlob } from '..
 import type { Ref } from '../lib/references'
 import { Button, Modal } from './ui'
 import proof from '../data/verification.json'
-import { entryByKey } from '../lib/faculty'
+import { credits, diseases, type Credit } from '../lib/pathology'
+import { CreditDetails } from './pathology/ImageCredit'
 const order = (ids: string[]) => [...new Set(ids)].sort((a, b) => refNumber(a) - refNumber(b))
 const libraryGroups = [...new Map(datasets.flatMap(getGroups).map((group) => [group.id, group])).values()]
 const ext = { target: '_blank', rel: 'noreferrer' } as const
@@ -181,7 +182,7 @@ export function Library() {
     id = useStudy((s) => s.sourceId)
   const [q, search] = useState(''),
     [group, filter] = useState('')
-  const active = useStudy((s) => entryByKey(s.reviewKey)?.item ?? s.items.find((i) => i.id === s.selected))
+  const active = useStudy((s) => s.items.find((i) => i.id === s.selected))
   const list = id ? [byId(id)] : filterRefs(q, group)
   const save = (format: string) =>
     downloadBlob(
@@ -257,21 +258,69 @@ export function Library() {
 export function Credits() {
   const t = useText(),
     lang = useStudy((s) => s.lang)
+  const docs: Credit[] = [...diseases, ...credits]
   return (
     <Modal title={t('Dữ liệu và giấy phép', 'Credits and licenses')}>
       <div className="credits">
         <p>
           {disclaimer[lang]} {t('Cập nhật', 'Updated')} {updated}.
         </p>
+        <p>
+          {t(
+            'Học tập cá nhân, phi thương mại. Không quảng cáo, không thu phí, không theo dõi người dùng. Giấy phép dữ liệu độc lập với mã MIT.',
+            'Personal, noncommercial study. No ads, fees or user tracking. Data terms are separate from the MIT code license.',
+          )}
+        </p>
+        <h3>{t('Phim, mô hình và ảnh đối chiếu', 'Scans, models and controls')}</h3>
+        <div className="credit-index">
+          {docs.map((x) => {
+            const c = diseases.find((a) => a.id === x.id)
+            const atlas = datasets.find((a) => a.id === x.id)
+            const labels: Record<string, string> = {
+              'hip-model': t('Mô hình háng 3D', '3D hip model'),
+              'normal-ap': t('Chậu thẳng đối chiếu', 'Reference AP pelvis'),
+              'normal-hip': t('Háng trái đối chiếu', 'Reference left hip'),
+              'brain-t2': t('Mẫu não T2', 'T2 brain template'),
+            }
+            return (
+              <details key={x.id} data-credit={x.id}>
+                <summary>
+                  <ChevronDown size={15} />
+                  <span>
+                    {c?.name[lang] ?? (atlas ? 'Atlas · ' + atlas.name[lang] : (labels[x.id] ?? x.id))}
+                    <small>
+                      {x.study} · {x.author.split('; ')[0]}
+                      {x.author.includes('; ') ? t(' và cs.', ' et al.') : ''}
+                    </small>
+                  </span>
+                  <span>{x.license}</span>
+                </summary>
+                <div>
+                  <CreditDetails entry={x} />
+                  {c && (
+                    <p>
+                      {c.accuracy[lang]} {t('Tham chiếu', 'Control')}:{' '}
+                      {credits.find((a) => a.id === c.control)?.study}.
+                      {c.modelCredit && ' 3D: ' + credits.find((a) => a.id === c.modelCredit)?.study + '.'}
+                    </p>
+                  )}
+                </div>
+              </details>
+            )
+          })}
+        </div>
+        <h3>{t('Hồ sơ bộ dữ liệu', 'Dataset records')}</h3>
         {refs
           .filter((r) => r.type === 'dataset')
           .map((r) => (
             <section key={r.id}>
               <h3>
-                {datasets
-                  .filter((d) => d.referenceId.includes(r.id))
-                  .map((d) => 'Atlas · ' + d.name[lang])
-                  .join(', ') || t('Ca minh họa', 'Teaching cases')}
+                {r.id === 'icbm'
+                  ? t('ICBM · Tài liệu gốc về hệ mẫu', 'ICBM · Upstream template documentation')
+                  : datasets
+                      .filter((d) => d.referenceId.includes(r.id))
+                      .map((d) => 'Atlas · ' + d.name[lang])
+                      .join(', ') || t('Ca minh họa', 'Teaching cases')}
               </h3>
               <p>
                 {r.apa.split('https:')[0]}{' '}
@@ -283,9 +332,15 @@ export function Credits() {
                   {r.license}
                 </a>
               </p>
-              <p>{r.location}</p>
+              <p>
+                {r.location} · {t('Truy cập', 'Accessed')} {r.accessed}
+              </p>
               {r.id === 'icbm' && (
                 <p>
+                  {t(
+                    'Giữ thông báo gốc. Tệp T1 và nhãn lấy từ bản CerebrA (CC0), T2 từ bản 2009a tách sọ (CC BY 4.0).',
+                    'Original notice retained. T1 and labels from the CerebrA release (CC0); T2 from skull-stripped 2009a (CC BY 4.0).',
+                  )}{' '}
                   <a {...ext} href={asset('MNI-COPYING.txt')}>
                     MNI COPYING · Louis Collins / McGill University
                   </a>
@@ -303,8 +358,8 @@ export function Credits() {
           ))}
         <p>
           {t(
-            'Biến đổi: chuẩn hóa RAS, cắt vùng CT, chuẩn hóa thang hiển thị MRI, loại thông tin đầu tệp, tạo bản xem nhanh và gộp nhãn. Mô hình được dựng từ nhãn cùng bộ ảnh bằng marching cubes, làm mượt, giảm tam giác và nén meshopt. Không dùng mô hình ngoài.',
-            'Changes: RAS orientation, CT cropping, scaled MRI intensities, stripped headers, preview resampling and label merging. Meshes derived from the corresponding labels with marching cubes, smoothing, decimation and meshopt. No external atlas meshes.',
+            'Sáu bộ CT/MRI: dựng bề mặt từ nhãn cùng chuỗi bằng marching cubes, làm mượt, giảm tam giác và nén meshopt. Hai X-quang: vị trí màu trên mô hình s0193 chỉ minh họa, không phải phân đoạn. Bản chuyển đổi ảnh Hellerhoff giữ CC BY-SA 4.0.',
+            'Six CT/MRI volumes: marching cubes from same-study masks, smoothing, decimation and meshopt. The two radiograph examples use illustrative zones on model s0193, not segmentations. The adapted Hellerhoff radiograph remains CC BY-SA 4.0.',
           )}
         </p>
         <h3>{t('Thuật ngữ và tài liệu', 'Terminology and literature')}</h3>

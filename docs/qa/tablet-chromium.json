@@ -1,6 +1,6 @@
 {
   "root": "http://127.0.0.1:4173/anatoslice/",
-  "checkedUTC": "2026-12-26T19:24:18.779Z",
+  "checkedUTC": "2026-12-27T03:55:34.138Z",
   "engine": "chromium",
   "version": "159.0.8154.6",
   "renderer": "CPU",
@@ -15,19 +15,19 @@
   },
   "deviceScaleFactor": 2,
   "events": {
-    "touchstarts": 18,
-    "touchends": 18,
-    "touchPointers": 18,
-    "clicks": 14
+    "touchstarts": 27,
+    "touchends": 27,
+    "touchPointers": 27,
+    "clicks": 24
   },
   "checks": [
     "Landscape: touch Next, CT and grip change together",
     "Touch drag on 3D grip changes CT and slice counter",
     "Tap MPR, return to paired view, switch to lateral DRR",
     "Matched MRI T1/T2 advance and swap while retaining slice",
-    "Open review and selected entry survive rotation without clipping the select line box",
-    "Portrait: open hippocampus via deep link, locate, reopen feedback and exit",
-    "One finger rotates the camera, two fingers zoom, MRI slice stays fixed"
+    "MRI fits portrait after rotation",
+    "One finger rotates the camera, two fingers zoom, MRI slice stays fixed",
+    "Pathology on touch: switch DWI / ADC, hide lesion, mark, select diagnosis and score"
   ],
   "issues": []
 }

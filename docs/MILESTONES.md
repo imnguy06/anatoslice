@@ -2,15 +2,47 @@
 
 Ngày 27/12/2026 · [Mở AnatoSlice](https://imnguy06.github.io/anatoslice/) · [Mã nguồn và cách chạy](https://github.com/imnguy06/anatoslice) · [Trạng thái triển khai](https://github.com/imnguy06/anatoslice/actions/workflows/deploy.yml)
 
-[Mở chế độ rà soát](https://imnguy06.github.io/anatoslice/#review) · [Phiếu 236 mục và 39 tài liệu](REVIEW.md) · [18 ảnh đối chiếu mô hình](ALIGNMENT.md) · [Kiểm tra lại DOI và PMID](qa/online-identifiers.json)
+[Bệnh học hình ảnh, B8a–f](PATHOLOGY.md) · [27 ảnh đối chiếu mô hình](ALIGNMENT.md) · [Kiểm tra lại DOI và PMID](qa/online-identifiers.json) · [Giấy phép và tác giả](../NOTICE.md)
 
-Từng ảnh được chụp từ bản chạy ở mốc tương ứng. Ứng dụng nội suy CT và MRI trực tiếp từ volume, không dùng ảnh chụp để tạo lát cắt. **Chỉ dùng học tập, không thay thế chẩn đoán lâm sàng.** Các kết quả hình học, tốc độ và kiểm tra nguồn không phải thẩm định lâm sàng.
+Bản hiện tại gồm Giải phẫu và Bệnh học hình ảnh. Ứng dụng nội suy CT và MRI trực tiếp từ volume; hai ca X-quang tĩnh chỉ cho phép phóng ảnh, không dựng chuỗi lát giả. **Chỉ dùng học tập, không thay thế chẩn đoán lâm sàng.** Các kết quả hình học, tốc độ và kiểm tra nguồn không phải thẩm định lâm sàng.
 
-## Kết quả theo phiên bản
+## Bản tích hợp ngày 27/12/2026
 
-Đã chạy lại `npm test` và `npm run check:refs` trên từng commit A đến K trong thư mục tạm riêng. [Nhật ký 11 mốc](qa/milestones.json) ghi mã phiên bản, số kiểm thử, kết quả kiểm tra nguồn và danh sách ID kèm URL mới ở mỗi mốc. Cột cuối chỉ đếm lần đầu một nguồn xuất hiện trong danh mục. Số mục không tính bản ghi cấu hình atlas.
+- **Giải phẫu**: 3 vùng, 98 cấu trúc, 98 câu hỏi, 24 bước đọc, 3 bài tìm tổn thương. [Bệnh học hình ảnh](PATHOLOGY.md) có 8 bệnh thuộc 4 hệ, trong đó có ba ca CT cũng dùng cho bài tập ở tab Giải phẫu. Hai tab không cộng thành 11 bệnh độc lập.
+- **Kiểm thử tại máy**: lint, 85/85 Vitest, `npm run check:refs` và build đạt. Kiểm tra 70 nguồn trên 256 mục cấp cao, 3 atlas và 8 ca bệnh; từng bước đọc, trường lâm sàng, giấy phép, tệp ảnh và điểm neo đều được kiểm tra riêng trong [script](../scripts/prepare-cases/validate.mjs). Dữ liệu đã qua [kiểm tra siêu dữ liệu và chữ trên ảnh](qa/pixels.json), không phải chứng nhận ẩn danh.
+- **Nguồn bổ sung**: sau J đã có [hướng dẫn ESC](https://academic.oup.com/eurheartj/article/46/40/3952/8234483) và [thuật ngữ hải mã, Điện quang & Y học hạt nhân Việt Nam](https://vjrnm.edu.vn/index.php/vjrnm/article/view/261). 31 nguồn tiếp theo được ghi theo [mốc B8a–f](PATHOLOGY.md). Không còn mục đánh dấu `[CẦN NGUỒN]` trong nội dung học. Đây là kiểm tra truy vết, không phải xác nhận độc lập mọi nhận định.
+- **Ảnh chụp**: ảnh A–G minh họa bản lịch sử. Ảnh giao tuyến H, màn hình MRI tại I và cửa sổ nạp tệp J đã được chụp lại trên phiên bản hiện tại. T1 và nhãn lấy từ [CerebrA](https://doi.gin.g-node.org/10.12751/g-node.be5e62/); T2 lấy từ [Koutsouvelis](https://zenodo.org/records/15470657), không phải hai chuỗi của cùng một người. Xem [ghi công và thay đổi](../NOTICE.md).
 
-[Chương trình chạy lại](../scripts/replay-milestones.mjs) dùng Node.js 20.20.2 trong lần kiểm tra này. Mốc A chưa có trình xem nên kiểm tra HTTP 200 và định dạng của trang hình học cùng năm tài nguyên. B đến K đều qua `npm run build`. Các lần dựng lại dùng chung bộ phụ thuộc sau khi kiểm tra phiên bản và mã toàn vẹn trong từng lockfile. Số byte trong nhật ký là của bản dựng tạm, không phải số byte phục vụ từ Pages. Xem [kết quả bản công khai](#kiểm-tra-bản-mở-rộng-trên-github-pages) để đánh giá phiên bản hiện tại.
+### Kiểm tra tương tác tại máy
+
+Trong môi trường Chromium thử nghiệm, trình duyệt mặc định chọn đường dựng CPU. [Chương trình đo](../scripts/bench.mjs) đợi lát ảnh, mô hình và tay nắm theo kịp một bước rồi đợi khung hình kế tiếp. Sau làm nóng, mỗi cấu hình có 80 bước kéo và 80 bước cuộn, mỗi lần đúng một lát. Đây là độ trễ qua khung hình kế tiếp, không đo bằng cảm biến trên màn hình.
+
+- **12 cấu hình**: [ngực](qa/bench-native.json), [bụng](qa/bench-native-abdomen.json), [T1](qa/bench-native-brain.json), [T2](qa/bench-native-brain-t2.json), [DWI](qa/bench-native-stroke.json), [ADC](qa/bench-native-stroke-adc.json), [T1+C](qa/bench-native-glioma.json), [FLAIR](qa/bench-native-glioma-flair.json), [dịch màng phổi](qa/bench-native-pleural.json), [dịch màng ngoài tim](qa/bench-native-pericardial.json), [nang thận](qa/bench-native-renal.json), [tụy](qa/bench-native-pdac.json). P95 cao nhất 33,2 ms khi kéo, 18,0 ms khi cuộn. Có 2/1.920 lần từ 50 ms trở lên, lớn nhất 62,8 ms. Không khẳng định mọi khung đều dưới 50 ms.
+- **Chức năng**: Giải phẫu đạt [14 nhóm trên CPU](qa/smoke.json) và [11 nhóm trên WebGL 2](qa/webgl.json). Bệnh học đạt [13 nhóm trên CPU](qa/pathology.json) và [12 nhóm trên WebGL 2](qa/pathology-webgl.json), bao phủ 8 ca. WebGL này chạy bằng SwiftShader, không phải GPU vật lý.
+- **Cảm ứng mô phỏng**: [Chromium](qa/tablet-chromium.json) và [WebKit](qa/tablet-webkit.json) đều thử đổi lát, đổi chuỗi MRI, chuyển xoay màn hình và nộp câu trả lời. Không suy rộng thành kết quả Safari trên thiết bị thật.
+- **Khả năng tiếp cận**: [axe-core và phím tắt](qa/access.json) không báo vi phạm tự động ở 22 trạng thái, 6 luồng bàn phím đạt. Các vùng canvas, quy tắc chưa kết luận và trải nghiệm với trình đọc màn hình vẫn cần kiểm tra riêng.
+
+### Quyết định giao diện
+
+Giữ bố cục trạm đọc phim thay vì mở thêm trang giới thiệu. Sinh viên nhìn một cấu trúc qua hai biểu diễn của cùng vị trí; tín hiệu nhận diện là mặt cắt viền xanh ngọc và điểm ngắm đồng bộ. Các phần không phải hình ảnh giữ nền than, đường phân cách mảnh và thao tác ngắn. [Quy trình unslop của Damir Sokolovsky](https://github.com/heydamir/unslop) được điều chỉnh cho trạm học này theo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+| Lượt | Điều chỉnh và kiểm tra |
+| --- | --- |
+| Khoảng cách | Bộ lọc sát nhau; nhóm cơ quan ngăn bằng đường mảnh. Chừa khoảng 12–16 px cho nội dung đọc. |
+| Màu | Nền #0E1114, nhấn #2BB5A0. Màu của mô hình mang nghĩa giải phẫu; đường viền, dấu chọn và chữ cho biết trạng thái ngay cả khi không phân biệt màu. |
+| Biểu tượng | Giữ Lucide nét mảnh. Nút thu gọn có tên truy cập và chú giải, không dùng biểu tượng trang trí thay kết quả học. |
+| Câu chữ | Phân biệt ảnh thật, vùng minh họa, ảnh đối chiếu và bệnh sử trích từ ca khác. Ẩn gợi ý trước khi người học nộp. |
+| Chữ và số | Inter cho văn bản tiếng Việt và tiếng Anh, IBM Plex Mono cho số lát và W/L. Phông được đóng gói tại chỗ. |
+| Bố cục | Đặt danh mục bệnh cạnh mô hình và ảnh. Trên màn hình hẹp, xếp hai khung theo chiều dọc và thu danh mục, thông tin thành ngăn mở khi cần. |
+| Chi tiết | Dòng ghi công dưới ảnh mở tại chỗ. Có trạng thái đang tải, không tìm thấy, thử lại, ôn sai và thông báo khi không thể lưu. |
+| Hình ảnh | Dùng chính dữ liệu CT, MRI, X-quang và mesh; không dùng hình sinh tự động thay phim hay viết lời nhắc tạo ảnh. |
+| Chuyển động | Chỉ phản hồi thao tác và đổi trạng thái. Có quy tắc giảm chuyển động; không dùng hiệu ứng lặp trang trí. |
+
+## Kết quả lịch sử theo phiên bản
+
+Đã chạy lại `npm test` và `npm run check:refs` trên từng commit A đến J trong thư mục tạm riêng. [Nhật ký 10 mốc](qa/milestones.json) ghi mã phiên bản, số kiểm thử, kết quả kiểm tra nguồn và danh sách ID kèm URL mới ở mỗi mốc. Cột cuối chỉ đếm lần đầu một nguồn xuất hiện trong danh mục. Số mục không tính bản ghi cấu hình atlas.
+
+[Chương trình chạy lại](../scripts/replay-milestones.mjs) dùng Node.js 20.20.2 trong lần kiểm tra này. Mốc A chưa có trình xem nên kiểm tra HTTP 200 và định dạng của trang hình học cùng năm tài nguyên. B đến J đều qua `npm run build`. Các lần dựng lại dùng chung bộ phụ thuộc sau khi kiểm tra phiên bản và mã toàn vẹn trong từng lockfile. Số byte trong nhật ký là của bản dựng tạm, không phải số byte phục vụ từ Pages. Các con số của F và G là lần thử cũ; không dùng làm chỉ số tốc độ hay dung lượng của bản tích hợp.
 
 | Mốc và commit | Ảnh | Vitest | check:refs | Nguồn y khoa mới |
 | --- | --- | ---: | --- | ---: |
@@ -24,7 +56,6 @@ Từng ảnh được chụp từ bản chạy ở mốc tương ứng. Ứng d�
 | [H · Não, bụng và ca thận](https://github.com/imnguy06/anatoslice/commit/67874133ed4a8626f22e5e90b5570fe6e0ce2e1a) | [MRI và nhãn](milestones/h.png) | 44/44 | Đạt, 15 nguồn, 76 mục | 0 (bổ sung ở I) |
 | [I · Đa phương thức](https://github.com/imnguy06/anatoslice/commit/6a4864147978eb925b04d6164b381102cf3c9bf7) | [T1 và T2](milestones/i-compare.png) | 57/57 | Đạt, 30 nguồn, 233 mục | 15 |
 | [J · Phim riêng](https://github.com/imnguy06/anatoslice/commit/c0f24135f98a9295a08715e7d07a1ffd99216067) | [Hai chuỗi thử](milestones/j.png) | 73/73 | Đạt, 37 nguồn, 236 mục | 7 |
-| [K · Rà soát chuyên môn](https://github.com/imnguy06/anatoslice/commit/8536cd912490b955c0ee42c9329af2ab4e59d8d4) | [Phiếu trên MRI](milestones/k.png) | 82/82 | Đạt, 39 nguồn, 236 mục | 2 |
 
 ## A. Dữ liệu và hệ tọa độ
 
@@ -68,12 +99,12 @@ Chạy `npm ci && npm run dev`, mở đường dẫn `anatoslice/docs/qa/` ở m
 
 [Hai cửa sổ](milestones/f.png) · [PNG xuất từ trình xem](milestones/annotated.png) · [Khung 1024 × 768](milestones/tablet.png). A và B lấy cùng một mặt phẳng trên cùng CT, chỉnh W/L độc lập. Không dùng ảnh mô phỏng thay MRI. Mũi tên, phép đo và ghi chú thuộc một vùng, một hướng và một lát; tệp do người dùng mở chỉ dùng RAM.
 
-- Không thêm nguồn y khoa. Đối chiếu lại bằng `npm run verify:refs`: 9 cặp DOI/PMID khớp Crossref và PubMed E-utilities; 2 DOI Zenodo xác nhận bởi DataCite sau khi Crossref trả 404; 2 tài liệu thuật ngữ; 2 điều khoản DICOM dùng biên nhận đã lưu. Xem [hồ sơ có URL, trạng thái, dấu thời gian và mã băm](https://github.com/imnguy06/anatoslice/blob/f898fb659d2e1fd00f37d5228cb88479a026baae/src/data/verification.json). Việc khớp định danh không thay thế đánh giá nội dung của giảng viên.
+- Không thêm nguồn y khoa. Đối chiếu lại bằng `npm run verify:refs`: 9 cặp DOI/PMID khớp Crossref và PubMed E-utilities; 2 DOI Zenodo xác nhận bởi DataCite sau khi Crossref trả 404; 2 tài liệu thuật ngữ; 2 điều khoản DICOM dùng biên nhận đã lưu. Xem [hồ sơ có URL, trạng thái, dấu thời gian và mã băm](https://github.com/imnguy06/anatoslice/blob/f898fb659d2e1fd00f37d5228cb88479a026baae/src/data/verification.json). Việc khớp định danh không thay thế đánh giá nội dung y khoa.
 - `npm run check:refs` đạt 15 nguồn cho 76 mục: 30 cấu trúc, 30 câu, 2 ca, 6 bước đọc, 6 cửa sổ và 2 mục ảnh học. 44/44 Vitest và lint đạt. Có thử thêm bộ dữ liệu thuần cấu hình, cố ý bỏ nguồn, đổi ID nhãn, cắt cụt tệp và kiểm tra cả hai cách trình duyệt nhận gzip.
 - [Kiểm thử CPU](https://github.com/imnguy06/anatoslice/blob/f898fb659d2e1fd00f37d5228cb88479a026baae/docs/qa/smoke.json): 9 nhóm đạt, 47 URL, không lỗi HTTP hay yêu cầu gửi tệp. Đã ngắt mạng, tải lại trang, mở hai ca sau khi lưu, thả NIfTI mẫu, kiểm tra localStorage và Cache Storage. Đã kiểm tra bố cục từ 360 × 780 tới 1440 × 900 trên Chromium, không phải máy tính bảng vật lý. [Kiểm thử WebGL 2](https://github.com/imnguy06/anatoslice/blob/f898fb659d2e1fd00f37d5228cb88479a026baae/docs/qa/webgl.json): dựng bằng SwiftShader, 6 nhóm chức năng, không dùng kết quả ấy để suy ra tốc độ GPU thật.
 - Bản F: 47.831.369 byte. Dịch vụ ngoại tuyến chỉ nhận GET thuộc danh sách tệp đi kèm. Phiên bản cache phụ thuộc nội dung. Chế độ nhẹ dựng từ GLB, giữ tối đa 7 lớp độ sâu mỗi pixel, cắt theo mặt phẳng đang kéo, lấy màu mặt cắt từ nhãn và nội suy CT trên CPU. Giảm độ phân giải lúc di chuyển, vẽ lại khi dừng khoảng 125 ms. Không dùng ảnh dựng sẵn.
 
-### Thời gian đồng bộ
+### Thời gian đồng bộ của bản F
 
 `npm run preview`, Chromium 159.0.8154.6, 1366 × 768, 3D + CT, 8 bước làm nóng, sau đó 80 sự kiện cuộn và 80 di chuyển tay nắm. Mỗi bước đợi ảnh CT, lớp 3D, tay nắm và thanh lát thay đổi đồng bộ rồi đợi `requestAnimationFrame` kế tiếp. Đây là phép thử DOM tự động, không phải đo quang học độ trễ đầu vào đến màn hình. Khi dùng trình kết xuất CPU, tách số trước và sau khi đợi khung hình để thấy chi phí ghép hình.
 
@@ -85,7 +116,7 @@ Chạy `npm ci && npm run dev`, mở đường dẫn `anatoslice/docs/qa/` ở m
 
 Mốc 50 ms đạt ở hai cấu hình đầu, không đạt khi ép SwiftShader. Không có GPU vật lý để đo đối chứng. Các giá trị tải cục bộ không dự báo thời gian tải từ Pages qua mạng di động.
 
-## G. Kiểm tra trên GitHub Pages
+## G. Lần đầu kiểm tra trên GitHub Pages
 
 [Ảnh chụp 1440 × 900](milestones/g.png) · [Bản công khai](https://imnguy06.github.io/anatoslice/) · [Lần triển khai đầu](https://github.com/imnguy06/anatoslice/actions/runs/51986262635). Chỉ tải thư mục dist lên Pages. Không dùng máy chủ tính toán hay dịch vụ triển khai thứ hai.
 
@@ -101,11 +132,11 @@ Mốc 50 ms đạt ở hai cấu hình đầu, không đạt khi ép SwiftShader
 
 | Bộ ảnh | Dữ liệu sử dụng | Mẫu kiểm tra | P95 / lớn nhất tới biên nhãn (mm) |
 | --- | --- | ---: | ---: |
-| [Não](qa/brain.json) | T1/T2 đối xứng 2009c, 1 mm, 40 nhãn | 467.325 | 0,1916 / 0,4999 |
+| [Não](qa/brain.json) | Lưới T1 đối xứng 2009c, 1 mm, 40 nhãn | 467.325 | 0,1916 / 0,4999 |
 | [Bụng và chậu](qa/abdomen.json) | CT s0193, 1,5 mm, 28 nhãn | 423.026 | 0,3223 / 0,8717 |
 | [Ca nang thận](qa/renal.json) | CT s0150, 2 nhãn | 21.757 | 0,3264 / 0,6774 |
 
-- **Nguồn ảnh**: [TotalSegmentator v2](https://zenodo.org/records/10047292) như A; mới dùng [ICBM 152 2009c đối xứng](https://www.bic.mni.mcgill.ca/ServicesAtlases/ICBM152NLin2009), [CerebrA](https://doi.gin.g-node.org/10.12751/g-node.be5e62/) và [Manera và cộng sự, 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7363886/). [Giữ riêng điều khoản MNI](../public/MNI-COPYING.txt). CC0 cho nhãn không thay giấy phép ảnh nền. T1/T2 là ảnh trung bình, không phải hai chuỗi của một bệnh nhân.
+- **Nguồn ảnh**: [TotalSegmentator v2](https://zenodo.org/records/10047292) như A; mới dùng [ICBM 152 2009c đối xứng](https://www.bic.mni.mcgill.ca/ServicesAtlases/ICBM152NLin2009), [CerebrA](https://doi.gin.g-node.org/10.12751/g-node.be5e62/) và [Manera và cộng sự, 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7363886/). [Giữ riêng điều khoản MNI](../public/MNI-COPYING.txt). Bản mới thay T2 bằng [mẫu 2009a tách sọ, CC BY 4.0](https://zenodo.org/records/15470657) và nội suy theo tọa độ MNI; khác biệt ở bờ não vẫn có thể còn. T1/T2 là ảnh trung bình, không phải hai chuỗi của một bệnh nhân.
 - **Kiểm tra**: 44/44 Vitest; `check:refs` đạt 15 nguồn cho 76 mục đang hiển thị. H chỉ đóng gói bộ ảnh mới và ghi công trong [NOTICE](../NOTICE.md), chưa bật trong bộ chọn; I đăng ký nguồn và nội dung. [Phép đo](../scripts/prepare-data/audit.py) lấy mọi đỉnh và trọng tâm tam giác sau giải nén như A, không đo độ chính xác của người gán nhãn.
 
 ## I. MRI, X-quang mô phỏng và ba vùng học
@@ -121,69 +152,10 @@ Mốc 50 ms đạt ở hai cấu hình đầu, không đạt khi ép SwiftShader
 
 ## J. Tệp NIfTI, DICOM và so sánh đã căn chỉnh
 
-[Cửa sổ hai chuỗi](milestones/j.png) · [Kiểm thử bộ giải mã](../tests/import.test.ts). Chỉ đọc sau khi người dùng xác nhận. Web Worker tổ chức lát theo tọa độ, kiểm tra hình học, giải mã, nội suy trục xiên về RAS và chuyển kết quả về bộ nhớ tạm. Tệp riêng không được ghép atlas, lưu trong cache hoặc đưa vào báo cáo nhận xét.
+[Cửa sổ hai chuỗi](milestones/j.png) · [Kiểm thử bộ giải mã](../tests/import.test.ts). Chỉ đọc sau khi người dùng xác nhận. Web Worker tổ chức lát theo tọa độ, kiểm tra hình học, giải mã, nội suy trục xiên về RAS và chuyển kết quả về bộ nhớ tạm. Tệp riêng không được ghép atlas, lưu vào bộ nhớ đệm hay gửi lên mạng.
 
 - **Bốn nguồn DICOM**: [hệ quy chiếu](https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.7.4.html), [đoạn byte](https://dicom.nema.org/medical/dicom/current/output/chtml/part05/sect_G.2.html), [bộ giải mã RLE](https://dicom.nema.org/medical/dicom/current/output/chtml/part05/sect_G.3.2.html), [tiêu đề RLE](https://dicom.nema.org/medical/dicom/current/output/chtml/part05/sect_G.5.html).
 - **Ba nguồn NIfTI**: [qform và sform](https://nifti.nimh.nih.gov/nifti-1/documentation/nifti1fields/nifti1fields_pages/qsform.html), [NIfTI-1 FAQ](https://nifti.nimh.nih.gov/nifti-1/documentation/faq/), [NIfTI-2](https://nifti.nimh.nih.gov/nifti-2/). [Biên nhận cho các tiêu chuẩn](../scripts/standard-evidence.json).
 - **Kiểm tra**: 73/73 Vitest; `check:refs` đạt 37 nguồn, 236 mục. Dùng [tệp tổng hợp](../tests/phantoms/) cho DICOM thô, RLE, JPEG thường và không mất dữ liệu, JPEG-LS, JPEG 2000, đa khung, NIfTI xiên và so cặp. Chặn trường hợp thiếu xác nhận, lệch hệ hoặc không đủ phần chồng. Không tự đăng ký CT với MRI.
 
-## K. Phiếu giảng viên và kiểm tra trước công bố
-
-[Phiếu tương tác](https://imnguy06.github.io/anatoslice/#review) · [Bản Markdown](REVIEW.md) · [Mốc giải phẫu](milestones/k.png) · [Đáp án](milestones/k-quiz.png) · [Ca dịch màng ngoài tim](milestones/k-case.png) · [Điện thoại mô phỏng](milestones/k-mobile.png). Trạng thái mặc định là **Chưa duyệt**. Có thể di chuyển trên phim, về mốc, đánh dấu và ghi đề xuất. Các nhận xét ở lại trên trình duyệt, tách khỏi lịch sử ôn tập. Muốn trả lại cho người soạn phải chọn **Xuất nhận xét · Markdown** rồi tự gửi tệp.
-
-- **Hai nguồn mới**: [ESC 2025, §11.7.3, §11.8.2 và bảng 17](https://academic.oup.com/eurheartj/article/46/40/3952/8234483) về tràn dịch và chèn ép tim, [bài tiếng Việt về hồi hải mã](https://vjrnm.edu.vn/index.php/vjrnm/article/view/261) chỉ dùng cho thuật ngữ. Bài thứ hai in năm 2012, xuất bản trực tuyến năm 2022 theo tạp chí và [Crossref](https://api.crossref.org/works/10.55046/vjrnm.7.261.2012).
-- **Độ phủ**: 98/98 mục cấu trúc, 98/98 câu hỏi, 3/3 ca, 24/24 bước đọc, 6/6 cửa sổ CT và 7/7 lưu ý kỹ thuật có nguồn. Đây là số mục theo vùng, không phải 98 thuật ngữ khác nhau. Không còn mục đánh dấu `[CẦN NGUỒN]` trong dữ liệu học. [Danh mục](../src/data/references.json) có 39 bản ghi, không trùng hay mồ côi.
-- **Định danh**: [biên nhận của trình kiểm tra](../src/data/verification.json) chứa 21 DOI tại Crossref, 3 DOI dữ liệu được DataCite xác nhận sau khi Crossref trả 404 và 19 PMID khớp PubMed E-utilities. 19 PMID là của các bài đã có DOI. 15 tài liệu không gắn DOI/PMID có biên nhận nội dung. Lượt cập nhật hàng loạt bằng CLI bị [Crossref giới hạn, HTTP 429](https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication/), không ghi đè biên nhận. [Lượt kiểm tra độc lập](qa/online-identifiers.json) đối chiếu lại đủ 24/24 DOI và tên tài liệu, 19/19 PMID, tên bài và DOI.
-- **Kiểm tra tại máy**: lint, 82/82 Vitest, `check:refs`, `worksheet -- --check` và build đạt. CI chặn phiếu lệch nội dung. [Kiểm thử phiếu](../tests/faculty.test.ts) đọc nhãn từ thể tích ở các mốc. [Kiểm thử trình duyệt](qa/review.json) lần theo 236 đường dẫn, bao gồm hướng, vị trí, nhãn, nguồn, đáp án, ca và các góc chiếu tương ứng.
-- **Khả năng tiếp cận**: [axe-core và bàn phím](qa/access.json) kiểm tra 16 trạng thái và 5 chuỗi phím sau khi sửa tên truy cập và gạch chân liên kết. Không phát hiện vi phạm tự động. Các trường hợp `reviewManually` về độ tương phản, nội dung canvas và trình đọc màn hình vẫn cần người kiểm tra.
-- **Tốc độ cục bộ**: Chromium mặc định 1366 × 768 dùng CPU. P95 kéo / cuộn qua rAF lần lượt là [22,9 / 17,0 ms cho CT ngực](qa/bench-native.json), [16,8 / 18,5 ms cho CT bụng](qa/bench-native-abdomen.json), [23,2 / 18,3 ms cho T1](qa/bench-native-brain.json) và [29,6 / 17,2 ms cho T2](qa/bench-native-brain-t2.json). Không có lượt nào trong 640 lượt đạt hoặc vượt 50 ms. Cùng phương pháp như F.
-
-## Kiểm tra bản mở rộng trên GitHub Pages
-
-[Trình xem trên máy tính](milestones/k-live.png) · [Phiếu trên WebKit dọc](milestones/k-live-tablet.png) · [Lần triển khai mã ứng dụng đã đo](https://github.com/imnguy06/anatoslice/actions/runs/51996754724). Hai job kiểm tra và phát hành đều thành công. Phiên bản này giữ phiếu mở khi xoay màn hình và sửa dòng chữ bị cắt trong ô chọn của WebKit. Không thêm nguồn y khoa so với K.
-
-- **Bản dựng**: 109.850.063 byte (109,85 MB), tệp lớn nhất 14.658.108 byte, GLB lớn nhất 2.105.868 byte. [Trang gốc và 70 tệp](qa/live-assets.json) trả HTTP 200 và khớp bản dựng. Service Worker `3d3b6a3b8196d5106683` lưu 41 tệp ban đầu và có 27 tệp tùy chọn. Dùng **Cài đặt → Lưu mọi bộ ảnh** trước khi học ngoại tuyến ở vùng khác.
-- **Thao tác trên Pages**: [Chromium dùng CPU](qa/live.json) qua 17 nhóm trên 70 URL, [WebGL 2 qua SwiftShader](qa/live-webgl.json) qua 13 nhóm trên 65 URL. Đã thử kéo và cuộn hai chiều, MPR, nghiêng, chọn cấu trúc từ hai phía, W/L, đo, xuất ảnh, DRR, đổi vùng, so T1/T2, tệp riêng tổng hợp và xuất nhận xét. Luồng CPU còn kiểm tra tải lại không mạng, kéo thả và màn hình nhỏ. Không ghi nhận lỗi HTTP, lỗi trang, yêu cầu bên thứ ba hay tải dữ liệu lên trong các luồng đã thử.
-- **Đối chiếu hình học**: [18 ảnh cắt theo ba hướng](ALIGNMENT.md) có số lát kèm theo để kiểm tra lại. Mã SHA-256 của 6 GLB khớp với báo cáo tương ứng. Trên 1.310.940 điểm đo, P95 của từng bộ nằm trong khoảng 0,1916 đến 0,5025 mm, lớn nhất toàn bộ 0,9312 mm. Mốc so sánh là biên của nhãn nội suy, không phải giải phẫu được chuyên gia xác nhận.
-- **Phiếu chuyên môn**: [236/236 liên kết](qa/live-review.json) mở đúng mục và khớp với danh sách của [phiếu song ngữ](REVIEW.md). Phép thử kiểm tra cả dữ liệu hiển thị, chẳng hạn số lát, mã nhãn, nguồn, đáp án hoặc góc chiếu theo loại mục. Mỗi mục vẫn ở trạng thái **Chưa duyệt** trên một trình duyệt mới.
-- **Cảm ứng**: [Chromium](qa/live-tablet-chromium.json) qua 7 nhóm, [WebKit](qa/live-tablet-webkit.json) qua 5 nhóm trên Linux, mô phỏng 1080 × 810 và 810 × 1080. Cả hai giữ mục đang xem qua lần xoay, đổi lát, MPR, DRR và T1/T2. Chỉ Chromium đã thử thêm kéo tay nắm, xoay một ngón và phóng hai ngón. Khi thử nhanh, một cú chạm ngay sau thao tác vuốt có thể không được nhận; lần kiểm tra dùng điểm dừng ổn định trước khi thả tay. Chưa thử trên iPad vật lý.
-- **Khả năng tiếp cận**: [16 trạng thái và 5 chuỗi phím](qa/live-access.json) không có vi phạm do axe-core tự động phát hiện. Có 11 trạng thái cần xem lại độ tương phản. Theo [công thức W3C](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum) và [các màu CSS](../src/index.css), chữ chú thích nguồn trên nền bảng đạt 9,82:1, chữ của dòng đang chọn đạt 7,06:1 và ba ký hiệu RAS trên nền trống đạt 12,13:1. Chưa thể suy rộng sang chữ trên nền ảnh thay đổi, nội dung bị che, các thao tác phóng lớn hoặc trình đọc màn hình.
-
-### Tốc độ trên bản công khai
-
-[Chương trình đo](../scripts/bench.mjs) chạy tuần tự trên [GitHub Pages](https://imnguy06.github.io/anatoslice/) bằng Chromium 159.0.8154.6 mặc định, khung 1366 × 768, trình dựng CPU và Canvas 2D. Dùng chế độ hai khung, ảnh đầy đủ, lát ngang. Mỗi loại thao tác có 8 lần làm nóng, sau đó đếm 80 lần cập nhật ảnh, tay nắm, thanh lát và lớp 3D đồng bộ đến lần gọi `requestAnimationFrame` kế tiếp. P95 là thời gian mà ít nhất 95% lượt trong nhóm không vượt quá. Thời gian tải ban đầu không tính vào phép đo thao tác.
-
-| Bộ ảnh và nhật ký | P95 kéo | P95 cuộn | Lâu nhất khi kéo / cuộn | Lượt ≥ 50 ms |
-| --- | ---: | ---: | ---: | ---: |
-| [CT lồng ngực](qa/bench-live-native.json) | 19,3 ms | 17,5 ms | 47,3 / 28,4 ms | 0/160 |
-| [CT bụng và chậu](qa/bench-live-native-abdomen.json) | 17,4 ms | 16,8 ms | 33,0 / 20,3 ms | 0/160 |
-| [MRI não T1](qa/bench-live-native-brain.json) | 22,1 ms | 18,5 ms | 33,3 / 43,5 ms | 0/160 |
-| [MRI não T2](qa/bench-live-native-brain-t2.json) | 22,2 ms | 18,3 ms | 33,1 / 42,7 ms | 0/160 |
-
-Cả 640 lượt dưới 50 ms ở cấu hình này. Đây là phép đo tự động ở trình duyệt sau khi tải xong, không phải độ trễ từ ngón tay đến màn hình vật lý. [Phép thử ép SwiftShader ở mốc F](#thời-gian-đồng-bộ) từng vượt ngưỡng; việc WebGL 2 qua kiểm tra chức năng không có nghĩa là mọi cấu hình đều đạt tốc độ đó. Chưa có số đo trên GPU vật lý, iPad hay các tệp riêng kích thước lớn.
-
-## Rà soát giao diện
-
-Định hướng: sinh viên học bằng một điểm giải phẫu liên kết trên hai khung. Giao diện lấy cách bố trí của máy trạm đọc phim, giữ vùng điều khiển tối và gọn để người học tập trung vào CT và mô hình. Dấu hiệu nhận biết là tay nắm xanh ngọc trên mặt cắt đi cùng tâm ngắm của lát CT.
-
-Đây là sản phẩm xây mới, không có giao diện cũ để so sánh. Có thể đối chiếu [khung 3D ban đầu](milestones/b.png) với [bản hoàn thiện](milestones/g.png). Quy trình dựa trên [unslop của Damir Sokolovsky](https://github.com/heydamir/unslop), có điều chỉnh theo chức năng y khoa.
-
-| Hạng mục | Quyết định và cách kiểm tra |
-| --- | --- |
-| Khoảng cách | Dùng nút công cụ 32 px và nhóm theo thao tác. Cột tên, biểu tượng và nút mắt thẳng hàng để dò cấu trúc theo chiều dọc. |
-| Màu | Nền #0E1114, bảng #151A1F, nhấn #2BB5A0. Dùng thêm đường viền, tên, điểm đánh dấu và dấu chọn để không buộc người học phân biệt màu. |
-| Biểu tượng | Dùng bộ nét Lucide kèm mô tả thao tác. Nút ẩn nhãn và đặt lại luôn có phím tắt. |
-| Câu chữ | Đặt tên theo tác vụ: Khám phá, Trắc nghiệm, Ca lâm sàng, Đọc phim. Phân biệt phim tham chiếu và bệnh cảnh minh họa khác người. |
-| Chữ và số | Inter có dấu tiếng Việt cho văn bản. IBM Plex Mono cho HU, W/L, vị trí lát và tọa độ để số không nhảy cột. |
-| Bố cục | Cây bên trái, hai khung ở giữa, thông tin và trích dẫn bên phải. Thu bảng khi màn hình hẹp, cho đổi thứ tự, thay đổi kích thước và phóng riêng từng khung. |
-| Điều khiển | Viền mảnh, góc nút 5 px, chỉ báo tiêu điểm khi dùng bàn phím. Hướng và thước tỷ lệ nằm sát mép để không che giải phẫu ở tâm ảnh. |
-| Ảnh | Lát CT lấy từ volume, 3D từ nhãn trong cùng nghiên cứu. Không tạo ảnh minh họa bằng AI và không sử dụng lời nhắc tạo ảnh. |
-| Chuyển động | Phản hồi màu trong 140 ms, di chuyển camera khi định vị. Tôn trọng tùy chọn giảm chuyển động; không thêm hiệu ứng chuyển cảnh giữa các lát. |
-
-## Giới hạn và hướng tiếp theo
-
-- **Kiểm duyệt**: cần giảng viên chẩn đoán hình ảnh rà từng nhãn, diễn giải, ca và bản dịch. Đối chiếu DOI/PMID và kiểm tra nhãn không thể thay thế bước này.
-- **Thiết bị**: cần đo trên GPU vật lý, iPad và máy cấu hình thấp, nhất là trường hợp ghép hình phần mềm chậm. Đã thử nhiều cỡ khung nhìn và tự động kiểm tra giao diện, chưa chứng nhận tuân thủ WCAG AA toàn diện.
-- **Ca lâm sàng**: không được diễn giải hai CT như phim trước và sau điều trị của một người. [Nguồn ảnh](https://zenodo.org/records/20272295) và [DataCite](https://api.datacite.org/dois/10.5281/zenodo.20272295) ghi CC BY 4.0; metadata bên trong bản tải ghi Apache 2.0. Đã giữ ghi công và cả văn bản giấy phép. Cần làm rõ khác biệt với tác giả trước khi tái sử dụng rộng hơn.
-- **Dữ liệu riêng**: không ghép mô hình atlas lên phim người khác. Chỉ mở tệp đã ẩn danh, đúng các [kiểu được hỗ trợ](../README.md#phim-riêng-tại-máy). Các thử nghiệm với tệp tổng hợp không thay thế kiểm thử tương thích nhiều hãng máy.
-- **Mở rộng**: ưu tiên xử lý các đánh dấu **Cần sửa**, kiểm thử trên phần cứng thật và tìm một bộ CT/MRI cùng người đã căn chỉnh, được phép công bố. T1 và T2 của mẫu não cùng lưới; X-quang đang là hình chiếu mô phỏng từ CT, không phải phim chụp trực tiếp.
+Đối chiếu kỹ thuật không thay thế thẩm định chuyên môn. Xem phần tiếp theo trong [hồ sơ bệnh học hình ảnh](PATHOLOGY.md).

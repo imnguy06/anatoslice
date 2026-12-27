@@ -3,13 +3,14 @@ import type { PointerEvent } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { ScanLine, Crosshair, ImageDown } from 'lucide-react'
 import { axNames } from '../lib/catalog'
-import { step, change, get, shownames, useStudy, useText } from '../stores/study'
+import { step, change, get, shownames, useStudy, useText, isBlind } from '../stores/study'
 import type { Tool } from '../stores/study'
-import { identityTilt, linearIndex, clamp, relative } from '../lib/space'
+import { identityTilt, linearIndex, clamp, relative, dot, sub, limit, add, scale } from '../lib/space'
+import { disease, mapControl } from '../lib/pathology'
 import type { Axis } from '../lib/space'
-import { labelAt, scalar } from '../lib/volume'
+import { labelAt, scalar, units } from '../lib/volume'
 import type { Volume } from '../lib/volume'
-import { createRenderer, frame, toWorld } from '../lib/reslice'
+import { createRenderer, frame, toWorld, toScreen } from '../lib/reslice'
 import { fastSlice } from '../lib/fast'
 import type { XY } from '../lib/reslice'
 import { drawOverlay } from '../lib/overlay'
@@ -32,6 +33,11 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
   const [error, fail] = useState(false),
     [hint, setHint] = useState<{ name: string; pos: XY } | null>(null)
   const marks = useStudy((s) => s.marks)
+  const path = useStudy((s) => (s.mode === 'pathology' ? disease(s.caseId) : undefined))
+  const names = useStudy(shownames),
+    blind = useStudy(isBlind),
+    pin = useStudy((s) => (s.mode === 'pathology' && s.readMode ? s.readPin : undefined))
+  const refWindow = useStudy((s) => s.refWindow)
   const match = name === 'match',
     compare = useStudy((s) => s.layout === 'compare')
   const [draft, setDraft] = useState<Mark | null>(null)
@@ -68,10 +74,22 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
         axis,
         w[0],
         w[1],
-        ref && main ? { ...d, point: relative(d.point, main, v), selected: 0, hovered: 0 } : d,
+        ref && main
+          ? {
+              ...d,
+              ...(path ? (refWindow ?? v.window) : {}),
+              point: path ? mapControl(d.point, path, main, v) : relative(d.point, main, v),
+              selected: 0,
+              hovered: 0,
+            }
+          : path
+            ? { ...d, hovered: 0 }
+            : d,
       ),
-    [v, axis, w, d, ref, main],
+    [v, axis, w, d, ref, main, path, refWindow],
   )
+  const pinHere =
+    !ref && pin && Math.abs(dot(sub(pin, f.b.center), f.b.n)) < f.b.step * 0.51 ? toScreen(pin, f) : undefined
   const dpr = low ? 1 : Math.min(devicePixelRatio, 1.65)
   useLayoutEffect(() => {
     const el = canvas.current!
@@ -125,8 +143,11 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
     const p = toWorld(pos(e), f)
     if (linearIndex(p, v) < 0) return
     if (!current && mpr) change({ axis, tilt: [0, 0] })
-    if (ref && main) get().move(relative(p, v, main))
-    else get().move(p, true)
+    if (ref && main) get().move(path ? mapControl(p, path, main, v, true) : relative(p, v, main))
+    else {
+      get().move(p, true)
+      if (blind) change({ readPin: p })
+    }
   }
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.button > 2 || !e.isPrimary) return
@@ -160,7 +181,7 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
           wl: clamp(g.wl - dy * Math.max(0.00001, g.ww / 240), -1e9, 1e9),
           presetId: '',
         }
-        change(match ? { second: windowing } : windowing)
+        change(ref && path ? { refWindow: windowing } : match ? { second: windowing } : windowing)
       }
       if (start.tool === 'pan') change({ pan: [g.pan[0] + dx, g.pan[1] + dy] })
       if (start.tool === 'zoom') change({ zoom: clamp(g.zoom * Math.exp(-dy / 140), 0.25, 8) })
@@ -175,7 +196,7 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
     }
     const [x, y] = pos(e),
       s = get()
-    const id = ref ? 0 : labelAt(v, toWorld([x, y], f))
+    const id = ref || blind ? 0 : labelAt(v, toWorld([x, y], f))
     const item = s.items.find((it) => it.id === id && !s.hidden.includes(id) && s.alpha[it.group] !== 0)
     if (s.hovered !== (item?.id || 0)) change({ hovered: item?.id || 0 })
     if (item && shownames(s))
@@ -186,6 +207,7 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
     const draw = down.current?.draft
     if (commit && draw) {
       if (draw.kind === 'note') change({ pending: draw, modal: 'note' })
+      else if (blind) change({ marks: get().marks.concat(draw).slice(-20) })
       else updateMarks(get().marks.concat(draw))
     }
     down.current = null
@@ -197,8 +219,14 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
         icon={ScanLine}
         title={
           <span>
-            {ref ? t('Tham chiếu', 'Reference') : isCase ? t('CT ca', 'Case CT') : v.modality} ·{' '}
-            {axNames[axis][lang]}
+            {ref
+              ? path
+                ? t('Đối chiếu', 'Control') + ' ' + v.modality
+                : t('Tham chiếu', 'Reference')
+              : isCase
+                ? t('CT ca', 'Case CT')
+                : v.modality}{' '}
+            · {axNames[axis][lang]}
             {d.tilt.some(Boolean) ? t(' nghiêng', ' oblique') : ''}
             {v.resampled ? t(' · Nội suy', ' · Interpolated') : ''}
           </span>
@@ -206,14 +234,16 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
         name={name}
       >
         {compare && <CompareView second={match} />}
-        <Button
-          label={t('Xuất lát cắt kèm nhãn (PNG)', 'Export labeled slice (PNG)')}
-          icon={ImageDown}
-          size={16}
-          className="export-slice"
-          disabled={error}
-          onClick={() => exportSlice(canvas.current!, f)}
-        />
+        {!blind && (
+          <Button
+            label={t('Xuất lát cắt kèm nhãn (PNG)', 'Export labeled slice (PNG)')}
+            icon={ImageDown}
+            size={16}
+            className="export-slice"
+            disabled={error}
+            onClick={() => exportSlice(canvas.current!, f)}
+          />
+        )}
         <Button
           label={t('Đường tham chiếu', 'Crosshair')}
           icon={Crosshair}
@@ -224,6 +254,31 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
       </PaneTitle>
       <div
         className={'image-area ' + tool}
+        tabIndex={blind && !ref ? 0 : undefined}
+        aria-label={
+          blind && !ref
+            ? t('Dùng các phím mũi tên rồi Enter để đánh dấu', 'Move with arrows, press Enter to mark')
+            : undefined
+        }
+        role={blind && !ref ? 'application' : undefined}
+        onKeyDown={(e) => {
+          if (!blind || ref) return
+          const keys: Record<string, XY> = {
+            ArrowUp: [0, -1],
+            ArrowDown: [0, 1],
+            ArrowLeft: [-1, 0],
+            ArrowRight: [1, 0],
+          }
+          const xy = keys[e.key]
+          if (e.key === 'Enter' || e.key === ' ') change({ readPin: get().point })
+          else if (xy) {
+            const delta = add(scale(f.b.u, xy[0]), scale(f.b.v, xy[1]))
+            get().move(limit(add(get().point, scale(delta, e.shiftKey ? 5 : 1)), v))
+            change({ showCross: true })
+          } else return
+          e.stopPropagation()
+          e.preventDefault()
+        }}
         ref={h}
         onContextMenu={(e) => e.preventDefault()}
         onPointerDown={onDown}
@@ -244,7 +299,7 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
           data-modality={v.modality}
           data-resampled={String(!!v.resampled)}
           data-inverted={String(d.invert)}
-          data-units={v.hu ? 'HU' : 'a.u.'}
+          data-units={units(v)}
           data-width={Math.round(f.ww)}
           data-level={Math.round(f.wl)}
           data-highlight={f.selected}
@@ -255,7 +310,8 @@ export default function SliceViewer({ v, axis, name }: SliceProps) {
           aria-hidden
           data-marks={marks.filter((m) => m.key === markKey(f)).length}
         />
-        {hint && <Tooltip name={hint.name} x={hint.pos[0]} y={hint.pos[1]} />}
+        {pinHere && <span className="read-pin" style={{ left: pinHere[0], top: pinHere[1] }} aria-hidden />}
+        {names && !!d.hovered && hint && <Tooltip name={hint.name} x={hint.pos[0]} y={hint.pos[1]} />}
         {error && (
           <p role="alert" className="failure">
             {t(

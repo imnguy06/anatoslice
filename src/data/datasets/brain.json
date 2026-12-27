@@ -9,7 +9,7 @@
   "initialPoint": [108, 112, 85],
   "initialLabel": 1,
   "defaultPreset": "T1",
-  "referenceId": ["icbm", "cerebra", "cerebra-paper", "mr-signal"],
+  "referenceId": ["cerebra", "mni-t2", "icbm", "cerebra-paper", "mr-signal"],
   "groups": [
     {
       "id": "nuclei",

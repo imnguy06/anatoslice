@@ -14,6 +14,8 @@ import {
   CircleHelp,
   Layers,
   ScanLine,
+  ScanSearch,
+  BookOpenCheck,
 } from 'lucide-react'
 import { ProjectionBar, ProjectionTools } from './Radiograph'
 import {
@@ -21,7 +23,6 @@ import {
   ArrowLeft,
   Layers3,
   ClipboardList,
-  ClipboardCheck,
   Stethoscope,
   BookOpen,
   Info,
@@ -29,12 +30,12 @@ import {
   Settings2,
 } from 'lucide-react'
 import { setLayout, switchMode } from '../stores/modes'
-import { leaveReview } from '../stores/faculty'
 import type { Mode } from '../stores/study'
 import { questions, cases, checklist } from '../lib/learning'
 import PACS from './PACS'
 import { primary } from '../lib/catalog'
-import { get, change, step, useStudy, useText } from '../stores/study'
+import { get, change, step, useStudy, useText, isBlind } from '../stores/study'
+import { enterPathology, backToAtlas, beginReading, openDisease } from '../stores/pathology'
 import { axNames, datasets } from '../lib/catalog'
 import { plane, axes, clamp } from '../lib/space'
 import type { Volume } from '../lib/volume'
@@ -47,7 +48,8 @@ export function Head() {
     local = useStudy((s) => s.isLocal),
     ds = useStudy((s) => s.dataset.id)
   const loaded = useStudy((s) => s.ready)
-  const reviewing = useStudy((s) => !!s.reviewKey)
+  const path = mode === 'pathology',
+    reading = useStudy((s) => s.readMode)
   const nav: [Mode, typeof Compass, string, boolean][] = [
     ['explore', Compass, t('Khám phá', 'Explore'), true],
     ['quiz', Layers3, t('Trắc nghiệm', 'Quiz'), questions.some((q) => q.dataset === ds)],
@@ -57,43 +59,73 @@ export function Head() {
   return (
     <header className="top">
       <Brand />
-      {reviewing && !local ? (
-        <nav className="faculty-nav">
+      {!local ? (
+        <nav aria-label={t('Khu vực học', 'Study area')}>
           <Button
-            id="review-exit"
-            label={t('Thoát rà soát', 'Exit review')}
-            icon={ArrowLeft}
-            onClick={leaveReview}
+            label={t('Giải phẫu', 'Anatomy')}
+            className="area"
+            active={!path}
+            id="anatomy"
+            onClick={() => (path ? backToAtlas() : switchMode('explore'))}
           >
-            {t('Về học', 'Study')}
+            {t('Giải phẫu', 'Anatomy')}
           </Button>
           <Button
-            id="review-show"
-            label={t('Mở phiếu rà soát', 'Open review panel')}
-            icon={ClipboardCheck}
-            active
-            onClick={() => change({ right: true, left: false })}
+            label={t('Bệnh học hình ảnh', 'Imaging pathology')}
+            className="area"
+            active={path}
+            id="pathology"
+            onClick={enterPathology}
           >
-            {t('Rà soát', 'Review')}
+            {t('Bệnh học hình ảnh', 'Imaging pathology')}
           </Button>
-        </nav>
-      ) : !local ? (
-        <nav>
-          {nav
-            .filter((row) => row[3])
-            .map(([id, icon, label]) => (
+          <Split />
+          {path ? (
+            <div className="path-modes segmented">
               <Button
-                key={id}
-                id={id}
-                icon={icon}
-                label={label}
-                active={mode === id}
-                disabled={!loaded}
-                onClick={() => switchMode(id)}
+                icon={ScanSearch}
+                label={t('Học theo bệnh', 'Study')}
+                aria-label={t('Học theo bệnh', 'Study')}
+                id="path-learn"
+                active={!reading}
+                onClick={() => {
+                  if (reading) void openDisease(get().caseId)
+                  else change({ left: true, right: innerWidth > 960 })
+                }}
               >
-                <span>{label}</span>
+                <span>{t('Học theo bệnh', 'Study')}</span>
               </Button>
-            ))}
+              <Button
+                icon={BookOpenCheck}
+                label={t('Tự đọc phim', 'Self-read')}
+                aria-label={t('Tự đọc phim', 'Self-read')}
+                id="path-self"
+                active={reading}
+                disabled={!loaded && !reading && !get().volume}
+                onClick={() => (reading ? change({ right: true, left: false }) : beginReading())}
+              >
+                <span>{t('Tự đọc phim', 'Self-read')}</span>
+              </Button>
+            </div>
+          ) : (
+            nav
+              .filter((row) => row[3])
+              .map(([id, icon, label]) => (
+                <Button
+                  key={id}
+                  id={id}
+                  icon={icon}
+                  label={label}
+                  aria-label={label}
+                  className="anatomy-mode"
+                  active={mode === id}
+                  disabled={!loaded}
+                  onClick={() => switchMode(id)}
+                >
+                  <span>{label}</span>
+                </Button>
+              ))
+          )}
         </nav>
       ) : (
         <span className="local-name">{t('Tệp tại máy · Không tải lên', 'Local file · No upload')}</span>
@@ -382,7 +414,7 @@ export function useKeys() {
       if (s.modal !== 'none') return
       if ((e.ctrlKey || e.metaKey) && key === 'k') {
         e.preventDefault()
-        if (!s.isLocal && s.mode !== 'cases' && s.mode !== 'quiz') {
+        if (!s.isLocal && s.mode !== 'cases' && s.mode !== 'quiz' && !isBlind(s)) {
           change({ left: true, right: innerWidth > 960 && s.right, labels: true })
           set((x) => x + 1)
         }
@@ -394,7 +426,7 @@ export function useKeys() {
         !(e.target as Element)?.matches('input,textarea,[contenteditable]')
       ) {
         e.preventDefault()
-        undoMark()
+        if (!isBlind(s)) undoMark()
         return
       }
       if (
@@ -409,9 +441,13 @@ export function useKeys() {
         return
       }
       if (key === 'r') s.reset()
-      else if (key === 'l') change({ labels: !s.labels })
+      else if (key === 'l' && !isBlind(s)) change({ labels: !s.labels })
       else if (key === 'd') change({ debug: !s.debug })
-      else if (['1', '2', '3'].includes(key)) {
+      else if (s.volume?.meta?.illustration) {
+        if (key === '+' || key === '=' || key === '-')
+          change({ zoom: clamp(s.zoom * (key === '-' ? 0.8 : 1.25), 1, 6) })
+        else return
+      } else if (['1', '2', '3'].includes(key)) {
         if (s.layout === 'projection') setLayout('pair')
         s.setAxis(axes[+key - 1])
       } else if (

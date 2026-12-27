@@ -1,0 +1,124 @@
+{
+  "id": "pdac",
+  "casePack": true,
+  "study": "C3N_00249",
+  "convention": "RAS",
+  "dims": [
+    381,
+    381,
+    85
+  ],
+  "spacing": [
+    0.82422,
+    0.82422,
+    2
+  ],
+  "objects": [
+    {
+      "id": 1,
+      "point": [
+        215,
+        232,
+        58
+      ],
+      "bbox": [
+        [
+          75,
+          263
+        ],
+        [
+          183,
+          255
+        ],
+        [
+          32,
+          68
+        ]
+      ],
+      "voxels": 52320,
+      "faces": 20000,
+      "rawFaces": 56832,
+      "sources": [
+        "pancreas"
+      ]
+    },
+    {
+      "id": 2,
+      "point": [
+        144,
+        225,
+        61
+      ],
+      "bbox": [
+        [
+          117,
+          173
+        ],
+        [
+          196,
+          242
+        ],
+        [
+          53,
+          67
+        ]
+      ],
+      "voxels": 16201,
+      "faces": 3982,
+      "rawFaces": 13276,
+      "sources": [
+        "tumor"
+      ]
+    }
+  ],
+  "sourceShape": [
+    512,
+    512,
+    86
+  ],
+  "crop": [
+    [
+      70,
+      451
+    ],
+    [
+      50,
+      431
+    ],
+    [
+      0,
+      85
+    ]
+  ],
+  "labels": {
+    "url": "cases/pdac/labels.8ddbf099b0.nii.gz",
+    "sha256": "8ddbf099b0c1a0f2a42cb055e968620de678d9363fd7fff0ea7715dfa030f403",
+    "bytes": 65135,
+    "rawBytes": 12339037,
+    "rawSha256": "bea47618e3dfbc104eb1271047eadb0b62894de66ad7509982850e448295d98f"
+  },
+  "inputHashes": {
+    "tumor": "694a8a66bbf8627a93d60457a684fc65fa5e52fae6de47313e7ef5c07cc6a470",
+    "ct": "d1d1deeaccc6a1129079e082d12333fc66b99e4dc5f266b50eacfd0e637992ea",
+    "pancreas": "5ae30ccb65bc36144debec06284034e01028975e451a4a8f87a6286cf8d0aec6"
+  },
+  "ct": {
+    "url": "cases/pdac/ct.34e2c5a23b.nii.gz",
+    "sha256": "34e2c5a23bcbcd1ef772470ead63e887f49e7e824393e73c3c9307cf568f8389",
+    "bytes": 15934266,
+    "rawBytes": 24677722,
+    "rawSha256": "d1ff044114589397847a6a6506fe43e6a4b2fb3f6caa8dec814a53d1cedee59d"
+  },
+  "preview": {
+    "url": "cases/pdac/ct-preview.4cb2d258a3.nii.gz",
+    "sha256": "4cb2d258a3b3dd18743b8961223533f944c8684e22ba66a41222eaa133aec422",
+    "bytes": 2105421,
+    "rawBytes": 3137718,
+    "rawSha256": "f0799c7d56d48465198a48302ef759206f049c9661b4bbc05440aa92278c5bba"
+  },
+  "model": {
+    "url": "cases/pdac/mesh.81d7302209.glb",
+    "sha256": "81d730220905070d50a00bb8f06f4b01d33b34e19ca8af172e31289c9a5700a5",
+    "bytes": 158580
+  }
+}

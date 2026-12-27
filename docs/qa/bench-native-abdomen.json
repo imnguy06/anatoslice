@@ -1,6 +1,7 @@
 {
   "root": "http://127.0.0.1:4173/anatoslice/",
   "dataset": "abdomen",
+  "area": "anatomy",
   "modality": "CT",
   "mode": "native",
   "viewport": {
@@ -8,44 +9,46 @@
     "height": 768
   },
   "browser": "159.0.8154.6",
-  "measuredUTC": "2026-12-26T19:06:47.283Z",
-  "homeToFullMs": 1903,
+  "measuredUTC": "2026-12-27T03:52:56.069Z",
+  "homeToFullMs": 1847,
   "renderer": "CPU depth + Canvas 2D",
-  "switchToFullMs": 1531,
+  "switchToFullMs": 1467,
   "wheel": {
     "synchronizedUpdates": 80,
+    "slicesPerUpdate": 1,
     "commitMs": {
-      "median": 8.3,
-      "p95": 13.2,
-      "max": 18.5,
+      "median": 8.2,
+      "p95": 9,
+      "max": 18.4,
       "atLeast50ms": 0
     },
     "throughNextRafMs": {
-      "median": 15.9,
-      "p95": 18.5,
-      "max": 28,
+      "median": 16.6,
+      "p95": 17.5,
+      "max": 20.4,
       "atLeast50ms": 0
     },
-    "updatesPerSecond": 62.95,
+    "updatesPerSecond": 60.17,
     "minIndex": 178,
     "maxIndex": 198
   },
   "drag": {
     "synchronizedUpdates": 80,
+    "slicesPerUpdate": 1,
     "commitMs": {
-      "median": 9.1,
-      "p95": 11.3,
-      "max": 12,
+      "median": 8.4,
+      "p95": 16.7,
+      "max": 24.7,
       "atLeast50ms": 0
     },
     "throughNextRafMs": {
       "median": 16.6,
-      "p95": 16.8,
-      "max": 19.5,
+      "p95": 23.3,
+      "max": 33.4,
       "atLeast50ms": 0
     },
-    "updatesPerSecond": 61.15,
+    "updatesPerSecond": 57.61,
     "minIndex": 178,
-    "maxIndex": 224
+    "maxIndex": 198
   }
 }

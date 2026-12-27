@@ -4,6 +4,7 @@ import type { Mark } from '../lib/marks'
 import { axes, relative } from '../lib/space'
 import type { Axis, Angles } from '../lib/space'
 import type { Volume } from '../lib/volume'
+import { disease, mapControl } from '../lib/pathology'
 
 /** Keys come only from the bundled study manifest. Local names, voxels, UIDs
  * and marks (including free text) must never go to persistent storage. */
@@ -50,7 +51,11 @@ export function locateMark(mark: Mark) {
   const [id, name, u, v] = mark.key.split(':')
   const ref = s.referenceVolume?.key === id ? s.referenceVolume : null
   if (!ref && s.volume.key !== id) return
-  const point = ref ? relative(mark.b, ref, s.volume) : mark.b
+  const point = ref
+    ? s.mode === 'pathology'
+      ? mapControl(mark.b, disease(s.caseId), s.volume, ref, true)
+      : relative(mark.b, ref, s.volume)
+    : mark.b
   const tilt: Angles = [Number(u), Number(v)]
   change({
     axis: name as Axis,
@@ -58,6 +63,7 @@ export function locateMark(mark: Mark) {
     point,
     max: '',
     layout: ref ? 'pair' : s.layout,
+    pathSplit: ref && s.mode === 'pathology' ? true : s.pathSplit,
     modal: 'none',
     pan: [0, 0],
     zoom: 1,

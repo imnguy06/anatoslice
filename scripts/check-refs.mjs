@@ -2,10 +2,21 @@ import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { setTimeout as delay } from 'node:timers/promises'
+import { validateCases } from './prepare-cases/validate.mjs'
 
 const dir = 'src/data/'
 const json = (name) => JSON.parse(readFileSync(dir + name + '.json', 'utf8'))
-const entries = ['structures', 'cases', 'quiz', 'checklist', 'presets', 'imaging']
+const entries = [
+  'structures',
+  'cases',
+  'quiz',
+  'checklist',
+  'presets',
+  'imaging',
+  'pathology',
+  'attribution',
+  'pathology-checklists',
+]
 const records = json('references')
 const datasets = readdirSync(dir + 'datasets')
   .filter((x) => x.endsWith('.json'))
@@ -89,8 +100,7 @@ const validManifest = (d, m) => {
         !m.ct &&
         !m.preview &&
         Object.keys(m.sequences).length === 2 &&
-        m.sequences.T1 &&
-        m.sequences.T2,
+        m.sequences[d.defaultPreset],
       d.id + ' invalid MRI sequence pair',
     )
     for (const [key, data] of Object.entries(m.sequences)) {
@@ -101,7 +111,10 @@ const validManifest = (d, m) => {
       assets[key] = data.image
       assets[key + '-preview'] = data.preview
     }
-    verify(m.sequences.T1?.image?.sha256 !== m.sequences.T2?.image?.sha256, d.id + ' duplicated MRI data')
+    verify(
+      new Set(Object.values(m.sequences).map((s) => s.image?.sha256)).size === 2,
+      d.id + ' duplicated MRI data',
+    )
   } else {
     verify(d.modality !== 'MRI', d.id + ' no MRI images')
     Object.assign(assets, { preview: m.preview, ct: m.ct })
@@ -231,6 +244,19 @@ for (const file of entries) {
       )
   }
 }
+const checkAssets = validateCases({
+  json,
+  records,
+  receipts,
+  verify,
+  bilingual,
+  checkItem,
+  datasets,
+  inside,
+  manifestOf,
+  validManifest,
+  failures,
+})
 for (const r of records) {
   const { id, doi, pmid } = r
   for (const prop of [
@@ -338,7 +364,12 @@ for (const r of records) {
     verify(
       p?.doi?.toLowerCase() === doi.toLowerCase() &&
         norm(p.title) === norm(r.title) &&
-        (p.crossref?.status === 200 || (r.type === 'dataset' && p.datacite?.status === 200)),
+        p.crossref?.url === 'https://api.crossref.org/works/' + doi &&
+        (p.crossref?.status === 200 ||
+          (r.type === 'dataset' &&
+            p.crossref?.status === 404 &&
+            p.datacite?.status === 200 &&
+            p.datacite?.url === 'https://api.datacite.org/dois/' + doi)),
       id + ' DOI/title mismatch',
     )
   if (pmid)
@@ -355,11 +386,40 @@ for (const id of Object.keys(receipts))
     records.some((r) => r.id === id),
     'orphan receipt ' + id,
   )
+checkAssets()
 if (failures.length) {
   console.error(failures.join('\n'))
   process.exit(1)
 }
 if (checking) writeFileSync(receiptFile, JSON.stringify(receipts, null, 2) + '\n')
+if (process.argv.includes('--report')) {
+  // Always build the index from the same validated receipts as the viewer.
+  // Preserve actual lookup dates, even for incremental and offline checks.
+  const evidence = records.map(({ id }) => ({ id, ...receipts[id] }))
+  const report = {
+    scope:
+      'Index of the dated receipts in src/data/verification.json. Not a separate clinical review. Web-only sources keep their own access dates and fingerprints.',
+    indexedUTC: new Date().toISOString(),
+    directCrossref: evidence.filter((x) => x.crossref?.status === 200).length,
+    crossref404ThenDataCite: evidence.filter((x) => x.crossref?.status === 404 && x.datacite?.status === 200)
+      .length,
+    doi: evidence
+      .filter((x) => x.doi)
+      .map(({ id, checked, doi, title, crossref, datacite }) => ({
+        id,
+        checked,
+        doi,
+        title,
+        crossref,
+        datacite,
+      })),
+    pmid: evidence.filter((x) => x.pubmed).map(({ id, checked, pubmed }) => ({ id, checked, ...pubmed })),
+    web: evidence
+      .filter((x) => x.web)
+      .map(({ id, checked, web, url }) => ({ id, checked, url, sha256: web.sha256 })),
+  }
+  writeFileSync('docs/qa/online-identifiers.json', JSON.stringify(report, null, 2) + '\n')
+}
 console.log(
   'References OK:',
   records.length,
@@ -368,4 +428,6 @@ console.log(
   'items;',
   datasets.length,
   'atlas dataset(s); no duplicates or orphans.',
+  json('pathology').length,
+  'pathology cases. Credits, privacy, assets and lesion anchors OK.',
 )

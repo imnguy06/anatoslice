@@ -50,7 +50,7 @@ for (const name of files) {
   const url = name.split(path.sep).join('/')
   versionHash.update(url).update(await readFile(path.join('dist', name)))
   if (url === '404.html') continue
-  if (!atlas.has(url) && /^(models|volumes)\//.test(url)) {
+  if (!atlas.has(url) && /^(models|volumes|cases)\//.test(url)) {
     optional.push(url)
     bytes[url] = f.size
   } else core.push(url)

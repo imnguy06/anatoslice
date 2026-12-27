@@ -1,0 +1,54 @@
+{
+  "root": "http://127.0.0.1:4173/anatoslice/",
+  "dataset": "pericardial",
+  "area": "pathology",
+  "modality": "CT",
+  "mode": "native",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "browser": "159.0.8154.6",
+  "measuredUTC": "2026-12-27T03:53:53.322Z",
+  "homeToFullMs": 1820,
+  "renderer": "CPU depth + Canvas 2D",
+  "switchToFullMs": 2108,
+  "wheel": {
+    "synchronizedUpdates": 80,
+    "slicesPerUpdate": 1,
+    "commitMs": {
+      "median": 7,
+      "p95": 7.7,
+      "max": 10.6,
+      "atLeast50ms": 0
+    },
+    "throughNextRafMs": {
+      "median": 16.6,
+      "p95": 16.7,
+      "max": 17.5,
+      "atLeast50ms": 0
+    },
+    "updatesPerSecond": 60.24,
+    "minIndex": 31,
+    "maxIndex": 51
+  },
+  "drag": {
+    "synchronizedUpdates": 80,
+    "slicesPerUpdate": 1,
+    "commitMs": {
+      "median": 7.1,
+      "p95": 13.6,
+      "max": 23.8,
+      "atLeast50ms": 0
+    },
+    "throughNextRafMs": {
+      "median": 16.6,
+      "p95": 19.7,
+      "max": 33.3,
+      "atLeast50ms": 0
+    },
+    "updatesPerSecond": 58.24,
+    "minIndex": 31,
+    "maxIndex": 51
+  }
+}

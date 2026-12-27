@@ -1,6 +1,6 @@
 /**
  * Exercise actual DOM listeners in a production build. Input is dispatched
- * at an animation boundary; wait for CT draw, 3D composition and grip update,
+ * at an animation boundary; wait for image draw, 3D composition and grip update,
  * then for the next rAF. This is not a display-panel latency measurement.
  * Run against vite preview, not a dev/HMR server.
  */
@@ -10,12 +10,17 @@ import assert from 'node:assert/strict'
 const args = process.argv.slice(2)
 const root = args.find((a) => a.startsWith('http')) ?? 'http://127.0.0.1:4173/anatoslice/'
 const mode = args.includes('--swiftshader') ? 'swiftshader' : args.includes('--native') ? 'native' : 'cpu'
-const dataset = args.find((a) => a.startsWith('--dataset='))?.slice(10) ?? 'thorax'
+const caseId = args.find((a) => a.startsWith('--case='))?.slice(7)
+const dataset = caseId ?? args.find((a) => a.startsWith('--dataset='))?.slice(10) ?? 'thorax'
 assert.match(dataset, /^[a-z0-9_-]+$/)
-const study = JSON.parse(await readFile('src/data/datasets/' + dataset + '.json', 'utf8'))
-const t2 = args.includes('--t2')
-assert.ok(!t2 || study.modality === 'MRI', '--t2 requires a paired MRI atlas')
-const modality = study.modality === 'MRI' ? (t2 ? 'MRI T2' : 'MRI T1') : 'CT'
+const study = caseId
+  ? JSON.parse(await readFile('src/data/pathology.json', 'utf8')).find((c) => c.id === caseId)
+  : JSON.parse(await readFile('src/data/datasets/' + dataset + '.json', 'utf8'))
+assert.ok(study && !study.image, 'Choose a volume case, not a radiograph')
+const second = args.includes('--t2') || args.includes('--second')
+assert.ok(!second || study.modality === 'MRI', '--second requires paired MRI sequences')
+const series = study.modality !== 'MRI' ? [] : caseId ? Object.keys(study.sequences) : ['T1', 'T2']
+const modality = series.length ? 'MRI ' + series[Number(second)] : 'CT'
 const launch =
   mode === 'swiftshader'
     ? ['--enable-unsafe-swiftshader', '--use-angle=swiftshader']
@@ -39,6 +44,7 @@ const stats = (values) => {
 const result = {
   root,
   dataset,
+  area: caseId ? 'pathology' : 'anatomy',
   modality,
   mode,
   viewport,
@@ -58,23 +64,37 @@ try {
     { timeout: 90000 },
   )
   await page.evaluate(() => document.fonts.ready)
-  if (dataset !== 'thorax') {
-    await page.locator('#dataset').click()
+  if (caseId || dataset !== 'thorax') {
     const start = await page.evaluate(() => performance.now())
-    await page.locator('#dataset-' + dataset).click()
+    if (caseId) {
+      await page.locator('#pathology').click()
+      const target = '[data-case=' + dataset + ']'
+      await page.locator(target).click()
+      await page.waitForSelector(ready + target + '[aria-current=true]', { timeout: 90000 })
+    } else {
+      await page.locator('#dataset').click()
+      await page.locator('#dataset-' + dataset).click()
+    }
     await page.waitForSelector(ready + '.scan[data-drawn="' + study.initialPoint[2] + '"]', {
       timeout: 90000,
     })
     await waitHandle()
     result.switchToFullMs = await page.evaluate((start) => Math.round(performance.now() - start), start)
   } else result.loadToFullMs = result.homeToFullMs
+  // Measure the actual projected step, rather than moving an arbitrary number
+  // of pixels. An anisotropic case can otherwise skip slices or hit an end.
+  const handle = page.locator('[data-handle=slide]')
+  const startGrip = await handle.boundingBox()
+  await page.keyboard.press('PageDown')
+  await page.waitForSelector(ready + '.scan[data-drawn="' + (study.initialPoint[2] + 10) + '"]')
+  const endGrip = await handle.boundingBox()
+  const inc = { x: (endGrip.x - startGrip.x) / 10, y: (endGrip.y - startGrip.y) / 10 }
   for (const kind of ['wheel', 'drag']) {
     await page.keyboard.press('r')
-    if (t2) await page.locator('#series-1').click()
+    if (second) await page.locator(caseId ? '#case-series-1' : '#series-1').click()
     await page.waitForSelector(
       ready + '.scan[data-modality="' + modality + '"][data-drawn="' + study.initialPoint[2] + '"]',
     )
-    const handle = page.locator('[data-handle=slide]')
     const r = await handle.boundingBox()
     const x = Math.round(r.x + r.width / 2),
       y = Math.round(r.y + r.height / 2)
@@ -83,7 +103,7 @@ try {
       await page.mouse.down()
     }
     const samples = await page.evaluate(
-      async ({ kind, x, y }) => {
+      async ({ kind, x, y, inc }) => {
         const raf = () => new Promise((resolve) => requestAnimationFrame(() => resolve(performance.now())))
         const img = document.querySelector('.scan'),
           model = document.querySelector('.cpu-model'),
@@ -108,8 +128,8 @@ try {
                   pointerId: 1,
                   pointerType: 'mouse',
                   isPrimary: true,
-                  clientX: x,
-                  clientY: y - 3 * offset,
+                  clientX: x + inc.x * offset,
+                  clientY: y + inc.y * offset,
                 })
           const target = kind === 'wheel' ? img.parentElement : grip
           let observer, timer
@@ -138,18 +158,23 @@ try {
           target.dispatchEvent(event)
           const drawn = await Promise.race([observed, failure])
           clearTimeout(timer)
+          if (Number(img.dataset.drawn) - Number(previous) !== delta)
+            throw Error(
+              'Expected a single slice step for ' + kind + ': ' + previous + ' -> ' + img.dataset.drawn,
+            )
           const boundary = await raf()
           if (i >= 8)
             out.push({ index: Number(img.dataset.drawn), commit: drawn - start, elapsed: boundary - start })
         }
         return out
       },
-      { kind, x, y },
+      { kind, x, y, inc },
     )
     if (kind === 'drag') await page.mouse.up()
     assert.equal(samples.length, 80)
     result[kind] = {
       synchronizedUpdates: samples.length,
+      slicesPerUpdate: 1,
       commitMs: stats(samples.map((s) => s.commit)),
       throughNextRafMs: stats(samples.map((s) => s.elapsed)),
       updatesPerSecond: round((1000 * samples.length) / samples.reduce((a, s) => a + s.elapsed, 0)),
@@ -161,7 +186,7 @@ try {
   console.log(JSON.stringify(result, null, 2))
   if (args.includes('--save')) {
     const prefix = new URL(root).hostname.endsWith('.github.io') ? 'bench-live-' : 'bench-'
-    const suffix = dataset === 'thorax' ? '' : '-' + dataset + (t2 ? '-t2' : '')
+    const suffix = dataset === 'thorax' ? '' : '-' + dataset + (second ? '-' + series[1].toLowerCase() : '')
     await writeFile('docs/qa/' + prefix + mode + suffix + '.json', JSON.stringify(result, null, 2) + '\n')
   }
   if (args.includes('--strict'))

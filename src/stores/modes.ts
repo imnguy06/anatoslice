@@ -44,6 +44,7 @@ export function setLayout(layout: Layout) {
 }
 export function switchMode(mode: Mode) {
   const s = get()
+  if (s.mode === 'pathology' || mode === 'pathology') return
   if (s.isLocal || !s.volume || (mode === 'cases' && !cases.some((c) => c.dataset === s.dataset.id))) return
   if (mode === s.mode) {
     change({ right: true })

@@ -38,8 +38,8 @@ export default function Settings() {
       'Chest CT and lessons saved. Abdomen CT, MRI and cases are cached on demand. You can save the rest now.',
     ),
     all: t(
-      'Đã lưu cả ba vùng, hai chuỗi MRI và ba ca CT trên trình duyệt này.',
-      'All three regions, both MRI series and three CT cases are saved in this browser.',
+      'Đã lưu các atlas, chuỗi MRI, ca bệnh và phim đối chiếu trên trình duyệt này.',
+      'All atlases, MRI series, case studies and reference images are saved in this browser.',
     ),
     failed: t(
       'Chưa lưu đủ. Kiểm tra kết nối hoặc bộ nhớ trống rồi thử tiếp.',

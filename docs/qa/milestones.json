@@ -1,8 +1,8 @@
 {
-  "startUTC": "2026-12-26T19:30:24.744Z",
-  "completedUTC": "2026-12-26T19:33:30.903Z",
+  "startUTC": "2026-12-27T03:54:36.135Z",
+  "completedUTC": "2026-12-27T04:00:14.047Z",
   "node": "v20.20.2",
-  "method": "git archive; reuse npm ci with matching locked versions and integrity; npm test and npm run check:refs; Vite HTTP checks at A and npm run build at B through K. Historical builds, not the current public deployment.",
+  "method": "git archive; reuse npm ci with matching locked versions and integrity; npm test and npm run check:refs; Vite HTTP checks at A and npm run build at B through J. Historical builds, not the current public deployment.",
   "stages": [
     {
       "stage": "A",
@@ -254,24 +254,6 @@
       ],
       "entry": "index.html",
       "buildBytes": 110194682
-    },
-    {
-      "stage": "K",
-      "sha": "8536cd912490b955c0ee42c9329af2ab4e59d8d4",
-      "vitest": 82,
-      "checkRefs": "References OK: 39 verified; 236 items; 3 atlas dataset(s); no duplicates or orphans.",
-      "added": [
-        {
-          "id": "esc-pericardial",
-          "url": "https://academic.oup.com/eurheartj/article/46/40/3952/8234483"
-        },
-        {
-          "id": "hippocampus-vi",
-          "url": "https://vjrnm.edu.vn/index.php/vjrnm/article/view/261"
-        }
-      ],
-      "entry": "index.html",
-      "buildBytes": 110221311
     }
   ]
 }

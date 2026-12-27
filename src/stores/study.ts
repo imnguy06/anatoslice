@@ -4,13 +4,12 @@ import { primary, structuresFor, defaultAlpha, preset } from '../lib/catalog'
 import { labelAt, nearestLabelPoint } from '../lib/volume'
 import type { Volume } from '../lib/volume'
 import type { Mark } from '../lib/marks'
-import type { NotesByKey } from '../lib/faculty'
-import { cases } from '../lib/learning'
+import { cases, loadStored, type Review } from '../lib/learning'
 import { plane, limit, voxelToWorld, slicePoint, clamp } from '../lib/space'
 import type { Angles, Axis, V } from '../lib/space'
 
 export type Tool = 'select' | 'pan' | 'zoom' | 'window' | 'measure' | 'hu' | 'arrow' | 'note'
-export type Mode = 'explore' | 'quiz' | 'cases' | 'check'
+export type Mode = 'explore' | 'quiz' | 'cases' | 'check' | 'pathology'
 export type Layout = 'pair' | 'mpr' | 'compare' | 'projection'
 export type Modal = 'none' | 'sources' | 'credits' | 'files' | 'settings' | 'guide' | 'note' | 'marks'
 export type Clip = 'solid' | 'context' | 'cut'
@@ -59,10 +58,6 @@ type Display = {
 }
 export type Study = View &
   Display & {
-    reviewKey: string
-    reviewPending: boolean
-    facultyNotes?: NotesByKey
-    unsavedReviews: string[]
     marks: Mark[]
     pending?: Mark
     marksSaved: boolean
@@ -71,6 +66,16 @@ export type Study = View &
     caseProgress: number
     caseReady: boolean
     caseAttempt: 'none' | 'hit' | 'miss'
+    readMode: boolean
+    readPin?: V
+    readChoices: number[]
+    readChoice: number
+    readProgress: Review
+    readSaved: boolean
+    pathSplit: boolean
+    pathFilters: { q: string; modality: string; level: string }
+    controlStatus: 'idle' | 'loading' | 'loaded' | 'error'
+    refWindow?: { ww: number; wl: number; presetId: string }
     localDefaults?: { ww: number; wl: number; axis: Axis; invert: boolean }
     dataset: Dataset
     volume?: Volume
@@ -96,7 +101,7 @@ export type Study = View &
     chooseDataset: (d: Dataset) => void
   }
 export const get = () => useStudy.getState()
-const initial = (d: Dataset, v?: Volume) => {
+export const initial = (d: Dataset, v?: Volume) => {
   // CT presets are not MRI windows. The latter come from their own signal distributions.
   const p =
     d.modality === 'MRI' || d.defaultPreset === 'auto'
@@ -142,9 +147,6 @@ const en: Text = (_, e) => e
 export const useText = () => useStudy((s) => (s.lang === 'vi' ? vi : en))
 export const useStudy = create<Study>((set, get) => ({
   dataset: primary,
-  reviewKey: '',
-  reviewPending: false,
-  unsavedReviews: [],
   items: structuresFor(primary.id),
   ready: false,
   isLocal: false,
@@ -176,12 +178,20 @@ export const useStudy = create<Study>((set, get) => ({
   caseProgress: 0,
   caseReady: false,
   caseAttempt: 'none',
+  readMode: false,
+  readChoices: [],
+  readChoice: -1,
+  readProgress: loadStored<Review>('pathology.review', {}) ?? {},
+  readSaved: true,
+  pathSplit: false,
+  pathFilters: { q: '', modality: '', level: '' },
+  controlStatus: 'idle',
   update: (delta) => set(delta),
   setAxis: (axis) => set({ axis, tilt: [0, 0], flip: false, quarter: 0, pan: [0, 0], zoom: 1 }),
   setSlice: (index, axis) => {
     const s = get(),
       v = s.volume
-    if (!v) return
+    if (!v || v.meta?.illustration) return
     const b = plane(v, s.point, axis ?? s.axis, axis && axis !== s.axis ? [0, 0] : s.tilt)
     set({ point: slicePoint(s.point, b, index), hovered: 0, frameTime: performance.now() })
   },
@@ -192,8 +202,10 @@ export const useStudy = create<Study>((set, get) => ({
     const point = limit(select && id ? nearestLabelPoint(p, v, id) : p, v)
     const found = id ?? labelAt(v, point)
     const selected =
-      select && s.mode !== 'quiz' && s.mode !== 'cases' && !s.hidden.includes(found) ? found : s.selected
-    set({ point, selected, showMarker: true, frameTime: performance.now() })
+      select && !['quiz', 'cases', 'pathology'].includes(s.mode) && !s.hidden.includes(found)
+        ? found
+        : s.selected
+    set({ point, selected, showMarker: !v.meta?.illustration, frameTime: performance.now() })
   },
   focus: (id) => {
     const s = get(),
@@ -217,6 +229,24 @@ export const useStudy = create<Study>((set, get) => ({
   reset: () => {
     const s = get()
     const state = initial(s.dataset, s.volume)
+    if (s.mode === 'pathology') {
+      const still = !!s.volume?.meta?.illustration
+      set({
+        ...state,
+        alpha: s.alpha,
+        selected: s.selected,
+        hidden: s.hidden,
+        showCross: !still && !isBlind(s),
+        showMarker: !still,
+        planeVisible: !still,
+        clip: still ? 'solid' : 'context',
+        refWindow: undefined,
+        max: '',
+        order: [],
+        resetTick: s.resetTick + 1,
+      })
+      return
+    }
     if (s.mode === 'cases' && s.caseReady && s.volume) {
       const c = cases.find((x) => x.id === s.caseId)!
       set({
@@ -243,7 +273,7 @@ export const useStudy = create<Study>((set, get) => ({
   },
   setPreset: (id) => {
     const s = get()
-    if (s.volume?.partner && ['T1', 'T2'].includes(id)) {
+    if (s.volume?.partner && s.volume.meta?.sequences?.[id]) {
       const alternate = s.volume.partner.window?.presetId === id
       s.setSeries(alternate)
       const win = activeVolume(get())?.window
@@ -262,8 +292,6 @@ export const useStudy = create<Study>((set, get) => ({
   chooseDataset: (d) =>
     set({
       dataset: d,
-      reviewKey: '',
-      reviewPending: false,
       volume: undefined,
       items: structuresFor(d.id),
       ready: false,
@@ -281,13 +309,22 @@ export const useStudy = create<Study>((set, get) => ({
       referenceVolume: undefined,
       caseId: '',
       caseReady: false,
+      readMode: false,
+      readPin: undefined,
+      pathSplit: false,
+      refWindow: undefined,
+      controlStatus: 'idle',
+      labels: true,
+      answered: false,
       resetTick: get().resetTick + 1,
     }),
 }))
 export const change = (delta: Partial<Study>) => get().update(delta)
 export const activeVolume = (s: Study, second = false) =>
   s.volume?.partner && s.alternate !== second ? s.volume.partner : s.volume
-export const shownames = (s: Study) => s.labels && (!['quiz', 'cases'].includes(s.mode) || s.answered)
+export const isBlind = (s: Study) => s.mode === 'pathology' && s.readMode && !s.answered
+export const shownames = (s: Study) =>
+  s.labels && !isBlind(s) && (!['quiz', 'cases'].includes(s.mode) || s.answered)
 export const activeItem = (s: Study) => s.items.find((x) => x.id === s.selected)
 export const step = (count: number, axis?: Axis) => {
   const s = get()

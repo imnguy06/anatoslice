@@ -106,5 +106,59 @@
     "probe": "64-bit storage",
     "checked": "2026-12-26T18:40:28.264Z",
     "method": "fetch_url · text UTF-8 · max_length 55000"
+  },
+  {
+    "id": "icd-la",
+    "url": "https://batut.org.rs/download/MKB102010Knjiga1.pdf",
+    "bytes": 1269,
+    "sha256": "6c3ac1715a5ee180e61f2fbbcf8d294d4113d76bc8cd823397dbfcf53fe72773",
+    "probe": "MKB-10",
+    "checked": "2026-12-27T03:26:24.788Z",
+    "method": "fetch_url · UTF-8; title page extract and matching ICD entries only",
+    "entries": [
+      "**C25.- Neoplasma malignum pancreatis**",
+      "**I31.3 Exudatio pericardii non inflammatoria**",
+      "**I63.- Infarctus cerebri**",
+      "**J90 Effusio pleurae non alibi classificata**",
+      "**M16.0 Coxarthrosis primaria bilateralis**",
+      "**M16.1 Coxarthrosis primaria alia**",
+      "**M16.2 Coxarthrosis dysplastica bilateralis**",
+      "**M16.3 Coxarthrosis dysplastica alia**",
+      "**M16.4 Coxarthrosis posttraumatica bilateralis**",
+      "**M16.5 Coxarthrosis posttraumatica alia**",
+      "**M16.6 Coxarthrosis secundaria bilateralis alia**",
+      "**M16.7 Coxarthrosis secundaria alia**",
+      "**M16.9 Coxarthrosis, non specificata**",
+      "**N28.1 Cystis renis acquisita**",
+      "**S72.0 Fractura colli femoris**",
+      "M8140/3 Adenocarcinoma NOS",
+      "M9380/3 Glioma malignum (C71.-)"
+    ]
+  },
+  {
+    "id": "icd-vn",
+    "url": "https://soyte.laichau.gov.vn/upload/20762/20191121/ICD-10--tap-1_b55f6.pdf",
+    "bytes": 15393910,
+    "sha256": "8198a47ca899569870c82bdcc95feb25f924bfbea01f4d1cfa30b5e0e92c975d",
+    "probe": "ICD 10",
+    "checked": "2026-12-27T03:31:11.200Z",
+    "method": "Full PDF SHA256 · fetched title and matching headings, additional codes checked against pdftotext -layout",
+    "entries": [
+      "**C25 Malignant neoplasm of pancreas**",
+      "**C25.3 Pancreatic duct**",
+      "**C25 U ác tụy**",
+      "**C25.3 Ống tụy**",
+      "**C71 Malignant neoplasm of brain**",
+      "**C71 U ác của não**",
+      "**I31.3 Pericardial effusion (noninflammatory)**",
+      "**I31.3 Tràn dịch màng ngoài tim (khôngdo viêm)**",
+      "**I63 Cerebral infarction**",
+      "**I63 Nhồi máu não**",
+      "**J90 Pleural effusion, not elsewhere**",
+      "**J90 Tràn dịch màng phổi, không phân**",
+      "M16 Thoái hoá khớp háng",
+      "N28.1 Nang thận mắc phải",
+      "S72.0 Gẫy cổ xương đùi"
+    ]
   }
 ]

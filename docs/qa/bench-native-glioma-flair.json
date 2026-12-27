@@ -1,0 +1,54 @@
+{
+  "root": "http://127.0.0.1:4173/anatoslice/",
+  "dataset": "glioma",
+  "area": "pathology",
+  "modality": "MRI FLAIR",
+  "mode": "native",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "browser": "159.0.8154.6",
+  "measuredUTC": "2026-12-27T03:53:37.621Z",
+  "homeToFullMs": 1909,
+  "renderer": "CPU depth + Canvas 2D",
+  "switchToFullMs": 2300,
+  "wheel": {
+    "synchronizedUpdates": 80,
+    "slicesPerUpdate": 1,
+    "commitMs": {
+      "median": 8.2,
+      "p95": 10.5,
+      "max": 21.2,
+      "atLeast50ms": 0
+    },
+    "throughNextRafMs": {
+      "median": 15.9,
+      "p95": 16.8,
+      "max": 39,
+      "atLeast50ms": 0
+    },
+    "updatesPerSecond": 61.39,
+    "minIndex": 113,
+    "maxIndex": 133
+  },
+  "drag": {
+    "synchronizedUpdates": 80,
+    "slicesPerUpdate": 1,
+    "commitMs": {
+      "median": 9.1,
+      "p95": 12.5,
+      "max": 27.1,
+      "atLeast50ms": 0
+    },
+    "throughNextRafMs": {
+      "median": 16.6,
+      "p95": 16.9,
+      "max": 33.3,
+      "atLeast50ms": 0
+    },
+    "updatesPerSecond": 58.76,
+    "minIndex": 113,
+    "maxIndex": 133
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "tool": "tesseract 5.5.0",
+  "startedUTC": "2026-12-27T03:49:50.554278+00:00",
+  "screen": "Full published NIfTI axial planes and WebP stills. Grayscale, inverted, eng, PSM 11; flag words with confidence >=65 and >=4 alphanumeric characters or >=3 digits. Indices start at 1. No recognized text saved. Positive control passed.",
+  "limits": "One window per sequence. Low contrast, other scripts and faint or small lettering can escape detection. Does not assess re-identifiability of anatomy. Human review is also required; no certification.",
+  "files": [
+    {
+      "file": "cases/xray/cox.fd8cb2108d.webp",
+      "planes": 1,
+      "sha256": "fd8cb2108dcbdb5291571a0e914e9ab2325aa60fc47396c9778064b2549d0aa5",
+      "flagged": []
+    },
+    {
+      "file": "cases/xray/neck.81ad96026b.webp",
+      "planes": 1,
+      "sha256": "81ad96026bccc24c577f6da009be08ddae4f3a814df3b82f158323699e0d4985",
+      "flagged": []
+    },
+    {
+      "file": "cases/xray/normal-ap.e5e444b4cb.webp",
+      "planes": 1,
+      "sha256": "e5e444b4cbff70320e85f95b7899cc3c3715dc61da8dbbedfcaa3d8a891d72b6",
+      "flagged": []
+    },
+    {
+      "file": "cases/xray/normal-hip.7477f0462b.webp",
+      "planes": 1,
+      "sha256": "7477f0462bb63aaa1315c5c6e8389dbab0c19a946f0b0e3ae341cea776e9adf9",
+      "flagged": []
+    },
+    {
+      "file": "volumes/abdomen/ct.4a3cec3426.nii.gz",
+      "planes": 277,
+      "sha256": "4a3cec3426dbf2a1b49ea3398a6eeaee92406ea49fe86847bcb8137513bc26d9",
+      "flagged": []
+    },
+    {
+      "file": "volumes/brain/T1.e2a9770a8f.nii.gz",
+      "planes": 193,
+      "sha256": "e2a9770a8f100f24c9288604446b8d119590f4335f691169d3263af5efefc3a3",
+      "flagged": [
+        17,
+        65,
+        101,
+        105,
+        109,
+        113,
+        117
+      ]
+    },
+    {
+      "file": "volumes/brain/T2.8805d1b7ef.nii.gz",
+      "planes": 193,
+      "sha256": "8805d1b7ef1326be83c62c2895f27970750eaddd8c33cd1d3a686f5849037d2b",
+      "flagged": [
+        40
+      ]
+    },
+    {
+      "file": "volumes/pericardial/ct.d829eed1af.nii.gz",
+      "planes": 177,
+      "sha256": "d829eed1afc72f607f39ab1c94dd842fcd57782a8319a15e7ffad9b6a1345b33",
+      "flagged": []
+    },
+    {
+      "file": "volumes/pleural/ct.78ca786b69.nii.gz",
+      "planes": 181,
+      "sha256": "78ca786b691eeae07eb2cc816eef8d1f31a1e9f3bed0cc37863166bb86550174",
+      "flagged": []
+    },
+    {
+      "file": "volumes/renal/ct.9c8f13690a.nii.gz",
+      "planes": 149,
+      "sha256": "9c8f13690a17c0a54290696c48cf2ad58bbe953d75cedfbeed25a1d308cd456a",
+      "flagged": []
+    },
+    {
+      "file": "volumes/thorax/ct.0fd9707726.nii.gz",
+      "planes": 211,
+      "sha256": "0fd970772689411f6a3bcfd650f3f874ebdf7022f0ca7515cc3b67210355d52e",
+      "flagged": [
+        151
+      ]
+    },
+    {
+      "file": "cases/glioma/t1_c.2e83be9f55.nii.gz",
+      "planes": 147,
+      "sha256": "2e83be9f55ebcd895528fde42e1480a007e6d98fff40e8a5deab063884d87a6e",
+      "flagged": [
+        70,
+        74
+      ]
+    },
+    {
+      "file": "cases/glioma/flair.37fe85e092.nii.gz",
+      "planes": 147,
+      "sha256": "37fe85e092b2915d38e4c0ec3c8dcbad4544a427f1a5f04df1e05b171bb708cf",
+      "flagged": []
+    },
+    {
+      "file": "cases/pdac/ct.34e2c5a23b.nii.gz",
+      "planes": 85,
+      "sha256": "34e2c5a23bcbcd1ef772470ead63e887f49e7e824393e73c3c9307cf568f8389",
+      "flagged": []
+    },
+    {
+      "file": "cases/stroke/dwi.2ebdd0c320.nii.gz",
+      "planes": 83,
+      "sha256": "2ebdd0c32065924b0c4ffe12e0afd69e9999469bd51ad0dde64219c59d6e4157",
+      "flagged": []
+    },
+    {
+      "file": "cases/stroke/adc.b41901227f.nii.gz",
+      "planes": 83,
+      "sha256": "b41901227f68cf6ed0876456a5d58100cd8902b302bc8b81396e3f01b85b15fe",
+      "flagged": []
+    }
+  ],
+  "completedUTC": "2026-12-27T03:51:23.533555+00:00",
+  "total": 1930,
+  "flagged": 11
+}

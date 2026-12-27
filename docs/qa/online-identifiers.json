@@ -1,250 +1,981 @@
 {
-  "scope": "Second check of identifiers for version 27/12/2026, separate from src/data/verification.json. Dataset DOIs are checked at their DataCite record; the initial Crossref status is in verification.json. This is not a clinical review.",
-  "startedUTC": "2026-12-26T19:08:09.401Z",
-  "completedUTC": "2026-12-26T19:08:57Z",
+  "scope": "Index of the dated receipts in src/data/verification.json. Not a separate clinical review. Web-only sources keep their own access dates and fingerprints.",
+  "indexedUTC": "2026-12-27T03:52:27.647Z",
+  "directCrossref": 41,
+  "crossref404ThenDataCite": 8,
   "doi": [
     {
       "id": "ts2",
-      "registry": "DataCite",
-      "api": "https://api.datacite.org/dois/10.5281/zenodo.10047292",
+      "checked": "2026-12-27T03:50:37.794Z",
       "doi": "10.5281/zenodo.10047292",
       "title": "Dataset with segmentations of 117 important anatomical structures in 1228 CT images",
-      "compared": "DOI and normalized title match",
-      "cached": false
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.5281/zenodo.10047292",
+        "status": 404
+      },
+      "datacite": {
+        "url": "https://api.datacite.org/dois/10.5281/zenodo.10047292",
+        "status": 200,
+        "license": "https://creativecommons.org/licenses/by/4.0/legalcode"
+      }
     },
     {
       "id": "ts-paper",
-      "registry": "Crossref",
-      "api": "https://api.crossref.org/works/10.1148/ryai.230024",
+      "checked": "2026-12-27T03:50:39.437Z",
       "doi": "10.1148/ryai.230024",
       "title": "TotalSegmentator: Robust Segmentation of 104 Anatomic Structures in CT Images",
-      "compared": "DOI and normalized title match",
-      "cached": false
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1148/ryai.230024",
+        "status": 200
+      }
     },
     {
       "id": "blind",
-      "registry": "Crossref",
-      "api": "https://api.crossref.org/works/10.21037/jtd-24-1125",
+      "checked": "2026-12-27T03:50:44.972Z",
       "doi": "10.21037/jtd-24-1125",
       "title": "The blind spots on chest computed tomography: what do we miss",
-      "compared": "DOI and normalized title match",
-      "cached": false
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.21037/jtd-24-1125",
+        "status": 200
+      }
     },
     {
       "id": "fleischner",
-      "registry": "Crossref",
-      "api": "https://api.crossref.org/works/10.1148/radiol.232558",
+      "checked": "2026-12-27T03:50:47.245Z",
       "doi": "10.1148/radiol.232558",
       "title": "Fleischner Society: Glossary of Terms for Thoracic Imaging",
-      "compared": "DOI and normalized title match",
-      "cached": false
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1148/radiol.232558",
+        "status": 200
+      }
     },
     {
       "id": "wl-chest",
-      "registry": "Crossref",
-      "api": "https://api.crossref.org/works/10.2147/CMAR.S516235",
+      "checked": "2026-12-27T03:50:49.641Z",
       "doi": "10.2147/cmar.s516235",
       "title": "Clinical Value of Low-Dose Spiral CT Combined with Serum CEA in the Differential Diagnosis of Early Lung Cancer",
-      "compared": "DOI and normalized title match",
-      "cached": false
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.2147/CMAR.S516235",
+        "status": 200
+      }
     },
     {
       "id": "wl-other",
-      "registry": "Crossref",
-      "api": "https://api.crossref.org/works/10.3390/diagnostics16172776",
+      "checked": "2026-12-27T03:50:51.978Z",
       "doi": "10.3390/diagnostics16172776",
       "title": "A Resource-Efficient Hybrid Deep Learning Framework with External Validation for Intracranial Hemorrhage Detection in CT Scans",
-      "compared": "DOI and normalized title match",
-      "cached": false
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.3390/diagnostics16172776",
+        "status": 200
+      }
     },
     {
       "id": "wl-liver",
-      "registry": "Crossref",
-      "api": "https://api.crossref.org/works/10.1371/journal.pone.0312105",
+      "checked": "2026-12-27T03:50:54.233Z",
       "doi": "10.1371/journal.pone.0312105",
       "title": "Liver tumor segmentation method combining multi-axis attention and conditional generative adversarial networks",
-      "compared": "DOI and normalized title match",
-      "cached": false
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1371/journal.pone.0312105",
+        "status": 200
+      }
     },
     {
       "id": "effusions",
-      "registry": "DataCite",
-      "api": "https://api.datacite.org/dois/10.5281/zenodo.20272295",
+      "checked": "2026-12-27T03:50:56.501Z",
       "doi": "10.5281/zenodo.20272295",
       "title": "Training dataset for TotalSegmentator task \"pleural_pericard_effusion\"",
-      "compared": "DOI and normalized title match",
-      "cached": false
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.5281/zenodo.20272295",
+        "status": 404
+      },
+      "datacite": {
+        "url": "https://api.datacite.org/dois/10.5281/zenodo.20272295",
+        "status": 200,
+        "license": "https://creativecommons.org/licenses/by/4.0/legalcode"
+      }
     },
     {
       "id": "pericardium",
-      "registry": "Crossref",
-      "api": "https://api.crossref.org/works/10.7759/cureus.92177",
+      "checked": "2026-12-27T03:50:58.222Z",
       "doi": "10.7759/cureus.92177",
       "title": "Pericardial Effusion: Overview of Aetiology, Pathophysiology, Diagnosis, and Management",
-      "compared": "DOI and normalized title match",
-      "cached": false
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.7759/cureus.92177",
+        "status": 200
+      }
     },
     {
       "id": "amini",
-      "registry": "Crossref",
-      "api": "https://api.crossref.org/works/10.1002/rcr2.70397",
+      "checked": "2026-12-27T03:51:00.504Z",
       "doi": "10.1002/rcr2.70397",
       "title": "Isolated Unilateral Pleural Effusion Associated With Hypothyroidism: A Case Report and Review of the Literature",
-      "compared": "DOI and normalized title match",
-      "cached": false
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1002/rcr2.70397",
+        "status": 200
+      }
     },
     {
       "id": "sundberg",
-      "registry": "Crossref",
-      "api": "https://api.crossref.org/works/10.24908/pocus.v7i1.15162",
+      "checked": "2026-12-27T03:51:02.790Z",
       "doi": "10.24908/pocus.v7i1.15162",
       "title": "A Brisk and Life-Saving Diagnosis of Pericardial Effusion as the Cause for Recurrent Dyspnea",
-      "compared": "DOI and normalized title match",
-      "cached": false
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.24908/pocus.v7i1.15162",
+        "status": 200
+      }
     },
     {
       "id": "cerebra",
-      "registry": "DataCite",
-      "api": "https://api.datacite.org/dois/10.12751/g-node.be5e62",
+      "checked": "2026-12-27T03:51:05.422Z",
       "doi": "10.12751/g-node.be5e62",
       "title": "CerebrA: Accurate registration and manual label correction of the Mindboggle-101 atlas for the MNI-ICBM152 template",
-      "compared": "DOI and normalized title match",
-      "cached": false
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.12751/g-node.be5e62",
+        "status": 404
+      },
+      "datacite": {
+        "url": "https://api.datacite.org/dois/10.12751/g-node.be5e62",
+        "status": 200,
+        "license": "https://creativecommons.org/publicdomain/zero/1.0"
+      }
     },
     {
       "id": "cerebra-paper",
-      "registry": "Crossref",
-      "api": "https://api.crossref.org/works/10.1038/s41597-020-0557-9",
+      "checked": "2026-12-27T03:51:07.008Z",
       "doi": "10.1038/s41597-020-0557-9",
       "title": "CerebrA, registration and manual label correction of Mindboggle-101 atlas for MNI-ICBM152 template",
-      "compared": "DOI and normalized title match",
-      "cached": false
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1038/s41597-020-0557-9",
+        "status": 200
+      }
     },
     {
       "id": "mr-signal",
-      "registry": "Crossref",
-      "api": "https://api.crossref.org/works/10.6004/jadpro.2024.15.1.7",
+      "checked": "2026-12-27T03:51:09.266Z",
       "doi": "10.6004/jadpro.2024.15.1.7",
       "title": "Guess What Is in My Brain",
-      "compared": "DOI and normalized title match",
-      "cached": false
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.6004/jadpro.2024.15.1.7",
+        "status": 200
+      }
     },
     {
       "id": "deep",
-      "registry": "Crossref",
-      "api": "https://api.crossref.org/works/10.15274/NRJ-2014-10004",
+      "checked": "2026-12-27T03:51:11.569Z",
       "doi": "10.15274/nrj-2014-10004",
       "title": "MR Anatomy of Deep Brain Nuclei with Special Reference to Specific Diseases and Deep Brain Stimulation Localization",
-      "compared": "DOI and normalized title match",
-      "cached": false
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.15274/NRJ-2014-10004",
+        "status": 200
+      }
     },
     {
       "id": "temporal",
-      "registry": "Crossref",
-      "api": "https://api.crossref.org/works/10.4103/sni.sni_446_17",
+      "checked": "2026-12-27T03:51:13.834Z",
       "doi": "10.4103/sni.sni_446_17",
       "title": "External cortical landmarks for localization of the hippocampus: Application for temporal lobectomy and amygdalohippocampectomy",
-      "compared": "DOI and normalized title match",
-      "cached": false
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.4103/sni.sni_446_17",
+        "status": 200
+      }
     },
     {
       "id": "hue",
-      "registry": "Crossref",
-      "api": "https://api.crossref.org/works/10.1136/sbmj.f871",
+      "checked": "2026-12-27T03:51:16.122Z",
       "doi": "10.1136/sbmj.f871",
       "title": "Interpreting head computed tomography scans",
-      "compared": "DOI and normalized title match",
-      "cached": false
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1136/sbmj.f871",
+        "status": 200
+      }
     },
     {
       "id": "abd-pelvis",
-      "registry": "Crossref",
-      "api": "https://api.crossref.org/works/10.1007/s00261-015-0429-5",
+      "checked": "2026-12-27T03:51:17.206Z",
       "doi": "10.1007/s00261-015-0429-5",
       "title": "The subperitoneal space and peritoneal cavity: basic concepts",
-      "compared": "DOI and normalized title match",
-      "cached": false
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1007/s00261-015-0429-5",
+        "status": 200
+      }
     },
     {
       "id": "kobayashi",
-      "registry": "Crossref",
-      "api": "https://api.crossref.org/works/10.1016/j.ijscr.2022.106866",
+      "checked": "2026-12-27T03:51:19.464Z",
       "doi": "10.1016/j.ijscr.2022.106866",
       "title": "A case involving laparoscopic decortication of a large simple renal cyst using conventional monopolar device",
-      "compared": "DOI and normalized title match",
-      "cached": false
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1016/j.ijscr.2022.106866",
+        "status": 200
+      }
     },
     {
       "id": "drr",
-      "registry": "Crossref",
-      "api": "https://api.crossref.org/works/10.1118/1.4769413",
+      "checked": "2026-12-27T03:51:21.781Z",
       "doi": "10.1118/1.4769413",
       "title": "A digitally reconstructed radiograph algorithm calculated from first principles",
-      "compared": "DOI and normalized title match",
-      "cached": false
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1118/1.4769413",
+        "status": 200
+      }
     },
     {
       "id": "drr-chest",
-      "registry": "Crossref",
-      "api": "https://api.crossref.org/works/10.1007/s10278-025-01406-9",
+      "checked": "2026-12-27T03:51:24.046Z",
       "doi": "10.1007/s10278-025-01406-9",
       "title": "Assessing the Image Quality of Digitally Reconstructed Radiographs from Chest CT",
-      "compared": "DOI and normalized title match",
-      "cached": false
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1007/s10278-025-01406-9",
+        "status": 200
+      }
     },
     {
       "id": "cxr-study",
-      "registry": "Crossref",
-      "api": "https://api.crossref.org/works/10.1186/s12909-026-08971-9",
+      "checked": "2026-12-27T03:51:26.357Z",
       "doi": "10.1186/s12909-026-08971-9",
       "title": "From image to clinical judgment: a randomized near-peer teaching trial on systematic chest radiograph interpretation",
-      "compared": "DOI and normalized title match",
-      "cached": false
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1186/s12909-026-08971-9",
+        "status": 200
+      }
     },
     {
       "id": "esc-pericardial",
-      "registry": "Crossref",
-      "api": "https://api.crossref.org/works/10.1093/eurheartj/ehaf192",
+      "checked": "2026-12-27T03:51:28.668Z",
       "doi": "10.1093/eurheartj/ehaf192",
       "title": "2025 ESC Guidelines for the management of myocarditis and pericarditis",
-      "compared": "DOI and normalized title match",
-      "cached": false
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1093/eurheartj/ehaf192",
+        "status": 200
+      }
     },
     {
       "id": "hippocampus-vi",
-      "registry": "Crossref",
-      "api": "https://api.crossref.org/works/10.55046/vjrnm.7.261.2012",
+      "checked": "2026-12-27T03:51:30.976Z",
       "doi": "10.55046/vjrnm.7.261.2012",
       "title": "KÉN HỒI HẢI MÃ BẨM SINH TRÊN CHỤP CỘNG HƯỞNG TỪ",
-      "compared": "DOI and normalized title match",
-      "cached": false
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.55046/vjrnm.7.261.2012",
+        "status": 200
+      }
+    },
+    {
+      "id": "pleural-imaging",
+      "checked": "2026-12-27T03:51:32.071Z",
+      "doi": "10.1183/20734735.0172-2023",
+      "title": "Imaging of pleural disease",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1183/20734735.0172-2023",
+        "status": 200
+      }
+    },
+    {
+      "id": "pleural-hu",
+      "checked": "2026-12-27T03:51:34.385Z",
+      "doi": "10.12659/pjr.898963",
+      "title": "Efficacy of Computed Tomography (CT) Attenuation Values and CT Findings in the Differentiation of Pleural Effusion",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.12659/PJR.898963",
+        "status": 200
+      }
+    },
+    {
+      "id": "recess",
+      "checked": "2026-12-27T03:51:36.654Z",
+      "doi": "10.3348/jksr.2019.0172",
+      "title": "Pericardial Recess: Computed Tomography Findings of Varying Disorders",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.3348/jksr.2019.0172",
+        "status": 200
+      }
+    },
+    {
+      "id": "renal-review",
+      "checked": "2026-12-27T03:51:38.912Z",
+      "doi": "10.1186/s13244-019-0826-3",
+      "title": "CT and MR imaging of cystic renal lesions",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1186/s13244-019-0826-3",
+        "status": 200
+      }
+    },
+    {
+      "id": "bosniak-pitfalls",
+      "checked": "2026-12-27T03:51:41.238Z",
+      "doi": "10.1007/s00261-020-02906-8",
+      "title": "Bosniak classification of cystic renal masses, version 2019: interpretation pitfalls and recommendations to avoid misclassification",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1007/s00261-020-02906-8",
+        "status": 200
+      }
+    },
+    {
+      "id": "pdac-mimics",
+      "checked": "2026-12-27T03:51:43.482Z",
+      "doi": "10.5334/jbsr.1644",
+      "title": "Pancreas Ductal Adenocarcinoma and its Mimics: Review of Cross-sectional Imaging Findings for Differential Diagnosis",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.5334/jbsr.1644",
+        "status": 200
+      }
+    },
+    {
+      "id": "pdac-ct",
+      "checked": "2026-12-27T03:51:45.742Z",
+      "doi": "10.1186/s13244-020-00861-y",
+      "title": "Imaging diagnosis and staging of pancreatic ductal adenocarcinoma: a comprehensive review",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1186/s13244-020-00861-y",
+        "status": 200
+      }
+    },
+    {
+      "id": "pdac-history",
+      "checked": "2026-12-27T03:51:48.007Z",
+      "doi": "10.1177/2324709617714286",
+      "title": "Pancreatic Cancer Heralded by Worsening Glycemic Control: A Report of Two Cases",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1177/2324709617714286",
+        "status": 200
+      }
+    },
+    {
+      "id": "stroke-mimics",
+      "checked": "2026-12-27T03:51:50.308Z",
+      "doi": "10.1007/s13244-018-0637-y",
+      "title": "Magnetic resonance imaging of arterial stroke mimics: a pictorial review",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1007/s13244-018-0637-y",
+        "status": 200
+      }
+    },
+    {
+      "id": "stroke-mri",
+      "checked": "2026-12-27T03:51:52.613Z",
+      "doi": "10.3390/medicina59111908",
+      "title": "Neuroimaging Modalities Used for Ischemic Stroke Diagnosis and Monitoring",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.3390/medicina59111908",
+        "status": 200
+      }
+    },
+    {
+      "id": "glioma-guide",
+      "checked": "2026-12-27T03:51:56.044Z",
+      "doi": "10.1016/j.clinme.2024.100240",
+      "title": "Gliomas in adults: Guidance on investigations, diagnosis, treatment and surveillance",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1016/j.clinme.2024.100240",
+        "status": 200
+      }
+    },
+    {
+      "id": "glioma-who",
+      "checked": "2026-12-27T03:51:58.308Z",
+      "doi": "10.3390/biomedicines12061349",
+      "title": "The 2021 World Health Organization Central Nervous System Tumor Classification: The Spectrum of Diffuse Gliomas",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.3390/biomedicines12061349",
+        "status": 200
+      }
+    },
+    {
+      "id": "glioma-clinic",
+      "checked": "2026-12-27T03:52:00.582Z",
+      "doi": "10.1093/nop/npaf067",
+      "title": "Presenting clinical and radiographic features of diffuse glioma molecular subtypes in accordance with the 2021 CNS5 WHO classification",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1093/nop/npaf067",
+        "status": 200
+      }
+    },
+    {
+      "id": "glioma-mri",
+      "checked": "2026-12-27T03:52:02.857Z",
+      "doi": "10.1093/neuros/nyx103",
+      "title": "Current Clinical Brain Tumor Imaging",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1093/neuros/nyx103",
+        "status": 200
+      }
+    },
+    {
+      "id": "garden",
+      "checked": "2026-12-27T03:52:05.138Z",
+      "doi": "10.1007/s11999.0000000000000066",
+      "title": "Classifications in Brief: Garden Classification of Femoral Neck Fractures",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1007/s11999.0000000000000066",
+        "status": 200
+      }
+    },
+    {
+      "id": "neck-history",
+      "checked": "2026-12-27T03:52:07.435Z",
+      "doi": "10.1016/j.ijscr.2025.111979",
+      "title": "Delayed diagnosis of femoral neck fracture: A case report and literature review",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1016/j.ijscr.2025.111979",
+        "status": 200
+      }
+    },
+    {
+      "id": "pelvis-lines",
+      "checked": "2026-12-27T03:52:09.800Z",
+      "doi": "10.11622/smedj.2021091",
+      "title": "The pelvic radiograph: lines, arcs and stripes",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.11622/smedj.2021091",
+        "status": 200
+      }
+    },
+    {
+      "id": "hip-review",
+      "checked": "2026-12-27T03:52:12.098Z",
+      "doi": "10.1007/s00256-022-04270-8",
+      "title": "Osteoarthritis of the hip: is radiography still needed?",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1007/s00256-022-04270-8",
+        "status": 200
+      }
+    },
+    {
+      "id": "hip-primer",
+      "checked": "2026-12-27T03:52:14.404Z",
+      "doi": "10.7812/tpp/17-084",
+      "title": "Hip Osteoarthritis: A Primer",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.7812/TPP/17-084",
+        "status": 200
+      }
+    },
+    {
+      "id": "hip-xray",
+      "checked": "2026-12-27T03:52:16.670Z",
+      "doi": "10.5371/hp.2015.27.3.125",
+      "title": "Plain Radiography of the Hip: A Review of Radiographic Techniques and Image Features",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.5371/hp.2015.27.3.125",
+        "status": 200
+      }
+    },
+    {
+      "id": "isles",
+      "checked": "2026-12-27T03:52:18.950Z",
+      "doi": "10.5281/zenodo.7960856",
+      "title": "ISLES 2022: A multi-center magnetic resonance imaging stroke lesion segmentation dataset.",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.5281/zenodo.7960856",
+        "status": 404
+      },
+      "datacite": {
+        "url": "https://api.datacite.org/dois/10.5281/zenodo.7960856",
+        "status": 200,
+        "license": "https://creativecommons.org/licenses/by/4.0/legalcode"
+      }
+    },
+    {
+      "id": "warsaw",
+      "checked": "2026-12-27T03:52:20.610Z",
+      "doi": "10.5281/zenodo.22205631",
+      "title": "Multiparametric MRI, manual segmentations, radiomics and molecular profiles of diffuse gliomas",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.5281/zenodo.22205631",
+        "status": 404
+      },
+      "datacite": {
+        "url": "https://api.datacite.org/dois/10.5281/zenodo.22205631",
+        "status": 200,
+        "license": "https://creativecommons.org/licenses/by/4.0/legalcode"
+      }
+    },
+    {
+      "id": "suman",
+      "checked": "2026-12-27T03:52:22.270Z",
+      "doi": "10.5281/zenodo.5510650",
+      "title": "Pancreas cancer segmentation on portal-venous phase CTs",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.5281/zenodo.5510650",
+        "status": 404
+      },
+      "datacite": {
+        "url": "https://api.datacite.org/dois/10.5281/zenodo.5510650",
+        "status": 200,
+        "license": "https://creativecommons.org/licenses/by/4.0/legalcode"
+      }
+    },
+    {
+      "id": "cptac",
+      "checked": "2026-12-27T03:52:23.926Z",
+      "doi": "10.7937/k9/tcia.2018.sc20fo18",
+      "title": "The Clinical Proteomic Tumor Analysis Consortium Pancreatic Ductal Adenocarcinoma Collection (CPTAC-PDA)",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.7937/k9/tcia.2018.sc20fo18",
+        "status": 404
+      },
+      "datacite": {
+        "url": "https://api.datacite.org/dois/10.7937/k9/tcia.2018.sc20fo18",
+        "status": 200,
+        "license": "https://creativecommons.org/licenses/by/4.0/legalcode"
+      }
+    },
+    {
+      "id": "mni-t2",
+      "checked": "2026-12-27T03:52:25.582Z",
+      "doi": "10.5281/zenodo.15470657",
+      "title": "Skull-Stripped ICBM MNI152 Brain Templates (2006 & 2009a, T1w & T2w)",
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.5281/zenodo.15470657",
+        "status": 404
+      },
+      "datacite": {
+        "url": "https://api.datacite.org/dois/10.5281/zenodo.15470657",
+        "status": 200,
+        "license": "https://creativecommons.org/licenses/by/4.0/legalcode"
+      }
     }
   ],
-  "misses": [],
-  "pubmed": {
-    "checkedUTC": "2026-12-26T19:07:54.874Z",
-    "api": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=37795137,39831206,38411514,40692946,42739206,39625955,41084698,41195303,36896275,32669554,39119082,24571832,30210904,26006061,35240486,23298093,39871039,41792727,40878297&retmode=json",
-    "pmids": [
-      "37795137",
-      "39831206",
-      "38411514",
-      "40692946",
-      "42739206",
-      "39625955",
-      "41084698",
-      "41195303",
-      "36896275",
-      "32669554",
-      "39119082",
-      "24571832",
-      "30210904",
-      "26006061",
-      "35240486",
-      "23298093",
-      "39871039",
-      "41792727",
-      "40878297"
-    ],
-    "compared": "19/19 returned UIDs, normalized titles and DOIs matched references.json in the PubMed esummary batch."
-  }
+  "pmid": [
+    {
+      "id": "ts-paper",
+      "checked": "2026-12-27T03:50:39.437Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=37795137&retmode=json",
+      "pmid": "37795137",
+      "title": "TotalSegmentator: Robust Segmentation of 104 Anatomic Structures in CT Images.",
+      "doi": "10.1148/ryai.230024"
+    },
+    {
+      "id": "blind",
+      "checked": "2026-12-27T03:50:44.972Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=39831206&retmode=json",
+      "pmid": "39831206",
+      "title": "The blind spots on chest computed tomography: what do we miss.",
+      "doi": "10.21037/jtd-24-1125"
+    },
+    {
+      "id": "fleischner",
+      "checked": "2026-12-27T03:50:47.245Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=38411514&retmode=json",
+      "pmid": "38411514",
+      "title": "Fleischner Society: Glossary of Terms for Thoracic Imaging.",
+      "doi": "10.1148/radiol.232558"
+    },
+    {
+      "id": "wl-chest",
+      "checked": "2026-12-27T03:50:49.641Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=40692946&retmode=json",
+      "pmid": "40692946",
+      "title": "Clinical Value of Low-Dose Spiral CT Combined with Serum CEA in the Differential Diagnosis of Early Lung Cancer.",
+      "doi": "10.2147/CMAR.S516235"
+    },
+    {
+      "id": "wl-other",
+      "checked": "2026-12-27T03:50:51.978Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=42739206&retmode=json",
+      "pmid": "42739206",
+      "title": "A Resource-Efficient Hybrid Deep Learning Framework with External Validation for Intracranial Hemorrhage Detection in CT Scans.",
+      "doi": "10.3390/diagnostics16172776"
+    },
+    {
+      "id": "wl-liver",
+      "checked": "2026-12-27T03:50:54.233Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=39625955&retmode=json",
+      "pmid": "39625955",
+      "title": "Liver tumor segmentation method combining multi-axis attention and conditional generative adversarial networks.",
+      "doi": "10.1371/journal.pone.0312105"
+    },
+    {
+      "id": "pericardium",
+      "checked": "2026-12-27T03:50:58.222Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=41084698&retmode=json",
+      "pmid": "41084698",
+      "title": "Pericardial Effusion: Overview of Aetiology, Pathophysiology, Diagnosis, and Management.",
+      "doi": "10.7759/cureus.92177"
+    },
+    {
+      "id": "amini",
+      "checked": "2026-12-27T03:51:00.504Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=41195303&retmode=json",
+      "pmid": "41195303",
+      "title": "Isolated Unilateral Pleural Effusion Associated With Hypothyroidism: A Case Report and Review of the Literature.",
+      "doi": "10.1002/rcr2.70397"
+    },
+    {
+      "id": "sundberg",
+      "checked": "2026-12-27T03:51:02.790Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=36896275&retmode=json",
+      "pmid": "36896275",
+      "title": "A Brisk and Life-Saving Diagnosis of Pericardial Effusion as the Cause for Recurrent Dyspnea.",
+      "doi": "10.24908/pocus.v7i1.15162"
+    },
+    {
+      "id": "cerebra-paper",
+      "checked": "2026-12-27T03:51:07.008Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=32669554&retmode=json",
+      "pmid": "32669554",
+      "title": "CerebrA, registration and manual label correction of Mindboggle-101 atlas for MNI-ICBM152 template.",
+      "doi": "10.1038/s41597-020-0557-9"
+    },
+    {
+      "id": "mr-signal",
+      "checked": "2026-12-27T03:51:09.266Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=39119082&retmode=json",
+      "pmid": "39119082",
+      "title": "Guess What Is in My Brain.",
+      "doi": "10.6004/jadpro.2024.15.1.7"
+    },
+    {
+      "id": "deep",
+      "checked": "2026-12-27T03:51:11.569Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=24571832&retmode=json",
+      "pmid": "24571832",
+      "title": "MR anatomy of deep brain nuclei with special reference to specific diseases and deep brain stimulation localization.",
+      "doi": "10.15274/NRJ-2014-10004"
+    },
+    {
+      "id": "temporal",
+      "checked": "2026-12-27T03:51:13.834Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=30210904&retmode=json",
+      "pmid": "30210904",
+      "title": "External cortical landmarks for localization of the hippocampus: Application for temporal lobectomy and amygdalohippocampectomy.",
+      "doi": "10.4103/sni.sni_446_17"
+    },
+    {
+      "id": "abd-pelvis",
+      "checked": "2026-12-27T03:51:17.206Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=26006061&retmode=json",
+      "pmid": "26006061",
+      "title": "The subperitoneal space and peritoneal cavity: basic concepts.",
+      "doi": "10.1007/s00261-015-0429-5"
+    },
+    {
+      "id": "kobayashi",
+      "checked": "2026-12-27T03:51:19.464Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=35240486&retmode=json",
+      "pmid": "35240486",
+      "title": "A case involving laparoscopic decortication of a large simple renal cyst using conventional monopolar device.",
+      "doi": "10.1016/j.ijscr.2022.106866"
+    },
+    {
+      "id": "drr",
+      "checked": "2026-12-27T03:51:21.781Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=23298093&retmode=json",
+      "pmid": "23298093",
+      "title": "A digitally reconstructed radiograph algorithm calculated from first principles.",
+      "doi": "10.1118/1.4769413"
+    },
+    {
+      "id": "drr-chest",
+      "checked": "2026-12-27T03:51:24.046Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=39871039&retmode=json",
+      "pmid": "39871039",
+      "title": "Assessing the Image Quality of Digitally Reconstructed Radiographs from Chest CT.",
+      "doi": "10.1007/s10278-025-01406-9"
+    },
+    {
+      "id": "cxr-study",
+      "checked": "2026-12-27T03:51:26.357Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=41792727&retmode=json",
+      "pmid": "41792727",
+      "title": "From image to clinical judgment: a randomized near-peer teaching trial on systematic chest radiograph interpretation.",
+      "doi": "10.1186/s12909-026-08971-9"
+    },
+    {
+      "id": "esc-pericardial",
+      "checked": "2026-12-27T03:51:28.668Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=40878297&retmode=json",
+      "pmid": "40878297",
+      "title": "2025 ESC Guidelines for the management of myocarditis and pericarditis.",
+      "doi": "10.1093/eurheartj/ehaf192"
+    },
+    {
+      "id": "pleural-imaging",
+      "checked": "2026-12-27T03:51:32.071Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=38482187&retmode=json",
+      "pmid": "38482187",
+      "title": "Imaging of pleural disease.",
+      "doi": "10.1183/20734735.0172-2023"
+    },
+    {
+      "id": "pleural-hu",
+      "checked": "2026-12-27T03:51:34.385Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=28289482&retmode=json",
+      "pmid": "28289482",
+      "title": "Efficacy of Computed Tomography (CT) Attenuation Values and CT Findings in the Differentiation of Pleural Effusion.",
+      "doi": "10.12659/PJR.898963"
+    },
+    {
+      "id": "recess",
+      "checked": "2026-12-27T03:51:36.654Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=36237707&retmode=json",
+      "pmid": "36237707",
+      "title": "Pericardial Recess: Computed Tomography Findings of Varying Disorders.",
+      "doi": "10.3348/jksr.2019.0172"
+    },
+    {
+      "id": "renal-review",
+      "checked": "2026-12-27T03:51:38.912Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=31900669&retmode=json",
+      "pmid": "31900669",
+      "title": "CT and MR imaging of cystic renal lesions.",
+      "doi": "10.1186/s13244-019-0826-3"
+    },
+    {
+      "id": "bosniak-pitfalls",
+      "checked": "2026-12-27T03:51:41.238Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=33484283&retmode=json",
+      "pmid": "33484283",
+      "title": "Bosniak classification of cystic renal masses, version 2019: interpretation pitfalls and recommendations to avoid misclassification.",
+      "doi": "10.1007/s00261-020-02906-8"
+    },
+    {
+      "id": "pdac-mimics",
+      "checked": "2026-12-27T03:51:43.482Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=30386851&retmode=json",
+      "pmid": "30386851",
+      "title": "Pancreas Ductal Adenocarcinoma and its Mimics: Review of Cross-sectional Imaging Findings for Differential Diagnosis.",
+      "doi": "10.5334/jbsr.1644"
+    },
+    {
+      "id": "pdac-ct",
+      "checked": "2026-12-27T03:51:45.742Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=32335790&retmode=json",
+      "pmid": "32335790",
+      "title": "Imaging diagnosis and staging of pancreatic ductal adenocarcinoma: a comprehensive review.",
+      "doi": "10.1186/s13244-020-00861-y"
+    },
+    {
+      "id": "pdac-history",
+      "checked": "2026-12-27T03:51:48.007Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=28634594&retmode=json",
+      "pmid": "28634594",
+      "title": "Pancreatic Cancer Heralded by Worsening Glycemic Control: A Report of Two Cases.",
+      "doi": "10.1177/2324709617714286"
+    },
+    {
+      "id": "stroke-mimics",
+      "checked": "2026-12-27T03:51:50.308Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=29934921&retmode=json",
+      "pmid": "29934921",
+      "title": "Magnetic resonance imaging of arterial stroke mimics: a pictorial review.",
+      "doi": "10.1007/s13244-018-0637-y"
+    },
+    {
+      "id": "stroke-mri",
+      "checked": "2026-12-27T03:51:52.613Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=38003957&retmode=json",
+      "pmid": "38003957",
+      "title": "Neuroimaging Modalities Used for Ischemic Stroke Diagnosis and Monitoring.",
+      "doi": "10.3390/medicina59111908"
+    },
+    {
+      "id": "stroke-history",
+      "checked": "2026-12-27T03:51:53.878Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=10588111&retmode=json",
+      "pmid": "10588111",
+      "title": "Hyperacute ischemic stroke missed by diffusion-weighted imaging."
+    },
+    {
+      "id": "glioma-guide",
+      "checked": "2026-12-27T03:51:56.044Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=39233205&retmode=json",
+      "pmid": "39233205",
+      "title": "Gliomas in adults: Guidance on investigations, diagnosis, treatment and surveillance.",
+      "doi": "10.1016/j.clinme.2024.100240"
+    },
+    {
+      "id": "glioma-who",
+      "checked": "2026-12-27T03:51:58.308Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=38927556&retmode=json",
+      "pmid": "38927556",
+      "title": "The 2021 World Health Organization Central Nervous System Tumor Classification: The Spectrum of Diffuse Gliomas.",
+      "doi": "10.3390/biomedicines12061349"
+    },
+    {
+      "id": "glioma-clinic",
+      "checked": "2026-12-27T03:52:00.582Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=41458936&retmode=json",
+      "pmid": "41458936",
+      "title": "Presenting clinical and radiographic features of diffuse glioma molecular subtypes in accordance with the 2021 CNS5 WHO classification.",
+      "doi": "10.1093/nop/npaf067"
+    },
+    {
+      "id": "glioma-mri",
+      "checked": "2026-12-27T03:52:02.857Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=28486641&retmode=json",
+      "pmid": "28486641",
+      "title": "Current Clinical Brain Tumor Imaging.",
+      "doi": "10.1093/neuros/nyx103"
+    },
+    {
+      "id": "garden",
+      "checked": "2026-12-27T03:52:05.138Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=29389800&retmode=json",
+      "pmid": "29389800",
+      "title": "Classifications in Brief: Garden Classification of Femoral Neck Fractures.",
+      "doi": "10.1007/s11999.0000000000000066"
+    },
+    {
+      "id": "neck-history",
+      "checked": "2026-12-27T03:52:07.435Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=41005130&retmode=json",
+      "pmid": "41005130",
+      "title": "Delayed diagnosis of femoral neck fracture: A case report and literature review.",
+      "doi": "10.1016/j.ijscr.2025.111979"
+    },
+    {
+      "id": "pelvis-lines",
+      "checked": "2026-12-27T03:52:09.800Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=34409477&retmode=json",
+      "pmid": "34409477",
+      "title": "The pelvic radiograph: lines, arcs and stripes.",
+      "doi": "10.11622/smedj.2021091"
+    },
+    {
+      "id": "hip-review",
+      "checked": "2026-12-27T03:52:12.098Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=36538067&retmode=json",
+      "pmid": "36538067",
+      "title": "Osteoarthritis of the hip: is radiography still needed?",
+      "doi": "10.1007/s00256-022-04270-8"
+    },
+    {
+      "id": "hip-primer",
+      "checked": "2026-12-27T03:52:14.404Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=29309269&retmode=json",
+      "pmid": "29309269",
+      "title": "Hip Osteoarthritis: A Primer.",
+      "doi": "10.7812/TPP/17-084"
+    },
+    {
+      "id": "hip-xray",
+      "checked": "2026-12-27T03:52:16.670Z",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=27536615&retmode=json",
+      "pmid": "27536615",
+      "title": "Plain Radiography of the Hip: A Review of Radiographic Techniques and Image Features.",
+      "doi": "10.5371/hp.2015.27.3.125"
+    }
+  ],
+  "web": [
+    {
+      "id": "ta2",
+      "checked": "2026-12-27T03:50:40.717Z",
+      "url": "https://ta2viewer.openanatomy.org/",
+      "sha256": "1f168b0615778fd10cf4011df5c560cbc284165dc689744eac0998742dae6ccc"
+    },
+    {
+      "id": "yhn",
+      "checked": "2026-12-27T03:50:40.922Z",
+      "url": "https://yhn.edu.vn/portals/0/tailieu/chung/cautaocothe/files/basic-html/page1.html",
+      "sha256": "da954afc4bcf516255364fdb9ac05e37487ec95d87426729986e53f76a792b8d"
+    },
+    {
+      "id": "dcm-plane",
+      "checked": "2026-12-26T17:24:39.826Z",
+      "url": "https://dicom.nema.org/MEDICAL/DICOM/current/output/chtml/part03/sect_C.7.6.2.html",
+      "sha256": "e4a1abf4a7635a9aea3cc976c1b055132f97cf2f7c7d48345a483f6687965bb1"
+    },
+    {
+      "id": "dcm-hu",
+      "checked": "2026-12-26T17:24:39.766Z",
+      "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.8.2.html",
+      "sha256": "49fdd2efd0ff06677647763653147e5c76f3b30b6c081ce659ecda853a1fee35"
+    },
+    {
+      "id": "icbm",
+      "checked": "2026-12-27T03:51:04.043Z",
+      "url": "https://www.bic.mni.mcgill.ca/ServicesAtlases/ICBM152NLin2009",
+      "sha256": "452f3a3141cb1b52ea46edb3f2d30933a8cddf58be12462ca1c3269342d32990"
+    },
+    {
+      "id": "dcm-multi",
+      "checked": "2026-12-26T18:20:56.296Z",
+      "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.7.6.16.html",
+      "sha256": "64384166c869bcab73c712482a51b22143dd3d9fc0fd018dc03189bd4b90d7ac"
+    },
+    {
+      "id": "dcm-codec",
+      "checked": "2026-12-26T18:20:56.412Z",
+      "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part05/sect_8.2.html",
+      "sha256": "c8888c2c4b920bd6d08b3d079d2535e67412f64565528d5e3cef794d1dcf5f78"
+    },
+    {
+      "id": "dcm-lut",
+      "checked": "2026-12-26T18:20:56.518Z",
+      "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.11.html",
+      "sha256": "4b40c936e8568c83c35e41473c7a77d36e9d016e46a7aab16d093a62bb27fb26"
+    },
+    {
+      "id": "dcm-frame",
+      "checked": "2026-12-26T18:40:28.221Z",
+      "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.7.4.html",
+      "sha256": "fe36a156521e28842288c27a02cde34e17ef1dc54adc9157eb43f5676a5af170"
+    },
+    {
+      "id": "dcm-segments",
+      "checked": "2026-12-26T18:40:28.073Z",
+      "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part05/sect_G.2.html",
+      "sha256": "2e2ab3327a8b5039f203f019fbe54df5f519bc931b3bd013f96a8ea1a4ad2076"
+    },
+    {
+      "id": "dcm-rle",
+      "checked": "2026-12-26T18:40:28.079Z",
+      "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part05/sect_G.3.2.html",
+      "sha256": "cdc55e882f8605e6ed61bf2ed9041739a328c0b3519143f81c41dd9e17ac3c26"
+    },
+    {
+      "id": "dcm-offset",
+      "checked": "2026-12-26T18:40:28.182Z",
+      "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part05/sect_G.5.html",
+      "sha256": "42277398d11dbd66dda28cf0443ebda7473cee54cb58682f231a1763bbeaa70a"
+    },
+    {
+      "id": "nifti-space",
+      "checked": "2026-12-26T18:40:28.230Z",
+      "url": "https://nifti.nimh.nih.gov/nifti-1/documentation/nifti1fields/nifti1fields_pages/qsform.html",
+      "sha256": "86625473846ff5f6740e8a75cf2b35daa78f12d98ab92281005ac2d8f1733c59"
+    },
+    {
+      "id": "nifti-faq",
+      "checked": "2026-12-26T18:40:28.250Z",
+      "url": "https://nifti.nimh.nih.gov/nifti-1/documentation/faq/",
+      "sha256": "2184d36a7d465239ce7942cc97931d1d03f2ce5458ba20921a0b8b000cbad500"
+    },
+    {
+      "id": "nifti-two",
+      "checked": "2026-12-26T18:40:28.264Z",
+      "url": "https://nifti.nimh.nih.gov/nifti-2/",
+      "sha256": "d1909613291debba88f1c1805649dd661bdd4501bd6e092405d6f4a3b6061c5a"
+    },
+    {
+      "id": "icd-vn",
+      "checked": "2026-12-27T03:31:11.200Z",
+      "url": "https://soyte.laichau.gov.vn/upload/20762/20191121/ICD-10--tap-1_b55f6.pdf",
+      "sha256": "8198a47ca899569870c82bdcc95feb25f924bfbea01f4d1cfa30b5e0e92c975d"
+    },
+    {
+      "id": "icd-la",
+      "checked": "2026-12-27T03:26:24.788Z",
+      "url": "https://batut.org.rs/download/MKB102010Knjiga1.pdf",
+      "sha256": "6c3ac1715a5ee180e61f2fbbcf8d294d4113d76bc8cd823397dbfcf53fe72773"
+    },
+    {
+      "id": "fx-film",
+      "checked": "2026-12-27T03:52:26.224Z",
+      "url": "https://commons.wikimedia.org/wiki/File:Mediale_Schenkelhalsfraktur_links_83W_-_CR_ap_-_001.jpg",
+      "sha256": "6de83501f7dc315f8e4d43079d04ebc6cfca5e95f665b695a722b3c1491baf02"
+    },
+    {
+      "id": "oa-film",
+      "checked": "2026-12-27T03:52:26.300Z",
+      "url": "https://commons.wikimedia.org/wiki/File:Severe_(T%C3%B6nnis_grade_3)_osteoarthritis_of_the_hip.jpg",
+      "sha256": "8ed3e62a893b0117c5d28857cb36d3bd1d7b5a8967b6853883c3cb75ea222540"
+    },
+    {
+      "id": "ap-film",
+      "checked": "2026-12-27T03:52:26.377Z",
+      "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_the_pelvis_of_an_18_year_old_male_-_case_3_-_anteroposterior.jpg",
+      "sha256": "72d76b5e30cc4a4ccb0e5d5e5d61b651f668da89b0176d50299c892b182be9ad"
+    }
+  ]
 }

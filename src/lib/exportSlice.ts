@@ -5,7 +5,7 @@ import { downloadBlob, byId } from './references'
 import { labelAt } from './volume'
 import { axNames, updated } from './catalog'
 import { get, shownames } from '../stores/study'
-import { cases } from './learning'
+import { volumeCredit } from './pathology'
 import { drawOverlay } from './overlay'
 import { paintMarks, markKey } from './marks'
 
@@ -17,11 +17,45 @@ export function exportSlice(scan: HTMLCanvasElement, f: Frame) {
     ctx = out.getContext('2d')!
   const k = Math.min(3, Math.max(1, 960 / f.w))
   out.width = Math.max(1, Math.round(k * f.w))
-  out.height = Math.max(1, Math.round(k * f.h)) + 106
   const w = out.width,
-    h = out.height - 106
+    h = Math.max(1, Math.round(k * f.h))
+  const entry = s.isLocal ? undefined : volumeCredit(v)
+  const upstream = entry?.additionalSource ? byId(entry.additionalSource) : undefined
+  const lines = entry
+    ? [
+        entry.author + ' · ' + entry.study + ' · ' + entry.accessed,
+        entry.source + ' · ' + entry.derivativeLicense + ' · ' + entry.licenseUrl,
+        ...(upstream ? [upstream.author + ' · ' + upstream.url + ' · ' + upstream.license] : []),
+        entry.changes[s.lang],
+        vi
+          ? 'Xuất lát cắt theo góc và cửa sổ đã chọn, kèm lớp hiển thị.'
+          : 'Slice exported with the selected plane, window and overlays.',
+      ]
+    : [vi ? 'Tệp riêng tại máy' : 'Local file']
+  lines.push(
+    (vi
+      ? 'Chỉ dùng học tập, không thay thế chẩn đoán lâm sàng.'
+      : 'For study only, not a substitute for clinical diagnosis.') +
+      ' · ' +
+      updated,
+  )
+  const captionFont = '14px "Inter Variable",sans-serif'
+  ctx.font = captionFont
+  const caption: string[] = []
+  for (const line of lines) {
+    let row = ''
+    for (const word of line.split(' ')) {
+      const next = row ? row + ' ' + word : word
+      if (row && ctx.measureText(next).width > w - 30) {
+        caption.push(row)
+        row = word
+      } else row = next
+    }
+    caption.push(row)
+  }
+  out.height = h + 64 + caption.length * 20
   ctx.fillStyle = '#101418'
-  ctx.fillRect(0, 0, w, h + 106)
+  ctx.fillRect(0, 0, w, out.height)
   const overlay = document.createElement('canvas')
   drawOverlay(overlay, k, f)
   paintMarks(overlay, k, f, s.marks)
@@ -84,25 +118,8 @@ export function exportSlice(scan: HTMLCanvasElement, f: Frame) {
     }
   }
   ctx.fillStyle = '#b8c7ca'
-  ctx.font = '14px "Inter Variable",sans-serif'
-  const source = cases.find((c) => c.id === v.key)?.referenceId[0] ?? s.dataset.referenceId[0]
-  const entry = !s.isLocal && source ? byId(source) : null
-  const caption = entry
-    ? entry.author + ' (' + entry.year + ') · ' + entry.url + ' · ' + entry.license + ' · ' + v.key
-    : vi
-      ? 'Tệp riêng tại máy'
-      : 'Local file'
-  ctx.fillText(caption, 15, h + 67, w - 30)
-  ctx.fillText(
-    (vi
-      ? 'Chỉ dùng học tập, không thay thế chẩn đoán lâm sàng.'
-      : 'For study only, not a substitute for clinical diagnosis.') +
-      ' · ' +
-      updated,
-    15,
-    h + 89,
-    w - 30,
-  )
+  ctx.font = captionFont
+  caption.forEach((row, i) => ctx.fillText(row, 15, h + 67 + i * 20, w - 30))
   out.toBlob((blob) => {
     if (blob) downloadBlob(blob, 'AnatoSlice-' + f.axis + '-' + (f.b.index + 1) + '.png')
   }, 'image/png')

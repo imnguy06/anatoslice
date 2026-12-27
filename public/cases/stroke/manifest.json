@@ -1,0 +1,150 @@
+{
+  "id": "stroke",
+  "casePack": true,
+  "study": "sub-strokecase0102",
+  "convention": "RAS",
+  "dims": [
+    165,
+    177,
+    83
+  ],
+  "spacing": [
+    0.875,
+    0.875,
+    2
+  ],
+  "objects": [
+    {
+      "id": 1,
+      "point": [
+        109,
+        73,
+        47
+      ],
+      "bbox": [
+        [
+          5,
+          159
+        ],
+        [
+          5,
+          171
+        ],
+        [
+          5,
+          77
+        ]
+      ],
+      "voxels": 795462,
+      "faces": 20000,
+      "rawFaces": 191070,
+      "sources": [
+        "skull-stripped support"
+      ]
+    },
+    {
+      "id": 2,
+      "point": [
+        56,
+        111,
+        49
+      ],
+      "bbox": [
+        [
+          18,
+          88
+        ],
+        [
+          65,
+          133
+        ],
+        [
+          28,
+          71
+        ]
+      ],
+      "voxels": 8461,
+      "faces": 5072,
+      "rawFaces": 16908,
+      "sources": [
+        "msk:1"
+      ]
+    }
+  ],
+  "sourceShape": [
+    256,
+    256,
+    73
+  ],
+  "crop": [
+    [
+      70,
+      235
+    ],
+    [
+      50,
+      227
+    ],
+    [
+      20,
+      103
+    ]
+  ],
+  "labels": {
+    "url": "cases/stroke/labels.46893c213c.nii.gz",
+    "sha256": "46893c213cd2f38b9b0afe9cc9a251ba8d77d6c4d8687f0d5358ceb7a8abb68d",
+    "bytes": 64283,
+    "rawBytes": 2424367,
+    "rawSha256": "0869dabbc83c188700359e247fd9a593e405c2eecdf832d714db101a67ae7abf"
+  },
+  "inputHashes": {
+    "msk": "9682fd96b3bf69a3fc6c0aa2fd7a03eec4e70ae6964cb98dd8cd913df1635df3",
+    "dwi": "ea5fb7fb63b2ce37b006e924243a931b8cc73f64222d75a0ea9845cdbc9cbe54",
+    "adc": "88abbead05e2a3e395ec05ac6e29f614f5bdb6560100174027f5bce7c7599f33"
+  },
+  "sequences": {
+    "DWI": {
+      "image": {
+        "url": "cases/stroke/dwi.2ebdd0c320.nii.gz",
+        "sha256": "2ebdd0c32065924b0c4ffe12e0afd69e9999469bd51ad0dde64219c59d6e4157",
+        "bytes": 1024910,
+        "rawBytes": 4848382,
+        "rawSha256": "ee9b048bc59e4096c8ed1782c6b7b61569e4635c5fb6aafca361851ab24a7380"
+      },
+      "preview": {
+        "url": "cases/stroke/dwi-preview.4425c225b6.nii.gz",
+        "sha256": "4425c225b62621277f84091c402b5cd6bba963303d5116b0e46c1e17a657a51d",
+        "bytes": 139603,
+        "rawBytes": 620860,
+        "rawSha256": "7c93f9a78f755e0454bb37421926cca2b079c22a9f7ed025feffe42bb43d571e"
+      },
+      "signalScale": 1,
+      "width": 408,
+      "level": 204
+    },
+    "ADC": {
+      "image": {
+        "url": "cases/stroke/adc.b41901227f.nii.gz",
+        "sha256": "b41901227f68cf6ed0876456a5d58100cd8902b302bc8b81396e3f01b85b15fe",
+        "bytes": 1377469,
+        "rawBytes": 4848382,
+        "rawSha256": "3c32ac13d30961b072484531e478b9114683cba8e26d636882bdb2363ba84f5b"
+      },
+      "preview": {
+        "url": "cases/stroke/adc-preview.c6df8f82ac.nii.gz",
+        "sha256": "c6df8f82acf0163cab627ecc5cbf08c6a400b17e1e36372cc88ae37860a634d6",
+        "bytes": 180425,
+        "rawBytes": 620860,
+        "rawSha256": "b71995829025df110d59d487ce97bca1a3649a77f17e035e0446beebcfd3b396"
+      },
+      "signalScale": 1,
+      "width": 4129,
+      "level": 2064
+    }
+  },
+  "model": {
+    "url": "cases/stroke/mesh.cd628d4ae9.glb",
+    "sha256": "cd628d4ae991fb74e09ccad3c2b287832d000440db4a740c6dce357d1d4c8b22",
+    "bytes": 168188
+  }
+}

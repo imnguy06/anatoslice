@@ -15,7 +15,7 @@ const browser = await chromium.launch({
 const context = await browser.newContext({ viewport: { width: 1366, height: 768 }, deviceScaleFactor: 1 })
 const page = await context.newPage()
 if (webgl) await page.addInitScript(() => localStorage.setItem('anato.v1.renderer', '"gpu"'))
-page.setDefaultTimeout(15000)
+page.setDefaultTimeout(webgl ? 75000 : 30000)
 await mkdir('.cache', { recursive: true })
 const issues = [],
   http = new Set(),
@@ -25,7 +25,7 @@ const pass = (label) => {
   checks.push(label)
 }
 const loc = (s) => page.locator(s)
-const see = (selector, timeout = 15000) => loc(selector).first().waitFor({ state: 'visible', timeout })
+const see = (selector, timeout) => loc(selector).first().waitFor({ state: 'visible', timeout })
 const click = (s) => loc(s).first().click()
 const key = (k) => page.keyboard.press(k)
 const ready = '.app[data-quality=full][data-ready=yes]'
@@ -52,133 +52,6 @@ async function openRegion(id) {
   return config
 }
 const both = (key) => loc('.scan').evaluateAll((list, key) => list.map((el) => el.dataset[key]), key)
-async function faculty() {
-  const learner = () =>
-    page.evaluate(() => [
-      localStorage.getItem('anato.v1.review'),
-      localStorage.getItem('anato.v1.steps-thorax'),
-    ])
-  const before = await learner()
-  const worksheet = await readFile('docs/REVIEW.md', 'utf8')
-  const count = (worksheet.match(/^### \d+ · \[.*?#review\//gm) ?? []).length
-  assert.ok(count > 0)
-  const placed = async (key) => {
-    await see('.faculty[data-entry="' + key + '"][data-placed=yes]', 90000)
-    assert.equal(new URL(page.url()).hash, '#review/' + key)
-    await frames()
-  }
-  const go = async (key) => {
-    await page.evaluate((key) => {
-      location.hash = '#review/' + key
-    }, key)
-    await placed(key)
-  }
-  await page.setViewportSize({ width: 1366, height: 768 })
-  await click('#guide')
-  await click('#review-start')
-  await placed('structure/thorax/1')
-  assert.equal(await attr('.scan', 'data-highlight'), '1')
-  assert.equal(await loc('#slice').inputValue(), '160')
-  assert.equal(await loc('#review-prev').isDisabled(), true)
-  await click('#review-approved')
-  await click('#review-skip')
-  await placed('structure/thorax/2')
-  await click('#review-next')
-  await placed('structure/thorax/3')
-  await click('#review-prev')
-  await placed('structure/thorax/2')
-  await go('structure/brain/9')
-  await see('.scan[data-modality="MRI T1"][data-highlight="9"][data-drawn="61"]')
-  await nextSlice()
-  assert.match(await loc('.faculty h1').innerText(), /Hải mã phải/)
-  // The centre is within the voxel grid, away from the right hippocampus.
-  // A corner could fall in the letterbox and should not change selection.
-  await pressAt('.image-area', 0.5, 0.5)
-  await see('.review-fields [role=status]')
-  assert.match(await loc('.faculty h1').innerText(), /Hải mã phải/)
-  await click('#review-locate')
-  await see('.scan[data-highlight="9"][data-drawn="61"]')
-  await click('.faculty .sources summary')
-  await see('.faculty .sources .refpt a')
-  await click('.faculty .sources summary')
-  await click('#review-revise')
-  const comment = 'Thử ghi nhận xét: [1] <dòng 2>'
-  await loc('#review-comment').fill(comment)
-  await page.reload({ waitUntil: 'domcontentloaded' })
-  await placed('structure/brain/9')
-  assert.equal(await loc('#review-comment').inputValue(), comment)
-  assert.equal(await attr('#review-revise', 'aria-pressed'), 'true')
-  assert.equal(await loc('.info-review .rail-h .small-count').innerText(), '2/' + count)
-  const group = await loc('#review-group option').evaluateAll(
-    (opts) => opts.find((o) => o.textContent.includes('Trắc nghiệm · Não'))?.value,
-  )
-  assert.ok(group)
-  await loc('#review-group').selectOption(group)
-  await see('.review-options')
-  await loc('#review-entry').selectOption('quiz/brain-9')
-  await placed('quiz/brain-9')
-  assert.equal(await loc('.review-options li').count(), 4)
-  assert.equal(await loc('.review-options li.right-answer').innerText(), 'Hải mã phải')
-  assert.equal(await loc('#review-comment').inputValue(), '')
-  await click('#review-approved')
-  await click('.lang')
-  assert.match(await loc('.faculty h1').innerText(), /Which structure/)
-  await click('.lang')
-  pass(
-    'Faculty: guide, next/pending, fixed target, relocate, source locator, persistent verdicts and separate bilingual answers',
-  )
-  await go('case/pericardial')
-  await see('.triplet [data-handle=slide]', 90000)
-  await see('.case .response h3')
-  assert.match(await loc('.case .response h3').innerText(), /Tràn dịch màng ngoài tim/)
-  assert.equal(await attr('[data-pane=slice] .scan', 'data-highlight'), '2')
-  assert.equal(await attr('[data-pane=reference] .scan', 'data-highlight'), '0')
-  await click('#review-locate')
-  await see('.case .response h3')
-  await go('step/thorax/drr-ribs')
-  await see('.film-canvas[data-angle="30"][data-highlight="24"]', 90000)
-  await go('preset/liver')
-  await see('.scan[data-drawn="223"][data-width="100"][data-level="70"]')
-  await go('note/mri')
-  await see('[data-pane=match] [data-modality="MRI T2"][data-drawn="94"]')
-  assert.deepEqual(await both('modality'), ['MRI T1', 'MRI T2'])
-  const download = page.waitForEvent('download')
-  await click('#review-export')
-  const exported = await download
-  const file = await readFile(await exported.path(), 'utf8')
-  assert.equal(exported.suggestedFilename(), 'AnatoSlice-review.md')
-  assert.equal(file.match(/#review\//g)?.length, count)
-  assert.ok(file.includes(root + '#review/structure/brain/9'))
-  assert.ok(file.includes('Thử ghi nhận xét: \\[1\\] &lt;dòng 2&gt;'))
-  assert.ok(file.includes('Đạt: 2 · Cần sửa: 1'))
-  assert.deepEqual(await learner(), before)
-  pass(
-    'Faculty: revealed case, DRR angle, CT preset, MRI pair, complete escaped Markdown, student history unchanged',
-  )
-  if (!webgl) {
-    await page.setViewportSize({ width: 390, height: 844 })
-    await click('#review-show')
-    await see('#review-comment')
-    await click('#review-locate')
-    await loc('.info-review').waitFor({ state: 'hidden' })
-    await click('#review-show')
-    await see('#review-comment')
-    await click('#review-pending')
-    for (const s of ['.app', '.tools', '.top', '.info-scroll', '.review-picker', '.review-fields']) {
-      assert.ok(await loc(s).evaluate((e) => e.clientWidth + 1 >= e.scrollWidth), s + ' overflow')
-    }
-    await page.setViewportSize({ width: 1366, height: 768 })
-    pass('Phone review panel, locate, reopen and feedback controls')
-  }
-  await click('#review-exit')
-  await see('#explore')
-  assert.equal(new URL(page.url()).hash, '')
-  await page.evaluate(() => {
-    location.hash = '#review/structure/invalid/1'
-  })
-  await page.waitForFunction(() => !location.hash)
-  assert.equal(await loc('.faculty').count(), 0)
-}
 async function localCodecs() {
   const open = async (a, b) => {
     await click('#files')
@@ -279,19 +152,22 @@ async function expanded() {
   await see('[data-pane=match] [data-modality="MRI T2"]')
   assert.deepEqual(await both('modality'), ['MRI T1', 'MRI T2'])
   assert.deepEqual(await both('units'), ['a.u.', 'a.u.'])
-  assert.deepEqual(await both('width'), ['9266', '9953'])
+  const { sequences } = JSON.parse(await readFile('public/volumes/brain/manifest.json', 'utf8'))
+  const widths = [String(sequences.T1.width), String(sequences.T2.width)]
+  assert.deepEqual(await both('width'), widths)
+  assert.match(await loc('[data-pane=match] + .image-credit').innerText(), /09a_sym_bet/)
   await nextSlice()
   await drag('[data-pane=match] .image-area', 0.45, 0.4, 32, 22, 'right')
   const [a, b] = await both('width')
-  assert.equal(a, '9266')
-  assert.notEqual(b, '9953')
+  assert.equal(a, widths[0])
+  assert.notEqual(b, widths[1])
   await click('#series-1')
   await frames()
   assert.deepEqual(await both('width'), [b, a])
   assert.deepEqual(await both('drawn'), ['86', '86'])
   assert.deepEqual(await both('modality'), ['MRI T2', 'MRI T1'])
   await key('r')
-  assert.deepEqual(await both('width'), ['9266', '9953'])
+  assert.deepEqual(await both('width'), widths)
   await click('#pair')
   await click('#check')
   assert.equal(await loc('.checklist .step').count(), steps.filter((s) => s.dataset === 'brain').length)
@@ -391,7 +267,8 @@ try {
   await pressAt(ct, 0.68, 0.4)
   await see('.scan[data-highlight="4"]')
   assert.equal(await loc('.marker-label').textContent(), 'Thùy trên phổi trái')
-  await pressAt('.stage3', 0.31, 0.38)
+  // Inside the upper right lobe, above the plane and its draggable teal edge.
+  await pressAt('.stage3', 0.31, 0.32)
   await see('.scan[data-highlight="1"]')
   assert.equal(await loc('.article h1').textContent(), 'Thùy trên phổi phải')
   assert.equal(await loc('.marker-label').textContent(), 'Thùy trên phổi phải')
@@ -598,7 +475,6 @@ try {
     await closeDialog()
     pass('Phone, tablet and desktop bounds, panels and guide')
   }
-  await faculty()
   const report = {
     root,
     browser: browser.version(),

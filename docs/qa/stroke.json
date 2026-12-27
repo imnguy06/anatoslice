@@ -1,0 +1,21 @@
+{
+  "code": "stroke",
+  "sha256": "cd628d4ae991fb74e09ccad3c2b287832d000440db4a740c6dce357d1d4c8b22",
+  "samples": 37575,
+  "p95mm": 0.5416,
+  "maxMm": 1.0689,
+  "structures": [
+    {
+      "id": 1,
+      "n": 29999,
+      "p95mm": 0.5528,
+      "maxMm": 1.0689
+    },
+    {
+      "id": 2,
+      "n": 7576,
+      "p95mm": 0.4859,
+      "maxMm": 0.7934
+    }
+  ]
+}

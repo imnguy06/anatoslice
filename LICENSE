@@ -19,3 +19,19 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Scope of the MIT notice (separate from the license text)
+
+The MIT license above covers the original AnatoSlice software only. It does
+not relicense medical images, masks, data-derived meshes, projections, image
+portions of screenshots, or third-party works. See NOTICE.md for attribution,
+per-study terms and modifications. Preserve the corresponding terms when
+redistributing images, including the original MNI notice where applicable.
+
+In particular, the radiograph by Hellerhoff (Wikimedia Commons ID 98752965)
+and AnatoSlice adaptations of that radiograph remain under CC BY-SA 4.0:
+https://creativecommons.org/licenses/by-sa/4.0/
+Original: https://commons.wikimedia.org/wiki/File:Mediale_Schenkelhalsfraktur_links_83W_-_CR_ap_-_001.jpg
+
+The hosted learning project is noncommercial, free of charge and ad-free.
+This describes the service; it is not an additional restriction on MIT code.

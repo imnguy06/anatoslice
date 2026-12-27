@@ -1,0 +1,54 @@
+{
+  "root": "http://127.0.0.1:4173/anatoslice/",
+  "dataset": "pleural",
+  "area": "pathology",
+  "modality": "CT",
+  "mode": "native",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "browser": "159.0.8154.6",
+  "measuredUTC": "2026-12-27T03:53:46.301Z",
+  "homeToFullMs": 1841,
+  "renderer": "CPU depth + Canvas 2D",
+  "switchToFullMs": 974,
+  "wheel": {
+    "synchronizedUpdates": 80,
+    "slicesPerUpdate": 1,
+    "commitMs": {
+      "median": 7.8,
+      "p95": 10.9,
+      "max": 28.2,
+      "atLeast50ms": 0
+    },
+    "throughNextRafMs": {
+      "median": 16.4,
+      "p95": 16.9,
+      "max": 31.5,
+      "atLeast50ms": 0
+    },
+    "updatesPerSecond": 62.02,
+    "minIndex": 49,
+    "maxIndex": 69
+  },
+  "drag": {
+    "synchronizedUpdates": 80,
+    "slicesPerUpdate": 1,
+    "commitMs": {
+      "median": 7.4,
+      "p95": 7.9,
+      "max": 9.6,
+      "atLeast50ms": 0
+    },
+    "throughNextRafMs": {
+      "median": 16.6,
+      "p95": 16.8,
+      "max": 17.6,
+      "atLeast50ms": 0
+    },
+    "updatesPerSecond": 60.23,
+    "minIndex": 49,
+    "maxIndex": 69
+  }
+}

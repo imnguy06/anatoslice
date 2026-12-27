@@ -21,7 +21,6 @@ const releases = {
   H: '67874133ed4a8626f22e5e90b5570fe6e0ce2e1a',
   I: '6a4864147978eb925b04d6164b381102cf3c9bf7',
   J: 'c0f24135f98a9295a08715e7d07a1ffd99216067',
-  K: '8536cd912490b955c0ee42c9329af2ab4e59d8d4',
 }
 const json = (file) => JSON.parse(readFileSync(file, 'utf8'))
 const lock = json('package-lock.json').packages
@@ -106,7 +105,7 @@ const report = {
   completedUTC: new Date().toISOString(),
   node: process.version,
   method:
-    'git archive; reuse npm ci with matching locked versions and integrity; npm test and npm run check:refs; Vite HTTP checks at A and npm run build at B through K. Historical builds, not the current public deployment.',
+    'git archive; reuse npm ci with matching locked versions and integrity; npm test and npm run check:refs; Vite HTTP checks at A and npm run build at B through J. Historical builds, not the current public deployment.',
   stages,
 }
 if (process.argv.includes('--save'))

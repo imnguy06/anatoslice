@@ -1,0 +1,151 @@
+{
+  "id": "glioma",
+  "casePack": true,
+  "study": "127",
+  "convention": "RAS",
+  "dims": [
+    155,
+    169,
+    147
+  ],
+  "spacing": [
+    1,
+    1,
+    1
+  ],
+  "objects": [
+    {
+      "id": 1,
+      "point": [
+        57,
+        57,
+        68
+      ],
+      "bbox": [
+        [
+          5,
+          148
+        ],
+        [
+          5,
+          162
+        ],
+        [
+          2,
+          140
+        ]
+      ],
+      "voxels": 1432960,
+      "faces": 20000,
+      "rawFaces": 224492,
+      "sources": [
+        "skull-stripped support"
+      ]
+    },
+    {
+      "id": 2,
+      "point": [
+        104,
+        87,
+        113
+      ],
+      "bbox": [
+        [
+          86,
+          121
+        ],
+        [
+          64,
+          105
+        ],
+        [
+          72,
+          136
+        ]
+      ],
+      "voxels": 33283,
+      "faces": 5094,
+      "rawFaces": 16980,
+      "sources": [
+        "segment_1",
+        "segment_3"
+      ]
+    }
+  ],
+  "sourceShape": [
+    240,
+    240,
+    155
+  ],
+  "crop": [
+    [
+      45,
+      200
+    ],
+    [
+      26,
+      195
+    ],
+    [
+      0,
+      147
+    ]
+  ],
+  "labels": {
+    "url": "cases/glioma/labels.49626719fa.nii.gz",
+    "sha256": "49626719fa4dab8da6c6b0f205e46f89947acb670e0a71b85567dd8961034e01",
+    "bytes": 100444,
+    "rawBytes": 3851017,
+    "rawSha256": "54d9d4625d24798bd33b00fece4476f70acde2f3f33144a351c7957b67c452fc"
+  },
+  "inputHashes": {
+    "tumor_mask_pre": "fc3e1e7967b863c1469a249d0e7c5cb8f728c15f1a9609d1aa5c921a93f3a1f9",
+    "t1c": "467289381796768a8b71b3c98a5f9b854f8da0c7b8ac8898dafbdde8ee6800da",
+    "t2f": "a107634d1ea860ab95d318965a46d221ca4b1f0a1206fd53232c561fda9948ec"
+  },
+  "sequences": {
+    "T1+C": {
+      "image": {
+        "url": "cases/glioma/t1_c.2e83be9f55.nii.gz",
+        "sha256": "2e83be9f55ebcd895528fde42e1480a007e6d98fff40e8a5deab063884d87a6e",
+        "bytes": 1984747,
+        "rawBytes": 7701682,
+        "rawSha256": "7c0817da870b2a367e7ae49eabf388b3f26c05d17859afb9e24f00555937c0f2"
+      },
+      "preview": {
+        "url": "cases/glioma/t1_c-preview.63dd712e5f.nii.gz",
+        "sha256": "63dd712e5ff26811ef6e69e5d01b9f1accc0ef0b91e478ee5a3406d9072ccec2",
+        "bytes": 268816,
+        "rawBytes": 981592,
+        "rawSha256": "060134dbbb1d16de891d61f6e73a0c3e01e986e51cc13d171b88648ecea097bc"
+      },
+      "signalScale": 1,
+      "width": 1014,
+      "level": 507
+    },
+    "FLAIR": {
+      "image": {
+        "url": "cases/glioma/flair.37fe85e092.nii.gz",
+        "sha256": "37fe85e092b2915d38e4c0ec3c8dcbad4544a427f1a5f04df1e05b171bb708cf",
+        "bytes": 2166056,
+        "rawBytes": 7701682,
+        "rawSha256": "afc09e5faebea2c5cfd78bbe97dc2769f316c2c4e7043c002768ec1df66e8e57"
+      },
+      "preview": {
+        "url": "cases/glioma/flair-preview.a182b7e781.nii.gz",
+        "sha256": "a182b7e781f8a82a5681a9347109f68d3248ba54754a8c9425cbe37bfabae2bf",
+        "bytes": 286778,
+        "rawBytes": 981592,
+        "rawSha256": "43a8af5f3f2585feafbc48f255afc60a89af68a9ab7b2c744d3c01beda8d99fa"
+      },
+      "signalScale": 1,
+      "width": 1172,
+      "level": 586
+    }
+  },
+  "model": {
+    "url": "cases/glioma/mesh.409202b69c.glb",
+    "sha256": "409202b69cbe10379473bca1eb18e27160efd734be7edf3bbfb275c323e0d707",
+    "bytes": 166980
+  }
+}

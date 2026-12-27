@@ -94,9 +94,11 @@ export function loadLocal(data: LocalStudy) {
   }
   change({
     isLocal: true,
-    reviewKey: '',
-    reviewPending: false,
     caseId: '',
+    readMode: false,
+    pathSplit: false,
+    readPin: undefined,
+    refWindow: undefined,
     dataset: ds,
     items: [],
     volume: v,

@@ -1,0 +1,155 @@
+{
+  "checked": "2026-12-27",
+  "scope": "Public, de-identified releases only. Build checks NIfTI headers/extensions, mesh attributes, lossless WebP chunks, hashes and the pixel screen. Visual spot check: ten levels per full sequence including end planes, all four stills, plus every candidate in docs/qa/pixels.json. No visible identifying text in those views. OCR misses are possible. Not a clinical privacy certification.",
+  "pixelReview": {
+    "reviewed": "2026-12-27",
+    "disposition": "Inspected the 11 flagged frames in grayscale, including the edges. No burned-in names, IDs, dates or other text visible. No redaction needed. Only the one-based slice indices are retained.",
+    "cleared": {
+      "volumes/brain/T1.e2a9770a8f.nii.gz": [17, 65, 101, 105, 109, 113, 117],
+      "volumes/brain/T2.8805d1b7ef.nii.gz": [40],
+      "volumes/thorax/ct.0fd9707726.nii.gz": [151],
+      "cases/glioma/t1_c.2e83be9f55.nii.gz": [70, 74]
+    }
+  },
+  "releases": [
+    {
+      "id": "ts2",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/10047292",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "effusions",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/20272295",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "cerebra",
+      "license": "CC0 1.0",
+      "url": "https://doi.gin.g-node.org/10.12751/g-node.be5e62/",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0"
+    },
+    {
+      "id": "isles",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/7960856",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "warsaw",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/22205631",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "suman",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/5510650",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "cptac",
+      "license": "CC BY 4.0",
+      "url": "https://www.cancerimagingarchive.net/collection/cptac-pda/",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "mni-t2",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/15470657",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "fx-film",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Mediale_Schenkelhalsfraktur_links_83W_-_CR_ap_-_001.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "oa-film",
+      "license": "CC0 1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Severe_(T%C3%B6nnis_grade_3)_osteoarthritis_of_the_hip.jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "ap-film",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_the_pelvis_of_an_18_year_old_male_-_case_3_-_anteroposterior.jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+  ],
+  "files": {
+    "abdomen": {
+      "study": "s0193",
+      "type": "volume",
+      "manifestSha256": "7a804c77e7631b2c5362e4bdde6fbdd58549fa367b6704b305ce7ae9a5952441"
+    },
+    "brain": {
+      "study": "ICBM152-2009c-sym",
+      "type": "volume",
+      "manifestSha256": "90b4ab2cf7bf5386c52deccdf92883343e073e93508302d92b93fb569b8d91b8"
+    },
+    "pericardial": {
+      "study": "4aNzm3bJxzZGwh1O",
+      "type": "volume",
+      "manifestSha256": "a1f6f5a29123525c54b3a0e74c9e27ae8e1b3bbe0fff65aeded1552e0bf06fc0"
+    },
+    "pleural": {
+      "study": "2zHKMjiC9JcwK4Fc",
+      "type": "volume",
+      "manifestSha256": "202c41e067ed560fe0bc4f23d0dee809717d71861334ab1347b5fefe0616db7a"
+    },
+    "renal": {
+      "study": "s0150",
+      "type": "volume",
+      "manifestSha256": "94a09276764ee507bdb0bb5a69191879d846401755d8a4ba0c14c12c4e0aef69"
+    },
+    "thorax": {
+      "study": "s0372",
+      "type": "volume",
+      "manifestSha256": "3c9b26756a86ca7b03bdc0dcd28e9bdc7da58db2be7927448dae353fd861227f"
+    },
+    "cox": {
+      "study": "s0193",
+      "type": "illustrative-model",
+      "manifestSha256": "355a0bf9949997d88cc67e84757f3b2992e684f21d0b880743c1f08ac10a41c9"
+    },
+    "glioma": {
+      "study": "127",
+      "type": "volume",
+      "manifestSha256": "9ad59c5354427817311722c0e65549c6234c89613c2713632c9aa240ec9d74b4"
+    },
+    "neck": {
+      "study": "s0193",
+      "type": "illustrative-model",
+      "manifestSha256": "de8ca568bb580375799b88db5b49366e6eb1e8e8577f0afb3d52d532873cfeda"
+    },
+    "pdac": {
+      "study": "C3N_00249",
+      "type": "volume",
+      "manifestSha256": "1608487b586277af3f81a5b9cdd6c2b557abb2a7647ee96bbc17d58656587514"
+    },
+    "stroke": {
+      "study": "sub-strokecase0102",
+      "type": "volume",
+      "manifestSha256": "d8c2b73c5a29d44c4f1ecc28f0a22bcfe49d0f0472b5013e033a322177e7299f"
+    },
+    "xray/cox": {
+      "type": "still",
+      "sha256": "fd8cb2108dcbdb5291571a0e914e9ab2325aa60fc47396c9778064b2549d0aa5"
+    },
+    "xray/neck": {
+      "type": "still",
+      "sha256": "81ad96026bccc24c577f6da009be08ddae4f3a814df3b82f158323699e0d4985"
+    },
+    "xray/normal-ap": {
+      "type": "still",
+      "sha256": "e5e444b4cbff70320e85f95b7899cc3c3715dc61da8dbbedfcaa3d8a891d72b6"
+    },
+    "xray/normal-hip": {
+      "type": "still",
+      "sha256": "7477f0462bb63aaa1315c5c6e8389dbab0c19a946f0b0e3ae341cea776e9adf9"
+    }
+  }
+}

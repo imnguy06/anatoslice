@@ -1,0 +1,54 @@
+{
+  "root": "http://127.0.0.1:4173/anatoslice/",
+  "dataset": "stroke",
+  "area": "pathology",
+  "modality": "MRI ADC",
+  "mode": "native",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "browser": "159.0.8154.6",
+  "measuredUTC": "2026-12-27T03:53:20.726Z",
+  "homeToFullMs": 1822,
+  "renderer": "CPU depth + Canvas 2D",
+  "switchToFullMs": 2216,
+  "wheel": {
+    "synchronizedUpdates": 80,
+    "slicesPerUpdate": 1,
+    "commitMs": {
+      "median": 8.2,
+      "p95": 10.8,
+      "max": 11.6,
+      "atLeast50ms": 0
+    },
+    "throughNextRafMs": {
+      "median": 16.5,
+      "p95": 17.9,
+      "max": 28.3,
+      "atLeast50ms": 0
+    },
+    "updatesPerSecond": 60.85,
+    "minIndex": 49,
+    "maxIndex": 69
+  },
+  "drag": {
+    "synchronizedUpdates": 80,
+    "slicesPerUpdate": 1,
+    "commitMs": {
+      "median": 9.4,
+      "p95": 11.6,
+      "max": 60.6,
+      "atLeast50ms": 1
+    },
+    "throughNextRafMs": {
+      "median": 16.6,
+      "p95": 17.4,
+      "max": 62.8,
+      "atLeast50ms": 1
+    },
+    "updatesPerSecond": 56.91,
+    "minIndex": 49,
+    "maxIndex": 69
+  }
+}

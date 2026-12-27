@@ -1,0 +1,1076 @@
+[
+  {
+    "id": "stroke",
+    "name": {
+      "vi": "Nhồi máu não",
+      "en": "Cerebral infarction",
+      "latin": "Infarctus cerebri"
+    },
+    "system": "neuro",
+    "dataset": "brain",
+    "region": {
+      "vi": "Não",
+      "en": "Brain"
+    },
+    "group": "nerve",
+    "modality": "MRI",
+    "difficulty": "basic",
+    "dataType": "volume",
+    "manifest": "cases/stroke/manifest.json",
+    "initialPoint": [
+      56,
+      111,
+      49
+    ],
+    "defaultPreset": "DWI",
+    "control": "brain",
+    "controlAnchor": [
+      65,
+      132,
+      101
+    ],
+    "checklist": "diffusion",
+    "lesion": 2,
+    "model": "cases/stroke/mesh.cd628d4ae9.glb",
+    "lesionMesh": "cases/stroke/mesh.cd628d4ae9.glb",
+    "volume": "cases/stroke/dwi.2ebdd0c320.nii.gz",
+    "image": null,
+    "context": {
+      "vi": "Bề mặt não",
+      "en": "Brain surface"
+    },
+    "sourceId": "isles",
+    "study": "sub-strokecase0102",
+    "author": "Hernandez Petzsche, M. R.; de la Rosa, E.; Wiest, R.; Hanning, U.; Wiestler, B.; Kirschke, J. S.",
+    "source": "https://zenodo.org/records/7960856",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "accessed": "2026-12-27",
+    "changes": {
+      "vi": "DWI và ADC tách sọ. Đưa về RAS+, nội suy ảnh, lấy nhãn gần nhất, bỏ đầu tệp nguồn. ADC đổi sang µm²/s. Mesh từ nhãn chuyên gia.",
+      "en": "Skull-stripped DWI and ADC; RAS+ resampling with nearest labels. New headers; ADC in µm²/s. Expert mask to mesh."
+    },
+    "derivativeLicense": "CC BY 4.0",
+    "accuracy": {
+      "vi": "Nhãn ISLES trên lưới DWI và ADC. Viền ngoài 3D lấy từ vùng ảnh đã tách sọ, không phải phân thùy.",
+      "en": "ISLES mask on the DWI and ADC grid. Outer surface derived from skull-stripped signal, not lobar anatomy."
+    },
+    "history": {
+      "vi": "Một phụ nữ 81 tuổi đột ngột mất ngôn ngữ, xệ mặt phải và yếu nửa người phải.",
+      "en": "An 81-year-old woman developed sudden aphasia, right facial droop and right-sided weakness.",
+      "referenceId": [
+        "stroke-history"
+      ]
+    },
+    "signs": {
+      "vi": "Tìm vùng tăng tín hiệu trên DWI. Đổi sang ADC tại cùng điểm: giảm tín hiệu tương ứng ủng hộ hạn chế khuếch tán.",
+      "en": "Look for high DWI signal. Switch to ADC at the same point: matching low signal supports restricted diffusion.",
+      "referenceId": [
+        "stroke-mimics",
+        "stroke-mri"
+      ]
+    },
+    "location": {
+      "vi": "Đối chiếu vùng bất thường với phân bố cấp máu động mạch. Trên phim này, mốc gợi ý nằm bên trái người bệnh.",
+      "en": "Compare the abnormality with an arterial distribution. In this scan, the target landmark is on the patient’s left.",
+      "referenceId": [
+        "stroke-mimics",
+        "isles"
+      ]
+    },
+    "differential": {
+      "vi": "Thay đổi sau cơn động kinh hoặc hạ đường huyết có thể giống đột quỵ. Đối chiếu phân bố và bệnh cảnh.",
+      "en": "Peri-ictal change and hypoglycaemia can mimic stroke. Check the distribution and clinical context.",
+      "referenceId": [
+        "stroke-mimics"
+      ]
+    },
+    "pitfalls": {
+      "vi": "DWI sáng đơn độc có thể do hiệu ứng xuyên sáng T2. DWI âm tính rất sớm cũng không đủ để loại trừ nhồi máu.",
+      "en": "Bright DWI alone can reflect T2 shine-through. A very early negative DWI does not exclude infarction.",
+      "referenceId": [
+        "stroke-mri",
+        "stroke-history"
+      ]
+    },
+    "classification": {
+      "vi": "Bài tập nhận diện tổn thương thiếu máu. Không suy ra thời điểm khởi phát hay căn nguyên từ mặt nạ.",
+      "en": "This exercise identifies ischaemic lesions. The mask does not establish onset or aetiology.",
+      "referenceId": [
+        "isles",
+        "stroke-mimics"
+      ]
+    },
+    "distractors": [
+      {
+        "vi": "Thay đổi sau cơn động kinh",
+        "en": "Peri-ictal change"
+      },
+      {
+        "vi": "Tổn thương do hạ đường huyết",
+        "en": "Hypoglycaemic injury"
+      },
+      {
+        "vi": "U thần kinh đệm lan tỏa",
+        "en": "Diffuse glioma"
+      }
+    ],
+    "historyType": "separate",
+    "referenceId": [
+      "isles",
+      "icd-vn",
+      "glioma-guide",
+      "icd-la",
+      "stroke-history",
+      "stroke-mimics",
+      "stroke-mri",
+      "cerebra",
+      "icbm"
+    ],
+    "readPoint": [
+      83,
+      86,
+      40
+    ],
+    "sequences": {
+      "DWI": "cases/stroke/dwi.2ebdd0c320.nii.gz",
+      "ADC": "cases/stroke/adc.b41901227f.nii.gz"
+    }
+  },
+  {
+    "id": "glioma",
+    "name": {
+      "vi": "U thần kinh đệm lan tỏa",
+      "en": "Diffuse glioma",
+      "latin": "Glioma"
+    },
+    "system": "neuro",
+    "dataset": "brain",
+    "region": {
+      "vi": "Não",
+      "en": "Brain"
+    },
+    "group": "nerve",
+    "modality": "MRI",
+    "difficulty": "advanced",
+    "dataType": "volume",
+    "manifest": "cases/glioma/manifest.json",
+    "initialPoint": [
+      104,
+      87,
+      113
+    ],
+    "defaultPreset": "T1+C",
+    "control": "brain",
+    "controlAnchor": [
+      125,
+      112,
+      123
+    ],
+    "checklist": "tumour",
+    "lesion": 2,
+    "model": "cases/glioma/mesh.409202b69c.glb",
+    "lesionMesh": "cases/glioma/mesh.409202b69c.glb",
+    "volume": "cases/glioma/t1_c.2e83be9f55.nii.gz",
+    "image": null,
+    "context": {
+      "vi": "Bề mặt não",
+      "en": "Brain surface"
+    },
+    "sourceId": "warsaw",
+    "study": "127",
+    "author": "Bartnik, K.; Węgrzyn, P.; Maj, E.; Tsevegmed, B.; Piwko, K.; Wojtczak, Z.; Sterlinski, I.; Kaczmarek, W.; Kunert, P.; Koczyk, K.; Machnicki, M.; Stokłosa, T.; Grajkowska, W.; Calabrese, E.; Guilherme de Almeida, J.; Calado, A.; Papanikolaou, N.; Biecek, P.",
+    "source": "https://zenodo.org/records/22205631",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "accessed": "2026-12-27",
+    "changes": {
+      "vi": "T1 sau tiêm và FLAIR trước mổ, cùng lưới. Bỏ đầu tệp, cắt nền, dựng mesh từ nhãn 1 và 3.",
+      "en": "Preoperative co-gridded postcontrast T1 and FLAIR. Headers replaced, background cropped, mesh from labels 1 and 3."
+    },
+    "derivativeLicense": "CC BY 4.0",
+    "historyType": "cohort",
+    "accuracy": {
+      "vi": "Màu nhấn gồm lõi hoại tử và phần u ngấm thuốc, không bao gồm toàn bộ vùng bất thường trên FLAIR. Bề mặt não chỉ để định hướng.",
+      "en": "Highlight includes necrotic core and enhancing tumour, not the entire FLAIR abnormality. Brain surface for orientation only."
+    },
+    "history": {
+      "vi": "Động kinh mới xuất hiện, đau đầu hoặc thiếu sót thần kinh khu trú là những lý do đi khám được mô tả ở người lớn có u thần kinh đệm.",
+      "en": "New seizures, headache or a focal neurological deficit are reported presentations in adults with glioma.",
+      "referenceId": [
+        "glioma-guide",
+        "glioma-clinic"
+      ]
+    },
+    "signs": {
+      "vi": "Theo viền ngấm thuốc trên T1 sau tiêm, rồi chuyển sang FLAIR để xem vùng tăng tín hiệu quanh lõi. Không đồng nhất toàn bộ tín hiệu FLAIR với u.",
+      "en": "Follow the enhancing rim on postcontrast T1. Switch to FLAIR to inspect the surrounding high signal; it does not all represent tumour.",
+      "referenceId": [
+        "glioma-guide",
+        "glioma-mri",
+        "warsaw"
+      ]
+    },
+    "location": {
+      "vi": "Khảo sát hai bán cầu và xác định thùy liên quan. Một số phân nhóm có xu hướng ở thùy trán; mốc ca này ở bán cầu phải.",
+      "en": "Inspect both hemispheres and localise by lobe. Some subtypes favour frontal locations. This target is in the right hemisphere.",
+      "referenceId": [
+        "glioma-clinic",
+        "warsaw"
+      ]
+    },
+    "differential": {
+      "vi": "Cân nhắc di căn, áp xe và lymphoma hệ thần kinh trung ương khi thấy một tổn thương ngấm thuốc.",
+      "en": "Consider metastasis, abscess and CNS lymphoma in an enhancing lesion.",
+      "referenceId": [
+        "glioma-guide"
+      ]
+    },
+    "pitfalls": {
+      "vi": "Ngấm thuốc phản ánh hàng rào máu não bị phá vỡ, không đặc hiệu cho u. Không suy ra phân nhóm phân tử chỉ từ hình ảnh.",
+      "en": "Enhancement reflects blood–brain barrier disruption and is not tumour-specific. MRI alone cannot assign a molecular subtype.",
+      "referenceId": [
+        "glioma-mri",
+        "glioma-who"
+      ]
+    },
+    "classification": {
+      "vi": "WHO CNS5 phân biệt u sao bào đột biến IDH, u thần kinh đệm ít nhánh đột biến IDH kèm đồng mất 1p/19q và glioblastoma IDH kiểu hoang dại ở nhóm lan tỏa người lớn. Ca này chỉ hỏi nhóm bệnh.",
+      "en": "Adult-type diffuse gliomas in WHO CNS5 include IDH-mutant astrocytoma, IDH-mutant and 1p/19q-codeleted oligodendroglioma, and IDH-wildtype glioblastoma. Only the broad group is tested.",
+      "referenceId": [
+        "glioma-who",
+        "glioma-guide"
+      ]
+    },
+    "distractors": [
+      {
+        "vi": "Di căn não",
+        "en": "Brain metastasis"
+      },
+      {
+        "vi": "Áp xe não",
+        "en": "Brain abscess"
+      },
+      {
+        "vi": "Lymphoma hệ thần kinh trung ương",
+        "en": "CNS lymphoma"
+      }
+    ],
+    "referenceId": [
+      "warsaw",
+      "icd-vn",
+      "icd-la",
+      "glioma-guide",
+      "glioma-clinic",
+      "glioma-mri",
+      "glioma-who",
+      "cerebra",
+      "icbm"
+    ],
+    "readPoint": [
+      77,
+      85,
+      96
+    ],
+    "sequences": {
+      "T1+C": "cases/glioma/t1_c.2e83be9f55.nii.gz",
+      "FLAIR": "cases/glioma/flair.37fe85e092.nii.gz"
+    }
+  },
+  {
+    "id": "pleural",
+    "name": {
+      "vi": "Tràn dịch màng phổi",
+      "en": "Pleural effusion",
+      "latin": "Effusio pleurae"
+    },
+    "system": "chest",
+    "dataset": "thorax",
+    "region": {
+      "vi": "Khoang màng phổi",
+      "en": "Pleural space"
+    },
+    "group": "resp",
+    "modality": "CT",
+    "difficulty": "basic",
+    "dataType": "volume",
+    "manifest": "volumes/pleural/manifest.json",
+    "initialPoint": [
+      90,
+      42,
+      49
+    ],
+    "defaultPreset": "mediastinum",
+    "control": "thorax",
+    "controlAnchor": [
+      64,
+      48,
+      69
+    ],
+    "checklist": "thoracic",
+    "lesion": 2,
+    "model": "models/pleural/mesh.838a1b9bd7.glb",
+    "lesionMesh": "models/pleural/mesh.838a1b9bd7.glb",
+    "volume": "volumes/pleural/ct.78ca786b69.nii.gz",
+    "image": null,
+    "context": {
+      "vi": "Phổi",
+      "en": "Lungs"
+    },
+    "sourceId": "effusions",
+    "study": "2zHKMjiC9JcwK4Fc",
+    "author": "Wasserthal, J.",
+    "source": "https://zenodo.org/records/20272295",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "accessed": "2026-12-27",
+    "changes": {
+      "vi": "Cắt vùng, đưa về RAS+, bỏ đầu tệp gốc, tạo ảnh xem nhanh. Mesh từ nhãn cùng CT, làm mượt và nén.",
+      "en": "Regional crop, RAS+, new headers, preview. Smoothed and compressed meshes from the same CT masks."
+    },
+    "derivativeLicense": "CC BY 4.0",
+    "accuracy": {
+      "vi": "Nhãn 2 của Dataset315. Cả đường viền CT và mesh dùng cùng mặt nạ dịch màng phổi.",
+      "en": "Dataset315 label 2. The CT outline and mesh share the pleural fluid mask."
+    },
+    "history": {
+      "vi": "Nam 77 tuổi, có bệnh phổi tắc nghẽn mạn tính và tăng huyết áp. Khó thở khi gắng sức tăng dần trong ba tháng.",
+      "en": "A 77-year-old man with COPD and hypertension had three months of progressive breathlessness on exertion.",
+      "referenceId": [
+        "amini"
+      ]
+    },
+    "signs": {
+      "vi": "Trên cửa sổ trung thất, tìm lớp dịch dọc bề mặt phổi. Chuyển sang cửa sổ phổi để theo ranh giới giữa dịch và phổi trên các lát liên tiếp.",
+      "en": "On the mediastinal window, look for fluid along the lung surface. Switch to the lung window and follow the fluid–lung border through consecutive slices.",
+      "referenceId": [
+        "fleischner",
+        "pleural-imaging",
+        "effusions"
+      ]
+    },
+    "location": {
+      "vi": "So sánh hai đáy phổi và các ngách sườn hoành. Dịch khu trú cũng có thể nằm trong rãnh liên thùy.",
+      "en": "Compare the lung bases and costophrenic recesses. Loculated fluid can also lie in a fissure.",
+      "referenceId": [
+        "pleural-imaging",
+        "pleural-hu",
+        "effusions"
+      ]
+    },
+    "differential": {
+      "vi": "Phân biệt với dày màng phổi, mảng màng phổi hoặc khối màng phổi. Theo dõi tính liên tục của bờ trên nhiều lát.",
+      "en": "Distinguish fluid from pleural thickening, plaques or a pleural mass by following the margins across sections.",
+      "referenceId": [
+        "pleural-imaging"
+      ]
+    },
+    "pitfalls": {
+      "vi": "Đậm độ HU của dịch thấm và dịch tiết chồng lấp. Không dùng một phép đo HU để kết luận căn nguyên.",
+      "en": "Transudate and exudate HU values overlap. Do not infer the cause from a single HU measurement.",
+      "referenceId": [
+        "pleural-hu"
+      ]
+    },
+    "classification": {
+      "vi": "Mô tả dịch tự do hay khu trú. Phân biệt dịch thấm và dịch tiết cần kết hợp xét nghiệm dịch.",
+      "en": "Describe free-flowing or loculated fluid. Distinguishing a transudate from an exudate requires fluid analysis.",
+      "referenceId": [
+        "pleural-imaging",
+        "pleural-hu"
+      ]
+    },
+    "distractors": [
+      {
+        "vi": "Dày màng phổi",
+        "en": "Pleural thickening"
+      },
+      {
+        "vi": "Tràn dịch màng ngoài tim",
+        "en": "Pericardial effusion"
+      },
+      {
+        "vi": "Mảng màng phổi",
+        "en": "Pleural plaque"
+      }
+    ],
+    "historyType": "separate",
+    "referenceId": [
+      "effusions",
+      "icd-vn",
+      "pericardium",
+      "icd-la",
+      "amini",
+      "fleischner",
+      "pleural-imaging",
+      "pleural-hu",
+      "ts2"
+    ],
+    "readPoint": [
+      124,
+      104,
+      96
+    ]
+  },
+  {
+    "id": "pericardial",
+    "name": {
+      "vi": "Tràn dịch màng ngoài tim",
+      "en": "Pericardial effusion",
+      "latin": "Exudatio pericardii"
+    },
+    "system": "chest",
+    "dataset": "thorax",
+    "region": {
+      "vi": "Màng ngoài tim",
+      "en": "Pericardium"
+    },
+    "group": "cardiac",
+    "modality": "CT",
+    "difficulty": "intermediate",
+    "dataType": "volume",
+    "manifest": "volumes/pericardial/manifest.json",
+    "initialPoint": [
+      96,
+      147,
+      31
+    ],
+    "defaultPreset": "mediastinum",
+    "control": "thorax",
+    "controlAnchor": [
+      94,
+      135,
+      79
+    ],
+    "checklist": "thoracic",
+    "lesion": 2,
+    "model": "models/pericardial/mesh.3832058e3c.glb",
+    "lesionMesh": "models/pericardial/mesh.3832058e3c.glb",
+    "volume": "volumes/pericardial/ct.d829eed1af.nii.gz",
+    "image": null,
+    "context": {
+      "vi": "Phổi",
+      "en": "Lungs"
+    },
+    "sourceId": "effusions",
+    "study": "4aNzm3bJxzZGwh1O",
+    "author": "Wasserthal, J.",
+    "source": "https://zenodo.org/records/20272295",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "accessed": "2026-12-27",
+    "changes": {
+      "vi": "Cắt vùng, đưa về RAS+, bỏ đầu tệp gốc, tạo ảnh xem nhanh. Mesh từ nhãn cùng CT, làm mượt và nén.",
+      "en": "Regional crop, RAS+, new headers, preview. Smoothed and compressed meshes from the same CT masks."
+    },
+    "derivativeLicense": "CC BY 4.0",
+    "accuracy": {
+      "vi": "Nhãn 3 gốc của Dataset315, đổi thành nhãn 2 nội bộ. Khối định hướng là hai phổi trên cùng CT.",
+      "en": "Original Dataset315 label 3, stored internally as label 2. The lungs provide context from the same scan."
+    },
+    "history": {
+      "vi": "Nam 59 tuổi đang chạy thận nhân tạo. Khó thở tăng dần và xuất hiện ho khan sau lần nhập viện trước đó một tuần.",
+      "en": "A 59-year-old man on hemodialysis returned with progressive dyspnea and a new dry cough one week after a previous admission.",
+      "referenceId": [
+        "sundberg"
+      ]
+    },
+    "signs": {
+      "vi": "Tìm dịch chạy theo đường viền tim trong khoang màng ngoài tim. Cuộn qua các lát trên và dưới để kiểm tra phạm vi.",
+      "en": "Look for fluid conforming to the heart within the pericardial sac. Scroll above and below to check its extent.",
+      "referenceId": [
+        "pericardium",
+        "effusions"
+      ]
+    },
+    "location": {
+      "vi": "Theo bờ tim và các ngách màng ngoài tim quanh gốc mạch lớn. So sánh riêng với khoang màng phổi.",
+      "en": "Trace the cardiac contour and pericardial recesses around the great vessels. Compare separately with the pleural space.",
+      "referenceId": [
+        "recess",
+        "pleural-imaging",
+        "pericardium"
+      ]
+    },
+    "differential": {
+      "vi": "Dịch trong ngách có thể giống hạch hoặc khối trung thất. Xác định nó có liên tục với khoang màng ngoài tim hay không.",
+      "en": "Recess fluid can mimic a lymph node or mediastinal mass. Check continuity with the pericardial space.",
+      "referenceId": [
+        "recess"
+      ]
+    },
+    "pitfalls": {
+      "vi": "Không kết luận chèn ép tim chỉ vì lớp dịch dày trên CT. Cần đánh giá lâm sàng và siêu âm tim.",
+      "en": "A thick layer of fluid on CT alone does not establish tamponade. Clinical assessment and echocardiography are required.",
+      "referenceId": [
+        "esc-pericardial",
+        "pericardium"
+      ]
+    },
+    "classification": {
+      "vi": "Mô tả phân bố vòng quanh tim hay khu trú. Không dùng bề dày đo trên CT này để gán mức độ theo siêu âm.",
+      "en": "Describe circumferential or loculated fluid. Do not use thickness on this CT to assign echocardiographic grades.",
+      "referenceId": [
+        "esc-pericardial",
+        "pericardium"
+      ]
+    },
+    "distractors": [
+      {
+        "vi": "Tràn dịch màng phổi",
+        "en": "Pleural effusion"
+      },
+      {
+        "vi": "Hạch trung thất",
+        "en": "Mediastinal lymph node"
+      },
+      {
+        "vi": "Khối trung thất",
+        "en": "Mediastinal mass"
+      }
+    ],
+    "historyType": "separate",
+    "referenceId": [
+      "effusions",
+      "icd-vn",
+      "icd-la",
+      "sundberg",
+      "pericardium",
+      "recess",
+      "pleural-imaging",
+      "esc-pericardial",
+      "ts2"
+    ],
+    "readPoint": [
+      123,
+      109,
+      92
+    ]
+  },
+  {
+    "id": "renal",
+    "name": {
+      "vi": "Nang thận trái",
+      "en": "Left renal cyst",
+      "latin": "Cystis renis"
+    },
+    "system": "abdomen",
+    "dataset": "abdomen",
+    "region": {
+      "vi": "Thận",
+      "en": "Kidney"
+    },
+    "group": "urinary",
+    "modality": "CT",
+    "difficulty": "basic",
+    "dataType": "volume",
+    "manifest": "volumes/renal/manifest.json",
+    "initialPoint": [
+      50,
+      73,
+      98
+    ],
+    "defaultPreset": "soft",
+    "control": "abdomen",
+    "controlAnchor": [
+      75,
+      85,
+      162
+    ],
+    "checklist": "abdominal",
+    "lesion": 2,
+    "model": "models/renal/mesh.eaa8e07307.glb",
+    "lesionMesh": "models/renal/mesh.eaa8e07307.glb",
+    "volume": "volumes/renal/ct.9c8f13690a.nii.gz",
+    "image": null,
+    "context": {
+      "vi": "Hai thận",
+      "en": "Kidneys"
+    },
+    "sourceId": "ts2",
+    "study": "s0150",
+    "author": "Wasserthal, J.",
+    "source": "https://zenodo.org/records/10047292",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "accessed": "2026-12-27",
+    "changes": {
+      "vi": "Cắt vùng, đưa về RAS+, bỏ đầu tệp gốc, tạo ảnh xem nhanh. Mesh từ nhãn cùng CT, làm mượt và nén.",
+      "en": "Regional crop, RAS+, new headers, preview. Smoothed and compressed meshes from the same CT masks."
+    },
+    "derivativeLicense": "CC BY 4.0",
+    "accuracy": {
+      "vi": "Nhãn kidney_cyst_left của s0150 chỉ định vị nang. Không chứng minh tính chất lành hay ác.",
+      "en": "The s0150 kidney_cyst_left mask localises a cyst only. It does not establish benignity or malignancy."
+    },
+    "history": {
+      "vi": "Trong báo cáo ca, một phụ nữ 34 tuổi thấy đau lưng tăng dần trong sáu tháng, kèm cảm giác đầy bụng. Ca trong bài ở bên phải; hãy xác định bên độc lập trên CT thực hành.",
+      "en": "In the published report, a 34-year-old woman had progressively worsening back pain over six months and abdominal fullness. The reported finding was right-sided. Establish the side independently on this practice CT.",
+      "referenceId": [
+        "kobayashi"
+      ]
+    },
+    "signs": {
+      "vi": "Tìm vùng tròn giảm đậm độ ở bờ thận trái. Khi đánh giá một nang, xem dịch có đồng nhất không và tìm vách, nốt hoặc thành dày.",
+      "en": "Look for a rounded low-attenuation area at the left renal margin. Check homogeneity, septa, nodules and wall thickening.",
+      "referenceId": [
+        "ts2",
+        "renal-review",
+        "bosniak-pitfalls"
+      ]
+    },
+    "location": {
+      "vi": "Theo bờ nhu mô từ cực trên đến cực dưới ở cả hai thận. Đối chiếu chỗ tiếp giáp với nang trên mặt trán.",
+      "en": "Follow the parenchymal margin from upper to lower pole in both kidneys. Check its interface with the cyst on a coronal view.",
+      "referenceId": [
+        "ts2",
+        "renal-review"
+      ]
+    },
+    "differential": {
+      "vi": "Cân nhắc nang xuất huyết, áp xe thận hoặc khối u thận dạng nang nếu hình thái không đơn thuần.",
+      "en": "If the appearance is not simple, consider haemorrhagic cyst, renal abscess or cystic renal neoplasm.",
+      "referenceId": [
+        "renal-review",
+        "bosniak-pitfalls"
+      ]
+    },
+    "pitfalls": {
+      "vi": "Giả ngấm thuốc có thể làm sai nhận định về nang nhỏ. Không so hai vùng khác nhau để đánh giá ngấm thuốc.",
+      "en": "Pseudoenhancement can confound small cysts. Do not compare different regions when assessing enhancement.",
+      "referenceId": [
+        "bosniak-pitfalls"
+      ]
+    },
+    "classification": {
+      "vi": "Bosniak phiên bản 2019 dùng các nhóm I, II, IIF, III và IV. Một chuỗi CT và nhãn phân đoạn không đủ để gán nhóm cho ca này.",
+      "en": "Bosniak v2019 uses I, II, IIF, III and IV. This single CT series and segmentation do not establish a class.",
+      "referenceId": [
+        "bosniak-pitfalls",
+        "renal-review"
+      ]
+    },
+    "distractors": [
+      {
+        "vi": "Áp xe thận",
+        "en": "Renal abscess"
+      },
+      {
+        "vi": "U thận dạng nang",
+        "en": "Cystic renal neoplasm"
+      },
+      {
+        "vi": "Ung thư biểu mô tuyến ống tụy",
+        "en": "Pancreatic ductal adenocarcinoma"
+      }
+    ],
+    "historyType": "separate",
+    "referenceId": [
+      "ts2",
+      "icd-vn",
+      "pdac-ct",
+      "icd-la",
+      "kobayashi",
+      "renal-review",
+      "bosniak-pitfalls"
+    ],
+    "readPoint": [
+      109,
+      99,
+      77
+    ]
+  },
+  {
+    "id": "pdac",
+    "name": {
+      "vi": "Ung thư biểu mô tuyến ống tụy",
+      "en": "Pancreatic ductal adenocarcinoma",
+      "latin": "Adenocarcinoma pancreatis"
+    },
+    "system": "abdomen",
+    "dataset": "abdomen",
+    "region": {
+      "vi": "Tụy",
+      "en": "Pancreas"
+    },
+    "group": "digest",
+    "modality": "CT",
+    "difficulty": "advanced",
+    "dataType": "volume",
+    "manifest": "cases/pdac/manifest.json",
+    "initialPoint": [
+      144,
+      225,
+      61
+    ],
+    "defaultPreset": "soft",
+    "control": "abdomen",
+    "controlAnchor": [
+      120,
+      108,
+      177
+    ],
+    "checklist": "abdominal",
+    "lesion": 2,
+    "model": "cases/pdac/mesh.81d7302209.glb",
+    "lesionMesh": "cases/pdac/mesh.81d7302209.glb",
+    "volume": "cases/pdac/ct.34e2c5a23b.nii.gz",
+    "image": null,
+    "context": {
+      "vi": "Tụy",
+      "en": "Pancreas"
+    },
+    "sourceId": "suman",
+    "study": "C3N_00249",
+    "author": "Suman, G.; Patra, A.; Korfiatis, P.; Majumder, S.; Chari, S.; Truty, M.; Fletcher, J.; Goenka, A.",
+    "source": "https://zenodo.org/records/5510650",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "accessed": "2026-12-27",
+    "changes": {
+      "vi": "CT thì tĩnh mạch cửa và hai nhãn chung lưới, cắt nền, thay đầu tệp, đưa về RAS+, dựng mesh tụy và u.",
+      "en": "Portal venous CT with two co-gridded labels. Background crop, fresh headers, RAS+, pancreas and tumour meshes."
+    },
+    "derivativeLicense": "CC BY 4.0",
+    "accuracy": {
+      "vi": "Phim CPTAC-PDA, nhãn tụy và u của Suman và cộng sự. Mesh không mô tả ranh giới vi thể.",
+      "en": "CPTAC-PDA scan, pancreas and tumour masks by Suman et al. Mesh does not depict microscopic margins."
+    },
+    "history": {
+      "vi": "Nam 59 tuổi đang điều trị đái tháo đường típ 2. Trong hai tháng, người bệnh sụt cân ngoài ý muốn, ăn kém và mệt.",
+      "en": "A 59-year-old man with type 2 diabetes reported two months of unintentional weight loss, poor appetite and fatigue.",
+      "referenceId": [
+        "pdac-history"
+      ]
+    },
+    "signs": {
+      "vi": "Tìm vùng ít ngấm thuốc hơn nhu mô tụy. Lần theo ống tụy chính để nhận ra chỗ thay đổi khẩu kính đột ngột và giãn về phía thượng lưu.",
+      "en": "Look for lower enhancement than adjacent pancreas. Follow the main duct for an abrupt calibre change and upstream dilatation.",
+      "referenceId": [
+        "pdac-mimics",
+        "pdac-ct"
+      ]
+    },
+    "location": {
+      "vi": "Khảo sát từ đầu, mỏm móc đến thân và đuôi. Hồ sơ ca C3N_00249 ghi u ở thân tụy và giãn ống tụy chính.",
+      "en": "Inspect the head, uncinate process, body and tail. C3N_00249 is documented as a body lesion with main duct dilatation.",
+      "referenceId": [
+        "suman",
+        "pdac-ct"
+      ]
+    },
+    "differential": {
+      "vi": "Viêm tụy tự miễn khu trú, u thần kinh nội tiết độ cao và di căn tụy có thể có hình ảnh tương tự.",
+      "en": "Focal autoimmune pancreatitis, high-grade neuroendocrine tumour and pancreatic metastasis can mimic this appearance.",
+      "referenceId": [
+        "pdac-mimics"
+      ]
+    },
+    "pitfalls": {
+      "vi": "U nhỏ có thể đồng đậm độ với nhu mô. Tìm dấu gián tiếp ở ống tụy thay vì chỉ nhìn vào vùng giảm đậm độ.",
+      "en": "Small tumours may be isoattenuating. Look for indirect ductal signs rather than relying only on a dark mass.",
+      "referenceId": [
+        "pdac-ct"
+      ]
+    },
+    "classification": {
+      "vi": "Đánh giá khả năng cắt bỏ cần xem liên quan mạch máu và lan tràn. Bài tập một thì này không dùng để xếp giai đoạn.",
+      "en": "Resectability assessment considers vascular involvement and spread. This single-phase exercise is not for staging.",
+      "referenceId": [
+        "pdac-ct"
+      ]
+    },
+    "distractors": [
+      {
+        "vi": "Viêm tụy tự miễn khu trú",
+        "en": "Focal autoimmune pancreatitis"
+      },
+      {
+        "vi": "Di căn tụy",
+        "en": "Pancreatic metastasis"
+      },
+      {
+        "vi": "U thần kinh nội tiết tụy độ cao",
+        "en": "High-grade pancreatic neuroendocrine tumour"
+      }
+    ],
+    "additionalSource": "cptac",
+    "historyType": "separate",
+    "referenceId": [
+      "suman",
+      "cptac",
+      "icd-vn",
+      "icd-la",
+      "pdac-history",
+      "pdac-mimics",
+      "pdac-ct",
+      "ts2"
+    ],
+    "readPoint": [
+      185,
+      191,
+      41
+    ]
+  },
+  {
+    "id": "neck",
+    "name": {
+      "vi": "Gãy cổ xương đùi",
+      "en": "Femoral neck fracture",
+      "latin": "Fractura colli femoris"
+    },
+    "system": "msk",
+    "dataset": "abdomen",
+    "region": {
+      "vi": "Háng trái",
+      "en": "Left hip"
+    },
+    "group": "bone",
+    "modality": "X-ray",
+    "difficulty": "intermediate",
+    "dataType": "still",
+    "manifest": "cases/neck/manifest.json",
+    "initialPoint": null,
+    "defaultPreset": "auto",
+    "control": "normal-ap",
+    "controlAnchor": null,
+    "checklist": "pelvic",
+    "lesion": 2,
+    "model": "cases/neck/mesh.1521cbb810.glb",
+    "lesionMesh": null,
+    "volume": null,
+    "image": "cases/xray/neck.81ad96026b.webp",
+    "context": {
+      "vi": "Háng trái",
+      "en": "Left hip"
+    },
+    "sourceId": "fx-film",
+    "study": "98752965",
+    "author": "Hellerhoff",
+    "source": "https://commons.wikimedia.org/wiki/File:Mediale_Schenkelhalsfraktur_links_83W_-_CR_ap_-_001.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "accessed": "2026-12-27",
+    "changes": {
+      "vi": "Bỏ siêu dữ liệu, chuyển xám và lưu WebP không mất dữ liệu. Vùng gợi ý là lớp riêng. Bản phái sinh: CC BY-SA 4.0.",
+      "en": "Metadata stripped, grayscale, lossless WebP. Hint is a separate layer. Adaptation: CC BY-SA 4.0."
+    },
+    "derivativeLicense": "CC BY-SA 4.0",
+    "modelCredit": "hip-model",
+    "zone": [
+      0.846,
+      0.536,
+      0.066,
+      0.078,
+      -22
+    ],
+    "accuracy": {
+      "vi": "Vị trí minh họa, không phải đo đạc. Mô hình dựa trên CT khác người.",
+      "en": "Illustrative location, not a measurement. Model derived from a different person’s CT."
+    },
+    "history": {
+      "vi": "Nam 72 tuổi đau háng trái và lưng dưới sau ngã. Ban đầu tổn thương bị bỏ sót.",
+      "en": "A 72-year-old man presented with left hip and low back pain after a fall. The injury was initially missed.",
+      "referenceId": [
+        "neck-history"
+      ]
+    },
+    "signs": {
+      "vi": "So sánh bờ vỏ xương hai cổ đùi và đường cong Shenton. Tìm vị trí gián đoạn giữa chỏm và vùng mấu chuyển.",
+      "en": "Compare both femoral neck cortices and Shenton arcs. Look for interruption between the head and trochanteric region.",
+      "referenceId": [
+        "pelvis-lines",
+        "garden",
+        "fx-film"
+      ]
+    },
+    "location": {
+      "vi": "Vùng cần tìm là cổ xương đùi trái, ngay dưới chỏm. Đối chiếu với bên còn lại trên phim chậu thẳng.",
+      "en": "Look at the left femoral neck below the head. Compare it with the opposite side on the AP pelvis.",
+      "referenceId": [
+        "fx-film",
+        "garden",
+        "hip-xray"
+      ]
+    },
+    "differential": {
+      "vi": "Đường Shenton mất liên tục cũng có thể gặp trong loạn sản háng. Xem bờ xương trước khi kết luận.",
+      "en": "A disrupted Shenton arc can also occur with hip dysplasia. Check the cortical outline before deciding.",
+      "referenceId": [
+        "pelvis-lines"
+      ]
+    },
+    "pitfalls": {
+      "vi": "Gãy ít di lệch dễ bị bỏ sót trên phim thẳng. Không loại trừ tổn thương chỉ vì chưa thấy đường gãy rõ.",
+      "en": "A minimally displaced fracture may be occult on the AP view. An inconspicuous fracture line does not exclude injury.",
+      "referenceId": [
+        "neck-history",
+        "garden"
+      ]
+    },
+    "classification": {
+      "vi": "Garden I: gãy không hoàn toàn, cài dạng vẹo ngoài. II: hoàn toàn, không di lệch. III: di lệch một phần. IV: di lệch hoàn toàn. Không chấm phân độ trên ảnh này.",
+      "en": "Garden I: incomplete, valgus impacted. II: complete, nondisplaced. III: partially displaced. IV: fully displaced. This image is not used for grading.",
+      "referenceId": [
+        "garden"
+      ]
+    },
+    "distractors": [
+      {
+        "vi": "Loạn sản khớp háng",
+        "en": "Hip dysplasia"
+      },
+      {
+        "vi": "Thoái hóa khớp háng",
+        "en": "Hip osteoarthritis"
+      },
+      {
+        "vi": "Hoại tử chỏm xương đùi",
+        "en": "Femoral head osteonecrosis"
+      }
+    ],
+    "historyType": "separate",
+    "referenceId": [
+      "fx-film",
+      "icd-vn",
+      "hip-review",
+      "icd-la",
+      "neck-history",
+      "pelvis-lines",
+      "garden",
+      "hip-xray",
+      "ap-film",
+      "ts2"
+    ]
+  },
+  {
+    "id": "cox",
+    "name": {
+      "vi": "Thoái hóa khớp háng",
+      "en": "Hip osteoarthritis",
+      "latin": "Coxarthrosis"
+    },
+    "system": "msk",
+    "dataset": "abdomen",
+    "region": {
+      "vi": "Háng trái",
+      "en": "Left hip"
+    },
+    "group": "bone",
+    "modality": "X-ray",
+    "difficulty": "basic",
+    "dataType": "still",
+    "manifest": "cases/cox/manifest.json",
+    "initialPoint": null,
+    "defaultPreset": "auto",
+    "control": "normal-hip",
+    "controlAnchor": null,
+    "checklist": "pelvic",
+    "lesion": 2,
+    "model": "cases/cox/mesh.d5d01f0e82.glb",
+    "lesionMesh": null,
+    "volume": null,
+    "image": "cases/xray/cox.fd8cb2108d.webp",
+    "context": {
+      "vi": "Háng trái",
+      "en": "Left hip"
+    },
+    "sourceId": "oa-film",
+    "study": "57548679",
+    "author": "Häggström, M.",
+    "source": "https://commons.wikimedia.org/wiki/File:Severe_(T%C3%B6nnis_grade_3)_osteoarthritis_of_the_hip.jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "accessed": "2026-12-27",
+    "changes": {
+      "vi": "Bỏ siêu dữ liệu, chuyển xám, nén WebP không mất dữ liệu. Vùng gợi ý là lớp riêng.",
+      "en": "Metadata stripped, grayscale, lossless WebP. Hint is a separate overlay."
+    },
+    "derivativeLicense": "CC0 1.0",
+    "modelCredit": "hip-model",
+    "zone": [
+      0.504,
+      0.265,
+      0.295,
+      0.145,
+      -7
+    ],
+    "historyType": "same",
+    "accuracy": {
+      "vi": "Vị trí minh họa, không phải đo đạc. Vùng màu mô tả mặt khớp, không phải tổn thương đã phân đoạn.",
+      "en": "Illustrative location, not a measurement. The shaded articular region is not a segmentation."
+    },
+    "history": {
+      "vi": "Nam 65 tuổi đau khi vận động khớp háng trái.",
+      "en": "A 65-year-old man had pain on movement of the left hip.",
+      "referenceId": [
+        "oa-film"
+      ]
+    },
+    "signs": {
+      "vi": "Tìm hẹp khe khớp, đặc xương dưới sụn và gai xương ở rìa chỏm hoặc ổ cối.",
+      "en": "Look for joint space narrowing, subchondral sclerosis and osteophytes around the femoral head or acetabulum.",
+      "referenceId": [
+        "hip-review",
+        "hip-primer",
+        "oa-film"
+      ]
+    },
+    "location": {
+      "vi": "Theo cung chịu lực phía trên của ổ cối và bờ chỏm. Đánh giá cả phần ngoài của khe khớp.",
+      "en": "Trace the superior weight-bearing acetabular roof and femoral head margin. Include the lateral joint space.",
+      "referenceId": [
+        "hip-review",
+        "hip-xray"
+      ]
+    },
+    "differential": {
+      "vi": "Cân nhắc hoại tử chỏm và bệnh khớp viêm. Loạn sản háng cũng có thể đi kèm thoái hóa thứ phát.",
+      "en": "Consider femoral head osteonecrosis and inflammatory arthropathy. Dysplasia may accompany secondary osteoarthritis.",
+      "referenceId": [
+        "hip-review",
+        "hip-primer"
+      ]
+    },
+    "pitfalls": {
+      "vi": "Khe khớp có thể còn gần bình thường trên một tư thế. Mức độ biến đổi trên phim không luôn tương ứng với triệu chứng.",
+      "en": "The joint space may look nearly normal on one view. Radiographic changes and symptoms do not always match.",
+      "referenceId": [
+        "hip-review",
+        "hip-primer"
+      ]
+    },
+    "classification": {
+      "vi": "Nguồn ảnh mô tả Tönnis độ 3. Đây là phân độ do tác giả ảnh cung cấp, không phải kết quả đo của ứng dụng.",
+      "en": "The image contributor reports Tönnis grade 3. This is the source description, not an app measurement.",
+      "referenceId": [
+        "oa-film"
+      ]
+    },
+    "distractors": [
+      {
+        "vi": "Hoại tử chỏm xương đùi",
+        "en": "Femoral head osteonecrosis"
+      },
+      {
+        "vi": "Gãy cổ xương đùi",
+        "en": "Femoral neck fracture"
+      },
+      {
+        "vi": "Bệnh khớp viêm",
+        "en": "Inflammatory arthropathy"
+      }
+    ],
+    "referenceId": [
+      "oa-film",
+      "icd-vn",
+      "garden",
+      "icd-la",
+      "hip-review",
+      "hip-primer",
+      "hip-xray",
+      "ap-film",
+      "ts2"
+    ]
+  }
+]

@@ -37,9 +37,9 @@
   {
     "id": "mri",
     "title": { "vi": "Tín hiệu MRI T1 và T2", "en": "T1 and T2 MRI signal" },
-    "referenceId": ["icbm", "cerebra", "cerebra-paper", "mr-signal"],
-    "vi": "Ảnh trung bình ICBM 2009c, không phải phim cá nhân. Dịch não tủy thường tối trên T1, sáng trên T2. Tín hiệu hiển thị theo đơn vị tương đối, không phải HU.",
-    "en": "ICBM 2009c population average, not an individual scan. CSF is usually dark on T1 and bright on T2. Signal is in arbitrary units, not HU."
+    "referenceId": ["icbm", "cerebra", "cerebra-paper", "mr-signal", "mni-t2"],
+    "vi": "Mẫu trung bình ICBM: T1 và nhãn 2009c, T2 tách sọ 2009a đưa về cùng lưới MNI. Bờ não có thể khác nhau. Dịch não tủy thường tối trên T1, sáng trên T2. Tín hiệu tương đối, không phải HU.",
+    "en": "ICBM population templates: 2009c T1 and labels; skull-stripped 2009a T2 resampled to the same MNI grid. Brain margins can differ. CSF is usually dark on T1 and bright on T2. Arbitrary units, not HU."
   },
   {
     "id": "drr",

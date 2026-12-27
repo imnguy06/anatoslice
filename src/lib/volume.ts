@@ -25,6 +25,7 @@ export type Volume = Grid & {
 }
 export const intensity = (v: Volume, n: number) =>
   v.signalScale ? (n * v.signalScale).toFixed(2) : v.hu ? String(Math.round(n)) : String(Number(n.toFixed(3)))
+export const units = (v: Volume) => (v.hu ? 'HU' : v.modality === 'MRI ADC' ? 'µm²/s' : 'a.u.')
 export function sameGrid(a: Grid, b: Grid) {
   return a.dims.every((n, k) => b.dims[k] === n && Math.abs(a.spacing[k] - b.spacing[k]) < 0.0001)
 }
@@ -126,7 +127,10 @@ export async function openAtlas(
   let loaded = 0
   const mr = m.sequences
   if (!!mr !== (d.modality === 'MRI')) throw Error('Modality mismatch')
-  const files = mr ? [mr.T1.preview, mr.T2.preview] : [m.preview!]
+  const ids = Object.keys(mr ?? {})
+  if (mr && (ids.length !== 2 || !ids.includes(d.defaultPreset))) throw Error('Missing sequence')
+  if (Boolean(m.illustration) !== (d.modality === 'X-ray')) throw Error('Invalid study type')
+  const files = mr ? ids.map((k) => mr[k].preview) : m.illustration ? [] : [m.preview!]
   const bytes = m.model.bytes + m.labels.bytes + files.reduce((n, f) => n + f.bytes, 0)
   const tick = (n: number) => {
     loaded += n
@@ -138,7 +142,10 @@ export async function openAtlas(
     download(m.model, signal, tick),
   ])
   const labels = new Uint8Array(mask, 352)
-  const [image, other] = images
+  // For stills this grid belongs solely to the teaching model. There is no
+  // synthetic scan to scroll, sample or measure on a single radiograph.
+  const image = images[0] ?? { dims: m.dims, spacing: m.spacing, values: new Int16Array(0) }
+  const other = images[1]
   if (
     labels.length !== m.dims.reduce((a, b) => a * b, 1) ||
     (other && !sameGrid(image, other)) ||
@@ -152,28 +159,28 @@ export async function openAtlas(
     labels,
     image,
     model,
-    quality: 'low',
+    quality: m.illustration ? 'full' : 'low',
     modality: d.modality,
     hu: d.modality === 'CT',
     key: m.id,
   }
   if (!mr) return common
-  const sequence = (id: 'T1' | 'T2', source: SourceVolume): Volume => ({
+  const sequence = (id: string, source: SourceVolume): Volume => ({
     ...common,
     image: source,
     modality: 'MRI ' + id,
     signalScale: mr[id].signalScale,
     window: { ww: mr[id].width, wl: mr[id].level, presetId: id },
   })
-  const t1 = sequence('T1', image),
-    t2 = sequence('T2', other)
-  return d.defaultPreset === 'T2' ? { ...t2, partner: t1 } : { ...t1, partner: t2 }
+  const first = sequence(ids[0], image),
+    second = sequence(ids[1], other)
+  return d.defaultPreset === ids[1] ? { ...second, partner: first } : { ...first, partner: second }
 }
 export async function upgrade(v: Volume, signal: AbortSignal, tick: (p: number) => void): Promise<Volume> {
   const m = v.meta!
+  if (m.illustration) return v
   let n = 0
-  const file = (volume: Volume) =>
-    m.sequences ? m.sequences[volume.window!.presetId as 'T1' | 'T2'].image : m.ct!
+  const file = (volume: Volume) => (m.sequences ? m.sequences[volume.window!.presetId].image : m.ct!)
   const size = file(v).bytes + (v.partner ? file(v.partner).bytes : 0)
   const load = async (vol: Volume): Promise<Volume> => {
     const image = await nifti(

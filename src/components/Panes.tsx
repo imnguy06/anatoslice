@@ -1,11 +1,13 @@
 import { lazy, Suspense, useState, Component } from 'react'
 import type { ReactNode, PointerEvent, CSSProperties } from 'react'
-import { activeVolume, change, useStudy, useText } from '../stores/study'
+import { activeVolume, change, useStudy, useText, isBlind } from '../stores/study'
 import { axes, clamp } from '../lib/space'
 import type { Axis } from '../lib/space'
 import type { Volume } from '../lib/volume'
 import SliceViewer from './SliceViewer'
 import Radiograph from './Radiograph'
+import ImageCredit from './pathology/ImageCredit'
+import CompareSplit from './pathology/CompareSplit'
 const Viewer3D = lazy(() => import('./Viewer3D'))
 
 class SafeViewer extends Component<{ children: ReactNode }, { error: boolean }> {
@@ -87,9 +89,21 @@ export default function Panes({ v }: { v: Volume }) {
   const mpr = layout === 'mpr'
   const first = useStudy((s) => activeVolume(s))!
   const second = useStudy((s) => activeVolume(s, true))!
-  const ref = useStudy((s) => (s.mode === 'cases' && s.caseReady ? s.referenceVolume : undefined))
-  const normal: string[] =
-    layout === 'projection'
+  const path = useStudy((s) => s.mode === 'pathology'),
+    split = useStudy((s) => s.pathSplit),
+    blind = useStudy(isBlind)
+  const ref = useStudy((s) =>
+    (s.mode === 'cases' && s.caseReady) || (s.mode === 'pathology' && s.pathSplit)
+      ? s.referenceVolume
+      : undefined,
+  )
+  const normal: string[] = path
+    ? split
+      ? ['slice', 'reference']
+      : blind
+        ? ['slice']
+        : ['3d', 'slice']
+    : layout === 'projection'
       ? v.model
         ? ['3d', 'projection']
         : ['projection']
@@ -104,7 +118,7 @@ export default function Panes({ v }: { v: Volume }) {
           : mpr
             ? [...axes]
             : ['slice']
-  const triplet = !!ref && layout === 'pair'
+  const triplet = !path && !!ref && layout === 'pair'
   const keys = order.length === normal.length && normal.every((x) => order.includes(x)) ? order : normal
   const [x, setX] = useState(50),
     [y, setY] = useState(50)
@@ -143,6 +157,8 @@ export default function Panes({ v }: { v: Volume }) {
               <Suspense fallback={<div className="skeleton" />}>
                 <Viewer3D key={v.key} v={v} />
               </Suspense>
+            ) : path && (v.meta?.illustration || k === 'reference') ? (
+              <CompareSplit name={k} v={k === 'reference' ? (ref ?? v) : v} axis={axis} />
             ) : (
               <SliceViewer
                 v={k === 'reference' ? ref! : k === 'match' ? second : first}
@@ -151,6 +167,7 @@ export default function Panes({ v }: { v: Volume }) {
               />
             )}
           </SafeViewer>
+          <ImageCredit name={k} v={k === 'reference' ? (ref ?? v) : k === 'match' ? second : first} />
         </div>
       ))}
       {!max && normal.length > 1 && (

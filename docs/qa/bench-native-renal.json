@@ -1,0 +1,54 @@
+{
+  "root": "http://127.0.0.1:4173/anatoslice/",
+  "dataset": "renal",
+  "area": "pathology",
+  "modality": "CT",
+  "mode": "native",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "browser": "159.0.8154.6",
+  "measuredUTC": "2026-12-27T03:54:01.518Z",
+  "homeToFullMs": 1811,
+  "renderer": "CPU depth + Canvas 2D",
+  "switchToFullMs": 2134,
+  "wheel": {
+    "synchronizedUpdates": 80,
+    "slicesPerUpdate": 1,
+    "commitMs": {
+      "median": 6.7,
+      "p95": 7.2,
+      "max": 7.8,
+      "atLeast50ms": 0
+    },
+    "throughNextRafMs": {
+      "median": 16.6,
+      "p95": 16.7,
+      "max": 17.3,
+      "atLeast50ms": 0
+    },
+    "updatesPerSecond": 60.23,
+    "minIndex": 98,
+    "maxIndex": 118
+  },
+  "drag": {
+    "synchronizedUpdates": 80,
+    "slicesPerUpdate": 1,
+    "commitMs": {
+      "median": 8.9,
+      "p95": 23.4,
+      "max": 24.3,
+      "atLeast50ms": 0
+    },
+    "throughNextRafMs": {
+      "median": 16.6,
+      "p95": 33.2,
+      "max": 33.4,
+      "atLeast50ms": 0
+    },
+    "updatesPerSecond": 56.63,
+    "minIndex": 98,
+    "maxIndex": 118
+  }
+}

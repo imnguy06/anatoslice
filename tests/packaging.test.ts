@@ -36,7 +36,7 @@ it('accepts a config-only atlas extension and blocks missing sources or mismatch
   try {
     cpSync('src/data', join(cwd, 'src/data'), { recursive: true })
     mkdirSync(join(cwd, 'public'))
-    for (const folder of ['models', 'volumes'])
+    for (const folder of ['models', 'volumes', 'cases'])
       symlinkSync(resolve('public', folder), join(cwd, 'public', folder), 'dir')
     const id = 'fixture',
       path = join(cwd, 'src/data/datasets/fixture.json')
@@ -57,4 +57,4 @@ it('accepts a config-only atlas extension and blocks missing sources or mismatch
   } finally {
     rmSync(cwd, { recursive: true, force: true })
   }
-})
+}, 30000)

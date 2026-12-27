@@ -2,11 +2,10 @@ import { Check, LocateFixed, RotateCcw, Target, ArrowRight } from 'lucide-react'
 import { cases } from '../lib/learning'
 import { useStudy, get, change, useText } from '../stores/study'
 import { startCase } from '../stores/modes'
-import { openReviewCase } from '../stores/faculty'
 import { labelAt } from '../lib/volume'
 import { Notes, Sources } from './SourcesPanel'
 import { Button } from './ui'
-export default function CaseMode({ faculty = false }: { faculty?: boolean }) {
+export default function CaseMode() {
   const lang = useStudy((s) => s.lang),
     t = useText(),
     id = useStudy((s) => s.caseId),
@@ -31,7 +30,7 @@ export default function CaseMode({ faculty = false }: { faculty?: boolean }) {
   }
   return (
     <div className="article case">
-      {!faculty && list.length > 1 && (
+      {list.length > 1 && (
         <div className="segmented">
           {list.map((entry, i) => (
             <Button
@@ -58,11 +57,7 @@ export default function CaseMode({ faculty = false }: { faculty?: boolean }) {
         )}
       </p>
       {progress < 0 ? (
-        <Button
-          label={t('Tải lại', 'Retry')}
-          icon={RotateCcw}
-          onClick={() => void (faculty ? openReviewCase(id) : startCase(id))}
-        >
+        <Button label={t('Tải lại', 'Retry')} icon={RotateCcw} onClick={() => void startCase(id)}>
           {t('Không tải được. Thử lại.', 'Load failed. Retry.')}
         </Button>
       ) : progress < 100 ? (
@@ -74,15 +69,6 @@ export default function CaseMode({ faculty = false }: { faculty?: boolean }) {
         </>
       ) : (
         <>
-          {faculty && answered && (
-            <>
-              <h3>{t('Đề bài', 'Prompt')}</h3>
-              <p>
-                {c.task[lang]}
-                <Notes ids={[data, explanation, ...(c.controlRef ? c.referenceId.slice(3) : [])]} />
-              </p>
-            </>
-          )}
           {!answered ? (
             <div className="task">
               <h3>
@@ -124,12 +110,10 @@ export default function CaseMode({ faculty = false }: { faculty?: boolean }) {
                 {c.explanation[lang]}
                 <Notes ids={[data, explanation, ...c.referenceId.slice(4)]} />
               </p>
-              {!faculty && (
-                <Button icon={RotateCcw} label={t('Tìm lại', 'Try again')} onClick={() => get().reset()}>
-                  {t('Tìm lại', 'Try again')}
-                </Button>
-              )}
-              {!faculty && list.length > 1 && (
+              <Button icon={RotateCcw} label={t('Tìm lại', 'Try again')} onClick={() => get().reset()}>
+                {t('Tìm lại', 'Try again')}
+              </Button>
+              {list.length > 1 && (
                 <Button
                   icon={ArrowRight}
                   label={t('Đổi ca', 'Next case')}

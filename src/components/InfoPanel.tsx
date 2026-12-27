@@ -7,17 +7,14 @@ import imaging from '../data/imaging.json'
 import Quiz from './Quiz'
 import Checklist from './Checklist'
 import CaseMode from './CaseMode'
-import { entryByKey, entries, totals } from '../lib/faculty'
-import type { Structure } from '../lib/catalog'
-import ReviewPanel from './ReviewPanel'
 
-export function Anatomy({ target }: { target?: Structure } = {}) {
+export function Anatomy() {
   const t = useText(),
     current = useStudy(activeItem),
     names = useStudy(shownames),
     lang = useStudy((s) => s.lang),
     dataset = useStudy((s) => s.dataset)
-  const item = target ?? current
+  const item = current
   if (!item)
     return (
       <div className="empty">
@@ -27,7 +24,7 @@ export function Anatomy({ target }: { target?: Structure } = {}) {
         )}
       </div>
     )
-  if (!names && !target)
+  if (!names)
     return (
       <div className="empty">
         <Button icon={Eye} label={t('Hiện nhãn', 'Reveal')} onClick={() => change({ labels: true })}>
@@ -55,17 +52,15 @@ export function Anatomy({ target }: { target?: Structure } = {}) {
         <span>LA</span>
         {item.latin}
       </div>
-      {!target && (
-        <Button
-          className="focus-button"
-          icon={LocateFixed}
-          size={16}
-          label={t('Định vị cấu trúc', 'Locate structure')}
-          onClick={() => get().focus(item.id)}
-        >
-          {t('Định vị cấu trúc', 'Locate structure')}
-        </Button>
-      )}
+      <Button
+        className="focus-button"
+        icon={LocateFixed}
+        size={16}
+        label={t('Định vị cấu trúc', 'Locate structure')}
+        onClick={() => get().focus(item.id)}
+      >
+        {t('Định vị cấu trúc', 'Locate structure')}
+      </Button>
       <h3>{t('Giải phẫu', 'Anatomy')}</h3>
       <p>
         {item.description[lang]}
@@ -111,28 +106,17 @@ export default function InfoPanel() {
   const t = useText(),
     mode = useStudy((s) => s.mode),
     right = useStudy((s) => s.right)
-  const review = useStudy((s) => entryByKey(s.reviewKey))
-  const done = useStudy((s) =>
-    s.reviewKey && s.facultyNotes ? entries.length - totals(s.facultyNotes).pending : 0,
-  )
   const titles = {
+    pathology: t('Bệnh học hình ảnh', 'Imaging pathology'),
     explore: t('Thông tin', 'Information'),
     quiz: t('Trắc nghiệm', 'Quiz'),
     cases: t('Ca lâm sàng', 'Cases'),
     check: t('Đọc phim hệ thống', 'Systematic review'),
   }
   return (
-    <aside
-      className={'rail info info-' + (review ? 'review' : mode)}
-      style={right ? {} : { display: 'none' }}
-    >
+    <aside className={'rail info info-' + mode} style={right ? {} : { display: 'none' }}>
       <header className="rail-h">
-        <h2>{review ? t('Phiếu rà soát', 'Faculty review') : titles[mode]}</h2>
-        {review && (
-          <span className="small-count" title={t('Số mục đã duyệt', 'Reviewed items')}>
-            {done}/{entries.length}
-          </span>
-        )}
+        <h2>{titles[mode]}</h2>
         <Button
           className="ml-auto"
           label={t('Thu gọn thông tin', 'Collapse information')}
@@ -141,16 +125,8 @@ export default function InfoPanel() {
           onClick={() => change({ right: false })}
         />
       </header>
-      <section className="info-scroll" key={review ? 'review' : mode}>
-        {review ? (
-          <ReviewPanel entry={review}>
-            {review.kind === 'structure' ? (
-              <Anatomy target={review.item} />
-            ) : review.lesson ? (
-              <CaseMode faculty />
-            ) : null}
-          </ReviewPanel>
-        ) : mode === 'quiz' ? (
+      <section className="info-scroll" key={mode}>
+        {mode === 'quiz' ? (
           <Quiz />
         ) : mode === 'check' ? (
           <Checklist />

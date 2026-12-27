@@ -1,12 +1,6 @@
 import { chromium } from 'playwright'
 import fs from 'node:fs/promises'
 const [stage = 'g', root = 'http://127.0.0.1:5173/anatoslice/', w = '1440', h = '900'] = process.argv.slice(2)
-const review = {
-  k: 'structure/brain/9',
-  'k-quiz': 'quiz/brain-9',
-  'k-case': 'case/pericardial',
-  'k-mobile': 'note/mri',
-}
 const browser = await chromium.launch({
   args: ['--no-sandbox', '--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
 })
@@ -20,18 +14,10 @@ page.on('response', (response) => {
 })
 await fs.mkdir('docs/milestones', { recursive: true })
 try {
-  const path = stage === 'a' ? 'docs/qa/' : review[stage] ? '#review/' + review[stage] : ''
+  const path = stage === 'a' ? 'docs/qa/' : ''
   await page.goto(root + path, { waitUntil: 'domcontentloaded', timeout: 90000 })
   if (stage === 'a') await page.waitForSelector('#dist strong')
-  else if (review[stage]) {
-    await page.waitForSelector('.faculty[data-entry="' + review[stage] + '"][data-placed=yes]', {
-      timeout: 90000,
-    })
-    if (stage === 'k-case') await page.waitForSelector('.triplet .case,.case .response h3')
-    if (stage === 'k-mobile') await page.waitForSelector('[data-pane=match] .scan[data-drawn="94"]')
-    else await page.waitForSelector('.scan[data-highlight="' + (stage === 'k-case' ? 2 : 9) + '"]')
-    if (stage === 'k-quiz') await page.locator('#review-export').scrollIntoViewIfNeeded()
-  } else {
+  else {
     await page.waitForSelector('[data-ready="yes"][data-quality="full"] [data-handle=slide]', {
       timeout: 90000,
     })
@@ -93,7 +79,7 @@ try {
       await page.locator('#compare').click()
       await page.waitForSelector('[data-pane=match] [data-drawn="114"]')
     }
-    if (stage === 'g' || stage === 'k-live')
+    if (stage === 'g')
       await page.waitForSelector('[data-offline=atlas], [data-offline=all]', { timeout: 90000 })
   }
   await page.mouse.move(1, 1)
