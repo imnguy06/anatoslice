@@ -175,10 +175,9 @@ export async function toggleComparison() {
   try {
     change({ controlStatus: 'loading' })
     const target = datasets.find((d) => d.id === c.control)!
-    const preview = await openAtlas(target, signal, () => {})
+    const preview = await openAtlas(target, signal, () => {}, 'control2d')
     if (!valid()) return
-    // A population T1 control does not require downloading the second full series.
-    const control = await upgrade({ ...preview, partner: undefined, model: undefined }, signal, () => {})
+    const control = await upgrade(preview, signal, () => {})
     if (valid())
       change({ controlStatus: 'loaded', referenceVolume: control, pathSplit: true, max: '', order: [] })
   } catch {

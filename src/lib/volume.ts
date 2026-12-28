@@ -129,6 +129,7 @@ export async function openAtlas(
   d: Dataset,
   signal: AbortSignal,
   progress: (n: number) => void,
+  role: 'study' | 'control2d' = 'study',
 ): Promise<Volume> {
   const response = await fetch(asset(d.manifest), { signal })
   if (!response.ok) throw Error('Manifest ' + response.status)
@@ -137,11 +138,16 @@ export async function openAtlas(
   let loaded = 0
   const mr = m.sequences
   if (!!mr !== (d.modality === 'MRI')) throw Error('Modality mismatch')
-  const ids = Object.keys(mr ?? {})
-  if (mr && (![1, 2].includes(ids.length) || !ids.includes(d.defaultPreset))) throw Error('Missing sequence')
+  const available = Object.keys(mr ?? {})
+  if (mr && (![1, 2].includes(available.length) || !available.includes(d.defaultPreset)))
+    throw Error('Missing sequence')
   if (Boolean(m.illustration) !== (d.modality === 'X-ray')) throw Error('Invalid study type')
+  // Independent reference panes never render a 3D surface or a second
+  // sequence. Select by preset, not by JSON key order. Keep the real mask.
+  const reference = role === 'control2d' && !m.illustration
+  const ids = mr && reference ? [d.defaultPreset] : available
   const files = mr ? ids.map((k) => mr[k].preview) : m.illustration ? [] : [m.preview!]
-  const bytes = m.model.bytes + m.labels.bytes + files.reduce((n, f) => n + f.bytes, 0)
+  const bytes = (reference ? 0 : m.model.bytes) + m.labels.bytes + files.reduce((n, f) => n + f.bytes, 0)
   const tick = (n: number) => {
     loaded += n
     progress(Math.floor((loaded / bytes) * 98))
@@ -149,7 +155,7 @@ export async function openAtlas(
   const [images, mask, model] = await Promise.all([
     Promise.all(files.map((file) => download(file, signal, tick).then((b) => nifti(b)))),
     download(m.labels, signal, tick).then((b) => gunzip(b)),
-    download(m.model, signal, tick),
+    reference ? undefined : download(m.model, signal, tick),
   ])
   const labels = new Uint8Array(mask, 352)
   // For stills this grid belongs solely to the teaching model. There is no
