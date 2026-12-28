@@ -1,7 +1,7 @@
 {
   "scope": "Index of the dated receipts in src/data/verification.json. Not a separate clinical review. Web-only sources keep their own access dates and fingerprints.",
-  "indexedUTC": "2026-12-28T18:27:36.209Z",
-  "directCrossref": 75,
+  "indexedUTC": "2026-12-28T18:34:15.051Z",
+  "directCrossref": 74,
   "crossref404ThenDataCite": 11,
   "doi": [
     {
@@ -909,16 +909,6 @@
         "url": "https://api.crossref.org/works/10.1371/journal.pone.0352257",
         "status": 200
       }
-    },
-    {
-      "id": "hnx-orbit-t1",
-      "checked": "2026-12-28T16:11:05.271Z",
-      "doi": "10.3174/ajnr.a6495",
-      "title": "MR-Eye: High-Resolution Microscopy Coil MRI for the Assessment of the Orbit and Periorbital Structures, Part 1: Technique and Anatomy",
-      "crossref": {
-        "url": "https://api.crossref.org/works/10.3174/ajnr.A6495",
-        "status": 200
-      }
     }
   ],
   "pmid": [
@@ -1699,28 +1689,6 @@
       "pmid": "42391233",
       "title": "A-eye: Automated 3D MRI segmentation and morphometric feature extraction for eye and orbit atlas construction.",
       "doi": "10.1371/journal.pone.0352257"
-    },
-    {
-      "id": "hnx-orbit-t1",
-      "checked": "2026-12-28T16:11:05.271Z",
-      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=32241775&retmode=json",
-      "pmid": "32241775",
-      "title": "MR-Eye: High-Resolution Microscopy Coil MRI for the Assessment of the Orbit and Periorbital Structures, Part 1: Technique and Anatomy.",
-      "doi": "10.3174/ajnr.A6495"
-    },
-    {
-      "id": "hnx-orbit-anat",
-      "checked": "2026-12-28T16:10:23.866Z",
-      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=30969665&retmode=json",
-      "pmid": "30969665",
-      "title": "Anatomy, Head and Neck, Orbit."
-    },
-    {
-      "id": "hnx-orbit-eom",
-      "checked": "2026-12-28T16:10:25.030Z",
-      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=30137849&retmode=json",
-      "pmid": "30137849",
-      "title": "Anatomy, Head and Neck, Eye Extraocular Muscles."
     }
   ],
   "web": [

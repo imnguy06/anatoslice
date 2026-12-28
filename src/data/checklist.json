@@ -1786,8 +1786,8 @@
       "en": "II · Optic · no mask"
     },
     "instruction": {
-      "vi": "Chưa có nhãn dây II. Tâm ngắm chỉ vỏ thùy trán trái, không chỉ dây. Xem mặt cắt “Nền trán và vùng ổ mắt” để định hướng. Dẫn truyền thị giác từ võng mạc. Dây đi từ sau nhãn cầu qua ổ mắt và ống thị giác tới giao thoa thị giác. MRI: T2 xóa mỡ hoặc STIR dành cho ổ mắt, đối chiếu hai bên trên mặt trán. Vùng mặt của ca này đã được làm mờ một phần, không dùng viền gần đó làm mốc dây II. Chuỗi gợi ý không phải chuỗi của ca này. Muốn xem đoạn dây II có viền, mở riêng “Ổ mắt phải và dây II · atlas”.",
-      "en": "No CN II mask. The crosshair marks the left frontal cortex, not the nerve. Use “Frontal base and orbital region” for orientation. Carries vision from the retina. From the posterior globe it crosses the orbit and optic canal to the optic chiasm. MRI: dedicated orbital fat-suppressed T2 or STIR, comparing sides coronally. This study has partial facial blurring. Neighbouring contours cannot locate CN II. Suggested sequences are not part of this study. For an actual CN II contour, open the separate Right orbit and CN II atlas."
+      "vi": "Chưa có nhãn dây II. Tâm ngắm chỉ vỏ thùy trán trái, không chỉ dây. Xem mặt cắt “Nền trán và vùng ổ mắt” để định hướng. Dẫn truyền thị giác từ võng mạc. Dây đi từ sau nhãn cầu qua ổ mắt và ống thị giác tới giao thoa thị giác. MRI: T2 xóa mỡ hoặc STIR dành cho ổ mắt, đối chiếu hai bên trên mặt trán. Vùng mặt của ca này đã được làm mờ một phần, không dùng viền gần đó làm mốc dây II. Chuỗi gợi ý không phải chuỗi của ca này.",
+      "en": "No CN II mask. The crosshair marks the left frontal cortex, not the nerve. Use “Frontal base and orbital region” for orientation. Carries vision from the retina. From the posterior globe it crosses the orbit and optic canal to the optic chiasm. MRI: dedicated orbital fat-suppressed T2 or STIR, comparing sides coronally. This study has partial facial blurring. Neighbouring contours cannot locate CN II. Suggested sequences are not part of this study."
     },
     "preset": "GR+IR",
     "axis": "axial",
@@ -2039,97 +2039,6 @@
       "hnx-cn-book",
       "hn-stem",
       "hn-mri"
-    ]
-  },
-  {
-    "dataset": "orbit-mr",
-    "id": "optic",
-    "anchor": 3,
-    "title": {
-      "vi": "II · chỉ một đoạn có nhãn",
-      "en": "II · a labelled segment"
-    },
-    "instruction": {
-      "vi": "Atlas T1 trung bình của ổ mắt phải, không phải ảnh một người. Không đồng bộ với MRI não hay CT. Lần từ cực sau nhãn cầu về sau, so lát ngang và trán. Nhãn gốc vẽ thủ công, không bao gồm toàn bộ dây tới giao thoa. Các dây khác chưa có nhãn trong atlas này.",
-      "en": "Averaged T1 atlas of the right orbit, not an individual scan. Not linked to brain MRI or CT. Trace backwards from the posterior globe on axial and coronal views. The manual mask does not cover the entire nerve to the chiasm. Other cranial nerves are not labelled here."
-    },
-    "preset": "T1",
-    "axis": "axial",
-    "section": "CN II; Atlas validation, S9 Table",
-    "referenceId": [
-      "hnx-cn",
-      "hnx-cn-book",
-      "hnx-orbit-paper",
-      "hnx-orbit-t1",
-      "hnx-orbit"
-    ]
-  },
-  {
-    "dataset": "orbit-mr",
-    "id": "recti",
-    "anchor": 6,
-    "title": {
-      "vi": "Bốn cơ thẳng và dây vận nhãn",
-      "en": "Four recti and motor nerves"
-    },
-    "instruction": {
-      "vi": "Xem mặt trán sau nhãn cầu. Cơ thẳng ngoài do dây VI chi phối; ba cơ thẳng còn lại do dây III. Không có viền III hay VI.",
-      "en": "View a coronal plane behind the globe. CN VI supplies lateral rectus; CN III supplies the remaining three recti. Neither III nor VI is outlined."
-    },
-    "preset": "T1",
-    "axis": "coronal",
-    "section": "Nerves; Fig. 7A",
-    "referenceId": [
-      "hnx-orbit-eom",
-      "hnx-orbit-anat",
-      "hnx-orbit-paper",
-      "hnx-orbit-t1",
-      "hnx-orbit"
-    ]
-  },
-  {
-    "dataset": "orbit-mr",
-    "id": "intraconal",
-    "anchor": 4,
-    "title": {
-      "vi": "Phân biệt hai khoang mỡ",
-      "en": "Compare fat compartments"
-    },
-    "instruction": {
-      "vi": "Dùng bốn cơ thẳng làm ranh giới. Trên T1 của atlas, so mỡ sáng quanh dây II với mỡ phía ngoài nón. Bờ mỏng có thể bị nhòe do tạo ảnh trung bình.",
-      "en": "Use the four recti as boundaries. On this T1 atlas compare bright fat around CN II with fat outside the cone. Averaging can blur small boundaries."
-    },
-    "preset": "T1",
-    "axis": "coronal",
-    "section": "Orbital Anatomy · Figs. 6–7",
-    "referenceId": [
-      "hnx-orbit-t1",
-      "hnx-orbit-anat",
-      "hnx-orbit-paper",
-      "hnx-orbit"
-    ]
-  },
-  {
-    "dataset": "orbit-mr",
-    "id": "lens",
-    "anchor": 1,
-    "title": {
-      "vi": "Thể thủy tinh và nhãn cầu",
-      "en": "Lens and globe"
-    },
-    "instruction": {
-      "vi": "Mở lát dọc qua thể thủy tinh. Nhìn phần trước nhãn cầu và khoang dịch kính phía sau. Hai mã tách thể thủy tinh khỏi phần còn lại của nhãn cầu.",
-      "en": "Open the sagittal lens view. Compare the anterior globe with the vitreous chamber posteriorly. Two labels separate the lens from the remainder of the globe."
-    },
-    "preset": "T1",
-    "axis": "sagittal",
-    "section": "Structure and Function; Fig. 1",
-    "referenceId": [
-      "hnx-eye",
-      "hnx-globe",
-      "hnx-orbit-paper",
-      "hnx-orbit-t1",
-      "hnx-orbit"
     ]
   }
 ]

@@ -1,5 +1,7 @@
 # AnatoSlice | Mũi, xoang và thần kinh sọ
 
+> Tài liệu lưu trữ của [bản 395e385](https://github.com/imnguy06/anatoslice/commit/395e3850e559f10b29c65e2d4a4ccce1b629da00). Bộ `orbit-mr` trong các ảnh, bước thực hành và số liệu sau không còn trong bản Pha 2. [Tra dữ liệu và nguồn hiện tại](../SOURCES.md).
+
 Bản rà soát ngày **28/12/2026** có ba bộ ảnh bổ sung, 57 mã nhãn, 29 mặt cắt, 39 mục hướng dẫn và 57 câu nhận diện mới. **Chưa công bố và chưa đủ nhãn cho toàn bộ yêu cầu.** Trên ca MRI chính chỉ 2/5 nhóm có viền thật. Đoạn dây II có nhãn nằm trong một atlas T1 độc lập, không phải trên ca này. Chỉ dùng để học, không dùng để chẩn đoán.
 
 Nhánh cục bộ `feature/sinonasal-cranial-atlas` tách từ [bản đã duyệt 1073e36](https://github.com/imnguy06/anatoslice/commit/1073e36c66c6f7ac888299e191b3952c73ab0c73). Tại thời điểm lập hồ sơ, [kho công khai](https://github.com/imnguy06/anatoslice) và [GitHub Pages](https://imnguy06.github.io/anatoslice/) vẫn là bản trước. Phê duyệt 35 loại, 62 mã cũ không áp dụng cho 57 mã này. Chưa chạy GitHub Actions trên nhánh mới.

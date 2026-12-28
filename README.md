@@ -1,5 +1,7 @@
 # AnatoSlice
 
+> **Pha 2, nhánh đo kiểm riêng.** Bản cài từ nhánh này có 9 atlas và 8 ca bệnh. Đã rút hai bộ MRI `knee` và `orbit-mr` khỏi dữ liệu phục vụ, bộ chọn và ngân hàng học. Các biên bản đo, quyền và ảnh lịch sử đến [395e385](https://github.com/imnguy06/anatoslice/commit/395e3850e559f10b29c65e2d4a4ccce1b629da00) phản ánh đúng phiên bản cũ. Xem [danh mục nguồn theo nội dung hiện tại](docs/SOURCES.md). Liên kết Pages dẫn đến bản đã phát hành, không phải bản nhánh này.
+
 [Mở ứng dụng](https://imnguy06.github.io/anatoslice/) · [Biên bản và ảnh theo mốc](docs/MILESTONES.md) · [GitHub Actions](https://github.com/imnguy06/anatoslice/actions/workflows/deploy.yml) · [Giấy phép](NOTICE.md) · [Bệnh học hình ảnh](docs/PATHOLOGY.md)
 
 [Học ngay trên lát cắt](docs/DIRECT.md) · [168 điểm chọn trên Pages trước bản đầu, mặt và cổ](docs/qa/live-anchors.json) · [Tra tài liệu theo từng dấu hiệu, cấu trúc và bước đọc phim](docs/SOURCES.md) · [BibTeX](docs/qa/anatoslice.bib) · [RIS](docs/qa/anatoslice.ris)
@@ -29,9 +31,8 @@ CT s0372 của Wasserthal, J., [TotalSegmentator v2.0.1](https://zenodo.org/reco
 | Cột sống cổ, MRI | SE 3500-106, nhãn một phần | 8 | 8 | 3 | Không có |
 | Đầu, mũi và xoang | CT và DRR | 14 | 14 | 15 | Không có |
 | Não, nền sọ và cổ trên | MRI GR+IR | 34 | 34 | 20 | Không có |
-| Ổ mắt phải và dây II | Atlas T1 | 9 | 9 | 4 | Không có |
 
-Nhánh này có 253 mục theo cặp vùng và mã nhãn, 253 câu nhận diện, 94 bước đọc giải phẫu (kể cả hình chiếu), 63 mặt cắt đặt sẵn và 6 mốc bề mặt. Một cấu trúc như động mạch chủ có thể có ở hơn một bộ ảnh. Không coi 253 mục là 253 cơ quan khác nhau. Nguồn khác: [CerebrA 2539c, T1 và nhãn](https://doi.gin.g-node.org/10.12751/g-node.be5e62/), [mẫu T2 2539a](https://zenodo.org/records/15470657) và [PA ngực của Häggström](https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg). [X-quang mô phỏng](https://pmc.ncbi.nlm.nih.gov/articles/PMC12572527/) là hình chiếu từ CT, khác với phim PA và hai X-quang thật của tab Bệnh học hình ảnh.
+Nhánh này có 244 mục theo cặp vùng và mã nhãn, 244 câu nhận diện, 90 bước đọc giải phẫu (kể cả hình chiếu), 59 mặt cắt đặt sẵn và 6 mốc bề mặt. Một cấu trúc như động mạch chủ có thể có ở hơn một bộ ảnh. Không coi 244 mục là 244 cơ quan khác nhau. Nguồn khác: [CerebrA 2449c, T1 và nhãn](https://doi.gin.g-node.org/10.12751/g-node.be5e62/), [mẫu T2 2449a](https://zenodo.org/records/15470657) và [PA ngực của Häggström](https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg). [X-quang mô phỏng](https://pmc.ncbi.nlm.nih.gov/articles/PMC12572527/) là hình chiếu từ CT, khác với phim PA và hai X-quang thật của tab Bệnh học hình ảnh.
 
 ## Giải phẫu trực tiếp trên phim
 

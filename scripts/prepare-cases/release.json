@@ -3,7 +3,7 @@
   "scope": "Public, de-identified releases only. Build checks NIfTI headers/extensions, mesh attributes, lossless WebP chunks, hashes and the pixel screen. Visual spot check: ten levels per full sequence including end planes, all five stills (PA has Dx/Sin side markers), plus every candidate in docs/qa/pixels.json. No visible identifying text in those views. OCR misses are possible. Not a clinical privacy certification.",
   "pixelReview": {
     "reviewed": "2026-12-28",
-    "disposition": "Inspected the 11 flagged frames in grayscale, including the edges. No burned-in names, IDs, dates or other text visible. No redaction needed. Only the one-based slice indices are retained. HN addition: also inspected s0152 planes 93,145,149 and s1107 plane 69 (one-based), 10 levels per new CT and all 13 native sagittal planes of s0417. No identifying text seen. Visual technical screen by AI, not a human privacy certification. sinonasal: AI visual technical screen of 26 sampled levels, all 14 label pairs and both new OCR candidates (149, 153, one-based). No visible burned-in text in reviewed views. Human facial re-identification review for the new pack remains pending; not permission to publish. cranial-mr: AI technical review of 25 sampled levels and 34 source/contour pairs. No visible text in these views; no OCR candidates in 217 planes. Face partially blurred at source. Human visual and residual identification-risk review pending. Not cleared for publication. orbit-mr: right-eye population template only. New headers. AI technical inspection of all nine overlay pairs and 28 sample planes. No text candidates on the 55-slice OCR screen. Human review of the resampled dataset is pending.",
+    "disposition": "Inspected the 11 flagged frames in grayscale, including the edges. No burned-in names, IDs, dates or other text visible. No redaction needed. Only the one-based slice indices are retained. HN addition: also inspected s0152 planes 93,145,149 and s1107 plane 69 (one-based), 10 levels per new CT and all 13 native sagittal planes of s0417. No identifying text seen. Visual technical screen by AI, not a human privacy certification. sinonasal: AI visual technical screen of 26 sampled levels, all 14 label pairs and both new OCR candidates (149, 153, one-based). No visible burned-in text in reviewed views. Human facial re-identification review for the new pack remains pending; not permission to publish. cranial-mr: AI technical review of 25 sampled levels and 34 source/contour pairs. No visible text in these views; no OCR candidates in 217 planes. Face partially blurred at source. Human visual and residual identification-risk review pending. Not cleared for publication.",
     "cleared": {
       "volumes/brain/T1.e2a9770a8f.nii.gz": [
         17,
@@ -122,12 +122,6 @@
       "license": "CC BY 4.0",
       "url": "https://zenodo.org/records/22688334",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
-    },
-    {
-      "id": "hnx-orbit",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "url": "https://zenodo.org/records/20414338"
     }
   ],
   "files": {
@@ -236,11 +230,6 @@
       "study": "s0491",
       "type": "volume",
       "manifestSha256": "c3749812df5c9699d83e017ebfc3401ea0346bdee3e542bcb60cf8f7d2fd9d26"
-    },
-    "orbit-mr": {
-      "study": "MR-Eye-v3",
-      "type": "volume",
-      "manifestSha256": "5651d46f1afd1ad634ffc70d693dae38b438bf8e6abd7a50739e741e7fde76fd"
     }
   }
 }

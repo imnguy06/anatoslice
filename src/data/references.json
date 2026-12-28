@@ -2395,53 +2395,5 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13327317/",
     "accessed": "2026-12-28",
     "status": "verified"
-  },
-  {
-    "id": "hnx-orbit-t1",
-    "type": "article",
-    "title": "MR-Eye: High-Resolution Microscopy Coil MRI for the Assessment of the Orbit and Periorbital Structures, Part 1: Technique and Anatomy",
-    "author": "Dobbs, N. W.; Budak, M. J.; White, R. D.; Zealley, I. A.",
-    "year": 2020,
-    "publisher": "American Journal of Neuroradiology",
-    "volume": "41",
-    "issue": "6",
-    "pages": "947–950",
-    "apa": "Dobbs, N. W., Budak, M. J., White, R. D., & Zealley, I. A. (2020). MR-Eye: High-resolution microscopy coil MRI for the assessment of the orbit and periorbital structures, part 1: Technique and anatomy. American Journal of Neuroradiology, 41(6), 947–950. https://doi.org/10.3174/ajnr.A6495",
-    "doi": "10.3174/ajnr.A6495",
-    "pmid": "32241775",
-    "location": "Orbital Anatomy · Figure 6 (T1, fat compartments), Figure 7A (coronal T1, four recti). Anatomy, not the acquisition of this template.",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7342734/",
-    "accessed": "2026-12-28",
-    "status": "verified"
-  },
-  {
-    "id": "hnx-orbit-anat",
-    "type": "textbook",
-    "title": "Anatomy, Head and Neck, Orbit",
-    "author": "Luibil, N.; Lopez, M. J.; Patel, B. C.",
-    "year": 2023,
-    "publisher": "StatPearls Publishing",
-    "apa": "Luibil, N., Lopez, M. J., & Patel, B. C. (2023). Anatomy, head and neck, orbit. In StatPearls. StatPearls Publishing. https://www.ncbi.nlm.nih.gov/books/NBK539843/",
-    "doi": null,
-    "pmid": "30969665",
-    "location": "NBK539843 · July 24, 2023 · Structure and Function; Blood Supply and Lymphatics; Nerves; Muscles · actions of the four recti",
-    "url": "https://www.ncbi.nlm.nih.gov/books/NBK539843/",
-    "accessed": "2026-12-28",
-    "status": "verified"
-  },
-  {
-    "id": "hnx-orbit-eom",
-    "type": "textbook",
-    "title": "Anatomy, Head and Neck, Eye Extraocular Muscles",
-    "author": "Shumway, C. L.; Motlagh, M.; Wade, M.",
-    "year": 2022,
-    "publisher": "StatPearls Publishing",
-    "apa": "Shumway, C. L., Motlagh, M., & Wade, M. (2022). Anatomy, head and neck, eye extraocular muscles. In StatPearls. StatPearls Publishing. https://www.ncbi.nlm.nih.gov/books/NBK519565/",
-    "doi": null,
-    "pmid": "30137849",
-    "location": "NBK519565 · October 13, 2022 · Structure and Function; Blood Supply and Lymphatics; Nerves · III, IV and VI; surgical relations",
-    "url": "https://www.ncbi.nlm.nih.gov/books/NBK519565/",
-    "accessed": "2026-12-28",
-    "status": "verified"
   }
 ]

@@ -311,34 +311,5 @@
       "scipy",
       "skimage"
     ]
-  },
-  {
-    "id": "orbit-mr",
-    "sourceId": "hnx-orbit",
-    "study": "MR-Eye-v3",
-    "author": "Barranco Hernandez, J.; Luyken, A. K.; Stachs, P.; Esteban, O.; Aleman-Gomez, Y.; Streckenbach, F.; Stachs, O.; Langner, S.; Franceschiello, B.; Bach Cuadra, M.",
-    "source": "https://zenodo.org/records/20414338",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "accessed": "2026-12-28",
-    "changes": {
-      "vi": "Atlas T1 trung bình của ổ mắt phải, không phải ảnh một người. Không đồng bộ với MRI não hay CT. Chỉ dùng bản v3, ảnh kết hợp và phân đoạn thủ công gốc, không dùng mô hình. Hiệu chỉnh độ nghiêng RAS+ 1 mm, thu gọn vùng, nhân tín hiệu với 1.000 rồi làm tròn, thay đầu tệp, lấy mẫu lại nhãn theo láng giềng gần nhất và dựng lưới. Không chuyển nhãn sang ca khác.",
-      "en": "Averaged T1 atlas of the right orbit, not an individual scan. Not linked to brain MRI or CT. Version 3 combined template and its manual segmentation only. No model. Rectified to 1 mm RAS+, cropped, intensity multiplied by 1,000 and rounded, new headers, nearest-neighbour labels and meshes. No cross-study transfer."
-    },
-    "derivativeLicense": "CC BY 4.0",
-    "referenceId": [
-      "hnx-orbit",
-      "hnx-orbit-paper",
-      "hnx-orbit-t1",
-      "hnx-orbit-anat",
-      "hnx-orbit-eom",
-      "hnx-eye",
-      "hnx-globe",
-      "hnx-cn",
-      "hnx-cn-book",
-      "ta2",
-      "scipy",
-      "skimage"
-    ]
   }
 ]
