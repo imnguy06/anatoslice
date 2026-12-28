@@ -144,8 +144,8 @@
     }
   },
   "model": {
-    "url": "cases/glioma/mesh.409202b69c.glb",
-    "sha256": "409202b69cbe10379473bca1eb18e27160efd734be7edf3bbfb275c323e0d707",
-    "bytes": 166980
+    "url": "cases/glioma/mesh.f87ed92987.glb",
+    "sha256": "f87ed929870fc9cc0b24cbc60c2dcbe0c4bf053d3a857ceb112599f938e7f6e3",
+    "bytes": 91332
   }
 }

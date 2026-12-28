@@ -117,8 +117,8 @@
     "rawSha256": "f0799c7d56d48465198a48302ef759206f049c9661b4bbc05440aa92278c5bba"
   },
   "model": {
-    "url": "cases/pdac/mesh.81d7302209.glb",
-    "sha256": "81d730220905070d50a00bb8f06f4b01d33b34e19ca8af172e31289c9a5700a5",
-    "bytes": 158580
+    "url": "cases/pdac/mesh.cb7ab4b2d6.glb",
+    "sha256": "cb7ab4b2d68540f5c0206abfd0ce462dd1c6eda4d050c1c005a0688f6bbbb92b",
+    "bytes": 85556
   }
 }

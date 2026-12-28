@@ -114,8 +114,8 @@
     "rawSha256": "d027b3e45fd30bcc71cac32d0e417a75d74c540a8e9818505600990edccf332c"
   },
   "model": {
-    "url": "models/renal/mesh.eaa8e07307.glb",
-    "sha256": "eaa8e07307db3505404aedcb3844e4f92755a5533f002024642d9dff0fe9b4cd",
-    "bytes": 98692
+    "url": "models/renal/mesh.8f50f8630c.glb",
+    "sha256": "8f50f8630c4238d4d51d56950aca3473d75a50ada35fa3ed05a3bed804b27469",
+    "bytes": 54120
   }
 }

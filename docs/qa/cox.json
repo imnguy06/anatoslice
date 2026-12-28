@@ -1,6 +1,6 @@
 {
   "code": "cox",
-  "sha256": "d5d01f0e82d243d59d42694d6eb04074a441cb973ef02b0f63fbbb3f7815f64e",
+  "sha256": "53b0862124b50bfd79bc88a656194f2a9d637a284b8cb6a0958ce433ecbeb59f",
   "samples": 31062,
   "p95mm": 0.2686,
   "maxMm": 0.6193,

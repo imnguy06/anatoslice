@@ -1,0 +1,21 @@
+{
+  "code": "neck",
+  "sha256": "1521cbb810fd8ba053287abb5da3f9e001e720adcfbea53a4147c23c10a27d20",
+  "samples": 31480,
+  "p95mm": 0.2673,
+  "maxMm": 0.5619,
+  "structures": [
+    {
+      "id": 1,
+      "n": 29982,
+      "p95mm": 0.2646,
+      "maxMm": 0.537
+    },
+    {
+      "id": 2,
+      "n": 1498,
+      "p95mm": 0.3031,
+      "maxMm": 0.5619
+    }
+  ]
+}

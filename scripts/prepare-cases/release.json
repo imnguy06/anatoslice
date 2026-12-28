@@ -148,7 +148,7 @@
     "renal": {
       "study": "s0150",
       "type": "volume",
-      "manifestSha256": "94a09276764ee507bdb0bb5a69191879d846401755d8a4ba0c14c12c4e0aef69"
+      "manifestSha256": "3df80d4a9f7e54e60c1fe6bbd7fb6cd28cf3844cbad2d995aa3dc256149fad66"
     },
     "thorax": {
       "study": "s0372",
@@ -158,27 +158,27 @@
     "cox": {
       "study": "s0193",
       "type": "illustrative-model",
-      "manifestSha256": "355a0bf9949997d88cc67e84757f3b2992e684f21d0b880743c1f08ac10a41c9"
+      "manifestSha256": "a8b49d17579fe308768090272b672e8ceeacb0a396bbf3590a7a985233e3231d"
     },
     "glioma": {
       "study": "127",
       "type": "volume",
-      "manifestSha256": "9ad59c5354427817311722c0e65549c6234c89613c2713632c9aa240ec9d74b4"
+      "manifestSha256": "024fb831804b249a409de2c3b8ac245a895712260ae96cdcce6881abed1681eb"
     },
     "neck": {
       "study": "s0193",
       "type": "illustrative-model",
-      "manifestSha256": "de8ca568bb580375799b88db5b49366e6eb1e8e8577f0afb3d52d532873cfeda"
+      "manifestSha256": "009d04ad5418cc2cf5f7b02c52cbcced173dd01f54a37b53b6c8b9800e44436d"
     },
     "pdac": {
       "study": "C3N_00249",
       "type": "volume",
-      "manifestSha256": "1608487b586277af3f81a5b9cdd6c2b557abb2a7647ee96bbc17d58656587514"
+      "manifestSha256": "2bb945cb8459f3ca8f06baa211b05ac910b61f8ab85cac95a9d99a623aa1d3ba"
     },
     "stroke": {
       "study": "sub-strokecase0102",
       "type": "volume",
-      "manifestSha256": "d8c2b73c5a29d44c4f1ecc28f0a22bcfe49d0f0472b5013e033a322177e7299f"
+      "manifestSha256": "e7facd3611abb35fa8459b4ca0f5cf56f7d49cca834dddc2396229647745b65d"
     },
     "xray/cox": {
       "type": "still",

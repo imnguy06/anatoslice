@@ -143,8 +143,8 @@
     }
   },
   "model": {
-    "url": "cases/stroke/mesh.cd628d4ae9.glb",
-    "sha256": "cd628d4ae991fb74e09ccad3c2b287832d000440db4a740c6dce357d1d4c8b22",
-    "bytes": 168188
+    "url": "cases/stroke/mesh.35fbfd2b8b.glb",
+    "sha256": "35fbfd2b8b5c3e67e04939e23d52ce01bbf023d93136649323eaec0b535afa6d",
+    "bytes": 91104
   }
 }

@@ -100,8 +100,8 @@
   },
   "illustration": true,
   "model": {
-    "url": "cases/neck/mesh.1521cbb810.glb",
-    "sha256": "1521cbb810fd8ba053287abb5da3f9e001e720adcfbea53a4147c23c10a27d20",
-    "bytes": 139804
+    "url": "cases/neck/mesh.6219e9d228.glb",
+    "sha256": "6219e9d228d2c761290ebbf11f4594a53bf4d58e4ca869ea40cbe8c013f79fa8",
+    "bytes": 76144
   }
 }
