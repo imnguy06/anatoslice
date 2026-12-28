@@ -1,5 +1,5 @@
 /* self.BUILD is injected from final dist files. Only shipped GET URLs are eligible. */
-const { version, core, optional, bytes } = self.BUILD
+const { version, core, optional, bytes, initialCT } = self.BUILD
 const scope = self.registration.scope
 const id = 'anatoslice:' + scope + ':'
 const key = id + version
@@ -9,8 +9,37 @@ const request = (path) =>
   new Request(absolute(path), {
     cache: path.startsWith('assets/') || /\.[0-9a-f]{10}\./.test(path) ? 'force-cache' : 'reload',
   })
+// A new tab is not yet controlled during the first install. Give it a branch of
+// the one public CT stream, not the install promise or a partially written cache.
+let flight
+async function storeCT(cache, response) {
+  if (response.status !== 200 || response.type !== 'basic') throw Error('CT unavailable')
+  const data = await response.clone().arrayBuffer()
+  const raw = data.byteLength === initialCT.rawBytes
+  const sha = new Uint8Array(await crypto.subtle.digest('SHA-256', data))
+  const hash = Array.from(sha, (b) => b.toString(16).padStart(2, '0')).join('')
+  if ((!raw && data.byteLength !== initialCT.bytes) || hash !== (raw ? initialCT.rawSha256 : initialCT.sha256))
+    throw Error('Invalid offline CT')
+  await cache.put(absolute(initialCT.url), response.clone())
+}
+async function install(cache) {
+  if (!initialCT) return cache.addAll(core.map(request))
+  const rest = cache.addAll(core.filter((path) => path !== initialCT.url).map(request))
+  const ct = (flight = fetch(request(initialCT.url)))
+  try {
+    const results = await Promise.allSettled([rest, ct.then((response) => storeCT(cache, response))])
+    const error = results.find((r) => r.status === 'rejected')
+    if (error) {
+      await caches.delete(key)
+      throw error.reason
+    }
+  } finally {
+    flight = undefined
+    ct.then((res) => res.body?.cancel()).catch(() => {})
+  }
+}
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(key).then((cache) => cache.addAll(core.map(request))))
+  event.waitUntil(caches.open(key).then(install))
 })
 self.addEventListener('activate', (event) => {
   event.waitUntil(
@@ -52,6 +81,36 @@ self.addEventListener('fetch', (event) => {
   )
 })
 self.addEventListener('message', (event) => {
+  const msg = event.data
+  if (msg?.type === 'opening-ct' && event.ports[0]) {
+    const port = event.ports[0]
+    if (
+      !initialCT ||
+      msg.url !== absolute(initialCT.url) ||
+      msg.sha256 !== initialCT.sha256 ||
+      event.source?.type !== 'window' ||
+      !event.source.url.startsWith(scope)
+    ) {
+      port.postMessage(null)
+      return
+    }
+    event.waitUntil(
+      (async () => {
+        try {
+          port.postMessage('accepted')
+          const response = flight
+            ? (await flight).clone()
+            : await (await caches.open(key)).match(msg.url)
+          if (!response?.body || response.status !== 200) throw Error('No CT stream')
+          port.postMessage(response.body, [response.body])
+        } catch {
+          // Includes browsers without transferable streams. The page can still fetch normally.
+          port.postMessage(null)
+        }
+      })(),
+    )
+    return
+  }
   if (!['status', 'store'].includes(event.data) || !event.ports[0]) return
   event.waitUntil(
     (async () => {

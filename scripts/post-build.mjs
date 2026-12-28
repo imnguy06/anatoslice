@@ -59,7 +59,8 @@ for (const name of files) {
 }
 const code = await readFile('scripts/service-worker.js', 'utf8')
 const version = versionHash.update(code).digest('hex').slice(0, 20)
-const sw = 'self.BUILD=' + JSON.stringify({ version, core, optional, bytes }) + ';\n' + code
+const initialCT = meta.ct && core.includes(meta.ct.url) ? meta.ct : undefined
+const sw = 'self.BUILD=' + JSON.stringify({ version, core, optional, bytes, initialCT }) + ';\n' + code
 await writeFile('dist/sw.js', sw)
 total += Buffer.byteLength(sw)
 if (total > 300_000_000) throw Error('Site exceeds 300 MB')

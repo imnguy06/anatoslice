@@ -1,4 +1,5 @@
-import { asset } from './catalog'
+import { asset, primary } from './catalog'
+import { openingCT } from './openingCT'
 import type { FileInfo, Manifest, Dataset } from './catalog'
 import type { Grid, V } from './space'
 import { linearIndex, worldToVoxel, clamp } from './space'
@@ -217,9 +218,13 @@ export async function upgrade(v: Volume, signal: AbortSignal, tick: (p: number) 
       tick(Math.floor((98 * n) / size))
     }
     let image: SourceVolume
+    const stop = transfer?.signal ?? signal
+    const shared =
+      m.id === primary.id && info === m.ct ? await openingCT(info, stop).catch(() => undefined) : undefined
+    stop.throwIfAborted()
+    const response = shared ?? (await fetch(asset(info.url), { signal: stop }))
+    if (!response.ok || !response.body) throw Error(info.url + ' HTTP ' + response.status)
     if (streaming && transfer) {
-      const response = await fetch(asset(info.url), { signal: transfer.signal })
-      if (!response.ok || !response.body) throw Error(info.url + ' HTTP ' + response.status)
       const [whole, partial] = response.body.tee()
       // Use the magic byte rather than Content-Encoding. CDNs may remove
       // that header even when the received bytes are already decompressed.
@@ -243,7 +248,7 @@ export async function upgrade(v: Volume, signal: AbortSignal, tick: (p: number) 
         checked(whole, info, progress),
       ])
       image = decoded
-    } else image = await nifti(await download(info, signal, progress))
+    } else image = await nifti(await checked(response.body, info, progress))
     if (!sameGrid(m, image)) throw Error('Wrong volume grid')
     return { ...vol, image, quality: 'full' }
   }
