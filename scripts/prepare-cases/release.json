@@ -112,12 +112,6 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
-      "id": "oks",
-      "license": "CC BY 4.0",
-      "url": "https://doi.org/10.18735/4e78-1311",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
-    },
-    {
       "id": "pa-film",
       "license": "CC0 1.0",
       "url": "https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg",
@@ -212,11 +206,6 @@
       "study": "s0021",
       "type": "volume",
       "manifestSha256": "7468c13410f106e15e27d8c7c25fa8fcf4b2995df41e0f57d5849e91ae916cc7"
-    },
-    "knee": {
-      "study": "oks001",
-      "type": "volume",
-      "manifestSha256": "dc583fa89a09ed2c7ace6c38a22a62fb80f8c09142b9640e10c2f4fca225b704"
     },
     "xray/pa": {
       "study": "Commons 61738612",

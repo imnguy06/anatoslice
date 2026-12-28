@@ -104,7 +104,7 @@ describe('Mask-based practice', () => {
     }
     expect(seen.size).toBeGreaterThan(1)
     const small = newExam(
-      questions.filter((q) => q.dataset === 'knee'),
+      questions.filter((q) => q.dataset === 'head').slice(0, 4),
       5,
     )
     expect(small.ids).toHaveLength(4)

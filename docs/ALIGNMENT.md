@@ -72,13 +72,13 @@ Tổng cộng **1.640.669 mẫu đo** cho 168 nhãn atlas và 12 nhãn của sá
 
 ## MRI gối phải
 
-[oks001, Cartilage](../public/volumes/knee/manifest.json) · 129 × 123 × 101 voxel, khoảng 0,700 × 0,703 × 0,703 mm. Vị trí kiểm tra giao tuyến không phải điểm bắt đầu của bài tập.
+[oks001, Cartilage](https://github.com/imnguy06/anatoslice/blob/395e3850e559f10b29c65e2d4a4ccce1b629da00/public/volumes/knee/manifest.json) · 129 × 123 × 101 voxel, khoảng 0,700 × 0,703 × 0,703 mm. Vị trí kiểm tra giao tuyến không phải điểm bắt đầu của bài tập.
 
 | Ngang · 35 / 101 | Trán · 26 / 123 | Dọc · 33 / 129 |
 | --- | --- | --- |
 | [![MRI gối, ngang 35 / 101](qa/knee/qa2.png)](qa/knee/qa2.png) | [![MRI gối, trán 26 / 123](qa/knee/qa1.png)](qa/knee/qa1.png) | [![MRI gối, dọc 33 / 129](qa/knee/qa0.png)](qa/knee/qa0.png) |
 
-MRI mẫu vật T1 xóa mỡ của Erdemir và Chokhandre, [Open Knee(s)](https://doi.org/10.18735/4e78-1311), [bài mô tả](https://pmc.ncbi.nlm.nih.gov/articles/PMC7890148/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [AnatoSlice tách bán tự động](../scripts/prepare-data/knee.py) hai phần xương và các mẫu sừng sau sụn chêm trên ảnh đã cắt, không phải phân đoạn chuẩn do bộ dữ liệu cung cấp. [Bốn mẫu đối chiếu](qa/knee-review.png).
+MRI mẫu vật T1 xóa mỡ của Erdemir và Chokhandre, [Open Knee(s)](https://doi.org/10.18735/4e78-1311), [bài mô tả](https://pmc.ncbi.nlm.nih.gov/articles/PMC7890148/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [AnatoSlice tách bán tự động](https://github.com/imnguy06/anatoslice/blob/395e3850e559f10b29c65e2d4a4ccce1b629da00/scripts/prepare-data/knee.py) hai phần xương và các mẫu sừng sau sụn chêm trên ảnh đã cắt, không phải phân đoạn chuẩn do bộ dữ liệu cung cấp. [Bốn mẫu đối chiếu](qa/knee-review.png).
 
 ## CT ca tràn dịch màng phổi
 

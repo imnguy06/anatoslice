@@ -27,9 +27,11 @@ CT s0372 của Wasserthal, J., [TotalSegmentator v2.0.1](https://zenodo.org/reco
 | Đầu và sọ | CT não, xương và DRR | 5 | 5 | 6 | Không có |
 | Mặt và xoang | CT, đoạn cổ và DRR | 19 | 19 | 10 | Không có |
 | Cột sống cổ, MRI | SE 3500-106, nhãn một phần | 8 | 8 | 3 | Không có |
-| Gối phải | MRI T1 xóa mỡ, nhãn một phần | 4 | 4 | 5 | Không có |
+| Đầu, mũi và xoang | CT và DRR | 14 | 14 | 15 | Không có |
+| Não, nền sọ và cổ trên | MRI GR+IR | 34 | 34 | 20 | Không có |
+| Ổ mắt phải và dây II | Atlas T1 | 9 | 9 | 4 | Không có |
 
-Nhánh này có 200 mục theo cặp vùng và mã nhãn, 200 câu nhận diện, 60 bước đọc giải phẫu (kể cả hình chiếu), 36 mặt cắt đặt sẵn và 6 mốc bề mặt. Một cấu trúc như động mạch chủ có thể có ở hơn một bộ ảnh. Không coi 200 mục là 200 cơ quan khác nhau. Nguồn khác: [CerebrA 2009c, T1 và nhãn](https://doi.gin.g-node.org/10.12751/g-node.be5e62/), [mẫu T2 2009a](https://zenodo.org/records/15470657), [Open Knee(s)](https://doi.org/10.18735/4e78-1311) và [PA ngực của Häggström](https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg). [X-quang mô phỏng](https://pmc.ncbi.nlm.nih.gov/articles/PMC12572527/) là hình chiếu từ CT, khác với phim PA và hai X-quang thật của tab Bệnh học hình ảnh.
+Nhánh này có 253 mục theo cặp vùng và mã nhãn, 253 câu nhận diện, 94 bước đọc giải phẫu (kể cả hình chiếu), 63 mặt cắt đặt sẵn và 6 mốc bề mặt. Một cấu trúc như động mạch chủ có thể có ở hơn một bộ ảnh. Không coi 253 mục là 253 cơ quan khác nhau. Nguồn khác: [CerebrA 2539c, T1 và nhãn](https://doi.gin.g-node.org/10.12751/g-node.be5e62/), [mẫu T2 2539a](https://zenodo.org/records/15470657) và [PA ngực của Häggström](https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg). [X-quang mô phỏng](https://pmc.ncbi.nlm.nih.gov/articles/PMC12572527/) là hình chiếu từ CT, khác với phim PA và hai X-quang thật của tab Bệnh học hình ảnh.
 
 ## Giải phẫu trực tiếp trên phim
 
@@ -116,7 +118,7 @@ npm run check:tablet
 npm run bench -- --native --strict
 npm run bench -- --native --strict --labels
 npm run bench -- --native --strict --dataset=cervical
-npm run bench -- --native --strict --dataset=knee
+npm run bench -- --native --strict --dataset=neck-mr
 npm run bench -- --native --strict --dataset=abdomen
 npm run bench -- --native --strict --dataset=brain
 npm run bench -- --native --strict --dataset=brain --t2
@@ -145,7 +147,7 @@ npm run smoke -- "$SITE" --webgl
 npm run bench -- "$SITE" --native --strict
 npm run bench -- "$SITE" --native --strict --labels
 npm run bench -- "$SITE" --native --strict --dataset=cervical
-npm run bench -- "$SITE" --native --strict --dataset=knee
+npm run bench -- "$SITE" --native --strict --dataset=neck-mr
 npm run bench -- "$SITE" --native --strict --dataset=abdomen
 npm run bench -- "$SITE" --native --strict --dataset=brain
 npm run bench -- "$SITE" --native --strict --dataset=brain --t2
@@ -164,7 +166,6 @@ done
 - **Đầu, mặt và cổ**: s0152 và s1107 từ [TotalSegmentator CT v2.0.1](https://zenodo.org/records/10047292); s0417 từ [TotalSegmentator MRI v3.0.0](https://zenodo.org/records/22688334). Xem [quy trình tái tạo](docs/head-neck/REPRODUCE.md), [giấy phép](CREDITS.md) và [giới hạn từng mặt nạ](docs/head-neck/fields.md). Không ghép CT với MRI từ ca khác.
 
 - **Atlas CT**: [TotalSegmentator v2.0.1](https://zenodo.org/records/10047292), s0372 (ngực, 237 × 191 × 211), s0193 (bụng chậu, 257 × 173 × 277) và s0021 (cổ, 147 × 95 × 133), 1,5 mm đẳng hướng. Nhãn tim và động mạch phổi lấy từ [v1.0](https://zenodo.org/records/6802614) sau đối chiếu toàn bộ CT s0372. Mặt cắt tim là xấp xỉ. Chưa xác nhận tình trạng cản quang. Nhãn no_pathology trong meta.csv không thay cho kết luận của bác sĩ. [Bài báo gốc](https://pmc.ncbi.nlm.nih.gov/articles/PMC10546353/) mô tả phiên bản trước, không thay thế hồ sơ v2.
-- **Gối phải**: [Open Knee(s), oks001](https://pmc.ncbi.nlm.nih.gov/articles/PMC7890148/), mẫu vật, chuỗi Cartilage, T1 xóa mỡ. [Nhãn bán tự động](scripts/prepare-data/knee.py) chỉ đánh dấu một phần đầu dưới xương đùi, đầu trên xương chày và hai sừng sau sụn chêm, không suy diễn dây chằng.
 - **Atlas MRI**: T1 và nhãn từ [CerebrA 2009c đối xứng](https://doi.gin.g-node.org/10.12751/g-node.be5e62/), CC0. T2 từ [Koutsouvelis 2009a đối xứng, đã tách sọ](https://zenodo.org/records/15470657), CC BY 4.0. T2 nội suy theo tọa độ MNI về 193 × 229 × 193, 1 mm của T1. Biên hai mẫu có thể khác, không dùng để đánh giá khớp vi thể hay so sánh ngoài sọ. Đây không phải phim cá nhân, không có CT não đi kèm và không dùng HU cho MRI. Giữ [thông báo MNI](public/MNI-COPYING.txt).
 - **Ba ca thực hành**: hai tràn dịch từ [Dataset315](https://zenodo.org/records/20272295) và nhãn nang thận trái s0150 từ [TotalSegmentator v2](https://zenodo.org/records/10047292). Bệnh sử trích riêng từ [Amini và cộng sự](https://pmc.ncbi.nlm.nih.gov/articles/PMC12585927/), [Sundberg & Mehta](https://pmc.ncbi.nlm.nih.gov/articles/PMC9979900/) và [Kobayashi và cộng sự](https://pmc.ncbi.nlm.nih.gov/articles/PMC8889350/), **không phải bệnh sử của người có CT**. Ca trong bài của Kobayashi ở bên phải, nhãn CT thực hành ở bên trái. CT đối chiếu của người khác cuộn theo tỉ lệ trường nhìn, không đồng đăng ký, không phải ảnh trước và sau điều trị.
 - **Quy ước**: RAS+, đơn vị mm. Gốc là tâm voxel đầu sau cắt vùng, không phải gốc DICOM ban đầu. Trục dương X sang phải người bệnh, Y ra trước, Z lên trên. Lát ngang và trán mặc định hiển thị phải người bệnh ở trái màn hình. Hướng ảnh thay đổi theo lật, xoay, nghiêng. [Kiểm tra giao tuyến](docs/milestones/a.png) đối chiếu hình học với nhãn chứ không đo độ chính xác so với người bệnh.
@@ -184,11 +185,11 @@ Vite, React, TypeScript, Tailwind và một Zustand store trong [study.ts](src/s
 
 ## Thêm atlas CT hoặc MRI không sửa mã lõi
 
-1. Đặt NIfTI nén và manifest trong `public/volumes/<id>/`, meshopt GLB trong `public/models/<id>/`. Xem [CT](public/volumes/thorax/manifest.json), [MRI một chuỗi](public/volumes/knee/manifest.json) hoặc [MRI hai chuỗi](public/volumes/brain/manifest.json). Dùng đường dẫn tương đối với public. Ảnh và nhãn cùng lưới RAS; preview cùng biên vật lý. Nhãn NIfTI-1 uint8 với vox_offset 352, 0 là nền, 1–255 trùng ID mesh. MRI có một hoặc hai khóa trong sequences, mỗi khóa có preview/image, signalScale và cửa sổ hiển thị. Dùng script dựng ở phần tiếp theo để lưu số byte và SHA-256.
+1. Đặt NIfTI nén và manifest trong `public/volumes/<id>/`, meshopt GLB trong `public/models/<id>/`. Xem [CT](public/volumes/thorax/manifest.json), [MRI một chuỗi](public/volumes/neck-mr/manifest.json) hoặc [MRI hai chuỗi](public/volumes/brain/manifest.json). Dùng đường dẫn tương đối với public. Ảnh và nhãn cùng lưới RAS; preview cùng biên vật lý. Nhãn NIfTI-1 uint8 với vox_offset 352, 0 là nền, 1–255 trùng ID mesh. MRI có một hoặc hai khóa trong sequences, mỗi khóa có preview/image, signalScale và cửa sổ hiển thị. Dùng script dựng ở phần tiếp theo để lưu số byte và SHA-256.
 2. Tạo `src/data/datasets/<id>.json` như [bụng chậu](src/data/datasets/abdomen.json) hoặc [não](src/data/datasets/brain.json). Đặt id duy nhất, tên vi/en, modality (CT hoặc MRI), manifest, initialPoint theo chỉ số voxel từ 0, initialLabel, defaultPreset và referenceId bắt đầu bằng nguồn dataset. Khai báo groups gồm id, vi, en, opacity và items theo mẫu [structures.json](src/data/structures.json) với trường dataset mới. Không khai báo trùng cả hai nơi.
 3. Bộ nạp dùng `import.meta.glob` để tự thêm vùng vào bộ chọn khi build. Chỉ các chế độ có dữ liệu phù hợp mới hiện. Nếu cần, thêm hàng có dataset tương ứng ở [quiz](src/data/quiz.json), [checklist](src/data/checklist.json) hoặc [cases](src/data/cases.json). Nếu nguồn mới chưa có, khai báo đầy đủ và xác minh trước khi build. Không tái sử dụng nguồn của vùng khác cho thuận tiện.
 4. Với nghiên cứu mới, thêm ghi công vào [attribution.json](src/data/attribution.json), giấy phép và băm manifest đã duyệt vào [release.json](scripts/prepare-cases/release.json). Kiểm tra ảnh, đưa kết quả quét vào [pixels.json](docs/qa/pixels.json), kiểm tra trực quan từng lát có cờ rồi mới ghi trạng thái. Không đổi mã viewer hay bỏ kiểm tra. Mọi tệp ảnh, nhãn và mô hình trong thư mục public/cases, public/models và public/volumes phải có trong cấu hình.
-5. Khai báo `labelId`, tên ba ngôn ngữ, mô tả và lưu ý đọc phim song ngữ, màu, `hierarchy` (hệ, cơ quan, phần), `category`, `modalities`, `verification` và `origin` (bộ ảnh, mặt nạ gốc, phương pháp, phiên bản và quyền). Đặt `referenceIds` trùng với `referenceId` ở từng cấu trúc và từng ca bệnh. Với mặt cắt đặt sẵn, khai báo `planes` theo [cấu hình gối](src/data/datasets/knee.json): trục, góc, điểm, ID mặt nạ thực và nguồn. `landmarks` cho phép neo vào nhãn xương hoặc khe trống giữa hai nhãn. Không đoán nhãn cho vùng trống.
+5. Khai báo `labelId`, tên ba ngôn ngữ, mô tả và lưu ý đọc phim song ngữ, màu, `hierarchy` (hệ, cơ quan, phần), `category`, `modalities`, `verification` và `origin` (bộ ảnh, mặt nạ gốc, phương pháp, phiên bản và quyền). Đặt `referenceIds` trùng với `referenceId` ở từng cấu trúc và từng ca bệnh. Với mặt cắt đặt sẵn, khai báo `planes` theo [cấu hình MRI cổ](src/data/datasets/neck-mr.json): trục, góc, điểm, ID mặt nạ thực và nguồn. `landmarks` cho phép neo vào nhãn xương hoặc khe trống giữa hai nhãn. Không đoán nhãn cho vùng trống.
 6. Kiểm tra điểm neo trong nhãn, hướng hai bên, sai số mesh, giấy phép và khả năng nhận dạng lại. Chạy lại lint, test, check:refs, build, smoke và check:atlas. [Kiểm thử đóng gói](tests/packaging.test.ts) có ví dụ thêm atlas qua cấu hình và cố ý làm sai để kiểm tra chốt chặn.
 
 ### Dựng lại dữ liệu từ bản gốc
@@ -203,9 +204,8 @@ python scripts/prepare-data/fetch.py atlas s0372 s0193 s0021 s0150 meta
 python scripts/prepare-data/fetch.py cardiac s0372
 python scripts/prepare-data/fetch.py cases 2zHKMjiC9JcwK4Fc 4aNzm3bJxzZGwh1O meta
 python scripts/prepare-data/fetch-mni.py
-python scripts/prepare-data/knee.py
 python scripts/prepare-data/pa.py
-studies="thorax abdomen brain cervical knee pleural pericardial renal"
+studies="thorax abdomen brain cervical pleural pericardial renal"
 python scripts/prepare-data/build.py $studies
 node scripts/prepare-data/compress.mjs $studies
 python scripts/prepare-data/audit.py $studies
@@ -217,7 +217,7 @@ python scripts/prepare-cases/audit_pixels.py --save
 python scripts/prepare-data/contacts.py
 ```
 
-Trước lệnh `pa.py`, tải **Original file** từ [phim PA, Commons ID 61738612](https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg) vào `.cache/pa.jpg`. Script dừng nếu SHA-256 không trùng tệp đã xem. Tương tự, `knee.py` chỉ nhận đúng tệp Cartilage của oks001. Không đưa các tệp gốc vào public.
+Trước lệnh `pa.py`, tải **Original file** từ [phim PA, Commons ID 61738612](https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg) vào `.cache/pa.jpg`. Script dừng nếu SHA-256 không trùng tệp đã xem. Không đưa các tệp gốc vào public.
 
 Với MRI, [bộ tải](scripts/prepare-data/fetch-mni.py) kiểm tra mã SHA-256 của T1, nhãn và T2 ở hai bản phát hành độc lập. Kiểm tra phép chuyển giữa hai affine và độ phủ trước khi đổi lưới T2. [Cấu hình não](scripts/prepare-data/brain.json) ánh xạ từng mã gốc sang mã bài học. Không thay bằng atlas bất đối xứng. Với các ca bệnh, xem [quy trình nguồn ảnh, phân đoạn và quét chữ](docs/PATHOLOGY.md#thêm-và-dựng-lại-ca).
 

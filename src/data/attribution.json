@@ -153,28 +153,6 @@
     ]
   },
   {
-    "id": "knee",
-    "sourceId": "oks",
-    "study": "oks001 · Cartilage",
-    "author": "Erdemir, A.; Chokhandre, S.",
-    "source": "https://doi.org/10.18735/4e78-1311",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "accessed": "2026-12-27",
-    "changes": {
-      "vi": "MRI gối phải T1 xóa mỡ, mẫu vật. Cắt vùng, lấy mẫu thưa, đặt lại đầu tệp. AnatoSlice tạo nhãn bán tự động, sơ đồ và mesh từ ảnh này, không dùng mặt nạ cung cấp riêng.",
-      "en": "Right knee specimen, T1 fat suppressed. Cropped, subsampled and reheadered. AnatoSlice semi-automatic masks, diagrams and meshes from this image, not separate model releases."
-    },
-    "derivativeLicense": "CC BY 4.0",
-    "referenceId": [
-      "oks",
-      "oks-paper",
-      "meniscus-mri",
-      "skimage",
-      "scipy"
-    ]
-  },
-  {
     "id": "chest-pa",
     "sourceId": "pa-film",
     "study": "Commons 61738612",

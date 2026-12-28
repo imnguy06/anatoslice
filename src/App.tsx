@@ -105,8 +105,8 @@ function QuickGuide() {
       <ol className="steps">
         <li>
           {t(
-            'Chọn CT ngực, cổ, bụng và chậu hoặc MRI não, gối. Vào Mặt cắt để tới một mốc. T1 / T2 dùng hai mẫu não trung bình. X-quang là ảnh chiếu từ CT; phim PA thật nằm trong mục Đo của CT ngực.',
-            'Choose chest, neck, abdominopelvic CT or brain, knee MRI. Open Sections to jump to a landmark. T1 / T2 compares brain templates. X-ray projects CT; the real PA film is under Measure in chest CT.',
+            'Chọn CT ngực, cổ, bụng và chậu hoặc MRI não. Vào Mặt cắt để tới một mốc. T1 / T2 dùng hai mẫu não trung bình. X-quang là ảnh chiếu từ CT; phim PA thật nằm trong mục Đo của CT ngực.',
+            'Choose chest, neck, abdominopelvic CT or brain MRI. Open Sections to jump to a landmark. T1 / T2 compares brain templates. X-ray projects CT; the real PA film is under Measure in chest CT.',
           )}
         </li>
         <li>

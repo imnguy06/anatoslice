@@ -34,13 +34,9 @@ def panel(region, order, out, columns=5):
         obj = next(o for o in d['objects'] if o['id']==number)
         x,y,z = obj['point']
         assert masks[x,y,z]==number
-        if region=='knee':
-            scan,mask = data[x,::-1,::-1].T,masks[x,::-1,::-1].T
-            s,axis,window = x,'x',(0,590)
-        else:
-            scan,mask = data[::-1,::-1,z].T,masks[::-1,::-1,z].T
-            s,axis = z,'z'
-            window = (-1040,420) if number<7 and region=='thorax' else (-480,1000) if 22<=number<=30 or (region=='cervical' and number<8) else (-145,390)
+        scan,mask = data[::-1,::-1,z].T,masks[::-1,::-1,z].T
+        s,axis = z,'z'
+        window = (-1040,420) if number<7 and region=='thorax' else (-480,1000) if 22<=number<=30 or (region=='cervical' and number<8) else (-145,390)
         crop = gray(scan,*window)
         edge = (mask==number) & ~binary_erosion(mask==number)
         ink = Image.fromarray((edge*255).astype('uint8'))
@@ -56,7 +52,7 @@ def privacy():
     tiles = []
     for row in json.loads(Path('docs/qa/pixels.json').read_text())['files']:
         path = row['file']
-        if not row['flagged'] and not path.startswith(('volumes/knee/','volumes/cervical/')): continue
+        if not row['flagged'] and not path.startswith('volumes/cervical/'): continue
         volume = array(path)
         slices = [n-1 for n in row['flagged']] or np.linspace(0,row['planes']-1,10).astype(int)
         low, high = np.percentile(volume,[0.2,99.8])
@@ -67,6 +63,5 @@ def privacy():
 
 if __name__=='__main__':
     panel('thorax',[*range(1,25),*range(31,36),69],'docs/qa/atlas-thorax.png')
-    panel('knee',range(1,5),'.cache/knee-review.png',4)
     panel('cervical',range(1,19),'.cache/neck-review.png',4)
     privacy()

@@ -1174,43 +1174,6 @@ UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC4931775/
 Y2  - 2026-12-27
 ER  -
 
-TY  - JOUR
-TI  - Specimen specific imaging and joint mechanical testing data for next generation virtual knees
-PY  - 2021
-AU  - Chokhandre, S.
-AU  - Neumann, E. E.
-AU  - Nagle, T. F.
-AU  - Colbrunn, R. W.
-AU  - Flask, C. A.
-AU  - Colak, C.
-AU  - Halloran, J.
-AU  - Erdemir, A.
-JO  - Data in brief
-VL  - 35
-SP  - 106824
-DO  - 10.1016/j.dib.2021.106824
-AN  - 33659588
-UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7890148/
-Y2  - 2026-12-27
-ER  -
-
-TY  - JOUR
-TI  - Magnetic resonance imaging of the knee
-PY  - 2020
-AU  - Chien, A.
-AU  - Weaver, J. S.
-AU  - Kinne, E.
-AU  - Omar, I.
-JO  - Polish journal of radiology
-VL  - 85
-SP  - e509
-EP  - e531
-DO  - 10.5114/pjr.2020.99415
-AN  - 33101555
-UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7571514/
-Y2  - 2026-12-27
-ER  -
-
 TY  - DATA
 TI  - Dataset with segmentations of 104 important anatomical structures in 1204 CT images
 PY  - 2022
@@ -1222,33 +1185,11 @@ Y2  - 2026-12-27
 ER  -
 
 TY  - DATA
-TI  - Open Knee(s): Virtual Biomechanical Representations of the Knee Joint
-PY  - 2020
-AU  - Erdemir, A.
-AU  - Chokhandre, S.
-PB  - SimTK
-DO  - 10.18735/4e78-1311
-UR  - https://doi.org/10.18735/4e78-1311
-Y2  - 2026-12-27
-ER  -
-
-TY  - DATA
 TI  - Normal posteroanterior (PA) chest radiograph (X-ray).jpg
 PY  - 2017
 AU  - Häggström, M.
 PB  - Wikimedia Commons
 UR  - https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg
-Y2  - 2026-12-27
-ER  -
-
-TY  - BOOK
-TI  - Giải phẫu chức năng hệ vận động và hệ thần kinh
-PY  - n.d.
-AU  - Lê, Q. K. (Đồng chủ biên)
-AU  - Hoàng, N. C. (Đồng chủ biên)
-PB  - Nhà xuất bản Giáo dục Việt Nam
-ET  - Tái bản lần thứ nhất
-UR  - https://yhn.edu.vn/portals/0/tailieu/PHCN/giaiphauchucnang/files/basic-html/page124.html
 Y2  - 2026-12-27
 ER  -
 

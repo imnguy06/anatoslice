@@ -326,7 +326,7 @@ for (let run = 1; run <= runs; run++) {
       await see('.scan[data-highlight="1"]')
       await shot('10-pick-3d')
       await key('r')
-      for (const id of ['abdomen', 'cervical', 'knee', 'brain', 'thorax']) {
+      for (const id of ['abdomen', 'cervical', 'neck-mr', 'brain', 'thorax']) {
         const config = JSON.parse(await readFile('src/data/datasets/' + id + '.json', 'utf8'))
         await click('#dataset')
         await click('#dataset-' + id)

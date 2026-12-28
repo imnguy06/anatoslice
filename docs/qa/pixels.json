@@ -87,12 +87,6 @@
       ]
     },
     {
-      "file": "volumes/knee/T1-FS.5011d2ae34.nii.gz",
-      "planes": 101,
-      "sha256": "5011d2ae340599dc2090ea15c3a01e2399bbdaffb67942e1328450b3fd135fa0",
-      "flagged": []
-    },
-    {
       "file": "volumes/neck-mr/se.9631d34763.nii.gz",
       "planes": 241,
       "sha256": "9631d34763163a2875e2d7a3c5dc8172ccc0ee00153c1f46ab2ceca058a4cd30",
@@ -180,7 +174,7 @@
     }
   ],
   "completedUTC": "2026-12-28T15:55:54.244162+00:00",
-  "total": 3177,
+  "total": 3076,
   "flagged": 17,
   "additions": [
     {

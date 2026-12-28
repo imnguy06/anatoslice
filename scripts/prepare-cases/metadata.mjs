@@ -22,12 +22,6 @@ const papers = {
   ],
   'ctr-pa': ['34066783', '8125954', 'Cardiothoracic ratio measurement · PA projection · 0.42–0.50'],
   'sternum-ct': ['27413263', '4931775', 'Normal anatomy · Figure 3 · Manubriosternal joint'],
-  'oks-paper': [
-    '33659588',
-    '7890148',
-    'Specimen ID / Side · MRI files by specimen · imaging protocol · oks001 (Cartilage)',
-  ],
-  'meniscus-mri': ['33101555', '7571514', 'Menisci · normal anatomy and MRI appearance'],
   'pleural-imaging': ['38482187', '10928554', 'Pleural thickening and pleural effusion · Fig. 1'],
   'pleural-hu': ['28289482', '5330209', 'Summary · Material and Methods · Discussion'],
   recess: ['36237707', '9431844', 'Fluid in pericardial recess and sinus · Superior aortic recess'],
@@ -75,7 +69,6 @@ const data = {
     '10.5281/zenodo.6802614',
     'Version 1.0 · s0372 · ct.nii.gz, heart_{atrium,ventricle}_{left,right}, heart_myocardium, pulmonary_artery',
   ],
-  oks: ['10.18735/4e78-1311', 'MRI_JointMech · license.txt · mri/mri-oks001 · Cartilage 3D T1 FS'],
   isles: [
     '10.5281/zenodo.7960856',
     'ISLES-2022.zip · sub-strokecase0102/ses-0001 · dwi, adc, derivatives/msk',
@@ -194,11 +187,9 @@ for (const [id, [doi, location]] of Object.entries(data)) {
       title = m.titles[0].title.replace(/\.$/, '')
     const publisher = m.publisher
     const url =
-      id === 'oks'
-        ? 'https://doi.org/' + doi
-        : id === 'cptac'
-          ? 'https://www.cancerimagingarchive.net/collection/cptac-pda/'
-          : 'https://zenodo.org/records/' + doi.split('.').at(-1)
+      id === 'cptac'
+        ? 'https://www.cancerimagingarchive.net/collection/cptac-pda/'
+        : 'https://zenodo.org/records/' + doi.split('.').at(-1)
     const apa =
       list(people) +
       ' (' +

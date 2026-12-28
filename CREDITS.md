@@ -1,5 +1,11 @@
 # AnatoSlice | Phần mềm dựng ảnh
 
+> Phạm vi dữ liệu: [danh sách hiện dùng](docs/SOURCES.md). Các hồ sơ QA, báo cáo và ảnh của bản [395e385](https://github.com/imnguy06/anatoslice/commit/395e3850e559f10b29c65e2d4a4ccce1b629da00) trở về trước được giữ làm chứng cứ lịch sử, không phải danh sách tính năng hoặc dữ liệu đang phân phối.
+
+## Ghi công ảnh kiểm tra lưu trữ, không nạp vào ứng dụng
+
+- **Gối phải, đã rút**: Erdemir, A., & Chokhandre, S. (2020). [Open Knee(s), SimTK](https://doi.org/10.18735/4e78-1311), MRI_JointMech, oks001, chuỗi Cartilage 3D T1 xóa mỡ, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Mô tả và tên tệp](https://pmc.ncbi.nlm.nih.gov/articles/PMC7890148/). Cắt trường nhìn, lấy mẫu thưa theo hai trục, đặt lại đầu tệp. AnatoSlice tạo mặt nạ bán tự động từ chính tín hiệu ảnh, dùng [scikit-image 0.26.0](https://scikit-image.org/docs/stable/license.html) và [SciPy 1.18.1](https://scipy.org/about/), giấy phép BSD. Chỉ bao gồm một phần đầu xương và hai sừng sau sụn chêm. Mô hình và sơ đồ theo CC BY 4.0, không dùng mô hình thuộc bản phát hành OKS_models.
+
 Tệp này bổ sung ghi công phần mềm cho [NOTICE.md](NOTICE.md). Các điều khoản của ảnh, nhãn, mô hình và tài liệu học tập trong thông báo gốc vẫn áp dụng riêng.
 
 | Thành phần | Phiên bản ghim | Giấy phép và bản quyền |

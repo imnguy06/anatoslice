@@ -210,7 +210,7 @@ async function m2() {
   for (const [ds, cut] of [
     ['abdomen', 'hilum'],
     ['cervical', 'c-spine'],
-    ['knee', 'medial'],
+    ['neck-mr', 'cord'],
     ['brain', 'basal-ganglia'],
   ]) {
     const d = await region(ds)
@@ -224,7 +224,7 @@ async function m2() {
   }
   pass(
     2,
-    'Hepatic hilum, cervical spine, partial medial meniscus and basal ganglia: actual preset navigation and matching ID',
+    'Hepatic hilum, cervical spine, cervical cord on MRI and basal ganglia: preset navigation and matching ID',
   )
   await click('#compare')
   await see('[data-pane=match] .scan[data-modality="MRI T2"][data-leaders=""][data-highlight="0"]')
