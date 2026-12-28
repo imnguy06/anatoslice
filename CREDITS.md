@@ -1,12 +1,54 @@
-# AnatoSlice | Phần mềm dựng ảnh
+# AnatoSlice | Dữ liệu và phần mềm dựng ảnh
 
 > Phạm vi dữ liệu: [danh sách hiện dùng](docs/SOURCES.md). Các hồ sơ QA, báo cáo và ảnh của bản [395e385](https://github.com/imnguy06/anatoslice/commit/395e3850e559f10b29c65e2d4a4ccce1b629da00) trở về trước được giữ làm chứng cứ lịch sử, không phải danh sách tính năng hoặc dữ liệu đang phân phối.
+
+## Chỉ mục của bản 17 bộ
+
+Tra cứu theo mã của [atlas, đối chứng và phim phụ](src/data/attribution.json) hoặc [ca bệnh](src/data/pathology.json). Đối chiếu [thông báo quyền và biến đổi](NOTICE.md), [hồ sơ dữ liệu](scripts/prepare-cases/release.json) và [thư mục tài liệu](docs/SOURCES.md) khi trích dẫn. Các mã A là mã cố định của kiểm kê [395e385](https://github.com/imnguy06/anatoslice/commit/395e3850e559f10b29c65e2d4a4ccce1b629da00), không phải labelId. Mỗi GLB đóng gói lại vẫn dùng mã kiểm kê cũ, nhưng tên có băm và số byte mới nằm trong manifest.
+
+Tổng cộng **92 tệp**: 47 tệp cho 9 atlas, 42 tệp cho 8 ca và 3 phim phụ. Mỗi gói volume một chuỗi có manifest, GLB, nhãn, ảnh chính và ảnh xem nhanh. Gói hai chuỗi thêm ảnh và ảnh xem nhanh của chuỗi thứ hai. DRR được tính tại máy, không phải phim chụp hoặc ảnh tĩnh bổ sung.
+
+| Mã và số tệp | Mã kiểm kê | Ảnh, nhãn, hình dẫn xuất và quyền cần giữ |
+| --- | --- | --- |
+| [`thorax`](public/volumes/thorax/manifest.json) · 5 | A001–A005 | J. Wasserthal, s0372: [CT và nhãn v2.0.1](https://zenodo.org/records/10047292); [sáu mặt nạ tim và mạch v1.0](https://zenodo.org/records/6802614) chỉ đóng góp vào nhãn, mô hình và hồ sơ kết hợp. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Giữ cả hai ghi công khi dùng phần kết hợp và dẫn [bài TotalSegmentator](https://pmc.ncbi.nlm.nih.gov/articles/PMC10546353/). |
+| [`brain`](public/volumes/brain/manifest.json) · 7 | A006–A012 | A006 chung. A007–A009, A011: T1 2009c, nhãn và mesh từ [CerebrA](https://doi.gin.g-node.org/10.12751/g-node.be5e62/), CC0. A010, A012: `brain-t2`, [T2 2009a](https://zenodo.org/records/15470657), CC BY 4.0. Cả hai mẫu giữ [MNI COPYING](public/MNI-COPYING.txt). Không ghi là hai chuỗi của cùng bệnh nhân. |
+| [`abdomen`](public/volumes/abdomen/manifest.json) · 5 | A013–A017 | J. Wasserthal, CT và nhãn s0193, [TotalSegmentator v2.0.1](https://zenodo.org/records/10047292), CC BY 4.0. Hai mô hình háng bên dưới cũng dùng s0193, không dùng phim để dựng xương. |
+| [`cervical`](public/volumes/cervical/manifest.json) · 5 | A023–A027 | CT s0021, [TotalSegmentator v2.0.1](https://zenodo.org/records/10047292), CC BY 4.0. Xem thêm phần HN v1 về cắt vùng và nhãn. |
+| [`head`](public/volumes/head/manifest.json) · 5 | A028–A032 | CT s0152, [TotalSegmentator v2.0.1](https://zenodo.org/records/10047292), CC BY 4.0. Giữ ghi công các bước xử lý HN v1. |
+| [`face`](public/volumes/face/manifest.json) · 5 | A033–A037 | CT s1107, [TotalSegmentator v2.0.1](https://zenodo.org/records/10047292), CC BY 4.0. Nguồn nhãn bổ sung tách riêng ở phần HN v1. |
+| [`neck-mr`](public/volumes/neck-mr/manifest.json) · 5 | A038–A042 | MRI s0417, [TotalSegmentator MRI v3.0.0](https://zenodo.org/records/22688334), CC BY 4.0. Xem phần HN v1 về lấy mẫu lại. |
+| [`sinonasal`](public/volumes/sinonasal/manifest.json) · 5 | A043–A047 | CT s1107, [TotalSegmentator v2.0.1](https://zenodo.org/records/10047292), CC BY 4.0. Trường nhìn và nhãn riêng. Giữ các ghi công tác vụ CT ở phụ lục. |
+| [`cranial-mr`](public/volumes/cranial-mr/manifest.json) · 5 | A048–A052 | MRI s0491, [TotalSegmentator MRI v3.0.0](https://zenodo.org/records/22688334), CC BY 4.0. Ghi công riêng công cụ và nguồn nhãn ở phụ lục. MR-Eye chỉ là tham khảo, không cung cấp viền cho bộ này. |
+| [`pleural`](public/volumes/pleural/manifest.json) · 5 | A058–A062 | J. Wasserthal, [Dataset315 v1](https://zenodo.org/records/20272295), `2zHKMjiC9JcwK4Fc`. Đối chứng `thorax`. **L1, chờ xác nhận**. |
+| [`pericardial`](public/volumes/pericardial/manifest.json) · 5 | A063–A067 | J. Wasserthal, [Dataset315 v1](https://zenodo.org/records/20272295), `4aNzm3bJxzZGwh1O`. Đối chứng `thorax`. **L1, chờ xác nhận**. |
+| [`renal`](public/volumes/renal/manifest.json) · 5 | A068–A072 | J. Wasserthal, CT s0150 và nhãn, [TotalSegmentator v2.0.1](https://zenodo.org/records/10047292), CC BY 4.0. Đối chứng `abdomen`, nghiên cứu khác. |
+| [`pdac`](public/cases/pdac/manifest.json) · 5 | A073–A077 | [Nhãn của Suman và cộng sự](https://zenodo.org/records/5510650), C3N_00249; ảnh [CPTAC-PDA, TCIA](https://www.cancerimagingarchive.net/collection/cptac-pda/), C3N-00249. Cả hai CC BY 4.0. Giữ cả hai trích dẫn, kể cả DOI TCIA bên dưới. Đối chứng `abdomen`. |
+| [`stroke`](public/cases/stroke/manifest.json) · 7 | A078–A084 | DWI, ADC và mặt nạ, sub-strokecase0102, [ISLES 2022 v2.3.1](https://zenodo.org/records/7960856), CC BY 4.0. Đối chứng `brain`, T1 và nhãn, giữ thông báo MNI. |
+| [`glioma`](public/cases/glioma/manifest.json) · 7 | A085–A091 | T1+C, FLAIR và mặt nạ, 127_0, [Bartnik và cộng sự, v3](https://zenodo.org/records/22205631), CC BY 4.0. Đối chứng `brain`, T1 và nhãn, giữ thông báo MNI. |
+| [`neck`](public/cases/neck/manifest.json) · 3 | A092–A094 | `hip-model` : manifest, mesh và nhãn minh họa từ CT s0193, [TotalSegmentator v2.0.1](https://zenodo.org/records/10047292), CC BY 4.0. Không phải phân đoạn từ phim A095. |
+| `neck` · 1 | A095 | Phim thật [Hellerhoff, Commons 98752965](https://commons.wikimedia.org/wiki/File:Mediale_Schenkelhalsfraktur_links_83W_-_CR_ap_-_001.jpg). Ảnh gốc, phần ảnh chuyển đổi, đánh dấu hay trích trong hình chụp giao diện phải giữ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Đối chứng `normal-ap`. |
+| [`cox`](public/cases/cox/manifest.json) · 3 | A096–A098 | `hip-model` : manifest, mesh và nhãn minh họa từ CT s0193, [TotalSegmentator v2.0.1](https://zenodo.org/records/10047292), CC BY 4.0. Không đồng đăng ký với phim A099. |
+| `cox` · 1 | A099 | Phim thật [M. Häggström, Commons 57548679](https://commons.wikimedia.org/wiki/File:Severe_(T%C3%B6nnis_grade_3)_osteoarthritis_of_the_hip.jpg), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Đối chứng `normal-hip`. |
+| `normal-ap` · 1 | A100 | Toàn cảnh từ [UC San Diego Health, Commons 77440817](https://commons.wikimedia.org/wiki/File:X-ray_of_the_pelvis_of_an_18_year_old_male_-_case_3_-_anteroposterior.jpg), [phạm vi công cộng](https://creativecommons.org/publicdomain/mark/1.0/). |
+| `normal-hip` · 1 | A101 | Cận cảnh từ [cùng phim 77440817](https://commons.wikimedia.org/wiki/File:X-ray_of_the_pelvis_of_an_18_year_old_male_-_case_3_-_anteroposterior.jpg), phạm vi công cộng. Không tính là ca độc lập. |
+| `chest-pa` · 1 | A102 | Phim PA thật của [M. Häggström, Commons 61738612](https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Khác DRR từ `thorax`. |
+
+### Khi đưa hình vào tài liệu
+
+- **Ghi công riêng từng nguồn**: giữ tên tác giả, phiên bản, liên kết gốc, điều khoản, thông báo và mô tả biến đổi tại [NOTICE.md](NOTICE.md). Khi hai khung dùng nguồn khác nhau, ghi cả hai. Các dẫn xuất của CT và MRI TotalSegmentator ở bảng trên giữ [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); quyền phần mềm hoặc trọng số không thay thế quyền ảnh.
+- **TCIA**: giữ nguyên dẫn dữ liệu trong mục [Citations & Data Usage Policy](https://www.cancerimagingarchive.net/collection/cptac-pda/) cùng dẫn [bộ phân đoạn](https://doi.org/10.5281/zenodo.5510650). National Cancer Institute Clinical Proteomic Tumor Analysis Consortium (CPTAC). (2018). The Clinical Proteomic Tumor Analysis Consortium Pancreatic Ductal Adenocarcinoma Collection (CPTAC-PDA) (Version 15) [dataset]. The Cancer Imaging Archive. [https://doi.org/10.7937/k9/tcia.2018.sc20fo18](https://doi.org/10.7937/k9/tcia.2018.sc20fo18).
+- **L1**: với cả mười tệp A058–A067, [DataCite v1](https://api.datacite.org/dois/10.5281/zenodo.20272295) ghi CC BY 4.0 cho bộ dữ liệu gồm CT và phân đoạn thủ công. [dataset.json trong ZIP](docs/qa/dataset315-metadata.json) lại ghi Apache 2.0. Giữ cả hai thông báo và [văn bản Apache](licenses/Apache-2.0.txt). Không suy diễn quyền chọn một trong hai hoặc quyền riêng cho lưới và ảnh dẫn xuất. Chưa phát hành lại hoặc đưa hình từ hai ca này vào bài báo nếu chưa làm rõ.
+- **Đóng gói lại**: 15 GLB ngoài hai ca L1 đã bỏ thuộc tính `NORMAL` lưu sẵn. Không đổi tác giả, dữ liệu nguồn, lưới vị trí, thứ tự tam giác hay nhãn. [Bộ đọc](src/lib/mesh.ts) tính lại pháp tuyến như trước; phần mềm khác có thể hiển thị độ bóng khác.
 
 ## Ghi công ảnh kiểm tra lưu trữ, không nạp vào ứng dụng
 
 - **Gối phải, đã rút**: Erdemir, A., & Chokhandre, S. (2020). [Open Knee(s), SimTK](https://doi.org/10.18735/4e78-1311), MRI_JointMech, oks001, chuỗi Cartilage 3D T1 xóa mỡ, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Mô tả và tên tệp](https://pmc.ncbi.nlm.nih.gov/articles/PMC7890148/). Cắt trường nhìn, lấy mẫu thưa theo hai trục, đặt lại đầu tệp. AnatoSlice tạo mặt nạ bán tự động từ chính tín hiệu ảnh, dùng [scikit-image 0.26.0](https://scikit-image.org/docs/stable/license.html) và [SciPy 1.18.1](https://scipy.org/about/), giấy phép BSD. Chỉ bao gồm một phần đầu xương và hai sừng sau sụn chêm. Mô hình và sơ đồ theo CC BY 4.0, không dùng mô hình thuộc bản phát hành OKS_models.
 
+## Phần mềm dựng ảnh
+
 Tệp này bổ sung ghi công phần mềm cho [NOTICE.md](NOTICE.md). Các điều khoản của ảnh, nhãn, mô hình và tài liệu học tập trong thông báo gốc vẫn áp dụng riêng.
+
+Với NiiVue 0.69.0, giữ thông báo [BSD-2-Clause của thư viện](https://raw.githubusercontent.com/niivue/niivue/%40niivue/niivue-v0.69.0/LICENSE). Hai tài sản nhúng trùng byte với `Shiny.jpg` trong [kho matcaps, CC0](https://raw.githubusercontent.com/niivue/matcaps/f657736bc6550f20623be22c4a10853ded0ba055/LICENSE) và `Roboto-Regular.png` trong [kho fonts, CC0](https://raw.githubusercontent.com/niivue/fonts/d96347dbddb2f78da42f18051807736943065e6c/LICENSE). `Shiny.jpg` không thuộc [các ngoại lệ ghi riêng](https://raw.githubusercontent.com/niivue/matcaps/f657736bc6550f20623be22c4a10853ded0ba055/matcaps/license.txt). Chỉ đối chiếu hai tệp ảnh, không suy rộng cho phông Roboto gốc hay toàn bộ tài sản khác của thư viện.
 
 | Thành phần | Phiên bản ghim | Giấy phép và bản quyền |
 | --- | --- | --- |

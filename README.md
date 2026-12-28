@@ -208,10 +208,12 @@ python scripts/prepare-data/fetch-mni.py
 python scripts/prepare-data/pa.py
 studies="thorax abdomen brain cervical pleural pericardial renal"
 python scripts/prepare-data/build.py $studies
-node scripts/prepare-data/compress.mjs $studies
+node scripts/prepare-data/compress.mjs --without-normals thorax abdomen brain cervical renal
+# Hai ca L1: giữ cấu hình nén trước đó.
+node scripts/prepare-data/compress.mjs pleural pericardial
 python scripts/prepare-data/audit.py $studies
 python scripts/prepare-cases/build_cases.py
-node scripts/prepare-data/compress.mjs stroke glioma pdac neck cox
+node scripts/prepare-data/compress.mjs --without-normals stroke glioma pdac neck cox
 python scripts/prepare-data/audit.py stroke glioma pdac neck cox
 # Cần Tesseract 5 và bộ ngôn ngữ eng, chỉ ở bước chuẩn bị dữ liệu.
 python scripts/prepare-cases/audit_pixels.py --save
@@ -223,6 +225,14 @@ Trước lệnh `pa.py`, tải **Original file** từ [phim PA, Commons ID 61738
 Với MRI, [bộ tải](scripts/prepare-data/fetch-mni.py) kiểm tra mã SHA-256 của T1, nhãn và T2 ở hai bản phát hành độc lập. Kiểm tra phép chuyển giữa hai affine và độ phủ trước khi đổi lưới T2. [Cấu hình não](scripts/prepare-data/brain.json) ánh xạ từng mã gốc sang mã bài học. Không thay bằng atlas bất đối xứng. Với các ca bệnh, xem [quy trình nguồn ảnh, phân đoạn và quét chữ](docs/PATHOLOGY.md#thêm-và-dựng-lại-ca).
 
 Với bộ mới, cung cấp CT và các mask nhị phân cùng affine, cùng kích thước trong `.cache/atlas/<study>/`. Tạo cấu hình xử lý theo [thorax.json](scripts/prepare-data/thorax.json). Khoảng cắt của từng trục bao gồm chỉ số đầu, không bao gồm chỉ số cuối. Chọn kích thước lẻ, nhãn liên tiếp từ 1 và các cặp phải/trái cần kiểm tra. Truyền tên cấu hình cho ba lệnh cuối. Quy tắc gộp: nhãn sau ghi đè phần chồng lên nhãn trước. Kiểm tra trường overlap và ảnh giao tuyến trong `.cache/mesh/<id>/`. Khi đổi dữ liệu, rà lại tệp có hash cũ trước khi loại khỏi public.
+
+### Kiểm lại GLB và thông báo quyền của nhánh đo kiểm
+
+Với đầu, mặt và cổ, sau khi tạo đủ dữ liệu trung gian theo các quy trình riêng, dùng `node scripts/prepare-data/compress.mjs --without-normals head face neck-mr sinonasal cranial-mr`. Tham số này chỉ bỏ luồng `NORMAL` độc lập của GLB Meshopt tương thích, không mặc định áp dụng cho mọi bộ mới. Không áp dụng cho `pleural` hoặc `pericardial`. Đây là hướng dẫn tái dựng từ dữ liệu nguồn, không phải lệnh cần chạy khi chỉ học hoặc build web.
+
+Khi chuyển từ bản [395e385](https://github.com/imnguy06/anatoslice/commit/395e3850e559f10b29c65e2d4a4ccce1b629da00), hàm [withoutStoredNormals](scripts/prepare-data/normal-free.mjs) nhận trực tiếp byte GLB đã phát hành, không nén lại vị trí hay chỉ số. Chép biên nhận ban đầu vào [docs/qa/395e385](docs/qa/395e385) trước khi ghi biên nhận mới ở `docs/qa/<id>.json`. So từng node sau giải mã: ID, thứ tự, XYZ theo mm, chỉ số tam giác, pháp tuyến tính lại, hộp bao và khoảng cách với nhãn. Không coi SHA của tệp mới là bằng chứng khớp hình học. Giữ ảnh kiểm tra cùng góc, lát và cửa sổ. Khi đổi GLB phải cập nhật đường dẫn có băm, số byte, SHA-256 trong manifest, băm manifest trong [release.json](scripts/prepare-cases/release.json) và URL kỹ thuật phụ thuộc nếu có. Không lấy một lần dựng lại từ ảnh gốc để thay thế phép so sánh hai GLB.
+
+Xem [chỉ mục CREDITS](CREDITS.md) để tra quyền từng gói, đối chứng và ảnh dẫn xuất. Chưa phát hành lại hai ca Dataset315 nếu chưa giải quyết điểm L1 giữa [hồ sơ quyền dữ liệu](https://api.datacite.org/dois/10.5281/zenodo.20272295) và [metadata trong ZIP](docs/qa/dataset315-metadata.json).
 
 ## Kiểm soát nguồn
 
