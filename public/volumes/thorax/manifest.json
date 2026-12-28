@@ -2070,8 +2070,8 @@
     }
   ],
   "model": {
-    "url": "models/thorax/mesh.f71299f563.glb",
-    "sha256": "f71299f5637847688562f586c517d5cf117d8d82af4c156d756f073fba586b56",
-    "bytes": 1571564
+    "url": "models/thorax/mesh.01af9065e4.glb",
+    "sha256": "01af9065e414c97d9d8ebd2aadf213dfdc2981fa4447dbbcac3f548b4dfd0301",
+    "bytes": 868664
   }
 }

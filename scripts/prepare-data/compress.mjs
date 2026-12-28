@@ -5,13 +5,15 @@ import { NodeIO } from '@gltf-transform/core'
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
 import { meshopt, mergeDocuments } from '@gltf-transform/functions'
 import { MeshoptEncoder, MeshoptDecoder } from 'meshoptimizer'
+import { withoutStoredNormals } from './normal-free.mjs'
 
 await Promise.all([MeshoptEncoder.ready, MeshoptDecoder.ready])
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({
   'meshopt.encoder': MeshoptEncoder,
   'meshopt.decoder': MeshoptDecoder,
 })
-const codes = process.argv.slice(2)
+const strip = process.argv.includes('--without-normals')
+const codes = process.argv.slice(2).filter(arg => arg !== '--without-normals')
 for (const code of codes.length ? codes : ['thorax']) {
   const dir = path.join('.cache', 'mesh', code)
   const manifest = JSON.parse(await fs.readFile(path.join(dir, 'manifest.json'), 'utf8'))
@@ -39,7 +41,8 @@ for (const code of codes.length ? codes : ['thorax']) {
   for (const a of doc.getRoot().listAccessors()) a.setBuffer(main)
   for (const buf of doc.getRoot().listBuffers().slice(1)) buf.dispose()
   await doc.transform(meshopt({ encoder: MeshoptEncoder, level: 'medium', quantizePosition: 16 }))
-  const data = await io.writeBinary(doc)
+  const packed = await io.writeBinary(doc)
+  const data = strip ? withoutStoredNormals(packed) : packed
   const sha256 = createHash('sha256').update(data).digest('hex')
   const url = (manifest.casePack ? 'cases/' : 'models/') + code + '/mesh.' + sha256.slice(0, 10) + '.glb'
   if (data.byteLength > 5_000_000) throw Error('GLB exceeds 5 MB')
