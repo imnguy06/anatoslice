@@ -1,0 +1,536 @@
+{
+  "id": "cranial-mr",
+  "name": {
+    "vi": "Não, nền sọ và cổ trên",
+    "en": "Brain, skull base and upper neck"
+  },
+  "modality": "MRI",
+  "manifest": "volumes/cranial-mr/manifest.json",
+  "initialLabel": 1,
+  "initialPoint": [
+    109,
+    99,
+    126
+  ],
+  "defaultPreset": "GR+IR",
+  "referenceId": [
+    "hn-mri",
+    "hn-mrpaper",
+    "hnx-synth",
+    "hnx-synth-code",
+    "hnx-parc",
+    "hnx-lobes",
+    "hnx-cn",
+    "hnx-cn-mr",
+    "hnx-cn-book",
+    "hnx-olf",
+    "hnx-iv",
+    "hnx-lower",
+    "hn-cortex",
+    "hn-stem",
+    "hn-cord",
+    "ta2"
+  ],
+  "groups": [
+    {
+      "id": "brain",
+      "vi": "Não",
+      "en": "Brain",
+      "opacity": 0.63
+    },
+    {
+      "id": "neck",
+      "vi": "Mô mềm cổ trên",
+      "en": "Upper neck soft tissues",
+      "opacity": 0.95
+    },
+    {
+      "id": "cranial-nerve",
+      "vi": "Dây thần kinh sọ · chưa có nhãn",
+      "en": "Cranial nerves · no masks",
+      "opacity": 1
+    },
+    {
+      "id": "vessels",
+      "vi": "Mạch máu · chưa có nhãn",
+      "en": "Vessels · no masks",
+      "opacity": 1
+    },
+    {
+      "id": "sinus",
+      "vi": "Xoang-mũi · chưa có nhãn",
+      "en": "Sinonasal · no masks",
+      "opacity": 1
+    }
+  ],
+  "planes": [
+    {
+      "id": "thalamus",
+      "anchor": 1,
+      "point": [
+        109,
+        99,
+        126
+      ],
+      "vi": "Đồi thị và não thất III",
+      "en": "Thalami and third ventricle",
+      "axis": "axial",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "GR+IR",
+      "referenceId": [
+        "hn-thalamus",
+        "hn-ventricles",
+        "deep",
+        "hnx-synth",
+        "hnx-synth-code",
+        "hn-mrpaper",
+        "scipy",
+        "hn-mri",
+        "ta2"
+      ]
+    },
+    {
+      "id": "basal",
+      "anchor": 5,
+      "point": [
+        115,
+        127,
+        130
+      ],
+      "vi": "Hạch nền và đồi thị",
+      "en": "Basal ganglia and thalami",
+      "axis": "axial",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "GR+IR",
+      "referenceId": [
+        "hn-basal",
+        "hn-thalamus",
+        "deep",
+        "hnx-synth",
+        "hnx-synth-code",
+        "hn-mrpaper",
+        "scipy",
+        "hn-mri",
+        "ta2"
+      ]
+    },
+    {
+      "id": "ventricles",
+      "anchor": 13,
+      "point": [
+        115,
+        90,
+        140
+      ],
+      "vi": "Hai não thất bên",
+      "en": "Lateral ventricles",
+      "axis": "axial",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "GR+IR",
+      "referenceId": [
+        "hn-ventricles",
+        "hnx-synth",
+        "hnx-synth-code",
+        "hn-mrpaper",
+        "scipy",
+        "hn-mri",
+        "ta2"
+      ]
+    },
+    {
+      "id": "lobes",
+      "anchor": 23,
+      "point": [
+        106,
+        141,
+        151
+      ],
+      "vi": "Vỏ trán và đỉnh",
+      "en": "Frontal and parietal cortex",
+      "axis": "axial",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "GR+IR",
+      "referenceId": [
+        "hn-cortex",
+        "hnx-lobes",
+        "hnx-parc",
+        "hnx-synth",
+        "hnx-synth-code",
+        "hn-mrpaper",
+        "scipy",
+        "hn-mri",
+        "ta2"
+      ]
+    },
+    {
+      "id": "temporal",
+      "anchor": 9,
+      "point": [
+        122,
+        110,
+        105
+      ],
+      "vi": "Thái dương trong",
+      "en": "Medial temporal lobes",
+      "axis": "coronal",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "GR+IR",
+      "referenceId": [
+        "temporal",
+        "hn-ventricles",
+        "hnx-synth",
+        "hnx-synth-code",
+        "hn-mrpaper",
+        "scipy",
+        "hn-mri",
+        "ta2"
+      ]
+    },
+    {
+      "id": "olfactory",
+      "anchor": 23,
+      "point": [
+        106,
+        165,
+        126
+      ],
+      "vi": "Vùng khứu dưới thùy trán",
+      "en": "Olfactory region below frontal cortex",
+      "axis": "coronal",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "GR+IR",
+      "referenceId": [
+        "hnx-olf",
+        "hnx-cn-book",
+        "hnx-nose",
+        "hnx-parc",
+        "hnx-synth",
+        "hnx-synth-code",
+        "hn-mrpaper",
+        "scipy",
+        "hn-mri",
+        "ta2"
+      ],
+      "approximate": true
+    },
+    {
+      "id": "orbit",
+      "anchor": 24,
+      "point": [
+        74,
+        133,
+        118
+      ],
+      "vi": "Nền trán và vùng ổ mắt",
+      "en": "Frontal base and orbital region",
+      "axis": "axial",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "GR+IR",
+      "referenceId": [
+        "hnx-globe",
+        "hnx-cn-book",
+        "hnx-parc",
+        "hnx-synth",
+        "hnx-synth-code",
+        "hn-mrpaper",
+        "scipy",
+        "hn-mri",
+        "ta2"
+      ],
+      "approximate": true
+    },
+    {
+      "id": "nose",
+      "anchor": 24,
+      "point": [
+        77,
+        155,
+        125
+      ],
+      "vi": "Vùng mũi và xoang",
+      "en": "Sinonasal region",
+      "axis": "coronal",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "GR+IR",
+      "referenceId": [
+        "hnx-nose",
+        "hn-sinuses",
+        "hn-flow",
+        "hnx-parc",
+        "hnx-synth",
+        "hnx-synth-code",
+        "hn-mrpaper",
+        "scipy",
+        "hn-mri",
+        "ta2"
+      ],
+      "approximate": true
+    },
+    {
+      "id": "midbrain",
+      "anchor": 17,
+      "point": [
+        98,
+        97,
+        110
+      ],
+      "vi": "Vùng trung não",
+      "en": "Midbrain region",
+      "axis": "axial",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "GR+IR",
+      "referenceId": [
+        "hn-stem",
+        "hnx-cn-book",
+        "hnx-cn-mr",
+        "hnx-synth",
+        "hnx-synth-code",
+        "hn-mrpaper",
+        "scipy",
+        "hn-mri",
+        "ta2"
+      ],
+      "approximate": true
+    },
+    {
+      "id": "pons",
+      "anchor": 17,
+      "point": [
+        97,
+        104,
+        97
+      ],
+      "vi": "Vùng cầu não",
+      "en": "Pontine region",
+      "axis": "axial",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "GR+IR",
+      "referenceId": [
+        "hn-stem",
+        "hnx-cn",
+        "hnx-cn-mr",
+        "hnx-synth",
+        "hnx-synth-code",
+        "hn-mrpaper",
+        "scipy",
+        "hn-mri",
+        "ta2"
+      ],
+      "approximate": true
+    },
+    {
+      "id": "pontomedullary",
+      "anchor": 16,
+      "point": [
+        98,
+        87,
+        88
+      ],
+      "vi": "Hố sau và não thất IV",
+      "en": "Posterior fossa and fourth ventricle",
+      "axis": "axial",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "GR+IR",
+      "referenceId": [
+        "hn-ventricles",
+        "hn-stem",
+        "hnx-cn-mr",
+        "hnx-synth",
+        "hnx-synth-code",
+        "hn-mrpaper",
+        "scipy",
+        "hn-mri",
+        "ta2"
+      ]
+    },
+    {
+      "id": "bulb",
+      "anchor": 18,
+      "point": [
+        86,
+        85,
+        68
+      ],
+      "vi": "Vùng hành não và tiểu não",
+      "en": "Medulla and cerebellum region",
+      "axis": "axial",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "GR+IR",
+      "referenceId": [
+        "hn-stem",
+        "hn-cerebellum",
+        "hnx-lower",
+        "hnx-synth",
+        "hnx-synth-code",
+        "hn-mrpaper",
+        "scipy",
+        "hn-mri",
+        "ta2"
+      ],
+      "approximate": true
+    },
+    {
+      "id": "stem",
+      "anchor": 17,
+      "point": [
+        98,
+        104,
+        93
+      ],
+      "vi": "Thân não và hành-tủy",
+      "en": "Brainstem and cervicomedullary junction",
+      "axis": "sagittal",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "GR+IR",
+      "referenceId": [
+        "hn-stem",
+        "hn-ventricles",
+        "hn-cord",
+        "hnx-synth",
+        "hnx-synth-code",
+        "hn-mrpaper",
+        "scipy",
+        "hn-mri",
+        "ta2"
+      ]
+    },
+    {
+      "id": "cord",
+      "anchor": 20,
+      "point": [
+        97,
+        100,
+        37
+      ],
+      "vi": "Tủy cổ trên",
+      "en": "Upper cervical cord",
+      "axis": "sagittal",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "GR+IR",
+      "referenceId": [
+        "hn-cord",
+        "hn-spine-mr",
+        "hn-mrpaper",
+        "hn-mri",
+        "ta2"
+      ]
+    },
+    {
+      "id": "disc",
+      "anchor": 21,
+      "point": [
+        94,
+        116,
+        13
+      ],
+      "vi": "Đĩa đệm ở rìa trường ảnh",
+      "en": "Disc at the image edge",
+      "axis": "sagittal",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "GR+IR",
+      "referenceId": [
+        "hn-disc",
+        "hn-disc-mr",
+        "hn-mrpaper",
+        "hn-mri",
+        "ta2"
+      ]
+    }
+  ],
+  "landmarks": [],
+  "visualSamples": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+  ],
+  "registration": {
+    "registeredTo": [],
+    "allowSharedPosition": false
+  },
+  "studyDetails": {
+    "sourceVersion": "3.0.0",
+    "study": "s0491",
+    "code": "GR+IR",
+    "TRms": 1800,
+    "TEms": 2.43,
+    "contrast": "unknown",
+    "acquisition": "mri head",
+    "coverage": "brain, face (partly obscured), upper neck (partial)"
+  }
+}

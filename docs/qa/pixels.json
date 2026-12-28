@@ -156,9 +156,50 @@
       "planes": 83,
       "sha256": "b41901227f68cf6ed0876456a5d58100cd8902b302bc8b81396e3f01b85b15fe",
       "flagged": []
+    },
+    {
+      "file": "volumes/sinonasal/ct.9c9fb79806.nii.gz",
+      "planes": 179,
+      "sha256": "9c9fb79806bc3a2da51a351807c56d96a52ef600aa41eead6512185491c149ed",
+      "flagged": [
+        149,
+        153
+      ]
+    },
+    {
+      "file": "volumes/cranial-mr/scan.08935cb3ee.nii.gz",
+      "planes": 217,
+      "sha256": "08935cb3ee708da789d6a1655119cd24d92e05ff8da7be758d13052f2160c998",
+      "flagged": []
+    },
+    {
+      "file": "volumes/orbit-mr/scan.599a38cd25.nii.gz",
+      "planes": 55,
+      "sha256": "599a38cd2592b75c36896b0174f4de70b5331b2913fa11763fd0f0ede3db1c7c",
+      "flagged": []
     }
   ],
-  "completedUTC": "2026-12-27T18:47:46.270758+00:00",
-  "total": 2726,
-  "flagged": 15
+  "completedUTC": "2026-12-28T15:55:54.244162+00:00",
+  "total": 3177,
+  "flagged": 17,
+  "additions": [
+    {
+      "id": "sinonasal",
+      "startedUTC": "2026-12-28T15:15:42.749109+00:00",
+      "completedUTC": "2026-12-28T15:15:47.228660+00:00",
+      "control": true
+    },
+    {
+      "id": "cranial-mr",
+      "startedUTC": "2026-12-28T15:55:48.159282+00:00",
+      "completedUTC": "2026-12-28T15:55:54.244162+00:00",
+      "control": true
+    },
+    {
+      "id": "orbit-mr",
+      "startedUTC": "2026-12-28T15:49:18.570864+00:00",
+      "completedUTC": "2026-12-28T15:49:19.371173+00:00",
+      "control": true
+    }
+  ]
 }

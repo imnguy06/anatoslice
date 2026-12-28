@@ -3886,5 +3886,1380 @@
       "hn-mrpaper",
       "scipy"
     ]
+  },
+  {
+    "dataset": "sinonasal",
+    "id": "sinonasal-1",
+    "answer": 1,
+    "choices": [
+      1,
+      3,
+      4,
+      5
+    ],
+    "referenceId": [
+      "hn-skull",
+      "ta2",
+      "hnx-globe",
+      "ts2",
+      "wl-other",
+      "hn-ct",
+      "hn-flow",
+      "hn-skullmodel",
+      "ts-paper",
+      "hn-tasks",
+      "scipy"
+    ]
+  },
+  {
+    "dataset": "sinonasal",
+    "id": "sinonasal-2",
+    "answer": 2,
+    "choices": [
+      2,
+      6,
+      7,
+      12
+    ],
+    "referenceId": [
+      "hn-cortex",
+      "hn-stem",
+      "ta2",
+      "ts2",
+      "hn-ct",
+      "wl-other",
+      "mr-signal",
+      "ts-paper"
+    ]
+  },
+  {
+    "dataset": "sinonasal",
+    "id": "sinonasal-3",
+    "answer": 3,
+    "choices": [
+      3,
+      1,
+      4,
+      5
+    ],
+    "referenceId": [
+      "hn-mandible",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-ct",
+      "hn-flow",
+      "ts-paper",
+      "hn-tasks",
+      "hn-skullmodel",
+      "scipy"
+    ]
+  },
+  {
+    "dataset": "sinonasal",
+    "id": "sinonasal-4",
+    "answer": 4,
+    "choices": [
+      4,
+      1,
+      3,
+      5
+    ],
+    "referenceId": [
+      "hn-cspine",
+      "hn-joint",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-ct",
+      "hn-flow",
+      "ts-paper"
+    ]
+  },
+  {
+    "dataset": "sinonasal",
+    "id": "sinonasal-5",
+    "answer": 5,
+    "choices": [
+      5,
+      1,
+      3,
+      4
+    ],
+    "referenceId": [
+      "hn-cspine",
+      "hn-joint",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-ct",
+      "hn-flow",
+      "ts-paper"
+    ]
+  },
+  {
+    "dataset": "sinonasal",
+    "id": "sinonasal-6",
+    "answer": 6,
+    "choices": [
+      6,
+      7,
+      2,
+      12
+    ],
+    "referenceId": [
+      "hnx-eye",
+      "hnx-globe",
+      "ts2",
+      "hn-tasks",
+      "hn-vesselmodel",
+      "wl-other",
+      "ts-paper",
+      "scipy",
+      "ta2"
+    ]
+  },
+  {
+    "dataset": "sinonasal",
+    "id": "sinonasal-7",
+    "answer": 7,
+    "choices": [
+      7,
+      6,
+      2,
+      12
+    ],
+    "referenceId": [
+      "hnx-eye",
+      "hnx-globe",
+      "ts2",
+      "hn-tasks",
+      "hn-vesselmodel",
+      "wl-other",
+      "ts-paper",
+      "scipy",
+      "ta2"
+    ]
+  },
+  {
+    "dataset": "sinonasal",
+    "id": "sinonasal-8",
+    "answer": 8,
+    "choices": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "referenceId": [
+      "hn-sinuses",
+      "ta2",
+      "hnx-omc",
+      "hnx-drain",
+      "hnx-nose",
+      "ts2",
+      "wl-other",
+      "hn-sinus-mr",
+      "ts-paper",
+      "hn-tasks",
+      "hn-skullmodel",
+      "scipy"
+    ]
+  },
+  {
+    "dataset": "sinonasal",
+    "id": "sinonasal-9",
+    "answer": 9,
+    "choices": [
+      9,
+      8,
+      10,
+      11
+    ],
+    "referenceId": [
+      "hn-sinuses",
+      "ta2",
+      "hnx-drain",
+      "hnx-omc",
+      "ts2",
+      "wl-other",
+      "hn-sinus-mr",
+      "ts-paper",
+      "hn-tasks",
+      "hn-skullmodel",
+      "scipy"
+    ]
+  },
+  {
+    "dataset": "sinonasal",
+    "id": "sinonasal-10",
+    "answer": 10,
+    "choices": [
+      10,
+      8,
+      9,
+      11
+    ],
+    "referenceId": [
+      "hnx-nose",
+      "hn-sinuses",
+      "hnx-omc",
+      "hnx-drain",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-vesselmodel",
+      "hn-tasks",
+      "ts-paper",
+      "scipy"
+    ]
+  },
+  {
+    "dataset": "sinonasal",
+    "id": "sinonasal-11",
+    "answer": 11,
+    "choices": [
+      11,
+      8,
+      9,
+      10
+    ],
+    "referenceId": [
+      "hnx-nose",
+      "hn-sinuses",
+      "hnx-omc",
+      "hnx-drain",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-vesselmodel",
+      "hn-tasks",
+      "ts-paper",
+      "scipy"
+    ]
+  },
+  {
+    "dataset": "sinonasal",
+    "id": "sinonasal-12",
+    "answer": 12,
+    "choices": [
+      12,
+      6,
+      7,
+      2
+    ],
+    "referenceId": [
+      "hnx-pharynx",
+      "hnx-nose",
+      "ts2",
+      "hn-tasks",
+      "hn-vesselmodel",
+      "wl-other",
+      "ts-paper",
+      "scipy",
+      "ta2"
+    ]
+  },
+  {
+    "dataset": "sinonasal",
+    "id": "sinonasal-13",
+    "answer": 13,
+    "choices": [
+      13,
+      14,
+      10,
+      11
+    ],
+    "referenceId": [
+      "hn-carotid",
+      "hn-vasa",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-flow",
+      "mr-signal",
+      "hn-vesselmodel",
+      "ts-paper",
+      "hn-tasks",
+      "scipy"
+    ]
+  },
+  {
+    "dataset": "sinonasal",
+    "id": "sinonasal-14",
+    "answer": 14,
+    "choices": [
+      14,
+      13,
+      10,
+      11
+    ],
+    "referenceId": [
+      "hn-carotid",
+      "hn-vasa",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-flow",
+      "mr-signal",
+      "hn-vesselmodel",
+      "ts-paper",
+      "hn-tasks",
+      "scipy"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-1",
+    "answer": 1,
+    "choices": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "deep",
+      "hn-thalamus",
+      "hn-ct",
+      "wl-other",
+      "mr-signal",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-cn-book",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-2",
+    "answer": 2,
+    "choices": [
+      2,
+      1,
+      3,
+      4
+    ],
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "deep",
+      "hn-thalamus",
+      "hn-ct",
+      "wl-other",
+      "mr-signal",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-cn-book",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-3",
+    "answer": 3,
+    "choices": [
+      3,
+      1,
+      2,
+      4
+    ],
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "deep",
+      "hn-basal",
+      "hn-ct",
+      "wl-other",
+      "mr-signal",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-4",
+    "answer": 4,
+    "choices": [
+      4,
+      1,
+      2,
+      3
+    ],
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "deep",
+      "hn-basal",
+      "hn-ct",
+      "wl-other",
+      "mr-signal",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-5",
+    "answer": 5,
+    "choices": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "referenceId": [
+      "hue",
+      "ta2",
+      "deep",
+      "hn-basal",
+      "hn-ct",
+      "wl-other",
+      "mr-signal",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-6",
+    "answer": 6,
+    "choices": [
+      6,
+      5,
+      7,
+      8
+    ],
+    "referenceId": [
+      "hue",
+      "ta2",
+      "deep",
+      "hn-basal",
+      "hn-ct",
+      "wl-other",
+      "mr-signal",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-7",
+    "answer": 7,
+    "choices": [
+      7,
+      5,
+      6,
+      8
+    ],
+    "referenceId": [
+      "hue",
+      "ta2",
+      "deep",
+      "hn-basal",
+      "hn-ct",
+      "wl-other",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-8",
+    "answer": 8,
+    "choices": [
+      8,
+      5,
+      6,
+      7
+    ],
+    "referenceId": [
+      "hue",
+      "ta2",
+      "deep",
+      "hn-basal",
+      "hn-ct",
+      "wl-other",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-9",
+    "answer": 9,
+    "choices": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "referenceId": [
+      "temporal",
+      "ta2",
+      "hippocampus-vi",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-10",
+    "answer": 10,
+    "choices": [
+      10,
+      9,
+      11,
+      12
+    ],
+    "referenceId": [
+      "temporal",
+      "ta2",
+      "hippocampus-vi",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-11",
+    "answer": 11,
+    "choices": [
+      11,
+      9,
+      10,
+      12
+    ],
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "temporal",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-12",
+    "answer": 12,
+    "choices": [
+      12,
+      9,
+      10,
+      11
+    ],
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "temporal",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-13",
+    "answer": 13,
+    "choices": [
+      13,
+      14,
+      15,
+      16
+    ],
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "mr-signal",
+      "hn-ventricles",
+      "hn-ct",
+      "wl-other",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-14",
+    "answer": 14,
+    "choices": [
+      14,
+      13,
+      15,
+      16
+    ],
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "mr-signal",
+      "hn-ventricles",
+      "hn-ct",
+      "wl-other",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-15",
+    "answer": 15,
+    "choices": [
+      15,
+      13,
+      14,
+      16
+    ],
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "mr-signal",
+      "hn-ventricles",
+      "hn-ct",
+      "wl-other",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-16",
+    "answer": 16,
+    "choices": [
+      16,
+      13,
+      14,
+      15
+    ],
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "mr-signal",
+      "hn-ventricles",
+      "hn-ct",
+      "wl-other",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-cn",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-17",
+    "answer": 17,
+    "choices": [
+      17,
+      18,
+      19,
+      20
+    ],
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "deep",
+      "hn-stem",
+      "hn-ct",
+      "wl-other",
+      "mr-signal",
+      "hn-ventricles",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-cn",
+      "hnx-cn-mr",
+      "hnx-cn-book",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-18",
+    "answer": 18,
+    "choices": [
+      18,
+      17,
+      19,
+      20
+    ],
+    "referenceId": [
+      "hn-cerebellum",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "ta2",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-19",
+    "answer": 19,
+    "choices": [
+      19,
+      17,
+      18,
+      20
+    ],
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "mr-signal",
+      "hn-cerebellum",
+      "hn-ct",
+      "wl-other",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-20",
+    "answer": 20,
+    "choices": [
+      20,
+      17,
+      18,
+      19
+    ],
+    "referenceId": [
+      "hn-cord",
+      "ta2",
+      "hn-mri",
+      "wl-other",
+      "hn-spine-mr",
+      "hn-disc-mr",
+      "mr-signal",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-cn"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-21",
+    "answer": 21,
+    "choices": [
+      21,
+      17,
+      18,
+      19
+    ],
+    "referenceId": [
+      "hn-disc",
+      "ta2",
+      "hn-mri",
+      "wl-other",
+      "hn-disc-mr",
+      "hn-marrow",
+      "hn-mrpaper",
+      "scipy",
+      "hn-spine-mr"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-22",
+    "answer": 22,
+    "choices": [
+      22,
+      18,
+      17,
+      19
+    ],
+    "referenceId": [
+      "hn-cortex",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "ta2",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-23",
+    "answer": 23,
+    "choices": [
+      23,
+      24,
+      25,
+      26
+    ],
+    "referenceId": [
+      "hn-cortex",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-24",
+    "answer": 24,
+    "choices": [
+      24,
+      23,
+      25,
+      26
+    ],
+    "referenceId": [
+      "hn-cortex",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-25",
+    "answer": 25,
+    "choices": [
+      25,
+      23,
+      24,
+      26
+    ],
+    "referenceId": [
+      "hn-cortex",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-26",
+    "answer": 26,
+    "choices": [
+      26,
+      23,
+      24,
+      25
+    ],
+    "referenceId": [
+      "hn-cortex",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-27",
+    "answer": 27,
+    "choices": [
+      27,
+      28,
+      29,
+      30
+    ],
+    "referenceId": [
+      "hn-cortex",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-28",
+    "answer": 28,
+    "choices": [
+      28,
+      27,
+      29,
+      30
+    ],
+    "referenceId": [
+      "hn-cortex",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-29",
+    "answer": 29,
+    "choices": [
+      29,
+      27,
+      28,
+      30
+    ],
+    "referenceId": [
+      "hn-cortex",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-30",
+    "answer": 30,
+    "choices": [
+      30,
+      27,
+      28,
+      29
+    ],
+    "referenceId": [
+      "hn-cortex",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-31",
+    "answer": 31,
+    "choices": [
+      31,
+      32,
+      33,
+      34
+    ],
+    "referenceId": [
+      "hn-cortex",
+      "hn-insula",
+      "deep",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-32",
+    "answer": 32,
+    "choices": [
+      32,
+      31,
+      33,
+      34
+    ],
+    "referenceId": [
+      "hn-cortex",
+      "hn-insula",
+      "deep",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-33",
+    "answer": 33,
+    "choices": [
+      33,
+      31,
+      32,
+      34
+    ],
+    "referenceId": [
+      "hn-cortex",
+      "hnx-cingulate",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cranial-mr-34",
+    "answer": 34,
+    "choices": [
+      34,
+      31,
+      32,
+      33
+    ],
+    "referenceId": [
+      "hn-cortex",
+      "hnx-cingulate",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "orbit-mr",
+    "id": "orbit-mr-1",
+    "answer": 1,
+    "choices": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "referenceId": [
+      "hnx-eye",
+      "hnx-globe",
+      "hnx-orbit-paper",
+      "hnx-orbit-t1",
+      "hnx-orbit-anat",
+      "scipy",
+      "ta2",
+      "hnx-orbit"
+    ]
+  },
+  {
+    "dataset": "orbit-mr",
+    "id": "orbit-mr-2",
+    "answer": 2,
+    "choices": [
+      2,
+      1,
+      3,
+      4
+    ],
+    "referenceId": [
+      "hnx-eye",
+      "hnx-globe",
+      "hnx-orbit-paper",
+      "hnx-orbit-t1",
+      "hnx-orbit-anat",
+      "scipy",
+      "ta2",
+      "hnx-orbit"
+    ]
+  },
+  {
+    "dataset": "orbit-mr",
+    "id": "orbit-mr-3",
+    "answer": 3,
+    "choices": [
+      3,
+      1,
+      2,
+      4
+    ],
+    "referenceId": [
+      "hnx-cn",
+      "hnx-eye",
+      "hnx-cn-book",
+      "hnx-globe",
+      "hnx-orbit-paper",
+      "hnx-orbit-t1",
+      "hnx-orbit-anat",
+      "scipy",
+      "ta2",
+      "hnx-orbit"
+    ]
+  },
+  {
+    "dataset": "orbit-mr",
+    "id": "orbit-mr-4",
+    "answer": 4,
+    "choices": [
+      4,
+      1,
+      2,
+      3
+    ],
+    "referenceId": [
+      "hnx-orbit-t1",
+      "hnx-orbit-anat",
+      "hnx-orbit-paper",
+      "scipy",
+      "ta2",
+      "hnx-orbit"
+    ]
+  },
+  {
+    "dataset": "orbit-mr",
+    "id": "orbit-mr-5",
+    "answer": 5,
+    "choices": [
+      5,
+      1,
+      2,
+      3
+    ],
+    "referenceId": [
+      "hnx-orbit-t1",
+      "hnx-orbit-anat",
+      "hnx-orbit-paper",
+      "scipy",
+      "ta2",
+      "hnx-orbit"
+    ]
+  },
+  {
+    "dataset": "orbit-mr",
+    "id": "orbit-mr-6",
+    "answer": 6,
+    "choices": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "referenceId": [
+      "hnx-orbit-anat",
+      "hnx-orbit-eom",
+      "hnx-cn-mr",
+      "hnx-orbit-t1",
+      "hnx-orbit-paper",
+      "scipy",
+      "ta2",
+      "hnx-orbit"
+    ]
+  },
+  {
+    "dataset": "orbit-mr",
+    "id": "orbit-mr-7",
+    "answer": 7,
+    "choices": [
+      7,
+      6,
+      8,
+      9
+    ],
+    "referenceId": [
+      "hnx-orbit-anat",
+      "hnx-orbit-eom",
+      "hnx-cn-mr",
+      "hnx-orbit-t1",
+      "hnx-orbit-paper",
+      "scipy",
+      "ta2",
+      "hnx-orbit"
+    ]
+  },
+  {
+    "dataset": "orbit-mr",
+    "id": "orbit-mr-8",
+    "answer": 8,
+    "choices": [
+      8,
+      6,
+      7,
+      9
+    ],
+    "referenceId": [
+      "hnx-orbit-anat",
+      "hnx-orbit-eom",
+      "hnx-cn-mr",
+      "hnx-orbit-t1",
+      "hnx-orbit-paper",
+      "scipy",
+      "ta2",
+      "hnx-orbit"
+    ]
+  },
+  {
+    "dataset": "orbit-mr",
+    "id": "orbit-mr-9",
+    "answer": 9,
+    "choices": [
+      9,
+      6,
+      7,
+      8
+    ],
+    "referenceId": [
+      "hnx-orbit-anat",
+      "hnx-orbit-eom",
+      "hnx-cn-mr",
+      "hnx-orbit-t1",
+      "hnx-orbit-paper",
+      "scipy",
+      "ta2",
+      "hnx-orbit"
+    ]
   }
 ]

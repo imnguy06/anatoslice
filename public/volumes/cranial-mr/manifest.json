@@ -1,0 +1,1116 @@
+{
+  "id": "cranial-mr",
+  "study": "s0491",
+  "convention": "RAS",
+  "sourceShape": [
+    193,
+    235,
+    217
+  ],
+  "crop": [
+    [
+      0,
+      193
+    ],
+    [
+      0,
+      235
+    ],
+    [
+      0,
+      217
+    ]
+  ],
+  "dims": [
+    193,
+    235,
+    217
+  ],
+  "spacing": [
+    1,
+    1,
+    1
+  ],
+  "objects": [
+    {
+      "id": 1,
+      "point": [
+        109,
+        99,
+        126
+      ],
+      "bbox": [
+        [
+          97,
+          121
+        ],
+        [
+          87,
+          116
+        ],
+        [
+          110,
+          138
+        ]
+      ],
+      "voxels": 7294,
+      "faces": 1890,
+      "rawFaces": 6304,
+      "sources": [
+        "SynthSeg1:49"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 2,
+      "point": [
+        87,
+        97,
+        125
+      ],
+      "bbox": [
+        [
+          76,
+          99
+        ],
+        [
+          82,
+          115
+        ],
+        [
+          109,
+          137
+        ]
+      ],
+      "voxels": 8729,
+      "faces": 2072,
+      "rawFaces": 6912,
+      "sources": [
+        "SynthSeg1:10"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 3,
+      "point": [
+        106,
+        127,
+        139
+      ],
+      "bbox": [
+        [
+          99,
+          117
+        ],
+        [
+          89,
+          139
+        ],
+        [
+          127,
+          148
+        ]
+      ],
+      "voxels": 3475,
+      "faces": 1656,
+      "rawFaces": 5522,
+      "sources": [
+        "SynthSeg1:50"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 4,
+      "point": [
+        85,
+        125,
+        138
+      ],
+      "bbox": [
+        [
+          78,
+          91
+        ],
+        [
+          84,
+          135
+        ],
+        [
+          126,
+          148
+        ]
+      ],
+      "voxels": 3344,
+      "faces": 1554,
+      "rawFaces": 5186,
+      "sources": [
+        "SynthSeg1:11"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 5,
+      "point": [
+        115,
+        127,
+        131
+      ],
+      "bbox": [
+        [
+          106,
+          129
+        ],
+        [
+          98,
+          135
+        ],
+        [
+          113,
+          140
+        ]
+      ],
+      "voxels": 4587,
+      "faces": 1724,
+      "rawFaces": 5748,
+      "sources": [
+        "SynthSeg1:51"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 6,
+      "point": [
+        75,
+        120,
+        130
+      ],
+      "bbox": [
+        [
+          64,
+          85
+        ],
+        [
+          93,
+          129
+        ],
+        [
+          112,
+          140
+        ]
+      ],
+      "voxels": 4996,
+      "faces": 1810,
+      "rawFaces": 6038,
+      "sources": [
+        "SynthSeg1:12"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 7,
+      "point": [
+        112,
+        119,
+        128
+      ],
+      "bbox": [
+        [
+          106,
+          122
+        ],
+        [
+          106,
+          124
+        ],
+        [
+          118,
+          134
+        ]
+      ],
+      "voxels": 1278,
+      "faces": 666,
+      "rawFaces": 2224,
+      "sources": [
+        "SynthSeg1:52"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 8,
+      "point": [
+        79,
+        113,
+        125
+      ],
+      "bbox": [
+        [
+          72,
+          85
+        ],
+        [
+          100,
+          119
+        ],
+        [
+          117,
+          133
+        ]
+      ],
+      "voxels": 1000,
+      "faces": 580,
+      "rawFaces": 1936,
+      "sources": [
+        "SynthSeg1:13"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 9,
+      "point": [
+        122,
+        114,
+        105
+      ],
+      "bbox": [
+        [
+          107,
+          133
+        ],
+        [
+          84,
+          121
+        ],
+        [
+          101,
+          115
+        ]
+      ],
+      "voxels": 3824,
+      "faces": 1696,
+      "rawFaces": 5656,
+      "sources": [
+        "SynthSeg1:53"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 10,
+      "point": [
+        70,
+        106,
+        106
+      ],
+      "bbox": [
+        [
+          62,
+          89
+        ],
+        [
+          75,
+          118
+        ],
+        [
+          100,
+          117
+        ]
+      ],
+      "voxels": 3938,
+      "faces": 1846,
+      "rawFaces": 6158,
+      "sources": [
+        "SynthSeg1:17"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 11,
+      "point": [
+        117,
+        120,
+        112
+      ],
+      "bbox": [
+        [
+          108,
+          127
+        ],
+        [
+          110,
+          125
+        ],
+        [
+          104,
+          117
+        ]
+      ],
+      "voxels": 1529,
+      "faces": 714,
+      "rawFaces": 2380,
+      "sources": [
+        "SynthSeg1:54"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 12,
+      "point": [
+        71,
+        116,
+        109
+      ],
+      "bbox": [
+        [
+          66,
+          84
+        ],
+        [
+          107,
+          121
+        ],
+        [
+          102,
+          115
+        ]
+      ],
+      "voxels": 1126,
+      "faces": 612,
+      "rawFaces": 2044,
+      "sources": [
+        "SynthSeg1:18"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 13,
+      "point": [
+        122,
+        81,
+        117
+      ],
+      "bbox": [
+        [
+          94,
+          133
+        ],
+        [
+          49,
+          139
+        ],
+        [
+          103,
+          149
+        ]
+      ],
+      "voxels": 7348,
+      "faces": 4112,
+      "rawFaces": 13712,
+      "sources": [
+        "SynthSeg1:43",
+        "SynthSeg1:44"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 14,
+      "point": [
+        81,
+        76,
+        121
+      ],
+      "bbox": [
+        [
+          62,
+          97
+        ],
+        [
+          58,
+          136
+        ],
+        [
+          103,
+          148
+        ]
+      ],
+      "voxels": 5352,
+      "faces": 3558,
+      "rawFaces": 11864,
+      "sources": [
+        "SynthSeg1:4",
+        "SynthSeg1:5"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 15,
+      "point": [
+        99,
+        96,
+        118
+      ],
+      "bbox": [
+        [
+          95,
+          101
+        ],
+        [
+          93,
+          120
+        ],
+        [
+          113,
+          127
+        ]
+      ],
+      "voxels": 543,
+      "faces": 462,
+      "rawFaces": 1544,
+      "sources": [
+        "SynthSeg1:14"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 16,
+      "point": [
+        98,
+        87,
+        86
+      ],
+      "bbox": [
+        [
+          87,
+          108
+        ],
+        [
+          78,
+          92
+        ],
+        [
+          65,
+          111
+        ]
+      ],
+      "voxels": 1198,
+      "faces": 984,
+      "rawFaces": 3282,
+      "sources": [
+        "SynthSeg1:15"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 17,
+      "point": [
+        97,
+        104,
+        93
+      ],
+      "bbox": [
+        [
+          82,
+          113
+        ],
+        [
+          85,
+          114
+        ],
+        [
+          52,
+          119
+        ]
+      ],
+      "voxels": 22314,
+      "faces": 4738,
+      "rawFaces": 15794,
+      "sources": [
+        "SynthSeg1:16"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 18,
+      "point": [
+        86,
+        85,
+        62
+      ],
+      "bbox": [
+        [
+          48,
+          146
+        ],
+        [
+          43,
+          102
+        ],
+        [
+          51,
+          110
+        ]
+      ],
+      "voxels": 104458,
+      "faces": 25972,
+      "rawFaces": 86576,
+      "sources": [
+        "SynthSeg1:8",
+        "SynthSeg1:47"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 19,
+      "point": [
+        81,
+        84,
+        80
+      ],
+      "bbox": [
+        [
+          58,
+          138
+        ],
+        [
+          51,
+          106
+        ],
+        [
+          64,
+          109
+        ]
+      ],
+      "voxels": 29474,
+      "faces": 11200,
+      "rawFaces": 37338,
+      "sources": [
+        "SynthSeg1:7",
+        "SynthSeg1:46"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 20,
+      "point": [
+        97,
+        100,
+        37
+      ],
+      "bbox": [
+        [
+          90,
+          104
+        ],
+        [
+          93,
+          107
+        ],
+        [
+          0,
+          56
+        ]
+      ],
+      "voxels": 6089,
+      "faces": 1872,
+      "rawFaces": 6240,
+      "sources": [
+        "spinal_cord"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 21,
+      "point": [
+        94,
+        116,
+        13
+      ],
+      "bbox": [
+        [
+          90,
+          104
+        ],
+        [
+          112,
+          123
+        ],
+        [
+          11,
+          17
+        ]
+      ],
+      "voxels": 543,
+      "faces": 414,
+      "rawFaces": 1382,
+      "sources": [
+        "intervertebral_discs"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 22,
+      "point": [
+        73,
+        92,
+        145
+      ],
+      "bbox": [
+        [
+          38,
+          161
+        ],
+        [
+          22,
+          174
+        ],
+        [
+          76,
+          187
+        ]
+      ],
+      "voxels": 401048,
+      "faces": 146868,
+      "rawFaces": 489566,
+      "sources": [
+        "SynthSeg1:2",
+        "SynthSeg1:41"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 23,
+      "point": [
+        107,
+        129,
+        118
+      ],
+      "bbox": [
+        [
+          92,
+          155
+        ],
+        [
+          53,
+          177
+        ],
+        [
+          113,
+          191
+        ]
+      ],
+      "voxels": 93373,
+      "faces": 48580,
+      "rawFaces": 161934,
+      "sources": [
+        "SynthSeg2:S3:2003",
+        "SynthSeg2:S3:2012",
+        "SynthSeg2:S3:2014",
+        "SynthSeg2:S3:2017",
+        "SynthSeg2:S3:2018",
+        "SynthSeg2:S3:2019",
+        "SynthSeg2:S3:2020",
+        "SynthSeg2:S3:2024",
+        "SynthSeg2:S3:2027",
+        "SynthSeg2:S3:2028",
+        "SynthSeg2:S3:2032"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 24,
+      "point": [
+        74,
+        133,
+        118
+      ],
+      "bbox": [
+        [
+          41,
+          103
+        ],
+        [
+          49,
+          174
+        ],
+        [
+          111,
+          192
+        ]
+      ],
+      "voxels": 95523,
+      "faces": 50682,
+      "rawFaces": 168942,
+      "sources": [
+        "SynthSeg2:S3:1003",
+        "SynthSeg2:S3:1012",
+        "SynthSeg2:S3:1014",
+        "SynthSeg2:S3:1017",
+        "SynthSeg2:S3:1018",
+        "SynthSeg2:S3:1019",
+        "SynthSeg2:S3:1020",
+        "SynthSeg2:S3:1024",
+        "SynthSeg2:S3:1027",
+        "SynthSeg2:S3:1028",
+        "SynthSeg2:S3:1032"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 25,
+      "point": [
+        107,
+        70,
+        144
+      ],
+      "bbox": [
+        [
+          102,
+          165
+        ],
+        [
+          27,
+          120
+        ],
+        [
+          106,
+          176
+        ]
+      ],
+      "voxels": 58023,
+      "faces": 33564,
+      "rawFaces": 111880,
+      "sources": [
+        "SynthSeg2:S3:2008",
+        "SynthSeg2:S3:2022",
+        "SynthSeg2:S3:2025",
+        "SynthSeg2:S3:2029",
+        "SynthSeg2:S3:2031"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 26,
+      "point": [
+        63,
+        43,
+        124
+      ],
+      "bbox": [
+        [
+          37,
+          106
+        ],
+        [
+          26,
+          110
+        ],
+        [
+          106,
+          174
+        ]
+      ],
+      "voxels": 56472,
+      "faces": 33336,
+      "rawFaces": 111122,
+      "sources": [
+        "SynthSeg2:S3:1008",
+        "SynthSeg2:S3:1022",
+        "SynthSeg2:S3:1025",
+        "SynthSeg2:S3:1029",
+        "SynthSeg2:S3:1031"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 27,
+      "point": [
+        144,
+        85,
+        91
+      ],
+      "bbox": [
+        [
+          107,
+          166
+        ],
+        [
+          50,
+          149
+        ],
+        [
+          84,
+          131
+        ]
+      ],
+      "voxels": 52927,
+      "faces": 24406,
+      "rawFaces": 81356,
+      "sources": [
+        "SynthSeg2:S3:2001",
+        "SynthSeg2:S3:2006",
+        "SynthSeg2:S3:2007",
+        "SynthSeg2:S3:2009",
+        "SynthSeg2:S3:2015",
+        "SynthSeg2:S3:2016",
+        "SynthSeg2:S3:2030",
+        "SynthSeg2:S3:2033",
+        "SynthSeg2:S3:2034"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 28,
+      "point": [
+        71,
+        120,
+        94
+      ],
+      "bbox": [
+        [
+          34,
+          91
+        ],
+        [
+          44,
+          144
+        ],
+        [
+          80,
+          129
+        ]
+      ],
+      "voxels": 56425,
+      "faces": 25458,
+      "rawFaces": 84862,
+      "sources": [
+        "SynthSeg2:S3:1001",
+        "SynthSeg2:S3:1006",
+        "SynthSeg2:S3:1007",
+        "SynthSeg2:S3:1009",
+        "SynthSeg2:S3:1015",
+        "SynthSeg2:S3:1016",
+        "SynthSeg2:S3:1030",
+        "SynthSeg2:S3:1033",
+        "SynthSeg2:S3:1034"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 29,
+      "point": [
+        107,
+        60,
+        108
+      ],
+      "bbox": [
+        [
+          104,
+          152
+        ],
+        [
+          24,
+          84
+        ],
+        [
+          82,
+          133
+        ]
+      ],
+      "voxels": 26612,
+      "faces": 15368,
+      "rawFaces": 51228,
+      "sources": [
+        "SynthSeg2:S3:2005",
+        "SynthSeg2:S3:2011",
+        "SynthSeg2:S3:2013",
+        "SynthSeg2:S3:2021"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 30,
+      "point": [
+        100,
+        51,
+        100
+      ],
+      "bbox": [
+        [
+          58,
+          110
+        ],
+        [
+          20,
+          81
+        ],
+        [
+          73,
+          129
+        ]
+      ],
+      "voxels": 24784,
+      "faces": 15706,
+      "rawFaces": 52354,
+      "sources": [
+        "SynthSeg2:S3:1005",
+        "SynthSeg2:S3:1011",
+        "SynthSeg2:S3:1013",
+        "SynthSeg2:S3:1021"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 31,
+      "point": [
+        129,
+        133,
+        125
+      ],
+      "bbox": [
+        [
+          113,
+          139
+        ],
+        [
+          90,
+          139
+        ],
+        [
+          109,
+          145
+        ]
+      ],
+      "voxels": 6808,
+      "faces": 3848,
+      "rawFaces": 12832,
+      "sources": [
+        "SynthSeg2:S3:2035"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 32,
+      "point": [
+        60,
+        116,
+        124
+      ],
+      "bbox": [
+        [
+          55,
+          78
+        ],
+        [
+          80,
+          134
+        ],
+        [
+          109,
+          144
+        ]
+      ],
+      "voxels": 6945,
+      "faces": 3830,
+      "rawFaces": 12768,
+      "sources": [
+        "SynthSeg2:S3:1035"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 33,
+      "point": [
+        104,
+        76,
+        127
+      ],
+      "bbox": [
+        [
+          92,
+          117
+        ],
+        [
+          67,
+          152
+        ],
+        [
+          105,
+          162
+        ]
+      ],
+      "voxels": 8037,
+      "faces": 5224,
+      "rawFaces": 17416,
+      "sources": [
+        "SynthSeg2:S3:2002",
+        "SynthSeg2:S3:2010",
+        "SynthSeg2:S3:2023",
+        "SynthSeg2:S3:2026"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 34,
+      "point": [
+        88,
+        147,
+        139
+      ],
+      "bbox": [
+        [
+          82,
+          102
+        ],
+        [
+          64,
+          155
+        ],
+        [
+          106,
+          166
+        ]
+      ],
+      "voxels": 8949,
+      "faces": 5762,
+      "rawFaces": 19212,
+      "sources": [
+        "SynthSeg2:S3:1002",
+        "SynthSeg2:S3:1010",
+        "SynthSeg2:S3:1023",
+        "SynthSeg2:S3:1026"
+      ],
+      "overlap": 0
+    }
+  ],
+  "labels": {
+    "url": "volumes/cranial-mr/labels.566d3dfc73.nii.gz",
+    "sha256": "566d3dfc733f2f7aeb38bb95ecde96d584ff9f41cca5b4ed90b357bc7bf9246b",
+    "bytes": 316733,
+    "rawBytes": 9842387,
+    "rawSha256": "fefc9304c5450f88b65686f882f35209a424da6fa78c7d43d96e26c9aee38b40"
+  },
+  "sequences": {
+    "GR+IR": {
+      "image": {
+        "url": "volumes/cranial-mr/scan.08935cb3ee.nii.gz",
+        "sha256": "08935cb3ee708da789d6a1655119cd24d92e05ff8da7be758d13052f2160c998",
+        "bytes": 9859619,
+        "rawBytes": 19684422,
+        "rawSha256": "056385888f731b1d57ba97e2dd46544c780adc9fd95301ed757b6a2c460ffe69"
+      },
+      "preview": {
+        "url": "volumes/cranial-mr/preview.e5f672a63e.nii.gz",
+        "sha256": "e5f672a63eeef75c39e7ff994e8ab7a90ca2e85708fbe51e46f43da211a6120f",
+        "bytes": 1312685,
+        "rawBytes": 2495580,
+        "rawSha256": "1defd8b4e32625f0a00787a0dd0eaaf045944483e6c719dab9c9e0786671d103"
+      },
+      "signalScale": 1,
+      "width": 1309,
+      "level": 654
+    }
+  },
+  "model": {
+    "url": "models/cranial-mr/mesh.fb28097230.glb",
+    "sha256": "fb28097230afce36e518ddb6b01b7519f2225e43b7a79df093126248312cc3d4",
+    "bytes": 3203228
+  }
+}

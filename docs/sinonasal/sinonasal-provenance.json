@@ -1,0 +1,608 @@
+{
+  "id": "sinonasal",
+  "study": "s1107",
+  "crop": [
+    [
+      53,
+      182
+    ],
+    [
+      68,
+      219
+    ],
+    [
+      72,
+      251
+    ]
+  ],
+  "inputs": {
+    "ct.nii.gz": "da904a2b652fbb9c9fb3999508b9a9297833b0822683f11537a7a54036ff7a6c",
+    "skull.nii.gz": "e529bddc18fdd5042492191ddfecccbcc3cb225313993c02ff905fe1870a446d",
+    "brain.nii.gz": "e50df9a41c89b3590debfeb16826b606ae2612a47cd45de9079833c33aab0f6b",
+    "vertebrae_C1.nii.gz": "47b689dd25c201aabf8a8c1be7e5978e9916732de04b2e1b1d1894b31cecff3a",
+    "vertebrae_C2.nii.gz": "b8d6a0208f6cf7f6032291bd27766929062382e3edc11a206845a4d71d2ce4c3"
+  },
+  "inference": {
+    "face": {
+      "study": "s1107",
+      "weights": 115,
+      "sha256": "a9f4a7bd92e093fc0bb5a06450989429df2da1cc4e470d54373b2f3a3175eab9",
+      "roi": [
+        [
+          55,
+          178
+        ],
+        [
+          122,
+          218
+        ],
+        [
+          77,
+          199
+        ]
+      ],
+      "spacing": [
+        0.86,
+        0.9,
+        0.84
+      ],
+      "tile": [
+        112,
+        160,
+        128
+      ],
+      "counts": {
+        "mandible": 32483,
+        "teeth_lower": 3546,
+        "skull": 113648,
+        "head": 648002,
+        "sinus_maxillary": 17933,
+        "sinus_frontal": 3391,
+        "teeth_upper": 4956
+      },
+      "classes": {
+        "background": 0,
+        "mandible": 1,
+        "teeth_lower": 2,
+        "skull": 3,
+        "head": 4,
+        "sinus_maxillary": 5,
+        "sinus_frontal": 6,
+        "teeth_upper": 7
+      },
+      "inputSha256": "da904a2b652fbb9c9fb3999508b9a9297833b0822683f11537a7a54036ff7a6c",
+      "maskSha256": "bbe846973e9306a717aa19539a77d6d5f618f9b6156fba980b0eccff0d3c4730"
+    },
+    "air775": {
+      "study": "s1107",
+      "weights": 775,
+      "sha256": "fa623a3e0271eba84810b4b7b17da4209cd39bde44dbf8a8c34e091091e01c29",
+      "roi": [
+        [
+          71,
+          161
+        ],
+        [
+          113,
+          219
+        ],
+        [
+          101,
+          194
+        ]
+      ],
+      "spacing": [
+        0.5390625,
+        0.5625,
+        0.9874952733516693
+      ],
+      "tile": [
+        80,
+        160,
+        160
+      ],
+      "counts": {
+        "eye_left": 1854,
+        "eye_right": 2092,
+        "eye_lens_left": 0,
+        "eye_lens_right": 2,
+        "optic_nerve_left": 83,
+        "optic_nerve_right": 71,
+        "parotid_gland_left": 1431,
+        "parotid_gland_right": 373,
+        "submandibular_gland_right": 565,
+        "submandibular_gland_left": 491,
+        "nasopharynx": 1838,
+        "oropharynx": 3043,
+        "hypopharynx": 135,
+        "nasal_cavity_right": 4145,
+        "nasal_cavity_left": 3566,
+        "auditory_canal_right": 238,
+        "auditory_canal_left": 327,
+        "soft_palate": 944,
+        "hard_palate": 1091
+      },
+      "classes": {
+        "background": 0,
+        "eye_left": 1,
+        "eye_right": 2,
+        "eye_lens_left": 3,
+        "eye_lens_right": 4,
+        "optic_nerve_left": 5,
+        "optic_nerve_right": 6,
+        "parotid_gland_left": 7,
+        "parotid_gland_right": 8,
+        "submandibular_gland_right": 9,
+        "submandibular_gland_left": 10,
+        "nasopharynx": 11,
+        "oropharynx": 12,
+        "hypopharynx": 13,
+        "nasal_cavity_right": 14,
+        "nasal_cavity_left": 15,
+        "auditory_canal_right": 16,
+        "auditory_canal_left": 17,
+        "soft_palate": 18,
+        "hard_palate": 19
+      },
+      "inputSha256": "da904a2b652fbb9c9fb3999508b9a9297833b0822683f11537a7a54036ff7a6c",
+      "maskSha256": "855698026ec785b5e8485f608d5a843bafc1c61ae95e5a0dd26d62c532442208"
+    },
+    "vessels": {
+      "study": "s1107",
+      "weights": 776,
+      "sha256": "51b759944ea33abc0c8aa83d9766a7dbc650ec76a923ace58bef0364002989da",
+      "roi": [
+        [
+          77,
+          160
+        ],
+        [
+          112,
+          170
+        ],
+        [
+          54,
+          155
+        ]
+      ],
+      "spacing": [
+        0.54,
+        0.5625,
+        0.9875
+      ],
+      "tile": [
+        96,
+        160,
+        160
+      ],
+      "counts": {
+        "larynx_air": 3005,
+        "thyroid_cartilage": 2717,
+        "hyoid": 759,
+        "cricoid_cartilage": 1204,
+        "zygomatic_arch_right": 0,
+        "zygomatic_arch_left": 0,
+        "styloid_process_right": 25,
+        "styloid_process_left": 29,
+        "internal_carotid_artery_right": 399,
+        "internal_carotid_artery_left": 441,
+        "internal_jugular_vein_right": 443,
+        "internal_jugular_vein_left": 17
+      },
+      "classes": {
+        "background": 0,
+        "larynx_air": 1,
+        "thyroid_cartilage": 2,
+        "hyoid": 3,
+        "cricoid_cartilage": 4,
+        "zygomatic_arch_right": 5,
+        "zygomatic_arch_left": 6,
+        "styloid_process_right": 7,
+        "styloid_process_left": 8,
+        "internal_carotid_artery_right": 9,
+        "internal_carotid_artery_left": 10,
+        "internal_jugular_vein_right": 11,
+        "internal_jugular_vein_left": 12
+      },
+      "inputSha256": "da904a2b652fbb9c9fb3999508b9a9297833b0822683f11537a7a54036ff7a6c",
+      "maskSha256": "c322654f58ca04efab10719c85d21a32adfb038e49aad92ce960db16b5b0adae"
+    }
+  },
+  "resolution": [
+    {
+      "id": 1,
+      "sources": [
+        "skull",
+        "!face:teeth_lower",
+        "!face:teeth_upper"
+      ],
+      "before": 304257,
+      "rule": "AND of sources; ! excludes dentition",
+      "retained": 304257,
+      "replaces": 0,
+      "overwritten": {},
+      "final": 256893,
+      "finalSha256": "8be27044ffc5ec392339469325305da4bfb95e51920d45e43201a43088322926"
+    },
+    {
+      "id": 2,
+      "sources": [
+        "brain"
+      ],
+      "before": 418392,
+      "rule": "largest 26-connected component only",
+      "retained": 418392,
+      "replaces": 6457,
+      "overwritten": {
+        "1": 6457
+      },
+      "final": 418392,
+      "finalSha256": "79c0b74a4b80daed46cdec75055da1dd0512445e8c481a1e25c7af26cbf607c1"
+    },
+    {
+      "id": 3,
+      "sources": [
+        "face:mandible"
+      ],
+      "before": 32483,
+      "rule": "largest 26-connected component only",
+      "retained": 32483,
+      "replaces": 31625,
+      "overwritten": {
+        "1": 31625
+      },
+      "final": 32483,
+      "finalSha256": "20287e06927d8fb1ede5bebd8357e01c92ed71cd8f3e34521850e6e7e16bcdc5"
+    },
+    {
+      "id": 4,
+      "sources": [
+        "vertebrae_C1"
+      ],
+      "before": 5351,
+      "rule": "largest 26-connected component only",
+      "retained": 5299,
+      "replaces": 827,
+      "overwritten": {
+        "1": 827
+      },
+      "final": 5299,
+      "finalSha256": "c61379dcb0c50b2ead46d1c84e9b4ca04d6cdbd7d853747df480e6696fcb3ca3"
+    },
+    {
+      "id": 5,
+      "sources": [
+        "vertebrae_C2"
+      ],
+      "before": 6545,
+      "rule": "largest 26-connected component only",
+      "retained": 6545,
+      "replaces": 0,
+      "overwritten": {},
+      "final": 6545,
+      "finalSha256": "a388d012001fa41a37fdb4f1037311bcb81bb5bdef45364536523245fd242e75"
+    },
+    {
+      "id": 6,
+      "sources": [
+        "air775:eye_right"
+      ],
+      "before": 2092,
+      "rule": "largest 26-connected component only",
+      "retained": 2092,
+      "replaces": 0,
+      "overwritten": {},
+      "final": 2092,
+      "finalSha256": "5240b7c39b6a3e1fdf4c499f712e164114e05d4b5692b74c4388c1b110aca279"
+    },
+    {
+      "id": 7,
+      "sources": [
+        "air775:eye_left"
+      ],
+      "before": 1854,
+      "rule": "largest 26-connected component only",
+      "retained": 1854,
+      "replaces": 0,
+      "overwritten": {},
+      "final": 1854,
+      "finalSha256": "88243159eff35116bf0ebde581854c698b9bf748c840be9ee0bcd97289b14100"
+    },
+    {
+      "id": 8,
+      "sources": [
+        "face:sinus_maxillary"
+      ],
+      "before": 17933,
+      "rule": "components >=25 voxels, no invented separation of sides",
+      "retained": 17933,
+      "replaces": 419,
+      "overwritten": {
+        "1": 419
+      },
+      "final": 17933,
+      "finalSha256": "1f7846a5df695ea96859ba37eeade57e11a409422c23c12c5f54dcef7f2d1857"
+    },
+    {
+      "id": 9,
+      "sources": [
+        "face:sinus_frontal"
+      ],
+      "before": 3391,
+      "rule": "components >=25 voxels, no invented separation of sides",
+      "retained": 3391,
+      "replaces": 431,
+      "overwritten": {
+        "1": 431
+      },
+      "final": 3391,
+      "finalSha256": "7ef3290954224458e48241aee45792adfc771ba076cff965dcd8d69ae5714791"
+    },
+    {
+      "id": 10,
+      "sources": [
+        "air775:nasal_cavity_right"
+      ],
+      "before": 4145,
+      "rule": "largest 26-connected component only",
+      "retained": 4145,
+      "replaces": 90,
+      "overwritten": {
+        "1": 90
+      },
+      "final": 4145,
+      "finalSha256": "91bd32e64646b4852575dd86456f10869b17140ca77cac1f801463d216fb0ab5"
+    },
+    {
+      "id": 11,
+      "sources": [
+        "air775:nasal_cavity_left"
+      ],
+      "before": 3566,
+      "rule": "largest 26-connected component only",
+      "retained": 3565,
+      "replaces": 64,
+      "overwritten": {
+        "1": 64
+      },
+      "final": 3565,
+      "finalSha256": "9bb9033339ed632c4f72e68af47843403e633076ce893d6e44faf4734b0d6e7d"
+    },
+    {
+      "id": 12,
+      "sources": [
+        "air775:nasopharynx"
+      ],
+      "before": 1838,
+      "rule": "largest 26-connected component only",
+      "retained": 1838,
+      "replaces": 0,
+      "overwritten": {},
+      "final": 1838,
+      "finalSha256": "2383c6a60b5a1f99bf5c917beecbbab03549aed5c5f5d4bf5dde0f4ca370f5d2"
+    },
+    {
+      "id": 13,
+      "sources": [
+        "vessels:internal_carotid_artery_right"
+      ],
+      "before": 399,
+      "rule": "largest 26-connected component only",
+      "retained": 399,
+      "replaces": 40,
+      "overwritten": {
+        "1": 40
+      },
+      "final": 399,
+      "finalSha256": "6b4fcf8cb9b3792c2adab847f860a14fd21de0074215af3f97bd0f97f64a8bb6"
+    },
+    {
+      "id": 14,
+      "sources": [
+        "vessels:internal_carotid_artery_left"
+      ],
+      "before": 441,
+      "rule": "largest 26-connected component only",
+      "retained": 441,
+      "replaces": 38,
+      "overwritten": {
+        "1": 38
+      },
+      "final": 441,
+      "finalSha256": "ff11e5550c0780563a08621b3bfe781e3f05ce51dc26f66794d69ebab3624295"
+    }
+  ],
+  "skullConsensus": {
+    "labelId": 1,
+    "support": "face:skull",
+    "limitFrom": [
+      "face:teeth_upper",
+      "face:teeth_lower"
+    ],
+    "throughZInclusive": 66,
+    "removed": 7373,
+    "byZ": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      50,
+      189,
+      127,
+      61,
+      44,
+      38,
+      26,
+      20,
+      15,
+      18,
+      14,
+      13,
+      15,
+      12,
+      20,
+      20,
+      16,
+      15,
+      20,
+      20,
+      20,
+      29,
+      41,
+      77,
+      140,
+      185,
+      193,
+      238,
+      276,
+      350,
+      459,
+      628,
+      691,
+      675,
+      549,
+      461,
+      361,
+      325,
+      266,
+      203,
+      121,
+      65,
+      41,
+      37,
+      26,
+      25,
+      25,
+      21,
+      18,
+      37,
+      3,
+      3,
+      3,
+      4,
+      3,
+      9,
+      2,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "excludedSha256": "db49ab182d9e72ce3bb7d3be6a70ee1cae049f9aa0b28f885a8f1ad305db2984",
+    "rule": "After overlap resolution, require both skull masks at and below the most superior dental voxel; retain largest component."
+  }
+}

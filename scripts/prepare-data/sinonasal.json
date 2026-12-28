@@ -1,0 +1,27 @@
+{
+  "id": "sinonasal",
+  "study": "s1107",
+  "crop": [[53, 182], [68, 219], [72, 251]],
+  "rightLeftPairs": [[6,7],[10,11],[13,14]],
+  "labels": {
+    "1": ["skull", "!face:teeth_lower", "!face:teeth_upper"],
+    "2": ["brain"],
+    "3": ["face:mandible"],
+    "4": ["vertebrae_C1"],
+    "5": ["vertebrae_C2"],
+    "6": ["air775:eye_right"],
+    "7": ["air775:eye_left"],
+    "8": ["face:sinus_maxillary"],
+    "9": ["face:sinus_frontal"],
+    "10": ["air775:nasal_cavity_right"],
+    "11": ["air775:nasal_cavity_left"],
+    "12": ["air775:nasopharynx"],
+    "13": ["vessels:internal_carotid_artery_right"],
+    "14": ["vessels:internal_carotid_artery_left"]
+  },
+  "skullConsensus": {
+    "labelId": 1,
+    "support": "face:skull",
+    "limitFrom": ["face:teeth_upper", "face:teeth_lower"]
+  }
+}

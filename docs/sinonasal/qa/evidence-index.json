@@ -1,0 +1,1932 @@
+{
+  "root": "http://127.0.0.1:4173/anatoslice/",
+  "capturePolicy": "Only named files from six passed reports per backend.",
+  "modes": {
+    "cpu": {
+      "steps": {
+        "1": 2,
+        "2": 5,
+        "3": 4,
+        "4": 7
+      },
+      "captures": [
+        {
+          "leaf": "m1-sinonasal-groups.png",
+          "source": "ct",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "de712015e8d51c908f02b0997fcc0f1d23eb37cc6379106cc103a09fb1adfc60"
+        },
+        {
+          "leaf": "m1-sinonasal-omc.png",
+          "source": "ct",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "98d84764e06df18718b7c0904425a1e6d1d7dc186692b93c5117892a6a2c8366"
+        },
+        {
+          "leaf": "m1-sinonasal-omc-panel.png",
+          "source": "ct",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "e631a7531e8c4e93847ac3b775d9adc05824eb7b4ab021e6eee0bd8db9ff8726"
+        },
+        {
+          "leaf": "m1-sinonasal-ethmoid-sphenoid.png",
+          "source": "ct",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "3b1ce9da0a0416997f4795bffa26ef35f77f20ef679acfbefb0827e7f6d951e2"
+        },
+        {
+          "leaf": "m1-sinonasal-ethmoid-sphenoid-panel.png",
+          "source": "ct",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "514dbf80c68354aaa8f607912268522125df6c0c79c75c6cdb937f5bf5a8d086"
+        },
+        {
+          "leaf": "m1-sinonasal-septum.png",
+          "source": "ct",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "88ba63585e243679e9e7106750d19bb42fd61d4374e47dcd4b8059affa137748"
+        },
+        {
+          "leaf": "m1-sinonasal-septum-panel.png",
+          "source": "ct",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "da1d60824f70c4429914ada68a40c8bbf49f5b059fd7ac042bc2e0bcc13ff09f"
+        },
+        {
+          "leaf": "m1-sinonasal-turbinates.png",
+          "source": "ct",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "329175d76751a13883b670ba22d843bd5b2e9ad2dfff2aec8a8da7b01ec8fd0d"
+        },
+        {
+          "leaf": "m1-sinonasal-turbinates-panel.png",
+          "source": "ct",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "8a7ed100cf1200a406b07c581d604f52d8b12e28253602be57ca324992325f94"
+        },
+        {
+          "leaf": "m1-sinonasal-skullbase.png",
+          "source": "ct",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "cf8300a18fa433816c85c5a9dd5532475c4df489809ebcd8dadf15a521bd1131"
+        },
+        {
+          "leaf": "m1-sinonasal-frontal.png",
+          "source": "ct",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "6122f820cbd5f813ee38d8ea483647a34b2769c5b618cdc7d78878a877266306"
+        },
+        {
+          "leaf": "m1-sinonasal-choanae.png",
+          "source": "ct",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "2cc0a91c1d73011980ddb936fa09f8037a08a159abfea69165271cf59f6f312c"
+        },
+        {
+          "leaf": "m1-sinonasal-choanae-panel.png",
+          "source": "ct",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "5dd6f880535409ebb1c51429e6d077c96a1d3d7db74ada7b1f5896268779326f"
+        },
+        {
+          "leaf": "m1-sinonasal-brain.png",
+          "source": "ct",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "011a917582d9f2e5dc325e98c6603b1cd102104d7e1e86a54295c63cdd62ceb0"
+        },
+        {
+          "leaf": "m1-sinonasal-atlas.png",
+          "source": "ct",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "253cb016820e03faa39e092dd97b8eb4cdc8fe0afbd5e39e5fe67bd6c4801332"
+        },
+        {
+          "leaf": "m1-sinonasal-carotid.png",
+          "source": "ct",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "594544756df20ce365f7176df6a93a939aaa046b795966f67c380c66279329ea"
+        },
+        {
+          "leaf": "m2-cranial-mr-groups.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "5bb39112fddbf1cc4c21b7e4fbeaf829e6545357f8ea5fb80172cfa1d7e6efb4"
+        },
+        {
+          "leaf": "m2-cranial-mr-thalamus.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "77fff14ecca04bd683f27ed048c1b379e374ffbeba38ef81a67828f9c22ff427"
+        },
+        {
+          "leaf": "m2-cranial-mr-thalamus-panel.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "0a1691475d5b9e36d8eb7eba05b328758b6a051eced706174d910f39b6090b3d"
+        },
+        {
+          "leaf": "m2-cranial-mr-basal.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "f34b20cd546bd02a31eb08fef0401a182adc114fa1ac63483272c3f4ce6f5a69"
+        },
+        {
+          "leaf": "m2-cranial-mr-ventricles.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "fef64bf7441b00781838aad4cb6e54036fdebd19c9983c905d74c396f8587b8d"
+        },
+        {
+          "leaf": "m2-cranial-mr-lobes.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "285115921f1f017a2e1f0b0db4773cfcfe17c7d8e2290dc385fb8712c7d0bb9d"
+        },
+        {
+          "leaf": "m2-cranial-mr-temporal.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "0f57bd9f6a34b23a2e3400c6acb1051f67b07e4175092e5bf2172f39cc115da9"
+        },
+        {
+          "leaf": "m2-cranial-mr-olfactory.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "ef4672e7f42c73facce526efdafb9bfa1bd1dd9935b2a222dee757fb09066d60"
+        },
+        {
+          "leaf": "m2-cranial-mr-olfactory-panel.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "e65cad01ca022ff6470b32a435a2b8501587c451706f2e11cdb6e962568d4c90"
+        },
+        {
+          "leaf": "m2-cranial-mr-orbit.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "c85da7c85fa61a62e0aec9e0377c7410800ae0e53b2f2d2dbe0d160c84415f97"
+        },
+        {
+          "leaf": "m2-cranial-mr-orbit-panel.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "d4ad3aa86b27d62c0fe4ed1049fe6196b00efdcf677244023919edb15b2f1b71"
+        },
+        {
+          "leaf": "m2-cranial-mr-nose.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "230af160b3ba66fb857f1744b0646f302aa68a41a5855fb7ffb3273e2a324f3d"
+        },
+        {
+          "leaf": "m2-cranial-mr-midbrain.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "bc289fc4c6072341c0205f6b1ac5d0f28e72a3039d553170c77446e37217d8f5"
+        },
+        {
+          "leaf": "m2-cranial-mr-midbrain-panel.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "4b7101df8be8b31f2607d13773552f831501a798159cbcd9ca44f5412809ed73"
+        },
+        {
+          "leaf": "m2-cranial-mr-pons.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "5e0da2d814cffb3259aa4dda2ce381b9ba8f43f3dee56032408fe012f9861d7b"
+        },
+        {
+          "leaf": "m2-cranial-mr-pons-panel.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "0db7ebb4698e87b9f2c88180eeced3ea8cebb8b60d0588e3999424a9c965ce86"
+        },
+        {
+          "leaf": "m2-cranial-mr-pontomedullary.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "bf493434020aaa6afc04d75f44f58762acdf45c2b354ad63fa9244b4be1f97b0"
+        },
+        {
+          "leaf": "m2-cranial-mr-bulb.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "17555abacc2c9764ed596a1cc3cd32aae18f3e6f24e431bcd4a7833495b2e9a5"
+        },
+        {
+          "leaf": "m2-cranial-mr-bulb-panel.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "ebabfd4613faf2f9eea8b69009937fa0cad50550ac3a41be6fb767629c536588"
+        },
+        {
+          "leaf": "m2-cranial-mr-stem.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "06578b9348e011d2987d46295bccc4f864a05e3774606084f0dd0837662aab96"
+        },
+        {
+          "leaf": "m2-cranial-mr-stem-panel.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "b21ee78eca05507abbdb0f6887c030830ff51cc7f2d0c63a04a12a78a45da651"
+        },
+        {
+          "leaf": "m2-cranial-mr-cord.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "3fb43af4ae584df5af94ac55edd3f66626c7bbf5b55e2147a4a8e7e63b1add77"
+        },
+        {
+          "leaf": "m2-cranial-mr-cord-panel.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "5c6d3a553eead5541c9301c7606ac5a76e1355b4348ffecb8500e40abaa7d41d"
+        },
+        {
+          "leaf": "m2-cranial-mr-disc.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "d3484dcb2deb6a74aa942d295f82271b096a6b457452dc1a57d827bb0c4baffa"
+        },
+        {
+          "leaf": "m2-orbit-mr-groups.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "681e977092ae9f369db2a05e3c61b74fbe46704366bdd14a000119eed3ceda03"
+        },
+        {
+          "leaf": "m2-orbit-mr-optic.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "98bc7efcfa907445263629494c3f3d3df6b0dc767d09b225b856f46bd2b2dacc"
+        },
+        {
+          "leaf": "m2-atlas-optic-review.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1640,
+          "height": 1220,
+          "sha256": "76a5254d02aa5d9ecfec2b0fe44ff3211719344dfa57fae53b21cf2e5bad0686"
+        },
+        {
+          "leaf": "m2-orbit-mr-optic-panel.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "e04bd61285b9f38c87c0d57d51c569029e9bed16744ddac6b2abef61ae0874f9"
+        },
+        {
+          "leaf": "m2-orbit-mr-cone.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "86405a8ef86be7d23e509aeb49eb570a61e954f50957e7befbc1f5d146065562"
+        },
+        {
+          "leaf": "m2-orbit-mr-cone-panel.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "30bec7706e0ca52676b99f7f599b956e3d68976b755226e2985eac5136907301"
+        },
+        {
+          "leaf": "m2-orbit-mr-lens.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "7d35ab0233288e57e09f507e1c1e45de1279959b88b3293686274194e2e32939"
+        },
+        {
+          "leaf": "m2-orbit-mr-fat.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "cd6fe3c6ffde814f4e2ffedca18d6e36e68873673a45630fa72267888649b977"
+        },
+        {
+          "leaf": "m2-lesson-sinus.png",
+          "source": "nerves",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "e5373de0a028ad1ee82551c626b0db136e3860a58de6e2b50056c333c5751b02"
+        },
+        {
+          "leaf": "m2-lesson-vessels.png",
+          "source": "nerves",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "1ef7743aa18b1ed42b3ff533dba9f49275684878821f3be0fefcaceed3ad2bc5"
+        },
+        {
+          "leaf": "m2-lesson-cn01.png",
+          "source": "nerves",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "0856305c0696fe0c4fe6001419500a3c53c2c5b6dd9f3d79dcd364a62833d0b8"
+        },
+        {
+          "leaf": "m2-lesson-cn02.png",
+          "source": "nerves",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "a82acfa59f119c01cb7ba60060def34232e939ed8a9991cfbab34a8d13d221f6"
+        },
+        {
+          "leaf": "m2-lesson-cn03.png",
+          "source": "nerves",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "ecb7223f65614ddfab383052dbcba78b2559879a6577ee12126a98752241db89"
+        },
+        {
+          "leaf": "m2-lesson-cn04.png",
+          "source": "nerves",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "0668f4263db0163763c592b0981c3a6565c6d306d08e9af02a38e5215c5156a8"
+        },
+        {
+          "leaf": "m2-lesson-cn05.png",
+          "source": "nerves",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "94faab304a117ac852a369c9126ced69b7337d9a9c7b2520622f63c78f5f408a"
+        },
+        {
+          "leaf": "m2-lesson-cn06.png",
+          "source": "nerves",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "aba83766289cb29d355c4e43b08e74fee0609f5591535372f719fba42b43d69f"
+        },
+        {
+          "leaf": "m2-lesson-cn07.png",
+          "source": "nerves",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "51be92dd9de443a5eaa4f913922105b8e0bfbc39dc453615be4739c98f6c666a"
+        },
+        {
+          "leaf": "m2-lesson-cn08.png",
+          "source": "nerves",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "71ebd395c0e3a6b1b19ded43e634482d3af1d524ef34c6250e094b96d6efcfd8"
+        },
+        {
+          "leaf": "m2-lesson-cn09.png",
+          "source": "nerves",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "d7367dc9766069a06a422501c8f93b82eb3018512dc92dab98e210a41ffb1586"
+        },
+        {
+          "leaf": "m2-lesson-cn10.png",
+          "source": "nerves",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "2696188c5b06648db49d5901b27e4bdbc9600f5f98fbedf8a9ca4c4078925494"
+        },
+        {
+          "leaf": "m2-lesson-cn11.png",
+          "source": "nerves",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "e3fe73740f163503ecaa334d8c4a28e3490049ee9b3276a58be621e60c7827f2"
+        },
+        {
+          "leaf": "m2-lesson-cn12.png",
+          "source": "nerves",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "54ab7ca6f8d2379875ab6ce670b30379a98dad50b70f590499385d4011fc1375"
+        },
+        {
+          "leaf": "m3-sinonasal-0.png",
+          "source": "films",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "df5d72b47bbb8126512f0e6fa80954c8987a09c24c25de106faf6016e951410f"
+        },
+        {
+          "leaf": "m3-sinonasal-90.png",
+          "source": "films",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "6d2f8cadc89b883a76c76b2e82dfea01e1007d028bd0a23171f40d805153ecb2"
+        },
+        {
+          "leaf": "m3-no-oblique-labels.png",
+          "source": "films",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "81aa7878a9fc0deace9422163f9b212ac54a1d32ad336fc38ce4b62a76e95ffc"
+        },
+        {
+          "leaf": "m3-cervical-0.png",
+          "source": "films",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "8914f04943a8ff487d42347055439275f39e749dff6b03e79b0075213c6891ef"
+        },
+        {
+          "leaf": "m3-cervical-90.png",
+          "source": "films",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "93add803ed62d729475e366f2053a105ddac71d882800d50ab3e4ed3189a7bae"
+        },
+        {
+          "leaf": "m4-sinonasal-export.png",
+          "source": "scans",
+          "exported": true,
+          "width": 960,
+          "height": 1596,
+          "sha256": "784490dd89620797043077ee097f0240cd3a8c6f96977ffc6f555094bfb08b8c"
+        },
+        {
+          "leaf": "m4-sinonasal-self.png",
+          "source": "scans",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "46a0046ee89f7ad4c4a73928fe06dc17a119387751d1b9dac683a54184a95ff8"
+        },
+        {
+          "leaf": "m4-sinonasal-ask.png",
+          "source": "scans",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "8666d1fb6842e8f90931654fc388523f67a261eccd810f2f2d34a88950f6613a"
+        },
+        {
+          "leaf": "m4-sinonasal-exam.png",
+          "source": "scans",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "6a752f9317dfc149f4f438bed77b3be83907bb9b7627ac3606ab40ea21299cab"
+        },
+        {
+          "leaf": "m4-sinonasal-results.png",
+          "source": "scans",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "d252d5d00439ec04ac366e7dd1b634c116fcd1fcec73f68496467542853dfd94"
+        },
+        {
+          "leaf": "m4-cranial-mr-export.png",
+          "source": "scans",
+          "exported": true,
+          "width": 960,
+          "height": 1656,
+          "sha256": "6f365f86bc9a51e1d3c8701a28b69d9415809adb1bd3334b748e281ff5e37bdb"
+        },
+        {
+          "leaf": "m4-cranial-mr-self.png",
+          "source": "scans",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "14eceacaeb43633a0bb6dd5cea7ea09d72ee2ab6e2ef1ea800c08d3298509325"
+        },
+        {
+          "leaf": "m4-cranial-mr-ask.png",
+          "source": "scans",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "afbc5a131b6459ed749ac4fb2997b85600ca1782599feaa5264c8f91fd4efda3"
+        },
+        {
+          "leaf": "m4-cranial-mr-exam.png",
+          "source": "scans",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "9208370866494e735d06caa1b69ea3555dce2d2bb1e5b369171c9e07c1204712"
+        },
+        {
+          "leaf": "m4-cranial-mr-results.png",
+          "source": "scans",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "6b13000120d1cb6f40af5ca5b59b8fc23e3ff61a746ca55c77e9026dc303d591"
+        },
+        {
+          "leaf": "m4-orbit-mr-export.png",
+          "source": "scans",
+          "exported": true,
+          "width": 960,
+          "height": 1636,
+          "sha256": "69f0fb57dfe27bb5e92ed67d80a2c3b3048540f48431c9624946b741cafef317"
+        },
+        {
+          "leaf": "m4-orbit-mr-self.png",
+          "source": "scans",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "ba5697c1df6fc9c11b1b97b8ae21e846d02a024146ec9ba975ecf4ca2122d412"
+        },
+        {
+          "leaf": "m4-orbit-mr-ask.png",
+          "source": "scans",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "0f78574042c96ef9bc13f85f5d7448702e5c3f74419b98ebe932856aa25fa594"
+        },
+        {
+          "leaf": "m4-orbit-mr-exam.png",
+          "source": "scans",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "729fc4b43ef920d5d65acc285be6345df2e3eb955a1f28a24e2c8f2374a4bdcd"
+        },
+        {
+          "leaf": "m4-orbit-mr-results.png",
+          "source": "scans",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "7cf800764904a364bf903c54f2b53e36b25449cf75a312d3fffd17684e8f3035"
+        },
+        {
+          "leaf": "m4-drr-sinonasal-0-note.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "879620aa427fe1f15ae35f56f99888a286f3a6eec00ffc568c6ff0094ed147b0"
+        },
+        {
+          "leaf": "m4-drr-sinonasal-0-export.png",
+          "source": "filmquiz",
+          "exported": true,
+          "width": 681,
+          "height": 996,
+          "sha256": "74179487b4e2dffc531dd6fd778e00f8ac08834dbc0de223d3a99c151c36655c"
+        },
+        {
+          "leaf": "m4-drr-sinonasal-0-ask.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "154267cd21fcf96cb0c080e4fbc930e73d2992f5e3a93c0842f1b93d7700f2f8"
+        },
+        {
+          "leaf": "m4-drr-sinonasal-0-self.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "9d05b5f7287c862ad0f3af06b7e6df368410de13a74ff9c531d9c1fcbba66740"
+        },
+        {
+          "leaf": "m4-drr-sinonasal-0-exam.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "4df8cf7f63097c223eea119503eeb7afac246653ae764822f86c46a4281f0ed6"
+        },
+        {
+          "leaf": "m4-drr-sinonasal-0-results.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "3536edfacc5215133a1ceffb1a0f2057d307667eb252d2f3a46d2a8a8e5feaa4"
+        },
+        {
+          "leaf": "m4-drr-sinonasal-90-note.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "069fddd2be7f0ff65dc692a1addbecdbf1c42d459b4d8618d1c2d4c6b7208245"
+        },
+        {
+          "leaf": "m4-drr-sinonasal-90-export.png",
+          "source": "filmquiz",
+          "exported": true,
+          "width": 681,
+          "height": 996,
+          "sha256": "9dba25f5d4a588ce302763535b9f677691dd901e95c903a061f1039b95efe718"
+        },
+        {
+          "leaf": "m4-drr-sinonasal-90-ask.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "24a3d97157694165ac16d0b2f2d9424fb2dba92d340731ef7b1b08c1a6d39e5d"
+        },
+        {
+          "leaf": "m4-drr-sinonasal-90-self.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "1adea6dc6384ab99d244c67fc20fd07f1116decc66a09b78ba4467ffcf05c995"
+        },
+        {
+          "leaf": "m4-drr-sinonasal-90-exam.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "5a51f293393bfad2b18adad6eb3732366f1fb9b8c57c2bc411c736dba9b24268"
+        },
+        {
+          "leaf": "m4-drr-sinonasal-90-results.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "f239411952a642bed282ff50201fd7459232a20382d45c2bf1dbee464f588047"
+        },
+        {
+          "leaf": "m4-drr-cervical-0-note.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "1a31bed9440ae3504293d6ec840219d9180a66c45de0b8a6afdf74e3d22b7742"
+        },
+        {
+          "leaf": "m4-drr-cervical-0-export.png",
+          "source": "filmquiz",
+          "exported": true,
+          "width": 681,
+          "height": 996,
+          "sha256": "e8a5540cd8cc79a1a7703767a5720c735b6c969f9a6a21e8c931e93fdd4d511c"
+        },
+        {
+          "leaf": "m4-drr-cervical-0-ask.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "201a4da912ccd254d757808e705f5c206d071a90b873902852f717c5a1f52bf5"
+        },
+        {
+          "leaf": "m4-drr-cervical-0-self.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "a34cf51cec22ce87fe4d56e58cfeeba2ac16cd25d3938281c9485e334a05babd"
+        },
+        {
+          "leaf": "m4-drr-cervical-0-exam.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "1fc1818ae0173c807b0a94ddcda35903dfdcb038a44cb5e0ba116ed59e715109"
+        },
+        {
+          "leaf": "m4-drr-cervical-0-results.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "6c2a4f0133d81b20c5fc3e975fe69b1751302ee4ca83b804cda3931c8678c877"
+        },
+        {
+          "leaf": "m4-drr-cervical-90-note.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "5fb94076122b6b77590a7016be6c90a420360d0e3f356a71ece3e2f999768f97"
+        },
+        {
+          "leaf": "m4-drr-cervical-90-export.png",
+          "source": "filmquiz",
+          "exported": true,
+          "width": 681,
+          "height": 996,
+          "sha256": "71e8b7553954620713e55a5145b026b3dfe870f19ea9fc2d611d33dd49f815b7"
+        },
+        {
+          "leaf": "m4-drr-cervical-90-ask.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "dca11c31d00ad43d69958d8513315492d69e001e1f5e458d026ac9318f8b23de"
+        },
+        {
+          "leaf": "m4-drr-cervical-90-self.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "f8e07d37ae467af08c2bec2bade9d4149408f3e097c1baccdede4bc9e055437f"
+        },
+        {
+          "leaf": "m4-drr-cervical-90-exam.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "5de59e907ef11cf27f3022af828282ad605ca04053ae1c90e1ca8c895cb3986d"
+        },
+        {
+          "leaf": "m4-drr-cervical-90-results.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "fb13b2d76e48834a883686d5d1c3cca866120b6ef66a317e555e9099b8d9429f"
+        }
+      ],
+      "exports": 7,
+      "scenarios": 18
+    },
+    "webgl": {
+      "steps": {
+        "1": 2,
+        "2": 5,
+        "3": 4,
+        "4": 7
+      },
+      "captures": [
+        {
+          "leaf": "m1-sinonasal-groups.png",
+          "source": "ct",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "1cd94d0a14c750578a793b60f138af66d5b1690e2b99da90f21706e02c48d809"
+        },
+        {
+          "leaf": "m1-sinonasal-omc.png",
+          "source": "ct",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "67da223d43ffe3a6217973c434dbf68211a480d5e9bc5df557431b0c9fef8f85"
+        },
+        {
+          "leaf": "m1-sinonasal-omc-panel.png",
+          "source": "ct",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "ef3b0398a09d34374b7ebca2b0c2c204b9d20f2d1ea7b1a7843f66b13a8de817"
+        },
+        {
+          "leaf": "m1-sinonasal-ethmoid-sphenoid.png",
+          "source": "ct",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "3e798108a0e5043f7b44790b929e01f348d74145729232728678c465feb04b7f"
+        },
+        {
+          "leaf": "m1-sinonasal-ethmoid-sphenoid-panel.png",
+          "source": "ct",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "ac44389bad1f9e34df740dd918a61873bccb77e4e23889ec339ec5492edea5a6"
+        },
+        {
+          "leaf": "m1-sinonasal-septum.png",
+          "source": "ct",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "c523a404c5d5931f69dd4ea51c8046a1e170dfe86779627725ef0b370e8d2a18"
+        },
+        {
+          "leaf": "m1-sinonasal-septum-panel.png",
+          "source": "ct",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "bfde7c2164653b057469339a6428dd808b1a0cdeec4ef876b7e4a34067061d05"
+        },
+        {
+          "leaf": "m1-sinonasal-turbinates.png",
+          "source": "ct",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "f64a19488b2e831add8b951f919fc7e0644fc17ffee6cbea344d0f6dd37ed978"
+        },
+        {
+          "leaf": "m1-sinonasal-turbinates-panel.png",
+          "source": "ct",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "88f408f362d7dc56d465697cc4b7fe7a5cae8620a9eebafa045817e498891d78"
+        },
+        {
+          "leaf": "m1-sinonasal-skullbase.png",
+          "source": "ct",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "6e700275b694fd423fab3a8074668a0fd0fd4df0ab125f7f302848539f6edbb1"
+        },
+        {
+          "leaf": "m1-sinonasal-frontal.png",
+          "source": "ct",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "f1e3627a5efa359380a8895ddf3505e3e286b861b2db10aa4ad79cdccad6aa88"
+        },
+        {
+          "leaf": "m1-sinonasal-choanae.png",
+          "source": "ct",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "6192d0dc3d3615f8b993a30561368f90d2e3d5d9a30f55de6f2d921bd0ef9875"
+        },
+        {
+          "leaf": "m1-sinonasal-choanae-panel.png",
+          "source": "ct",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "ff04a8148235c15fcec51963f2e7ef8e73d93d9cb59f8ec0226d9448c26ffe79"
+        },
+        {
+          "leaf": "m1-sinonasal-brain.png",
+          "source": "ct",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "ef1f1f65c30cad7774c98b793cc45ad4dd2ea2ca3fd65f9644aa7a688269eb46"
+        },
+        {
+          "leaf": "m1-sinonasal-atlas.png",
+          "source": "ct",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "5cd9abbc1e5288f3a945bb4b5d571fcc4762c8e704eb4c16e8f487e320a605be"
+        },
+        {
+          "leaf": "m1-sinonasal-carotid.png",
+          "source": "ct",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "07583d6c89c96fa273c8831af0b611df1c47743ad4902c800f9f08af78527dab"
+        },
+        {
+          "leaf": "m2-cranial-mr-groups.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "4a425f295aa51b77fd981157a24831963b371745680fe43aed32257d8f07626d"
+        },
+        {
+          "leaf": "m2-cranial-mr-thalamus.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "830f9faf703d809b3d3d2e4724eeab7014907d73bc253d759de3d8d911daf612"
+        },
+        {
+          "leaf": "m2-cranial-mr-thalamus-panel.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "ee7fe9ef6b8d8801f7b02274106e737e9585e4068d12b4fb0d4cf97c70e0e085"
+        },
+        {
+          "leaf": "m2-cranial-mr-basal.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "f755b0b1630b418e46386a0057ae9e58a974f9525d92e544a4826bba48c9f2e5"
+        },
+        {
+          "leaf": "m2-cranial-mr-ventricles.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "f8b59a8b3603c12f9f5acb38fbc80e38ef61d2714df213dc3790f47466be32e0"
+        },
+        {
+          "leaf": "m2-cranial-mr-lobes.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "ce39c0b9aeaef1a5e0d20cca093bd3a9a1938b1a0336fc8f3332d3687548ec20"
+        },
+        {
+          "leaf": "m2-cranial-mr-temporal.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "574aca75a9aee0c2a8710ba040953864e63ac52e9e5d99782d0573890a53dc5e"
+        },
+        {
+          "leaf": "m2-cranial-mr-olfactory.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "b2da37bc57e25cba7b715d8ba29b7b2d00afac2c46029b91c088461f267f20c6"
+        },
+        {
+          "leaf": "m2-cranial-mr-olfactory-panel.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "22d9f432f64bada1547c1b2badc45f685ce4e22fe0845b16848259964dd433f9"
+        },
+        {
+          "leaf": "m2-cranial-mr-orbit.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "5e659df8c4dada1e98b6c482dccd18949ddba9cf5572cb27b3660657b0929f02"
+        },
+        {
+          "leaf": "m2-cranial-mr-orbit-panel.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "c916cec9a85d55ddc8350d82b7431701c779f252d4036100fb46b5b3e9d2daa2"
+        },
+        {
+          "leaf": "m2-cranial-mr-nose.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "625fb0892bb10a7ccc3a5cea26eae2ad2ed53014146bd5fea4ff222cfb3adf2f"
+        },
+        {
+          "leaf": "m2-cranial-mr-midbrain.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "bfeada3e1237e9c98f5cfb5e886238e2d30a8001f25f3ffd46b89a43b276c141"
+        },
+        {
+          "leaf": "m2-cranial-mr-midbrain-panel.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "52f4a875af743b171987ecb5d853005f099d491521b3bb82a21f6dfe2ce16c81"
+        },
+        {
+          "leaf": "m2-cranial-mr-pons.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "580c142746107ca4c8cdbfee36ef4801ca07cc2527890a64dd72dde9cf4a6d36"
+        },
+        {
+          "leaf": "m2-cranial-mr-pons-panel.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "c30263db51e0ade2568aa7b795d42093311648f9686eb0209e640a33959992c2"
+        },
+        {
+          "leaf": "m2-cranial-mr-pontomedullary.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "18134d581d43531a2cbbee830fec3cbbd597523d5bcc50787f06ddb888a95187"
+        },
+        {
+          "leaf": "m2-cranial-mr-bulb.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "e06c7b21ff12fa670fe7cb5286b84dcc548ac4425cd72f48eabb480cfa031747"
+        },
+        {
+          "leaf": "m2-cranial-mr-bulb-panel.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "d2146987ea4027a53f535e36961cad913e3d4e3f0278b3c41c1c97a0840f8121"
+        },
+        {
+          "leaf": "m2-cranial-mr-stem.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "608a96c1ac992d5de540542457bc0c110d4c1583f4b923b45edba3d97f700024"
+        },
+        {
+          "leaf": "m2-cranial-mr-stem-panel.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "6612680b3206d953b0c5815abca94e7c7a340e365ffa73dfdeb88f43a9aa0367"
+        },
+        {
+          "leaf": "m2-cranial-mr-cord.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "e7233c3122c80fec9647c62ebc9fc9714da8b0faf3a14d0e55219b0e182d9567"
+        },
+        {
+          "leaf": "m2-cranial-mr-cord-panel.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "db504ff6ed72891b06fa6fcaf700627055170b897f18c741d5420ce8e2e4de86"
+        },
+        {
+          "leaf": "m2-cranial-mr-disc.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "db1e68d63fdfc6af894c794828b23dd09a03079fe63f5196ac9f6592ce70b53c"
+        },
+        {
+          "leaf": "m2-orbit-mr-groups.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "59fe19a7be400f5565e98b16637463174532efb2253d1e0cc4461e0814f70ffd"
+        },
+        {
+          "leaf": "m2-orbit-mr-optic.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "48041231c9cee4542852f8be147bedf3f4adde1bc2b3ebcbb812c93051b52090"
+        },
+        {
+          "leaf": "m2-atlas-optic-review.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1640,
+          "height": 1220,
+          "sha256": "01db6dd319a3924cc9280c5c86b258547f6fdc1c0ebcd9c3ff8c814017aa940c"
+        },
+        {
+          "leaf": "m2-orbit-mr-optic-panel.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "6e9e9387e6451639eb5ac684cda8c8e35d209df4cb7fc6ee6cc7268c83715555"
+        },
+        {
+          "leaf": "m2-orbit-mr-cone.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "9336db3e4f05ff5b8851f2904ff7829cc0fc92fd1470eaeb65e8b29e642b96ce"
+        },
+        {
+          "leaf": "m2-orbit-mr-cone-panel.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "4f1895245d7003ed882cf10c291987c6cace0ae741a2ba9db820b96e31a52ce6"
+        },
+        {
+          "leaf": "m2-orbit-mr-lens.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "9d41cb25b62091ad21fa16d81fd998577649f9ae2951ed43a511972fca528d5a"
+        },
+        {
+          "leaf": "m2-orbit-mr-fat.png",
+          "source": "mri",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "691e2a4a74c64374eaa06a6472ec145ec72f4142933619e65625dab730de954a"
+        },
+        {
+          "leaf": "m2-lesson-sinus.png",
+          "source": "nerves",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "daecbafaa404fd26b3251fb7280e1a79c5dd2091bec384b36dad2c17b44465b4"
+        },
+        {
+          "leaf": "m2-lesson-vessels.png",
+          "source": "nerves",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "b40f4d2abfdaf5a371980ac16ff1ed395c29dcce9089793a0c23464ed2b92a95"
+        },
+        {
+          "leaf": "m2-lesson-cn01.png",
+          "source": "nerves",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "d7bb6c8224ccf637b0883aed927c5024dfd6956fba414d29567b243bdd6ebc4a"
+        },
+        {
+          "leaf": "m2-lesson-cn02.png",
+          "source": "nerves",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "2c1f211c4c2b945964daaef212b0ac4277b7bef476425781f862db96ad517204"
+        },
+        {
+          "leaf": "m2-lesson-cn03.png",
+          "source": "nerves",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "cbd640ef1ca05939a85c1ef4ad9a8e652f7a08cb2d4eaa0549399dc49dcf3d45"
+        },
+        {
+          "leaf": "m2-lesson-cn04.png",
+          "source": "nerves",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "2a4f23e05a72d22a982726ae9d68ef12fa490b28304cec427d20c703ddc22b74"
+        },
+        {
+          "leaf": "m2-lesson-cn05.png",
+          "source": "nerves",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "32fbd72868e38b5d5ecfc759662929800df6309d229d792211ad62b9739ccc43"
+        },
+        {
+          "leaf": "m2-lesson-cn06.png",
+          "source": "nerves",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "713b17b71980b2ea805530bf7e5d5ca735e23a6ec276524d17dbcab06ec38314"
+        },
+        {
+          "leaf": "m2-lesson-cn07.png",
+          "source": "nerves",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "a164daa1ea1d5f472adee4fb9039f0f4f1c234ca3fb56a823a279f1d13ce8e42"
+        },
+        {
+          "leaf": "m2-lesson-cn08.png",
+          "source": "nerves",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "028116d7463569e7b5a447e5357eb45efe72b132584cb1a0ce209a1dba13db86"
+        },
+        {
+          "leaf": "m2-lesson-cn09.png",
+          "source": "nerves",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "22b1f7cf63c4f40d1eb30ccf257731227dc7fb16f2308ca206a8b5bf548738df"
+        },
+        {
+          "leaf": "m2-lesson-cn10.png",
+          "source": "nerves",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "70f075bb9cb7ddcc10b50bbc32448be312864a53875cf07ac5625ed38f1b9534"
+        },
+        {
+          "leaf": "m2-lesson-cn11.png",
+          "source": "nerves",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "772f7d0dd49b6a374163a4821b76389bdbe7fe154cace707cc00fb3643c2942d"
+        },
+        {
+          "leaf": "m2-lesson-cn12.png",
+          "source": "nerves",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "df6ad6ee97d44feac5cf0c1925655ace45834b9a5078e74435842f50d8231f94"
+        },
+        {
+          "leaf": "m3-sinonasal-0.png",
+          "source": "films",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "306b23948cfcff3374c3fbf631b2bed3d4882207fa79f6cfac95eef74772c0f6"
+        },
+        {
+          "leaf": "m3-sinonasal-90.png",
+          "source": "films",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "44b5dcd46e563b7a95b551c855bc7c930661b43c771e17c6a4d34e0b8b029bf5"
+        },
+        {
+          "leaf": "m3-no-oblique-labels.png",
+          "source": "films",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "67ca83795ed01752c29eb2244758168b6a3b19081c79b3f5322fb06374937ef9"
+        },
+        {
+          "leaf": "m3-cervical-0.png",
+          "source": "films",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "5a8bb00b35b9eae260794026ee35dfaacce62741a75e47c7c00c37004f4a895c"
+        },
+        {
+          "leaf": "m3-cervical-90.png",
+          "source": "films",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "ac880df66ec2b772127017484976f24e2789dbe307db26fa36831d3c942bd05a"
+        },
+        {
+          "leaf": "m4-sinonasal-export.png",
+          "source": "scans",
+          "exported": true,
+          "width": 960,
+          "height": 1596,
+          "sha256": "21c7e83100d6801df5e956b41261932b4d8d51b4fe28d106dedc2d61de9fc305"
+        },
+        {
+          "leaf": "m4-sinonasal-self.png",
+          "source": "scans",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "adfd19630c57b0af7b66b9d8b61ca59d72d6029d7ccd1b65440a65051f5c4ec3"
+        },
+        {
+          "leaf": "m4-sinonasal-ask.png",
+          "source": "scans",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "5805004ba52e502ceae848ba0fe4d9fd54353793e9e4271ef49d9913c3c4a88e"
+        },
+        {
+          "leaf": "m4-sinonasal-exam.png",
+          "source": "scans",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "820b407c4ac0f41452385d6ec455d4d085a7660b7531a28aaa6123490641d07b"
+        },
+        {
+          "leaf": "m4-sinonasal-results.png",
+          "source": "scans",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "5dd377bd090e349d42ccdd373ec91292e7b392bc8f1e3333e0bcbb92599bf53f"
+        },
+        {
+          "leaf": "m4-cranial-mr-export.png",
+          "source": "scans",
+          "exported": true,
+          "width": 960,
+          "height": 1656,
+          "sha256": "6d25a5f3b20e733af3a805d29a720bd7e4a06cf4e11dec85c472fa90e2fdc1b9"
+        },
+        {
+          "leaf": "m4-cranial-mr-self.png",
+          "source": "scans",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "f17b81292d49d06274881c830198830fe705977abed549ca224b7025bbcfe88b"
+        },
+        {
+          "leaf": "m4-cranial-mr-ask.png",
+          "source": "scans",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "0736205da77105ecc39884061754d1fd43a8db18d80c385b6f08b5ac57eaf272"
+        },
+        {
+          "leaf": "m4-cranial-mr-exam.png",
+          "source": "scans",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "0160cb3224228ccab4b55f10ff5edf5fad23920b4139cb1c5e9b145ddeaeada4"
+        },
+        {
+          "leaf": "m4-cranial-mr-results.png",
+          "source": "scans",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "46804751085cd6b369fdc16aee516726eb0a54aa392cff743bb17624ee9493d3"
+        },
+        {
+          "leaf": "m4-orbit-mr-export.png",
+          "source": "scans",
+          "exported": true,
+          "width": 960,
+          "height": 1636,
+          "sha256": "34e308befa6cbc85f67e5052cfd6d89dfe15df79023e465ec0ef561a3d1ebd6b"
+        },
+        {
+          "leaf": "m4-orbit-mr-self.png",
+          "source": "scans",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "0d78ac199dff6c13aef345d286695863f99c02309eefac40acccb2ea4ae7c086"
+        },
+        {
+          "leaf": "m4-orbit-mr-ask.png",
+          "source": "scans",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "3f9a5b37382c97ca5880c0e0f9c12eff09fcde2e689602c061852b5c9d91ae79"
+        },
+        {
+          "leaf": "m4-orbit-mr-exam.png",
+          "source": "scans",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "a83b0c352a80ab79b1fb167cce0c8bc6ee705b99df88727db9083e9f9a277ae2"
+        },
+        {
+          "leaf": "m4-orbit-mr-results.png",
+          "source": "scans",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "fd389f952a9800beeeae5caf5e59dc7dd69933c80291745ab6796dfca46122fd"
+        },
+        {
+          "leaf": "m4-drr-sinonasal-0-note.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "f77accd09fe270f49b0571ad99950ae557dfb9ce554b1b6091d2ae0782cca249"
+        },
+        {
+          "leaf": "m4-drr-sinonasal-0-export.png",
+          "source": "filmquiz",
+          "exported": true,
+          "width": 681,
+          "height": 996,
+          "sha256": "f10ccaa3c05c50179a1fcd663507f7e180990daec63da3a3496bd6c8c75670f8"
+        },
+        {
+          "leaf": "m4-drr-sinonasal-0-ask.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "bef1308ac0c459c0ec60f900bd00c6893b4abcac96db53dd85094cb3dd42f960"
+        },
+        {
+          "leaf": "m4-drr-sinonasal-0-self.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "74cef296703f2d538ed0a4fad29318389c70901bd7d43b1d003a60e7869c846a"
+        },
+        {
+          "leaf": "m4-drr-sinonasal-0-exam.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "af716bbf241e7b235f1e82ffa70e31790001f706e75a84e261a6df77cf121f85"
+        },
+        {
+          "leaf": "m4-drr-sinonasal-0-results.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "6368a7fb5bee669e5daf18736f4f7c330a62f0e5e46f098bb337572ba398f1b1"
+        },
+        {
+          "leaf": "m4-drr-sinonasal-90-note.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "f28e5ae8705758c1b4e555f316b9c5abbf914d1fb7034546359eeca3e8d5d0be"
+        },
+        {
+          "leaf": "m4-drr-sinonasal-90-export.png",
+          "source": "filmquiz",
+          "exported": true,
+          "width": 681,
+          "height": 996,
+          "sha256": "cbffd1e767ddcf340cba78a076d433b833a0ae92b186135ce31f1eea57a13fe4"
+        },
+        {
+          "leaf": "m4-drr-sinonasal-90-ask.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "f5c2ff5728a274e12ae6b958b4f2a55692e0c9a213ee92628feb4be1bf89c2b9"
+        },
+        {
+          "leaf": "m4-drr-sinonasal-90-self.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "2570022c8c13a45a5bbce0e51ef5aad60d4cd27854d9085afa12dd8efef0bea4"
+        },
+        {
+          "leaf": "m4-drr-sinonasal-90-exam.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "71b3c6ef6b28dab05ef67e785985548f6526de7eb6dc04f561cc93eb7535e57b"
+        },
+        {
+          "leaf": "m4-drr-sinonasal-90-results.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "f24cfb881ab446bf01a7b632941207878b85fd7345aa46c1d7fe636d6b5510bf"
+        },
+        {
+          "leaf": "m4-drr-cervical-0-note.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "c2310c22db2d3e58d8fd782a68b5e655352cc03e6186588d834df637e4b98d17"
+        },
+        {
+          "leaf": "m4-drr-cervical-0-export.png",
+          "source": "filmquiz",
+          "exported": true,
+          "width": 681,
+          "height": 996,
+          "sha256": "3952464d22aaf37e47a400402406991178cb7b53570ebf2672df66c724751f91"
+        },
+        {
+          "leaf": "m4-drr-cervical-0-ask.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "1b4b23f76a2494bf3a6f78abfd9f37b191caef95138a06bc010caabecc72f1e2"
+        },
+        {
+          "leaf": "m4-drr-cervical-0-self.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "cadf91059078fe4e624f958d57ea4761d4c026da9f084c09e544648f4b69de61"
+        },
+        {
+          "leaf": "m4-drr-cervical-0-exam.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "8e2c8ce40b149d7979950dddaeb76eff7df79df837c2369e56c423d0e85c1b63"
+        },
+        {
+          "leaf": "m4-drr-cervical-0-results.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "52016d0d9a1d2baa751b55d93894fa64fce40f5f358d4b901509b23043693e11"
+        },
+        {
+          "leaf": "m4-drr-cervical-90-note.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "2a850973e1058908d3fd7b986e107744a4b35924467012ea17c06b9d3b657677"
+        },
+        {
+          "leaf": "m4-drr-cervical-90-export.png",
+          "source": "filmquiz",
+          "exported": true,
+          "width": 681,
+          "height": 996,
+          "sha256": "23c1a3e899685a482cb6dd221a4cdfa66f2fbfcb6164f7f8341d27c5c43de3a8"
+        },
+        {
+          "leaf": "m4-drr-cervical-90-ask.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "abf1c74933497f3f9c572836048a6d027da6f7407d3f12b7fc8f02e4d71660af"
+        },
+        {
+          "leaf": "m4-drr-cervical-90-self.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "0d17ebbbe88fbd1e97abb361ac4d8ce09f6cc5a15a8e2e11a75e0827586fab14"
+        },
+        {
+          "leaf": "m4-drr-cervical-90-exam.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "1deac5b4db762d59fc126c6c3f59af7855965eee8e48923870511a996056e0c9"
+        },
+        {
+          "leaf": "m4-drr-cervical-90-results.png",
+          "source": "filmquiz",
+          "exported": false,
+          "width": 1440,
+          "height": 900,
+          "sha256": "9c240222f586fb944f96830763723b49a5150d761d4e40d1401eb50c77b5d7c4"
+        }
+      ],
+      "exports": 7,
+      "scenarios": 18
+    }
+  },
+  "selections": [
+    "m1-sinonasal-groups.png",
+    "m1-sinonasal-omc.png",
+    "m1-sinonasal-ethmoid-sphenoid-panel.png",
+    "m1-sinonasal-septum.png",
+    "m1-sinonasal-turbinates-panel.png",
+    "m1-sinonasal-carotid.png",
+    "m2-cranial-mr-thalamus.png",
+    "m2-cranial-mr-cord.png",
+    "m2-lesson-cn04.png",
+    "m2-atlas-optic-review.png",
+    "m2-orbit-mr-cone.png",
+    "m3-sinonasal-0.png",
+    "m3-sinonasal-90.png",
+    "m3-no-oblique-labels.png",
+    "m3-cervical-0.png",
+    "m3-cervical-90.png",
+    "m4-sinonasal-self.png",
+    "m4-cranial-mr-exam.png",
+    "m4-orbit-mr-ask.png",
+    "m4-drr-cervical-90-note.png",
+    "m4-drr-sinonasal-90-export.png"
+  ],
+  "picks": {
+    "allCPU": 257,
+    "newWebGL": 57,
+    "rowsMatch": true
+  },
+  "regression": {
+    "pixels": 10876916,
+    "checkpoints": 15,
+    "pairs": 39,
+    "changed": 0,
+    "alphaChanged": 0
+  },
+  "timing": {
+    "newInputs": 960,
+    "maxNewMs": 43.7,
+    "bench": [
+      {
+        "folder": "bench",
+        "leaf": "cranial-mr-labels.json",
+        "side": "drag",
+        "n": 80,
+        "p95": 27.4,
+        "max": 33.4
+      },
+      {
+        "folder": "bench",
+        "leaf": "cranial-mr-labels.json",
+        "side": "wheel",
+        "n": 80,
+        "p95": 18.9,
+        "max": 26.6
+      },
+      {
+        "folder": "bench",
+        "leaf": "cranial-mr-none.json",
+        "side": "drag",
+        "n": 80,
+        "p95": 23.6,
+        "max": 37.9
+      },
+      {
+        "folder": "bench",
+        "leaf": "cranial-mr-none.json",
+        "side": "wheel",
+        "n": 80,
+        "p95": 23.6,
+        "max": 43.7
+      },
+      {
+        "folder": "bench",
+        "leaf": "orbit-mr-labels.json",
+        "side": "drag",
+        "n": 80,
+        "p95": 24.2,
+        "max": 38.5
+      },
+      {
+        "folder": "bench",
+        "leaf": "orbit-mr-labels.json",
+        "side": "wheel",
+        "n": 80,
+        "p95": 18.9,
+        "max": 40.2
+      },
+      {
+        "folder": "bench",
+        "leaf": "orbit-mr-none.json",
+        "side": "drag",
+        "n": 80,
+        "p95": 17,
+        "max": 33.3
+      },
+      {
+        "folder": "bench",
+        "leaf": "orbit-mr-none.json",
+        "side": "wheel",
+        "n": 80,
+        "p95": 18.4,
+        "max": 31.5
+      },
+      {
+        "folder": "bench",
+        "leaf": "sinonasal-labels.json",
+        "side": "drag",
+        "n": 80,
+        "p95": 21.6,
+        "max": 33.3
+      },
+      {
+        "folder": "bench",
+        "leaf": "sinonasal-labels.json",
+        "side": "wheel",
+        "n": 80,
+        "p95": 19.8,
+        "max": 23.5
+      },
+      {
+        "folder": "bench",
+        "leaf": "sinonasal-none.json",
+        "side": "drag",
+        "n": 80,
+        "p95": 26.6,
+        "max": 34.3
+      },
+      {
+        "folder": "bench",
+        "leaf": "sinonasal-none.json",
+        "side": "wheel",
+        "n": 80,
+        "p95": 21.8,
+        "max": 26.6
+      },
+      {
+        "folder": "controls",
+        "leaf": "baseline-labels.json",
+        "side": "drag",
+        "n": 80,
+        "p95": 20.5,
+        "max": 23.7
+      },
+      {
+        "folder": "controls",
+        "leaf": "baseline-labels.json",
+        "side": "wheel",
+        "n": 80,
+        "p95": 24.2,
+        "max": 43.6
+      },
+      {
+        "folder": "controls",
+        "leaf": "baseline-none.json",
+        "side": "drag",
+        "n": 80,
+        "p95": 22.1,
+        "max": 34.4
+      },
+      {
+        "folder": "controls",
+        "leaf": "baseline-none.json",
+        "side": "wheel",
+        "n": 80,
+        "p95": 16.9,
+        "max": 21
+      },
+      {
+        "folder": "controls",
+        "leaf": "candidate-labels.json",
+        "side": "drag",
+        "n": 80,
+        "p95": 22.8,
+        "max": 31.6
+      },
+      {
+        "folder": "controls",
+        "leaf": "candidate-labels.json",
+        "side": "wheel",
+        "n": 80,
+        "p95": 22.6,
+        "max": 27.1
+      },
+      {
+        "folder": "controls",
+        "leaf": "candidate-none.json",
+        "side": "drag",
+        "n": 80,
+        "p95": 28.7,
+        "max": 33.6
+      },
+      {
+        "folder": "controls",
+        "leaf": "candidate-none.json",
+        "side": "wheel",
+        "n": 80,
+        "p95": 25.4,
+        "max": 36.2
+      }
+    ]
+  },
+  "assets": {
+    "homeAndFiles": 144,
+    "bytes": 173711488,
+    "matched": true
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "id": "cranial-mr",
+  "study": "s0491",
+  "sequence": "GR+IR",
+  "sequenceParameters": { "TRms": 1800, "TEms": 2.43, "contrast": "unknown" },
+  "crop": [
+    [
+      0,
+      193
+    ],
+    [
+      0,
+      235
+    ],
+    [
+      0,
+      217
+    ]
+  ],
+  "grid": "RAS+ 1 mm, oblique source regridded at its native physical centre; crop indices are in the new grid",
+  "rightLeftPairs": [
+    [
+      1,
+      2
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      23,
+      24
+    ],
+    [
+      25,
+      26
+    ],
+    [
+      27,
+      28
+    ],
+    [
+      29,
+      30
+    ],
+    [
+      31,
+      32
+    ],
+    [
+      33,
+      34
+    ]
+  ],
+  "labels": {
+    "1": [
+      "SynthSeg1:49"
+    ],
+    "2": [
+      "SynthSeg1:10"
+    ],
+    "3": [
+      "SynthSeg1:50"
+    ],
+    "4": [
+      "SynthSeg1:11"
+    ],
+    "5": [
+      "SynthSeg1:51"
+    ],
+    "6": [
+      "SynthSeg1:12"
+    ],
+    "7": [
+      "SynthSeg1:52"
+    ],
+    "8": [
+      "SynthSeg1:13"
+    ],
+    "9": [
+      "SynthSeg1:53"
+    ],
+    "10": [
+      "SynthSeg1:17"
+    ],
+    "11": [
+      "SynthSeg1:54"
+    ],
+    "12": [
+      "SynthSeg1:18"
+    ],
+    "13": [
+      "SynthSeg1:43",
+      "SynthSeg1:44"
+    ],
+    "14": [
+      "SynthSeg1:4",
+      "SynthSeg1:5"
+    ],
+    "15": [
+      "SynthSeg1:14"
+    ],
+    "16": [
+      "SynthSeg1:15"
+    ],
+    "17": [
+      "SynthSeg1:16"
+    ],
+    "18": [
+      "SynthSeg1:8",
+      "SynthSeg1:47"
+    ],
+    "19": [
+      "SynthSeg1:7",
+      "SynthSeg1:46"
+    ],
+    "20": [
+      "spinal_cord"
+    ],
+    "21": [
+      "intervertebral_discs"
+    ],
+    "22": [
+      "SynthSeg1:2",
+      "SynthSeg1:41"
+    ],
+    "23": [
+      "SynthSeg2:S3:2003",
+      "SynthSeg2:S3:2012",
+      "SynthSeg2:S3:2014",
+      "SynthSeg2:S3:2017",
+      "SynthSeg2:S3:2018",
+      "SynthSeg2:S3:2019",
+      "SynthSeg2:S3:2020",
+      "SynthSeg2:S3:2024",
+      "SynthSeg2:S3:2027",
+      "SynthSeg2:S3:2028",
+      "SynthSeg2:S3:2032"
+    ],
+    "24": [
+      "SynthSeg2:S3:1003",
+      "SynthSeg2:S3:1012",
+      "SynthSeg2:S3:1014",
+      "SynthSeg2:S3:1017",
+      "SynthSeg2:S3:1018",
+      "SynthSeg2:S3:1019",
+      "SynthSeg2:S3:1020",
+      "SynthSeg2:S3:1024",
+      "SynthSeg2:S3:1027",
+      "SynthSeg2:S3:1028",
+      "SynthSeg2:S3:1032"
+    ],
+    "25": [
+      "SynthSeg2:S3:2008",
+      "SynthSeg2:S3:2022",
+      "SynthSeg2:S3:2025",
+      "SynthSeg2:S3:2029",
+      "SynthSeg2:S3:2031"
+    ],
+    "26": [
+      "SynthSeg2:S3:1008",
+      "SynthSeg2:S3:1022",
+      "SynthSeg2:S3:1025",
+      "SynthSeg2:S3:1029",
+      "SynthSeg2:S3:1031"
+    ],
+    "27": [
+      "SynthSeg2:S3:2001",
+      "SynthSeg2:S3:2006",
+      "SynthSeg2:S3:2007",
+      "SynthSeg2:S3:2009",
+      "SynthSeg2:S3:2015",
+      "SynthSeg2:S3:2016",
+      "SynthSeg2:S3:2030",
+      "SynthSeg2:S3:2033",
+      "SynthSeg2:S3:2034"
+    ],
+    "28": [
+      "SynthSeg2:S3:1001",
+      "SynthSeg2:S3:1006",
+      "SynthSeg2:S3:1007",
+      "SynthSeg2:S3:1009",
+      "SynthSeg2:S3:1015",
+      "SynthSeg2:S3:1016",
+      "SynthSeg2:S3:1030",
+      "SynthSeg2:S3:1033",
+      "SynthSeg2:S3:1034"
+    ],
+    "29": [
+      "SynthSeg2:S3:2005",
+      "SynthSeg2:S3:2011",
+      "SynthSeg2:S3:2013",
+      "SynthSeg2:S3:2021"
+    ],
+    "30": [
+      "SynthSeg2:S3:1005",
+      "SynthSeg2:S3:1011",
+      "SynthSeg2:S3:1013",
+      "SynthSeg2:S3:1021"
+    ],
+    "31": [
+      "SynthSeg2:S3:2035"
+    ],
+    "32": [
+      "SynthSeg2:S3:1035"
+    ],
+    "33": [
+      "SynthSeg2:S3:2002",
+      "SynthSeg2:S3:2010",
+      "SynthSeg2:S3:2023",
+      "SynthSeg2:S3:2026"
+    ],
+    "34": [
+      "SynthSeg2:S3:1002",
+      "SynthSeg2:S3:1010",
+      "SynthSeg2:S3:1023",
+      "SynthSeg2:S3:1026"
+    ]
+  },
+  "corticalGroups": {
+    "definitions": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4907890/table/T1/",
+    "note": "Grouped cortical ribbon, not the full lobes; insula = its own S3 label. No imputation.",
+    "codesWithinHemisphere": {
+      "frontal": [
+        3,
+        12,
+        14,
+        17,
+        18,
+        19,
+        20,
+        24,
+        27,
+        28,
+        32
+      ],
+      "parietal": [
+        8,
+        22,
+        25,
+        29,
+        31
+      ],
+      "temporal": [
+        1,
+        6,
+        7,
+        9,
+        15,
+        16,
+        30,
+        33,
+        34
+      ],
+      "occipital": [
+        5,
+        11,
+        13,
+        21
+      ],
+      "insula": [
+        35
+      ],
+      "cingulate": [
+        2,
+        10,
+        23,
+        26
+      ]
+    }
+  }
+}

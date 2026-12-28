@@ -1,0 +1,607 @@
+[
+  {
+    "id": 1,
+    "source": [
+      "SynthSeg1:49"
+    ],
+    "axis": "z",
+    "index0": 126,
+    "viewer1": 127,
+    "anchor": [
+      109,
+      99,
+      126
+    ],
+    "n": 445,
+    "sha256": "8485149dff4bfafe2a3611b285df9d40c27aa0d9d9fd66daf0240eb8cb72ee6b"
+  },
+  {
+    "id": 2,
+    "source": [
+      "SynthSeg1:10"
+    ],
+    "axis": "z",
+    "index0": 125,
+    "viewer1": 126,
+    "anchor": [
+      87,
+      97,
+      125
+    ],
+    "n": 511,
+    "sha256": "d8efdade0d1ba1be1b50bd2eb7dd54ea72702bd115c59644588962105608c70c"
+  },
+  {
+    "id": 3,
+    "source": [
+      "SynthSeg1:50"
+    ],
+    "axis": "z",
+    "index0": 139,
+    "viewer1": 140,
+    "anchor": [
+      106,
+      127,
+      139
+    ],
+    "n": 260,
+    "sha256": "fea8e5c09a277464db17c67df041354a610214b12e8685f489ceaa6b7e2d657a"
+  },
+  {
+    "id": 4,
+    "source": [
+      "SynthSeg1:11"
+    ],
+    "axis": "z",
+    "index0": 138,
+    "viewer1": 139,
+    "anchor": [
+      85,
+      125,
+      138
+    ],
+    "n": 240,
+    "sha256": "13da8e7e2e3e238b2c8104898c31155a87689c7ecc7fdea82df590294854f578"
+  },
+  {
+    "id": 5,
+    "source": [
+      "SynthSeg1:51"
+    ],
+    "axis": "z",
+    "index0": 131,
+    "viewer1": 132,
+    "anchor": [
+      115,
+      127,
+      131
+    ],
+    "n": 277,
+    "sha256": "ae1377c18099781627e13cb72c2258a747614b9c642008a48113fb948e9b017d"
+  },
+  {
+    "id": 6,
+    "source": [
+      "SynthSeg1:12"
+    ],
+    "axis": "z",
+    "index0": 130,
+    "viewer1": 131,
+    "anchor": [
+      75,
+      120,
+      130
+    ],
+    "n": 290,
+    "sha256": "25b8864ca5b00810ea7de964748ff600cfb6f53cbebb62592d96a355aac8b233"
+  },
+  {
+    "id": 7,
+    "source": [
+      "SynthSeg1:52"
+    ],
+    "axis": "z",
+    "index0": 128,
+    "viewer1": 129,
+    "anchor": [
+      112,
+      119,
+      128
+    ],
+    "n": 100,
+    "sha256": "bf5eda6cc5c8d04cd63899b06fded75787d47561f016d02164fee21bd51c3be5"
+  },
+  {
+    "id": 8,
+    "source": [
+      "SynthSeg1:13"
+    ],
+    "axis": "z",
+    "index0": 125,
+    "viewer1": 126,
+    "anchor": [
+      79,
+      113,
+      125
+    ],
+    "n": 94,
+    "sha256": "12bc1faaf5ebdc2a50827845999c583d5e7b14fe72e820b7150b1040ffd39e39"
+  },
+  {
+    "id": 9,
+    "source": [
+      "SynthSeg1:53"
+    ],
+    "axis": "z",
+    "index0": 105,
+    "viewer1": 106,
+    "anchor": [
+      122,
+      114,
+      105
+    ],
+    "n": 454,
+    "sha256": "6c0aabdf4628d0df05ea28b1ed3aac83152e6901ffc8145e597c1c07ed75106e"
+  },
+  {
+    "id": 10,
+    "source": [
+      "SynthSeg1:17"
+    ],
+    "axis": "z",
+    "index0": 106,
+    "viewer1": 107,
+    "anchor": [
+      70,
+      106,
+      106
+    ],
+    "n": 520,
+    "sha256": "fc1ee3aab63d4406e2ed76332c7f0af57fe285437f16724257e928999a56c9aa"
+  },
+  {
+    "id": 11,
+    "source": [
+      "SynthSeg1:54"
+    ],
+    "axis": "z",
+    "index0": 112,
+    "viewer1": 113,
+    "anchor": [
+      117,
+      120,
+      112
+    ],
+    "n": 201,
+    "sha256": "69d26d8992044f693687e4c16d220e052ed95e00a08d4c51d612ffbf3f1a6f79"
+  },
+  {
+    "id": 12,
+    "source": [
+      "SynthSeg1:18"
+    ],
+    "axis": "z",
+    "index0": 109,
+    "viewer1": 110,
+    "anchor": [
+      71,
+      116,
+      109
+    ],
+    "n": 130,
+    "sha256": "d797200f4bab262393a9500b9f0232a76f8e2edee4542d49eddb88fc14af05e4"
+  },
+  {
+    "id": 13,
+    "source": [
+      "SynthSeg1:43",
+      "SynthSeg1:44"
+    ],
+    "axis": "z",
+    "index0": 117,
+    "viewer1": 118,
+    "anchor": [
+      122,
+      81,
+      117
+    ],
+    "n": 125,
+    "sha256": "c2f5f8bc370ca94d0afd51300d0c5e96ae69618dbf2d52bdf97175627b7b6205"
+  },
+  {
+    "id": 14,
+    "source": [
+      "SynthSeg1:4",
+      "SynthSeg1:5"
+    ],
+    "axis": "z",
+    "index0": 121,
+    "viewer1": 122,
+    "anchor": [
+      81,
+      76,
+      121
+    ],
+    "n": 72,
+    "sha256": "f3af3ec5ef795707957ad41fedf3217fe28117c09dc21f8b27137eb7e4d0a23c"
+  },
+  {
+    "id": 15,
+    "source": [
+      "SynthSeg1:14"
+    ],
+    "axis": "z",
+    "index0": 118,
+    "viewer1": 119,
+    "anchor": [
+      99,
+      96,
+      118
+    ],
+    "n": 78,
+    "sha256": "8cd6528e550147395ec6b0f77ffed6fe1f68af16c88cb6269de99b047101078d"
+  },
+  {
+    "id": 16,
+    "source": [
+      "SynthSeg1:15"
+    ],
+    "axis": "z",
+    "index0": 86,
+    "viewer1": 87,
+    "anchor": [
+      98,
+      87,
+      86
+    ],
+    "n": 70,
+    "sha256": "4ddc2ef99eda36cf5bb1740120c299afd5bc289c7ea2bd54a288e213f4d5385b"
+  },
+  {
+    "id": 17,
+    "source": [
+      "SynthSeg1:16"
+    ],
+    "axis": "z",
+    "index0": 93,
+    "viewer1": 94,
+    "anchor": [
+      97,
+      104,
+      93
+    ],
+    "n": 586,
+    "sha256": "45f882901bdf0b4c06cdc26f9faa30ecac712240aeaca907dcdbdaa4cbe7733a"
+  },
+  {
+    "id": 18,
+    "source": [
+      "SynthSeg1:8",
+      "SynthSeg1:47"
+    ],
+    "axis": "z",
+    "index0": 62,
+    "viewer1": 63,
+    "anchor": [
+      86,
+      85,
+      62
+    ],
+    "n": 2723,
+    "sha256": "35e319172062a57a621d9d55d59f9fee24337383bf65013ac51ce518b9d2975f"
+  },
+  {
+    "id": 19,
+    "source": [
+      "SynthSeg1:7",
+      "SynthSeg1:46"
+    ],
+    "axis": "z",
+    "index0": 80,
+    "viewer1": 81,
+    "anchor": [
+      81,
+      84,
+      80
+    ],
+    "n": 1332,
+    "sha256": "de506ce0f56656f35dfa21b72386d9497217d598ab84777155f9941a1a4d8fcd"
+  },
+  {
+    "id": 20,
+    "source": [
+      "spinal_cord"
+    ],
+    "axis": "z",
+    "index0": 37,
+    "viewer1": 38,
+    "anchor": [
+      97,
+      100,
+      37
+    ],
+    "n": 122,
+    "sha256": "1e58de6697af7186150c039b5da66094aea273eac168a60d3f61f5a6b3657131"
+  },
+  {
+    "id": 21,
+    "source": [
+      "intervertebral_discs"
+    ],
+    "axis": "z",
+    "index0": 13,
+    "viewer1": 14,
+    "anchor": [
+      94,
+      116,
+      13
+    ],
+    "n": 97,
+    "sha256": "0ebf76cd75db7b16f535dd745c39090bcb49cb7c0fcb6c3bdf6eb07b43de002d"
+  },
+  {
+    "id": 22,
+    "source": [
+      "SynthSeg1:2",
+      "SynthSeg1:41"
+    ],
+    "axis": "z",
+    "index0": 145,
+    "viewer1": 146,
+    "anchor": [
+      73,
+      92,
+      145
+    ],
+    "n": 7337,
+    "sha256": "878a8f7331dd357a0ffadedd28765bb2dd24f77b3732a8d5eeec39bf74b25484"
+  },
+  {
+    "id": 23,
+    "source": [
+      "SynthSeg2:S3:2003",
+      "SynthSeg2:S3:2012",
+      "SynthSeg2:S3:2014",
+      "SynthSeg2:S3:2017",
+      "SynthSeg2:S3:2018",
+      "SynthSeg2:S3:2019",
+      "SynthSeg2:S3:2020",
+      "SynthSeg2:S3:2024",
+      "SynthSeg2:S3:2027",
+      "SynthSeg2:S3:2028",
+      "SynthSeg2:S3:2032"
+    ],
+    "axis": "z",
+    "index0": 118,
+    "viewer1": 119,
+    "anchor": [
+      107,
+      129,
+      118
+    ],
+    "n": 455,
+    "sha256": "62d61ef8ea30e6ee40f6dcb5c3b323705b884c8d85de11295872d5419009c26f"
+  },
+  {
+    "id": 24,
+    "source": [
+      "SynthSeg2:S3:1003",
+      "SynthSeg2:S3:1012",
+      "SynthSeg2:S3:1014",
+      "SynthSeg2:S3:1017",
+      "SynthSeg2:S3:1018",
+      "SynthSeg2:S3:1019",
+      "SynthSeg2:S3:1020",
+      "SynthSeg2:S3:1024",
+      "SynthSeg2:S3:1027",
+      "SynthSeg2:S3:1028",
+      "SynthSeg2:S3:1032"
+    ],
+    "axis": "z",
+    "index0": 118,
+    "viewer1": 119,
+    "anchor": [
+      74,
+      133,
+      118
+    ],
+    "n": 369,
+    "sha256": "2d76a438ec42a3b4ac02e93834ca70f72e49d2e2e660199eeeb0c8ca6995c644"
+  },
+  {
+    "id": 25,
+    "source": [
+      "SynthSeg2:S3:2008",
+      "SynthSeg2:S3:2022",
+      "SynthSeg2:S3:2025",
+      "SynthSeg2:S3:2029",
+      "SynthSeg2:S3:2031"
+    ],
+    "axis": "z",
+    "index0": 144,
+    "viewer1": 145,
+    "anchor": [
+      107,
+      70,
+      144
+    ],
+    "n": 1284,
+    "sha256": "e818924554a507e86aee8e4bcfa3108a7f72443c31fac8fa400dbd2b6bddb5a1"
+  },
+  {
+    "id": 26,
+    "source": [
+      "SynthSeg2:S3:1008",
+      "SynthSeg2:S3:1022",
+      "SynthSeg2:S3:1025",
+      "SynthSeg2:S3:1029",
+      "SynthSeg2:S3:1031"
+    ],
+    "axis": "z",
+    "index0": 124,
+    "viewer1": 125,
+    "anchor": [
+      63,
+      43,
+      124
+    ],
+    "n": 1234,
+    "sha256": "432d5cea036162d3fb8814fdd34c3468cf43a6468c1487a21af784c6f1036c04"
+  },
+  {
+    "id": 27,
+    "source": [
+      "SynthSeg2:S3:2001",
+      "SynthSeg2:S3:2006",
+      "SynthSeg2:S3:2007",
+      "SynthSeg2:S3:2009",
+      "SynthSeg2:S3:2015",
+      "SynthSeg2:S3:2016",
+      "SynthSeg2:S3:2030",
+      "SynthSeg2:S3:2033",
+      "SynthSeg2:S3:2034"
+    ],
+    "axis": "z",
+    "index0": 91,
+    "viewer1": 92,
+    "anchor": [
+      144,
+      85,
+      91
+    ],
+    "n": 1269,
+    "sha256": "b16dccfcbfad9f98527eb4b3ed46d10396f188759121a9eca0115edd1e3a5837"
+  },
+  {
+    "id": 28,
+    "source": [
+      "SynthSeg2:S3:1001",
+      "SynthSeg2:S3:1006",
+      "SynthSeg2:S3:1007",
+      "SynthSeg2:S3:1009",
+      "SynthSeg2:S3:1015",
+      "SynthSeg2:S3:1016",
+      "SynthSeg2:S3:1030",
+      "SynthSeg2:S3:1033",
+      "SynthSeg2:S3:1034"
+    ],
+    "axis": "z",
+    "index0": 94,
+    "viewer1": 95,
+    "anchor": [
+      71,
+      120,
+      94
+    ],
+    "n": 2032,
+    "sha256": "fef1cc13931b16f1293d7e2e2dce5731da08d614f946727ab3ae70d7328c9315"
+  },
+  {
+    "id": 29,
+    "source": [
+      "SynthSeg2:S3:2005",
+      "SynthSeg2:S3:2011",
+      "SynthSeg2:S3:2013",
+      "SynthSeg2:S3:2021"
+    ],
+    "axis": "z",
+    "index0": 108,
+    "viewer1": 109,
+    "anchor": [
+      107,
+      60,
+      108
+    ],
+    "n": 1023,
+    "sha256": "8b1feee90dadf20f9412e2adaddd3b225effbeb1ab48d58ecf432850e7933816"
+  },
+  {
+    "id": 30,
+    "source": [
+      "SynthSeg2:S3:1005",
+      "SynthSeg2:S3:1011",
+      "SynthSeg2:S3:1013",
+      "SynthSeg2:S3:1021"
+    ],
+    "axis": "z",
+    "index0": 100,
+    "viewer1": 101,
+    "anchor": [
+      100,
+      51,
+      100
+    ],
+    "n": 884,
+    "sha256": "f1adce74f6726ae88c1ec95c1bc202513b3d6f91d2d144df46990e1380312866"
+  },
+  {
+    "id": 31,
+    "source": [
+      "SynthSeg2:S3:2035"
+    ],
+    "axis": "z",
+    "index0": 125,
+    "viewer1": 126,
+    "anchor": [
+      129,
+      133,
+      125
+    ],
+    "n": 298,
+    "sha256": "5e6709f063a11445ede6841d4d098eb055d62a374d6be5849c28405c91ea7369"
+  },
+  {
+    "id": 32,
+    "source": [
+      "SynthSeg2:S3:1035"
+    ],
+    "axis": "z",
+    "index0": 124,
+    "viewer1": 125,
+    "anchor": [
+      60,
+      116,
+      124
+    ],
+    "n": 280,
+    "sha256": "98095e20aa138460b0f15bfb0b4cdd580bc3c80af7d9fe56995835dbaa241a18"
+  },
+  {
+    "id": 33,
+    "source": [
+      "SynthSeg2:S3:2002",
+      "SynthSeg2:S3:2010",
+      "SynthSeg2:S3:2023",
+      "SynthSeg2:S3:2026"
+    ],
+    "axis": "z",
+    "index0": 127,
+    "viewer1": 128,
+    "anchor": [
+      104,
+      76,
+      127
+    ],
+    "n": 55,
+    "sha256": "6a62ca56eee8fc8ec5942fbd4e37f9e1c3ff09342ea4d489a70ef5d188d8b042"
+  },
+  {
+    "id": 34,
+    "source": [
+      "SynthSeg2:S3:1002",
+      "SynthSeg2:S3:1010",
+      "SynthSeg2:S3:1023",
+      "SynthSeg2:S3:1026"
+    ],
+    "axis": "z",
+    "index0": 139,
+    "viewer1": 140,
+    "anchor": [
+      88,
+      147,
+      139
+    ],
+    "n": 163,
+    "sha256": "d7656a2ef55f6701863fde058e8eb0089204c4e3ac5eeddc2fc2901dea3c3509"
+  }
+]

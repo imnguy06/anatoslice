@@ -1327,5 +1327,914 @@
       "drr"
     ],
     "projection": 90
+  },
+  {
+    "dataset": "sinonasal",
+    "id": "omc",
+    "anchor": 8,
+    "title": {
+      "vi": "Đường thoát xoang hàm",
+      "en": "Maxillary drainage"
+    },
+    "instruction": {
+      "vi": "Mở mặt trán qua vùng phức hợp lỗ thông xoang. Lần từ thành trong xoang hàm tới phễu sàng, khe bán nguyệt và ngách giữa. Bóng sàng và mỏm móc giới hạn khe. Lỗ thông và các mốc nhỏ này chưa có nhãn.",
+      "en": "Open the coronal ostiomeatal view. Trace the medial maxillary wall toward the infundibulum, semilunar hiatus and middle meatus. The bulla and uncinate bound the hiatus. The ostium and these small landmarks have no masks."
+    },
+    "preset": "bone",
+    "axis": "coronal",
+    "section": "OMC · Fig. 1; Figs. 3–4",
+    "referenceId": [
+      "hnx-omc",
+      "hnx-drain",
+      "hn-sinuses",
+      "hn-skullmodel",
+      "wl-other",
+      "ts2"
+    ]
+  },
+  {
+    "dataset": "sinonasal",
+    "id": "infundibulum",
+    "anchor": 8,
+    "title": {
+      "vi": "Lỗ thông, phễu và ngách giữa · chưa có nhãn",
+      "en": "Ostium, infundibulum and middle meatus · no masks"
+    },
+    "instruction": {
+      "vi": "Lỗ thông tự nhiên là cửa thoát của xoang hàm ở thành trong. Phễu sàng là khoang dẫn lưu nằm ngoài mỏm móc. Theo khe bán nguyệt vào ngách giữa, khoảng giữa cuốn mũi giữa và cuốn dưới. Viền và tâm ngắm chỉ xoang hàm, không đánh dấu cửa thoát.",
+      "en": "The natural ostium is the outlet on the medial maxillary sinus wall. The ethmoid infundibulum is the drainage space lateral to the uncinate. Follow the semilunar hiatus into the middle meatus between the middle and inferior turbinates. The contour and crosshair indicate the maxillary sinus, not its outlet."
+    },
+    "preset": "bone",
+    "axis": "coronal",
+    "section": "Infundibulum; Meatuses; Ostiomeatal unit, Fig. 1",
+    "referenceId": [
+      "hn-sinuses",
+      "hnx-nose",
+      "hnx-omc",
+      "hnx-drain",
+      "hn-skullmodel",
+      "ts2"
+    ]
+  },
+  {
+    "dataset": "sinonasal",
+    "id": "bulla",
+    "anchor": 11,
+    "title": {
+      "vi": "Bóng sàng và mỏm móc · chưa có nhãn",
+      "en": "Ethmoid bulla and uncinate · no masks"
+    },
+    "instruction": {
+      "vi": "Mỏm móc là lá xương sàng mỏng hình liềm, nằm ngoài cuốn mũi giữa. Bóng sàng lồi trên phễu sàng, hình dạng phụ thuộc mức độ khí hóa. Tìm khe bán nguyệt giữa mỏm móc phía dưới và bóng sàng phía trên. Tâm ngắm chỉ hốc mũi trái.",
+      "en": "The uncinate is a thin sickle-shaped projection of the ethmoid lateral to the middle turbinate. The bulla projects above the infundibulum and varies with pneumatization. Look for the semilunar hiatus between the uncinate below and the bulla above. The crosshair marks the left nasal cavity."
+    },
+    "preset": "bone",
+    "axis": "coronal",
+    "section": "Uncinate process; Ethmoid bulla; Fig. 1",
+    "referenceId": [
+      "hnx-omc",
+      "hn-sinuses",
+      "hnx-nose",
+      "hn-vesselmodel",
+      "ts2"
+    ]
+  },
+  {
+    "dataset": "sinonasal",
+    "id": "cells",
+    "anchor": 11,
+    "title": {
+      "vi": "Sàng và bướm · chưa có nhãn",
+      "en": "Ethmoid and sphenoid · no masks"
+    },
+    "instruction": {
+      "vi": "Xoang sàng và xoang bướm: chưa có nhãn. Tế bào sàng trước dẫn lưu qua phễu sàng vào ngách giữa, nhóm giữa mở ở vùng bóng sàng, nhóm sau vào ngách trên. Xoang bướm nằm phía sau, đổ vào ngách bướm-sàng ở trên cuốn mũi trên. Viền bên trái là hốc mũi, không phải xoang.",
+      "en": "Ethmoid and sphenoid sinuses: no masks. Anterior ethmoid cells drain via the infundibulum to the middle meatus, middle cells around the bulla and posterior cells to the superior meatus. The sphenoid sinus lies posteriorly and drains into the sphenoethmoidal recess above the superior turbinate. The left cavity contour is not a sinus contour."
+    },
+    "preset": "bone",
+    "axis": "axial",
+    "section": "Meatuses; Sphenoethmoidal Recess",
+    "referenceId": [
+      "hnx-nose",
+      "hn-sinuses",
+      "hn-vesselmodel",
+      "wl-other",
+      "ts2"
+    ]
+  },
+  {
+    "dataset": "sinonasal",
+    "id": "septum",
+    "anchor": 10,
+    "title": {
+      "vi": "Vách ngăn · chưa có nhãn",
+      "en": "Septum · no mask"
+    },
+    "instruction": {
+      "vi": "Theo vách giữa hai hốc mũi từ sụn vách ngăn ở trước đến phần xương ở sau. Tìm mảnh thẳng đứng của xương sàng ở trên và xương lá mía ở dưới. CT xương: đối chiếu lát dọc gần đường giữa với lát lệch sang bên. Viền là vùng hốc mũi, không phải viền của cuốn mũi. Vách ngăn, cuốn mũi trên, giữa, dưới và các ngách: chưa có nhãn.",
+      "en": "Follow the septum between the nasal cavities from anterior cartilage to posterior bone. Look for the perpendicular ethmoid plate superiorly and the vomer inferiorly. CT bone window: compare the midline and off-midline sagittal sections. The contour belongs to the nasal region, not a turbinate. No masks for the septum, superior, middle or inferior turbinates or meatuses."
+    },
+    "preset": "bone",
+    "axis": "sagittal",
+    "section": "Nasal Septum; Conchae",
+    "referenceId": [
+      "hnx-nose",
+      "hn-sinuses",
+      "hn-vesselmodel",
+      "wl-other",
+      "ts2"
+    ]
+  },
+  {
+    "dataset": "sinonasal",
+    "id": "conchae",
+    "anchor": 10,
+    "title": {
+      "vi": "Ba cuốn và các ngách · chưa có nhãn",
+      "en": "Conchae and meatuses · no masks"
+    },
+    "instruction": {
+      "vi": "Lần từ trên xuống dưới ở thành ngoài hốc mũi. Dưới cuốn trên là ngách trên, nhận nhóm sàng sau. Dưới cuốn giữa là ngách giữa, nhận dẫn lưu từ xoang trán, xoang hàm và phần trước của hệ sàng. Dưới cuốn dưới là ngách dưới, nơi ống lệ mũi đổ vào. Viền chỉ hốc mũi.",
+      "en": "Read down the lateral nasal wall. Under the superior turbinate the superior meatus receives posterior ethmoid cells. Under the middle turbinate the middle meatus receives frontal, maxillary and anterior ethmoid drainage. The nasolacrimal duct opens into the inferior meatus below the inferior turbinate. Only the nasal cavity is outlined."
+    },
+    "preset": "bone",
+    "axis": "sagittal",
+    "section": "Meatuses; Frontal drainage, Figs. 3–9",
+    "referenceId": [
+      "hnx-nose",
+      "hnx-drain",
+      "hn-sinuses",
+      "hn-vesselmodel",
+      "ts2"
+    ]
+  },
+  {
+    "dataset": "sinonasal",
+    "id": "frontal",
+    "anchor": 9,
+    "title": {
+      "vi": "Ngách trán · chưa có nhãn",
+      "en": "Frontal recess · no mask"
+    },
+    "instruction": {
+      "vi": "Từ sàn xoang trán, tìm hướng xuống ngách trán. Đường đến ngách giữa có thể đi qua phễu sàng. Không suy ra kiểu dẫn lưu chỉ từ màu nhãn.",
+      "en": "Look inferiorly from the frontal sinus floor toward the recess. Its path to the middle meatus may involve the infundibulum. The mask cannot establish the drainage pattern."
+    },
+    "preset": "bone",
+    "axis": "sagittal",
+    "section": "Frontal outflow · Figs. 3–9",
+    "referenceId": [
+      "hnx-drain",
+      "hnx-omc",
+      "hn-sinuses",
+      "wl-other",
+      "ts2"
+    ]
+  },
+  {
+    "dataset": "sinonasal",
+    "id": "pharynx",
+    "anchor": 12,
+    "title": {
+      "vi": "Khoang sau hai hốc mũi",
+      "en": "Space behind the nasal cavities"
+    },
+    "instruction": {
+      "vi": "Theo cửa mũi sau vào họng mũi. Đừng nhầm nhãn lòng với thành. Đây không phải nhãn của dây thần kinh hay lỗ vòi tai.",
+      "en": "Follow the choanae into the nasopharynx. Do not mistake lumen for wall. Neither nerves nor auditory tube openings are labelled."
+    },
+    "preset": "soft",
+    "axis": "axial",
+    "section": "Structure and Function",
+    "referenceId": [
+      "hnx-pharynx",
+      "hnx-nose",
+      "hn-vesselmodel",
+      "wl-other",
+      "ts2"
+    ]
+  },
+  {
+    "dataset": "sinonasal",
+    "id": "orbits",
+    "anchor": 6,
+    "title": {
+      "vi": "Ổ mắt và nhãn cầu",
+      "en": "Orbit and globe"
+    },
+    "instruction": {
+      "vi": "Đổi giữa mô mềm và xương. Phân biệt nhãn cầu với thành hốc mắt. Viền tự động không chỉ dây II.",
+      "en": "Switch between soft tissue and bone. Separate the globe from the orbital walls. The contour does not indicate CN II."
+    },
+    "preset": "soft",
+    "axis": "axial",
+    "section": "Globe Anatomy · Fig. 1",
+    "referenceId": [
+      "hnx-globe",
+      "hnx-eye",
+      "hn-vesselmodel",
+      "wl-other",
+      "ts2"
+    ]
+  },
+  {
+    "dataset": "sinonasal",
+    "id": "c1",
+    "anchor": 4,
+    "title": {
+      "vi": "Vòng đốt đội",
+      "en": "Atlas ring"
+    },
+    "instruction": {
+      "vi": "Tìm mỏm răng trong vòng C1, rồi lần xuống C2. Không dùng hai viền để đo khoảng khớp.",
+      "en": "Find the dens within the C1 ring and trace it down to C2. Do not measure a joint gap between masks."
+    },
+    "preset": "bone",
+    "axis": "axial",
+    "section": "Atlantoaxial joint",
+    "referenceId": [
+      "hn-joint",
+      "hn-cspine",
+      "wl-other",
+      "ts2"
+    ]
+  },
+  {
+    "dataset": "sinonasal",
+    "id": "ica",
+    "anchor": 13,
+    "title": {
+      "vi": "Hai đoạn mạch cổ",
+      "en": "Cervical vessels"
+    },
+    "instruction": {
+      "vi": "Chỉ theo hai đoạn cảnh trong có nhãn. Điểm kết thúc của viền không phải điểm kết thúc của mạch.",
+      "en": "Trace the two labelled internal carotid segments. The mask boundary is not the end of the artery."
+    },
+    "preset": "soft",
+    "axis": "axial",
+    "section": "Carotid sheath",
+    "referenceId": [
+      "hn-carotid",
+      "hn-vesselmodel",
+      "wl-other",
+      "ts2"
+    ]
+  },
+  {
+    "dataset": "sinonasal",
+    "id": "drr-frontal",
+    "anchor": 1,
+    "title": {
+      "vi": "Sọ thẳng · vòm sọ",
+      "en": "Frontal skull · vault"
+    },
+    "instruction": {
+      "vi": "Mốc chiếu mô phỏng từ CT. Lần theo vòm sọ từ đỉnh xuống hai bên. Bờ sọ là hình chiếu qua nhiều mặt xương, không phải đường khớp hay viền của một lát cắt.",
+      "en": "Simulated CT projection. Follow the vault from the vertex down both sides. The skull outline projects several bony surfaces, not a suture or a single slice."
+    },
+    "preset": "bone",
+    "axis": "axial",
+    "section": "DRR · 0° · s1107",
+    "referenceId": [
+      "hn-skull",
+      "ts-paper",
+      "hn-skullmodel",
+      "drr",
+      "ts2"
+    ],
+    "projection": 0
+  },
+  {
+    "dataset": "sinonasal",
+    "id": "drr-chin",
+    "anchor": 3,
+    "title": {
+      "vi": "Sọ thẳng · bờ hàm dưới",
+      "en": "Frontal skull · lower jaw"
+    },
+    "instruction": {
+      "vi": "Mốc chiếu mô phỏng. Tìm cằm và lần theo bờ dưới thân hàm. Đối chiếu lại CT nơi xương hàm chồng lên vùng cổ. Không dùng đường viền để xác định từng răng.",
+      "en": "Simulated projection. Locate the chin and trace the lower mandibular border. Return to CT where the jaw overlaps the neck. The outline does not identify individual teeth."
+    },
+    "preset": "bone",
+    "axis": "axial",
+    "section": "DRR · 0° · s1107",
+    "referenceId": [
+      "hn-mandible",
+      "hn-skullmodel",
+      "drr",
+      "ts2"
+    ],
+    "projection": 0
+  },
+  {
+    "dataset": "sinonasal",
+    "id": "drr-lateral",
+    "anchor": 3,
+    "title": {
+      "vi": "Sọ nghiêng · thân và ngành hàm dưới",
+      "en": "Lateral skull · mandibular body and ramus"
+    },
+    "instruction": {
+      "vi": "Mốc chiếu mô phỏng từ CT. Theo bờ dưới từ cằm đến góc hàm rồi lên ngành hàm dưới. Hai bên chồng hình. Không suy bên phải hay trái từ mốc chiếu.",
+      "en": "Simulated CT projection. Trace the inferior border from the chin to the mandibular angle and up the ramus. Overlap precludes assigning laterality from this marker."
+    },
+    "preset": "bone",
+    "axis": "axial",
+    "section": "DRR · 90° · s1107",
+    "referenceId": [
+      "hn-mandible",
+      "hn-skullmodel",
+      "drr",
+      "ts2"
+    ],
+    "projection": 90
+  },
+  {
+    "dataset": "sinonasal",
+    "id": "drr-vault",
+    "anchor": 1,
+    "title": {
+      "vi": "Sọ nghiêng · vòm sọ",
+      "en": "Lateral skull · vault"
+    },
+    "instruction": {
+      "vi": "Mốc chiếu mô phỏng. Lần đường cong vòm sọ từ trước ra sau, rồi đối chiếu CT xương. Một tia có thể đi qua nhiều xương. Không dùng bóng chồng để đo bề dày.",
+      "en": "Simulated projection. Trace the vault from front to back, then compare with bone CT. A ray can pass through multiple bones. Do not measure thickness from the superimposed image."
+    },
+    "preset": "bone",
+    "axis": "axial",
+    "section": "DRR · 90° · s1107",
+    "referenceId": [
+      "hn-skull",
+      "ts-paper",
+      "hn-skullmodel",
+      "drr",
+      "ts2"
+    ],
+    "projection": 90
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "scan",
+    "anchor": 1,
+    "title": {
+      "vi": "Một chuỗi, một ca",
+      "en": "One series, one study"
+    },
+    "instruction": {
+      "vi": "Ca này có một chuỗi GR+IR (TR 1800 ms, TE 2,43 ms). Không suy tên T1, T2 hay tình trạng dùng thuốc từ tín hiệu. So sánh hai đồi thị ở hai bên não thất III. Các mục I–XII là hướng dẫn đọc, không phải nhãn hiện trên lát này. CT và MRI thuộc hai ca khác nhau, chưa căn chỉnh nên không đồng bộ vị trí cắt. Không suy vị trí dây sọ, tuyến yên, ống tai trong hoặc phức hợp lỗ thông xoang từ viền này.",
+      "en": "One GR+IR series (TR 1800 ms, TE 2.43 ms). Do not infer T1 or T2 weighting or contrast administration from signal. Compare the thalami across the third ventricle. Entries I–XII are reading guides, not labels on this slice. The CT is a different, unregistered study, so slice positions are not linked. Do not infer cranial nerves, pituitary, internal acoustic canals or the ostiomeatal complex from this contour."
+    },
+    "preset": "GR+IR",
+    "axis": "axial",
+    "section": "Structure and Function; meta.csv · s0491",
+    "referenceId": [
+      "hn-thalamus",
+      "hn-ventricles",
+      "hnx-cn-book",
+      "hn-mrpaper",
+      "hnx-synth",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "basal",
+    "anchor": 5,
+    "title": {
+      "vi": "Phân biệt các nhân sâu",
+      "en": "Separate the deep nuclei"
+    },
+    "instruction": {
+      "vi": "Đi từ ngoài vào trong: tìm nhân bèo sẫm rồi cầu nhạt. Đối chiếu đầu nhân đuôi sát não thất bên. Tránh coi toàn bộ nhân bèo là nhân bèo sẫm.",
+      "en": "From lateral to medial, find putamen then pallidum. Look for the caudate head against the lateral ventricle. The lentiform nucleus is more than the putamen."
+    },
+    "preset": "GR+IR",
+    "axis": "axial",
+    "section": "Structure and Function; Figs. 1–2",
+    "referenceId": [
+      "hn-basal",
+      "deep",
+      "hnx-synth",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "vent",
+    "anchor": 13,
+    "title": {
+      "vi": "Lòng não thất bên",
+      "en": "Lateral ventricular lumen"
+    },
+    "instruction": {
+      "vi": "Chọn mặt cắt Hai não thất bên. Theo từng khoang dịch qua vài lát trước khi đối chiếu với viền. Không tính sừng dưới thành một não thất khác.",
+      "en": "Choose Lateral ventricles. Trace the fluid spaces across several slices before comparing masks. An inferior horn is not a separate ventricle."
+    },
+    "preset": "GR+IR",
+    "axis": "axial",
+    "section": "Structure and Function",
+    "referenceId": [
+      "hn-ventricles",
+      "hnx-synth",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "lobes",
+    "anchor": 23,
+    "title": {
+      "vi": "Rãnh trung tâm và rãnh bên",
+      "en": "Central and lateral sulci"
+    },
+    "instruction": {
+      "vi": "Rãnh trung tâm ngăn thùy trán với thùy đỉnh. Rãnh bên ngăn hai thùy đó với thùy thái dương. Màu chỉ phần vỏ, không định ranh giới toàn thùy.",
+      "en": "The central sulcus separates frontal and parietal lobes. The lateral sulcus separates these from the temporal lobe. Colours mark cortex, not entire lobes."
+    },
+    "preset": "GR+IR",
+    "axis": "axial",
+    "section": "Structure and Function; Dyke Table 1",
+    "referenceId": [
+      "hn-cortex",
+      "hnx-lobes",
+      "hnx-parc",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "stem",
+    "anchor": 17,
+    "title": {
+      "vi": "Trước và sau não thất IV",
+      "en": "Around the fourth ventricle"
+    },
+    "instruction": {
+      "vi": "Mở mặt dọc. Xác định thân não ở trước và tiểu não ở sau não thất IV. Các mục thần kinh sọ chỉ gợi vùng liên quan; không suy vị trí dây từ viền thân não.",
+      "en": "On sagittal views locate the brainstem anterior and cerebellum posterior to the fourth ventricle. Nerve cards refer only to regional anatomy. A brainstem border does not locate a nerve."
+    },
+    "preset": "GR+IR",
+    "axis": "sagittal",
+    "section": "Structure and Function; §12.2",
+    "referenceId": [
+      "hn-ventricles",
+      "hn-stem",
+      "hn-cerebellum",
+      "hnx-cn-book",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "spine",
+    "anchor": 20,
+    "title": {
+      "vi": "Tủy cổ và mép trường chụp",
+      "en": "Cord and edge of coverage"
+    },
+    "instruction": {
+      "vi": "Lần tủy từ hành não xuống. Phần cổ dưới không có trong khối ảnh. Đĩa gần bờ ảnh chỉ có nhãn một phần, không gắn mức đốt.",
+      "en": "Trace the cord from the medulla. Lower neck is outside the field. The marginal disc mask is partial and has no level assignment."
+    },
+    "preset": "GR+IR",
+    "axis": "sagittal",
+    "section": "Structure and Function; Fig. 1",
+    "referenceId": [
+      "hn-cord",
+      "hn-disc-mr",
+      "hn-spine-mr",
+      "hn-mrpaper",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "sinus",
+    "anchor": 24,
+    "title": {
+      "vi": "Xoang-mũi · chưa có nhãn",
+      "en": "Nose and sinuses · no masks"
+    },
+    "instruction": {
+      "vi": "Chọn mặt trán Vùng mũi và xoang. Vách ngăn ở giữa hai hốc mũi, cuốn mũi ở thành ngoài. Khí và vỏ xương đều có thể tối trên MRI. Không tách mặt nạ xương, khí hay phức hợp lỗ thông xoang từ tín hiệu tối. Xem CT xương riêng, không ghép lát.",
+      "en": "Select the coronal sinonasal region. The septum lies between the nasal cavities and turbinates along the lateral walls. Air and cortical bone can both be dark on MRI. Do not infer bone, air or an ostiomeatal mask from low signal. View bone CT separately."
+    },
+    "preset": "GR+IR",
+    "axis": "coronal",
+    "section": "Conchae; mechanisms of low T2 signal",
+    "referenceId": [
+      "hnx-nose",
+      "hn-sinuses",
+      "hn-flow",
+      "hn-sinus-mr",
+      "hnx-omc",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "vessels",
+    "anchor": 20,
+    "title": {
+      "vi": "Mạch cổ · chưa có nhãn",
+      "en": "Neck vessels · no masks"
+    },
+    "instruction": {
+      "vi": "Bao cảnh chứa động mạch cảnh, tĩnh mạch cảnh trong và dây X. Đối chiếu mô mềm hai bên ở cổ trên. Không gán cấu trúc tròn sáng hoặc tối là mạch chỉ dựa vào tín hiệu của một chuỗi.",
+      "en": "The carotid sheath contains a carotid artery, internal jugular vein and CN X. Compare upper neck soft tissues bilaterally. Do not classify a bright or dark circular focus as a vessel from one sequence alone."
+    },
+    "preset": "GR+IR",
+    "axis": "axial",
+    "section": "Structure and Function; §12.2",
+    "referenceId": [
+      "hn-carotid",
+      "hn-jugular",
+      "hn-flow",
+      "hnx-cn-book",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cn01",
+    "anchor": 23,
+    "title": {
+      "vi": "I · Khứu giác · chưa có nhãn",
+      "en": "I · Olfactory · no mask"
+    },
+    "instruction": {
+      "vi": "Chưa có nhãn dây I. Tâm ngắm chỉ vỏ thùy trán phải, không chỉ dây. Xem mặt cắt “Vùng khứu dưới thùy trán” để định hướng. Các sợi từ niêm mạc khứu đi qua các lỗ của mảnh sàng đến hành khứu. Bó khứu đi ra sau ở mặt dưới thùy trán. Chức năng: khứu giác. MRI: T2 mặt trán qua hành và bó khứu. Từng sợi qua mảnh sàng khó thấy trên MRI thường quy 1,5 T. Chuỗi gợi ý không phải chuỗi của ca này.",
+      "en": "No CN I mask. The crosshair marks the right frontal cortex, not the nerve. Use “Olfactory region below frontal cortex” for orientation. Olfactory mucosal fibres cross the cribriform foramina to the bulb. The tract runs posteriorly beneath the frontal lobe. Function: smell. MRI: coronal T2 for bulbs and tracts. Individual fila are difficult to see on routine 1.5 T MRI. Suggested sequences are not part of this study."
+    },
+    "preset": "GR+IR",
+    "axis": "coronal",
+    "section": "CN I · Anatomy, Fig. 1, Tables 1, 3; Kim Tables 1–2; §12.2–3",
+    "referenceId": [
+      "hnx-cn",
+      "hnx-cn-mr",
+      "hnx-cn-book",
+      "hnx-olf",
+      "hnx-nose",
+      "hn-stem",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cn02",
+    "anchor": 24,
+    "title": {
+      "vi": "II · Thị giác · chưa có nhãn",
+      "en": "II · Optic · no mask"
+    },
+    "instruction": {
+      "vi": "Chưa có nhãn dây II. Tâm ngắm chỉ vỏ thùy trán trái, không chỉ dây. Xem mặt cắt “Nền trán và vùng ổ mắt” để định hướng. Dẫn truyền thị giác từ võng mạc. Dây đi từ sau nhãn cầu qua ổ mắt và ống thị giác tới giao thoa thị giác. MRI: T2 xóa mỡ hoặc STIR dành cho ổ mắt, đối chiếu hai bên trên mặt trán. Vùng mặt của ca này đã được làm mờ một phần, không dùng viền gần đó làm mốc dây II. Chuỗi gợi ý không phải chuỗi của ca này. Muốn xem đoạn dây II có viền, mở riêng “Ổ mắt phải và dây II · atlas”.",
+      "en": "No CN II mask. The crosshair marks the left frontal cortex, not the nerve. Use “Frontal base and orbital region” for orientation. Carries vision from the retina. From the posterior globe it crosses the orbit and optic canal to the optic chiasm. MRI: dedicated orbital fat-suppressed T2 or STIR, comparing sides coronally. This study has partial facial blurring. Neighbouring contours cannot locate CN II. Suggested sequences are not part of this study. For an actual CN II contour, open the separate Right orbit and CN II atlas."
+    },
+    "preset": "GR+IR",
+    "axis": "axial",
+    "section": "CN II · Anatomy, Fig. 1, Tables 1, 3; Kim Tables 1–2; §12.2–3",
+    "referenceId": [
+      "hnx-cn",
+      "hnx-cn-mr",
+      "hnx-cn-book",
+      "hnx-globe",
+      "hn-stem",
+      "hn-mri",
+      "hnx-orbit",
+      "hnx-orbit-paper"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cn03",
+    "anchor": 17,
+    "title": {
+      "vi": "III · Vận nhãn · chưa có nhãn",
+      "en": "III · Oculomotor · no mask"
+    },
+    "instruction": {
+      "vi": "Chưa có nhãn dây III. Tâm ngắm chỉ thân não, không chỉ dây. Xem mặt cắt “Vùng trung não” để định hướng. Từ mặt trước trung não, qua bể gian cuống và thành ngoài xoang hang đến khe ổ mắt trên. Chi phối cơ nâng mi trên, nhiều cơ vận nhãn và đưa sợi đối giao cảm co đồng tử. MRI: T2 3D độ phân giải cao ở đoạn bể; T1 lát mỏng sau tiêm khi khảo sát xoang hang. Đoạn nhỏ cạnh yên khó thấy trên MRI thường quy. Chuỗi gợi ý không phải chuỗi của ca này.",
+      "en": "No CN III mask. The crosshair marks the brainstem, not the nerve. Use “Midbrain region” for orientation. Runs from the ventral midbrain through the interpeduncular cistern and lateral cavernous sinus wall to the superior orbital fissure. Supplies the upper lid elevator, several extraocular muscles and pupil constriction. MRI: high-resolution 3D T2 in the cistern; thin postcontrast T1 for the cavernous sinus. The small parasellar segment is difficult on routine MRI. Suggested sequences are not part of this study."
+    },
+    "preset": "GR+IR",
+    "axis": "axial",
+    "section": "CN III · Anatomy, Fig. 1, Tables 1, 3; Kim Tables 1–2; §12.2–3",
+    "referenceId": [
+      "hnx-cn",
+      "hnx-cn-mr",
+      "hnx-cn-book",
+      "hn-stem",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cn04",
+    "anchor": 17,
+    "title": {
+      "vi": "IV · Ròng rọc · chưa có nhãn",
+      "en": "IV · Trochlear · no mask"
+    },
+    "instruction": {
+      "vi": "Chưa có nhãn dây IV. Tâm ngắm chỉ thân não, không chỉ dây. Xem mặt cắt “Vùng trung não” để định hướng. Ra ở mặt sau trung não, vòng quanh trung não dọc bờ lều, qua thành ngoài xoang hang và khe ổ mắt trên. Chi phối cơ chéo trên. MRI: T2 3D lát rất mỏng, như CISS hoặc FIESTA. Dây nhỏ, cạnh mạch, khó thấy trên MRI thường quy. Chuỗi gợi ý không phải chuỗi của ca này.",
+      "en": "No CN IV mask. The crosshair marks the brainstem, not the nerve. Use “Midbrain region” for orientation. Emerges dorsally from the midbrain, curves around it along the tentorial edge and passes in the lateral cavernous sinus wall to the superior orbital fissure. Supplies the superior oblique. MRI: very thin high-resolution 3D T2, such as CISS or FIESTA. Small and close to vessels, it is difficult on routine MRI. Suggested sequences are not part of this study."
+    },
+    "preset": "GR+IR",
+    "axis": "axial",
+    "section": "CN IV · Anatomy, Fig. 1, Tables 1, 3; Kim Tables 1–2; §12.2–3",
+    "referenceId": [
+      "hnx-cn",
+      "hnx-cn-mr",
+      "hnx-cn-book",
+      "hnx-iv",
+      "hn-stem",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cn05",
+    "anchor": 17,
+    "title": {
+      "vi": "V · Sinh ba · chưa có nhãn",
+      "en": "V · Trigeminal · no mask"
+    },
+    "instruction": {
+      "vi": "Chưa có nhãn dây V. Tâm ngắm chỉ thân não, không chỉ dây. Xem mặt cắt “Vùng cầu não” để định hướng. Rễ cảm giác từ bên cầu não tới hạch sinh ba trong hang Meckel. V1 qua khe ổ mắt trên, V2 qua lỗ tròn, V3 qua lỗ bầu dục. Cảm giác vùng mặt; sợi vận động theo V3 đến cơ nhai. MRI: T2 3D độ phân giải cao qua bể và hang Meckel. Các nhánh nhỏ ngoại vi khó thấy trên MRI thường quy. Chuỗi gợi ý không phải chuỗi của ca này.",
+      "en": "No CN V mask. The crosshair marks the brainstem, not the nerve. Use “Pontine region” for orientation. The sensory root extends from the lateral pons to the trigeminal ganglion in Meckel’s cave. V1: superior orbital fissure. V2: foramen rotundum. V3: foramen ovale. Facial sensation; motor fibres join V3 for mastication. MRI: high-resolution 3D T2 at the cistern and Meckel’s cave. Small peripheral branches are difficult on routine MRI. Suggested sequences are not part of this study."
+    },
+    "preset": "GR+IR",
+    "axis": "axial",
+    "section": "CN V · Anatomy, Fig. 1, Tables 1, 3; Kim Tables 1–2; §12.2–3",
+    "referenceId": [
+      "hnx-cn",
+      "hnx-cn-mr",
+      "hnx-cn-book",
+      "hnx-nose",
+      "hn-stem",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cn06",
+    "anchor": 16,
+    "title": {
+      "vi": "VI · Vận nhãn ngoài · chưa có nhãn",
+      "en": "VI · Abducens · no mask"
+    },
+    "instruction": {
+      "vi": "Chưa có nhãn dây VI. Tâm ngắm chỉ não thất IV, không chỉ dây. Xem mặt cắt “Hố sau và não thất IV” để định hướng. Từ rãnh hành cầu qua bể trước cầu, ống Dorello và xoang hang đến khe ổ mắt trên. Chi phối cơ thẳng ngoài, giúp đưa mắt ra ngoài. MRI: T2 3D độ phân giải cao cho đoạn bể; T1 lát mỏng sau tiêm cho đoạn xoang hang. Đoạn cạnh yên khó thấy trên MRI thường quy. Chuỗi gợi ý không phải chuỗi của ca này.",
+      "en": "No CN VI mask. The crosshair marks the fourth ventricle, not the nerve. Use “Posterior fossa and fourth ventricle” for orientation. From the pontomedullary sulcus via the prepontine cistern, Dorello’s canal and cavernous sinus to the superior orbital fissure. The lateral rectus abducts the eye. MRI: high-resolution 3D T2 in the cistern, thin postcontrast T1 for the cavernous sinus. The parasellar segment is difficult on routine MRI. Suggested sequences are not part of this study."
+    },
+    "preset": "GR+IR",
+    "axis": "axial",
+    "section": "CN VI · Anatomy, Fig. 1, Tables 1, 3; Kim Tables 1–2; §12.2–3",
+    "referenceId": [
+      "hnx-cn",
+      "hnx-cn-mr",
+      "hnx-cn-book",
+      "hn-stem",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cn07",
+    "anchor": 16,
+    "title": {
+      "vi": "VII · Mặt · chưa có nhãn",
+      "en": "VII · Facial · no mask"
+    },
+    "instruction": {
+      "vi": "Chưa có nhãn dây VII. Tâm ngắm chỉ não thất IV, không chỉ dây. Xem mặt cắt “Hố sau và não thất IV” để định hướng. Từ chỗ nối cầu-hành qua góc cầu-tiểu não vào ống tai trong rồi ống thần kinh mặt, ra lỗ trâm chũm. Vận động cơ bám da mặt, vị giác hai phần ba trước lưỡi và góp phần tiết nước mắt, nước bọt. MRI: T2 3D độ phân giải cao, lát ngang qua ống tai trong. Các nhánh nhỏ ngoài sọ khó thấy trên MRI thường quy. Chuỗi gợi ý không phải chuỗi của ca này.",
+      "en": "No CN VII mask. The crosshair marks the fourth ventricle, not the nerve. Use “Posterior fossa and fourth ventricle” for orientation. Passes from the pontomedullary junction across the cerebellopontine angle into the internal acoustic canal and facial canal, exiting via the stylomastoid foramen. Facial expression, taste from the anterior two thirds of the tongue and contributions to tearing and salivation. MRI: axial high-resolution 3D T2 at the internal acoustic canal. Small extracranial branches are difficult on routine MRI. Suggested sequences are not part of this study."
+    },
+    "preset": "GR+IR",
+    "axis": "axial",
+    "section": "CN VII · Anatomy, Fig. 1, Tables 1, 3; Kim Tables 1–2; §12.2–3",
+    "referenceId": [
+      "hnx-cn",
+      "hnx-cn-mr",
+      "hnx-cn-book",
+      "hn-stem",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cn08",
+    "anchor": 16,
+    "title": {
+      "vi": "VIII · Tiền đình ốc tai · chưa có nhãn",
+      "en": "VIII · Vestibulocochlear · no mask"
+    },
+    "instruction": {
+      "vi": "Chưa có nhãn dây VIII. Tâm ngắm chỉ não thất IV, không chỉ dây. Xem mặt cắt “Hố sau và não thất IV” để định hướng. Sợi từ ốc tai và cơ quan tiền đình đi trong ống tai trong cùng VII, qua góc cầu-tiểu não đến thân não. Chức năng: nghe và thăng bằng. MRI: T2 3D độ phân giải cao, như CISS, qua ống tai trong. Các nhánh nhỏ trong ống khó tách trên MRI thường quy. Không suy vị trí từ đường viền tiểu não. Chuỗi gợi ý không phải chuỗi của ca này.",
+      "en": "No CN VIII mask. The crosshair marks the fourth ventricle, not the nerve. Use “Posterior fossa and fourth ventricle” for orientation. Cochlear and vestibular fibres pass through the internal acoustic canal with VII and across the cerebellopontine angle to the brainstem. Hearing and balance. MRI: high-resolution 3D T2, such as CISS, through the canal. Small intracanalicular branches are hard to separate on routine MRI. Do not extrapolate the cerebellar border. Suggested sequences are not part of this study."
+    },
+    "preset": "GR+IR",
+    "axis": "axial",
+    "section": "CN VIII · Anatomy, Fig. 1, Tables 1, 3; Kim Tables 1–2; §12.2–3",
+    "referenceId": [
+      "hnx-cn",
+      "hnx-cn-mr",
+      "hnx-cn-book",
+      "hn-stem",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cn09",
+    "anchor": 18,
+    "title": {
+      "vi": "IX · Thiệt hầu · chưa có nhãn",
+      "en": "IX · Glossopharyngeal · no mask"
+    },
+    "instruction": {
+      "vi": "Chưa có nhãn dây IX. Tâm ngắm chỉ vỏ tiểu não, không chỉ dây. Xem mặt cắt “Vùng hành não và tiểu não” để định hướng. Từ mặt bên hành não qua bể hành-tiểu não bên đến lỗ tĩnh mạch cảnh rồi tới hầu. Góp phần cảm giác hầu, vị giác một phần ba sau lưỡi và bài tiết tuyến mang tai. MRI: 3D bFFE độ phân giải cao qua bể cạnh lỗ tĩnh mạch cảnh. Rễ nhỏ khó thấy trên MRI thường quy. Chuỗi gợi ý không phải chuỗi của ca này.",
+      "en": "No CN IX mask. The crosshair marks the cerebellar cortex, not the nerve. Use “Medulla and cerebellum region” for orientation. Passes from the lateral medulla across the lateral cerebellomedullary cistern to the jugular foramen and pharynx. Contributes pharyngeal sensation, taste from the posterior third of the tongue and parotid secretion. MRI: high-resolution 3D bFFE near the jugular foramen. Small roots are hard to see on routine MRI. Suggested sequences are not part of this study."
+    },
+    "preset": "GR+IR",
+    "axis": "axial",
+    "section": "CN IX · Anatomy, Fig. 1, Tables 1, 3; Kim Tables 1–2; §12.2–3",
+    "referenceId": [
+      "hnx-cn",
+      "hnx-cn-mr",
+      "hnx-cn-book",
+      "hnx-lower",
+      "hnx-pharynx",
+      "hn-stem",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cn10",
+    "anchor": 18,
+    "title": {
+      "vi": "X · Lang thang · chưa có nhãn",
+      "en": "X · Vagus · no mask"
+    },
+    "instruction": {
+      "vi": "Chưa có nhãn dây X. Tâm ngắm chỉ vỏ tiểu não, không chỉ dây. Xem mặt cắt “Vùng hành não và tiểu não” để định hướng. Từ hành não qua lỗ tĩnh mạch cảnh, đi xuống trong bao cảnh. Chi phối vận động nhiều cơ hầu, thanh quản và dẫn sợi đối giao cảm đến tạng ngực, bụng. MRI: 3D bFFE ở đoạn bể, T1 cho tương quan mô mềm ở cổ. Rễ X và XI sát nhau, khó thấy trên MRI thường quy. Chuỗi gợi ý không phải chuỗi của ca này.",
+      "en": "No CN X mask. The crosshair marks the cerebellar cortex, not the nerve. Use “Medulla and cerebellum region” for orientation. From the medulla through the jugular foramen and down the carotid sheath. Supplies many pharyngeal and laryngeal muscles and carries parasympathetic fibres to thoracic and abdominal viscera. MRI: 3D bFFE for the cistern; T1 for cervical soft tissue relationships. Adjacent X and XI rootlets are difficult on routine MRI. Suggested sequences are not part of this study."
+    },
+    "preset": "GR+IR",
+    "axis": "axial",
+    "section": "CN X · Anatomy, Fig. 1, Tables 1, 3; Kim Tables 1–2; §12.2–3",
+    "referenceId": [
+      "hnx-cn",
+      "hnx-cn-mr",
+      "hnx-cn-book",
+      "hnx-lower",
+      "hn-carotid",
+      "hn-stem",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cn11",
+    "anchor": 20,
+    "title": {
+      "vi": "XI · Phụ · chưa có nhãn",
+      "en": "XI · Accessory · no mask"
+    },
+    "instruction": {
+      "vi": "Chưa có nhãn dây XI. Tâm ngắm chỉ tủy cổ trên, không chỉ dây. Xem mặt cắt “Tủy cổ trên” để định hướng. Các rễ tủy cổ trên đi lên qua lỗ lớn xương chẩm, rồi dây phụ ra khỏi sọ qua lỗ tĩnh mạch cảnh. Chi phối cơ ức đòn chũm và cơ thang. MRI: 3D bFFE ở đoạn bể, T1 cho tương quan mô mềm cổ. Các rễ sát dây X khó thấy trên MRI thường quy. Nhãn tủy không phải nhãn dây XI. Chuỗi gợi ý không phải chuỗi của ca này.",
+      "en": "No CN XI mask. The crosshair marks the upper cervical cord, not the nerve. Use “Upper cervical cord” for orientation. Upper cervical spinal roots ascend through the foramen magnum; the accessory nerve exits via the jugular foramen. Supplies sternocleidomastoid and trapezius. MRI: cisternal 3D bFFE and T1 for neck relationships. Rootlets close to X are difficult on routine MRI. The spinal cord contour is not CN XI. Suggested sequences are not part of this study."
+    },
+    "preset": "GR+IR",
+    "axis": "sagittal",
+    "section": "CN XI · Anatomy, Fig. 1, Tables 1, 3; Kim Tables 1–2; §12.2–3",
+    "referenceId": [
+      "hnx-cn",
+      "hnx-cn-mr",
+      "hnx-cn-book",
+      "hnx-lower",
+      "hn-cord",
+      "hn-stem",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "cranial-mr",
+    "id": "cn12",
+    "anchor": 18,
+    "title": {
+      "vi": "XII · Hạ thiệt · chưa có nhãn",
+      "en": "XII · Hypoglossal · no mask"
+    },
+    "instruction": {
+      "vi": "Chưa có nhãn dây XII. Tâm ngắm chỉ vỏ tiểu não, không chỉ dây. Xem mặt cắt “Vùng hành não và tiểu não” để định hướng. Rễ ra từ rãnh trước ôliu của hành não, qua ống thần kinh hạ thiệt rồi tới lưỡi. Chi phối các cơ lưỡi, trừ cơ khẩu cái lưỡi. MRI: T2 3D độ phân giải cao ở đoạn bể; T1 lát mỏng qua ống. Từng rễ nhỏ khó thấy trên MRI thường quy. Chuỗi gợi ý không phải chuỗi của ca này.",
+      "en": "No CN XII mask. The crosshair marks the cerebellar cortex, not the nerve. Use “Medulla and cerebellum region” for orientation. Rootlets leave the preolivary sulcus of the medulla, pass through the hypoglossal canal and reach the tongue. Supplies tongue muscles except palatoglossus. MRI: high-resolution 3D T2 in the cistern and thin T1 through the canal. Individual fine roots are difficult to see on routine MRI. Suggested sequences are not part of this study."
+    },
+    "preset": "GR+IR",
+    "axis": "axial",
+    "section": "CN XII · Anatomy, Fig. 1, Tables 1, 3; Kim Tables 1–2; §12.2–3",
+    "referenceId": [
+      "hnx-cn",
+      "hnx-cn-mr",
+      "hnx-cn-book",
+      "hn-stem",
+      "hn-mri"
+    ]
+  },
+  {
+    "dataset": "orbit-mr",
+    "id": "optic",
+    "anchor": 3,
+    "title": {
+      "vi": "II · chỉ một đoạn có nhãn",
+      "en": "II · a labelled segment"
+    },
+    "instruction": {
+      "vi": "Atlas T1 trung bình của ổ mắt phải, không phải ảnh một người. Không đồng bộ với MRI não hay CT. Lần từ cực sau nhãn cầu về sau, so lát ngang và trán. Nhãn gốc vẽ thủ công, không bao gồm toàn bộ dây tới giao thoa. Các dây khác chưa có nhãn trong atlas này.",
+      "en": "Averaged T1 atlas of the right orbit, not an individual scan. Not linked to brain MRI or CT. Trace backwards from the posterior globe on axial and coronal views. The manual mask does not cover the entire nerve to the chiasm. Other cranial nerves are not labelled here."
+    },
+    "preset": "T1",
+    "axis": "axial",
+    "section": "CN II; Atlas validation, S9 Table",
+    "referenceId": [
+      "hnx-cn",
+      "hnx-cn-book",
+      "hnx-orbit-paper",
+      "hnx-orbit-t1",
+      "hnx-orbit"
+    ]
+  },
+  {
+    "dataset": "orbit-mr",
+    "id": "recti",
+    "anchor": 6,
+    "title": {
+      "vi": "Bốn cơ thẳng và dây vận nhãn",
+      "en": "Four recti and motor nerves"
+    },
+    "instruction": {
+      "vi": "Xem mặt trán sau nhãn cầu. Cơ thẳng ngoài do dây VI chi phối; ba cơ thẳng còn lại do dây III. Không có viền III hay VI.",
+      "en": "View a coronal plane behind the globe. CN VI supplies lateral rectus; CN III supplies the remaining three recti. Neither III nor VI is outlined."
+    },
+    "preset": "T1",
+    "axis": "coronal",
+    "section": "Nerves; Fig. 7A",
+    "referenceId": [
+      "hnx-orbit-eom",
+      "hnx-orbit-anat",
+      "hnx-orbit-paper",
+      "hnx-orbit-t1",
+      "hnx-orbit"
+    ]
+  },
+  {
+    "dataset": "orbit-mr",
+    "id": "intraconal",
+    "anchor": 4,
+    "title": {
+      "vi": "Phân biệt hai khoang mỡ",
+      "en": "Compare fat compartments"
+    },
+    "instruction": {
+      "vi": "Dùng bốn cơ thẳng làm ranh giới. Trên T1 của atlas, so mỡ sáng quanh dây II với mỡ phía ngoài nón. Bờ mỏng có thể bị nhòe do tạo ảnh trung bình.",
+      "en": "Use the four recti as boundaries. On this T1 atlas compare bright fat around CN II with fat outside the cone. Averaging can blur small boundaries."
+    },
+    "preset": "T1",
+    "axis": "coronal",
+    "section": "Orbital Anatomy · Figs. 6–7",
+    "referenceId": [
+      "hnx-orbit-t1",
+      "hnx-orbit-anat",
+      "hnx-orbit-paper",
+      "hnx-orbit"
+    ]
+  },
+  {
+    "dataset": "orbit-mr",
+    "id": "lens",
+    "anchor": 1,
+    "title": {
+      "vi": "Thể thủy tinh và nhãn cầu",
+      "en": "Lens and globe"
+    },
+    "instruction": {
+      "vi": "Mở lát dọc qua thể thủy tinh. Nhìn phần trước nhãn cầu và khoang dịch kính phía sau. Hai mã tách thể thủy tinh khỏi phần còn lại của nhãn cầu.",
+      "en": "Open the sagittal lens view. Compare the anterior globe with the vitreous chamber posteriorly. Two labels separate the lens from the remainder of the globe."
+    },
+    "preset": "T1",
+    "axis": "sagittal",
+    "section": "Structure and Function; Fig. 1",
+    "referenceId": [
+      "hnx-eye",
+      "hnx-globe",
+      "hnx-orbit-paper",
+      "hnx-orbit-t1",
+      "hnx-orbit"
+    ]
   }
 ]

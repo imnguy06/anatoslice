@@ -1,0 +1,13 @@
+{
+  "manifestSha256": "c3749812df5c9699d83e017ebfc3401ea0346bdee3e542bcb60cf8f7d2fd9d26",
+  "startedUTC": "2026-12-28T15:55:48.159282+00:00",
+  "completedUTC": "2026-12-28T15:55:54.244162+00:00",
+  "control": true,
+  "study": "s0491",
+  "record": {
+    "file": "volumes/cranial-mr/scan.08935cb3ee.nii.gz",
+    "planes": 217,
+    "sha256": "08935cb3ee708da789d6a1655119cd24d92e05ff8da7be758d13052f2160c998",
+    "flagged": []
+  }
+}

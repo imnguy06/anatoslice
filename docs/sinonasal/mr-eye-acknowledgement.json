@@ -1,0 +1,43 @@
+{
+  "id": "mr-eye-acknowledgement",
+  "date": "2026-12-28",
+  "purpose": "Citation requested in B_README.md for v3 only. Not used as a medical reference in the application. Title duplicates the journal version, which is the version included in the bibliography.",
+  "requestedBy": "https://zenodo.org/records/20414338/files/B_README.md?download=1",
+  "checkedVia": "https://api.crossref.org/works/10.1101/2024.08.15.608051",
+  "doi": "10.1101/2024.08.15.608051",
+  "title": "A-eye: Automated 3D MRI Segmentation and Morphometric Feature Extraction for Eye and Orbit Atlas Construction",
+  "authors": [
+    "Barranco, Jaime",
+    "Luyken, Adrian",
+    "Jia, Yiwei",
+    "Kebiri, Hamza",
+    "Stachs, Philipp",
+    "Gordaliza, Pedro M.",
+    "Esteban, Oscar",
+    "Aleman, Yasser",
+    "Sznitman, Raphael",
+    "Streckenbach, Felix",
+    "Stachs, Oliver",
+    "Langner, Sönke",
+    "Franceschiello, Benedetta",
+    "Cuadra, Meritxell Bach"
+  ],
+  "posted": {
+    "date-parts": [
+      [
+        2024,
+        8,
+        19
+      ]
+    ]
+  },
+  "relation": {
+    "is-preprint-of": [
+      {
+        "id-type": "doi",
+        "id": "10.1371/journal.pone.0352257",
+        "asserted-by": "subject"
+      }
+    ]
+  }
+}

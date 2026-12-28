@@ -1826,5 +1826,321 @@
       "title": "Bone marrow signal alteration in the spine and sacrum.",
       "doi": "10.2214/ajr.09.4134"
     }
+  },
+  "hnx-nose": {
+    "checked": "2026-12-28T16:10:20.249Z",
+    "fingerprint": "49fa659fd3283f7996683e72b2390a610bbae95af3517e229845a8a513119a16",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK544232/",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=31334952&retmode=json",
+      "pmid": "31334952",
+      "title": "Anatomy, Head and Neck, Nasal Cavity."
+    }
+  },
+  "hnx-pharynx": {
+    "checked": "2026-12-28T16:10:21.413Z",
+    "fingerprint": "ff3bc00ce153f42092d9edfa70fb19b4267befadf27e5338e2054a8537b02839",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK557635/",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=32491567&retmode=json",
+      "pmid": "32491567",
+      "title": "Anatomy, Head and Neck, Nasopharynx."
+    }
+  },
+  "hnx-eye": {
+    "checked": "2026-12-28T16:10:22.715Z",
+    "fingerprint": "180fedddf0992b196b68ff9bad06cd5e1c6112b2da290ed0b8099b80c6366e89",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK482428/",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=29494035&retmode=json",
+      "pmid": "29494035",
+      "title": "Anatomy, Head and Neck, Eye."
+    }
+  },
+  "hnx-omc": {
+    "checked": "2026-12-28T16:10:29.168Z",
+    "fingerprint": "a5ec70245989c475827bb2adb64720a70353085ab935c7226c40ee7122cfa61a",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4841358/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.12659/PJR.895885",
+      "status": 200
+    },
+    "doi": "10.12659/pjr.895885",
+    "title": "Uncinate Process Variations and Their Relationship with Ostiomeatal Complex: A Pictorial Essay of Multidedector Computed Tomography (MDCT) Findings",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=27158282&retmode=json",
+      "pmid": "27158282",
+      "title": "Uncinate Process Variations and Their Relationship with Ostiomeatal Complex: A Pictorial Essay of Multidedector Computed Tomography (MDCT) Findings.",
+      "doi": "10.12659/PJR.895885"
+    }
+  },
+  "hnx-drain": {
+    "checked": "2026-12-28T15:19:26.977Z",
+    "fingerprint": "87560ef7be65bd725297b589fc12545b4daece374f6eea40df58c3e81dbd8228",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7973969/",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=13679282&retmode=json",
+      "pmid": "13679282",
+      "title": "The frontal sinus drainage pathway and related structures."
+    }
+  },
+  "hnx-globe": {
+    "checked": "2026-12-28T16:10:33.281Z",
+    "fingerprint": "11e821c31ea95b604916c1769b3184f0f45bdc6eee39a6d597f76021fa30807d",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5007393/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.3348/kjr.2016.17.5.664",
+      "status": 200
+    },
+    "doi": "10.3348/kjr.2016.17.5.664",
+    "title": "Eye Globe Abnormalities on MR and CT in Adults: An Anatomical Approach",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=27587955&retmode=json",
+      "pmid": "27587955",
+      "title": "Eye Globe Abnormalities on MR and CT in Adults: An Anatomical Approach.",
+      "doi": "10.3348/kjr.2016.17.5.664"
+    }
+  },
+  "hnx-synth": {
+    "checked": "2026-12-28T15:41:31.396Z",
+    "fingerprint": "dd334ee4a64deb13f5f42ab8defce300d2ba6d759e988e785f886913f032cc20",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10154424/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.1016/j.media.2023.102789",
+      "status": 200
+    },
+    "doi": "10.1016/j.media.2023.102789",
+    "title": "SynthSeg: Segmentation of brain MRI scans of any contrast and resolution without retraining",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=36857946&retmode=json",
+      "pmid": "36857946",
+      "title": "SynthSeg: Segmentation of brain MRI scans of any contrast and resolution without retraining.",
+      "doi": "10.1016/j.media.2023.102789"
+    }
+  },
+  "hnx-parc": {
+    "checked": "2026-12-28T15:41:33.660Z",
+    "fingerprint": "1db15c6d340a85c516c07ed6e6d7b596ee2e273767020c2fb9f1562ce36059ee",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9992854/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.1073/pnas.2216399120",
+      "status": 200
+    },
+    "doi": "10.1073/pnas.2216399120",
+    "title": "Robust machine learning segmentation for large-scale analysis of heterogeneous clinical brain MRI datasets",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=36802420&retmode=json",
+      "pmid": "36802420",
+      "title": "Robust machine learning segmentation for large-scale analysis of heterogeneous clinical brain MRI datasets.",
+      "doi": "10.1073/pnas.2216399120"
+    }
+  },
+  "hnx-lobes": {
+    "checked": "2026-12-28T16:10:37.575Z",
+    "fingerprint": "8b108bd43afa80fe7ae3f1d7850c398ccf8d6e61fa9785321116869e2e4f9690",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4907890/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.3174/ajnr.A4669",
+      "status": 200
+    },
+    "doi": "10.3174/ajnr.a4669",
+    "title": "Brain Region–Specific Degeneration with Disease Progression in Late Infantile Neuronal Ceroid Lipofuscinosis (CLN2 Disease)",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=26822727&retmode=json",
+      "pmid": "26822727",
+      "title": "Brain Region-Specific Degeneration with Disease Progression in Late Infantile Neuronal Ceroid Lipofuscinosis (CLN2 Disease).",
+      "doi": "10.3174/ajnr.A4669"
+    }
+  },
+  "hnx-cn": {
+    "checked": "2026-12-28T16:10:41.762Z",
+    "fingerprint": "0f7e9cd7e9db29b6cfd606e4acbf0980b1532d002f3af2700b852b2bac359048",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6420596/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.1186/s13244-019-0719-5",
+      "status": 200
+    },
+    "doi": "10.1186/s13244-019-0719-5",
+    "title": "Imaging of cranial nerves: a pictorial overview",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=30877408&retmode=json",
+      "pmid": "30877408",
+      "title": "Imaging of cranial nerves: a pictorial overview.",
+      "doi": "10.1186/s13244-019-0719-5"
+    }
+  },
+  "hnx-cn-mr": {
+    "checked": "2026-12-28T16:10:47.553Z",
+    "fingerprint": "4f836995e5c30ae0ec7178a2da859328b470155619b22f93731292c84ee2f049",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9431917/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.3348/jksr.2020.81.3.501",
+      "status": 200
+    },
+    "doi": "10.3348/jksr.2020.81.3.501",
+    "title": "Normal Anatomy of Cranial Nerves III–XII on Magnetic Resonance Imaging",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=36238638&retmode=json",
+      "pmid": "36238638",
+      "title": "[Normal Anatomy of Cranial Nerves III-XII on Magnetic Resonance Imaging].",
+      "doi": "10.3348/jksr.2020.81.3.501"
+    }
+  },
+  "hnx-cn-book": {
+    "checked": "2026-12-28T15:41:44.835Z",
+    "fingerprint": "bffed4571f210adf24a62f2b3b3ccdde505e0c7b3f15537ac892c843209a8f38",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK608599/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.1007/978-3-031-50675-8_12",
+      "status": 200
+    },
+    "doi": "10.1007/978-3-031-50675-8_12",
+    "title": "Evaluation of Patients with Cranial Nerve Disorders",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=39495882&retmode=json",
+      "pmid": "39495882",
+      "title": "Evaluation of Patients with Cranial Nerve Disorders.",
+      "doi": "10.1007/978-3-031-50675-8_12"
+    }
+  },
+  "hnx-cingulate": {
+    "checked": "2026-12-28T15:41:57.817Z",
+    "fingerprint": "4251864cfcc94143e9b2e66aed15b913f8539f6d74b8ef21c616aa6e815fa6b9",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK537077/",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=30725762&retmode=json",
+      "pmid": "30725762",
+      "title": "Neuroanatomy, Cingulate Cortex."
+    }
+  },
+  "hnx-olf": {
+    "checked": "2026-12-28T15:42:00.004Z",
+    "fingerprint": "6e0329934721e0305f0541c84b867014ab2052ed9acd5040fb87136a28b6ba88",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7788544/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.1186/s13244-020-00951-x",
+      "status": 200
+    },
+    "doi": "10.1186/s13244-020-00951-x",
+    "title": "What's that smell? A pictorial review of the olfactory pathways and imaging assessment of the myriad pathologies that can affect them",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=33411049&retmode=json",
+      "pmid": "33411049",
+      "title": "What's that smell? A pictorial review of the olfactory pathways and imaging assessment of the myriad pathologies that can affect them.",
+      "doi": "10.1186/s13244-020-00951-x"
+    }
+  },
+  "hnx-lower": {
+    "checked": "2026-12-28T16:10:51.621Z",
+    "fingerprint": "7e6a84cb655265adc387c738b3d0e831d5054b6009e3386e862f51e05273f829",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7051340/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.3174/ajnr.A1525",
+      "status": 200
+    },
+    "doi": "10.3174/ajnr.a1525",
+    "title": "Detailed MR Imaging Anatomy of the Cisternal Segments of the Glossopharyngeal, Vagus, and Spinal Accessory Nerves in the Posterior Fossa: The Use of 3D Balanced Fast-Field Echo MR Imaging",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=19321628&retmode=json",
+      "pmid": "19321628",
+      "title": "Detailed MR imaging anatomy of the cisternal segments of the glossopharyngeal, vagus, and spinal accessory nerves in the posterior fossa: the use of 3D balanced fast-field echo MR imaging.",
+      "doi": "10.3174/ajnr.A1525"
+    }
+  },
+  "hnx-iv": {
+    "checked": "2026-12-28T16:10:55.811Z",
+    "fingerprint": "eb7cdac8762693833de8a12f245d6cab4c7f89c76dcbcfd0b8c3857321d9a0a6",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7960375/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.3174/ajnr.A5117",
+      "status": 200
+    },
+    "doi": "10.3174/ajnr.a5117",
+    "title": "Trochlear Groove and Trochlear Cistern: Useful Anatomic Landmarks for Identifying the Tentorial Segment of Cranial Nerve IV on MRI",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=28302606&retmode=json",
+      "pmid": "28302606",
+      "title": "Trochlear Groove and Trochlear Cistern: Useful Anatomic Landmarks for Identifying the Tentorial Segment of Cranial Nerve IV on MRI.",
+      "doi": "10.3174/ajnr.A5117"
+    }
+  },
+  "hnx-synth-code": {
+    "checked": "2026-12-28T15:42:09.160Z",
+    "fingerprint": "a9f5523a5c8f48f3601f1f6ac536fa41fcf9d37616fc91dc5490ab6ffaf866c6",
+    "url": "https://raw.githubusercontent.com/BBillot/SynthSeg/2a2aa3bbfccb83f8253a51ca8b329b9938a2646d/README.md",
+    "web": {
+      "bytes": 15103,
+      "sha256": "f7acf38cb613160542d9ac2dc5ef509a98af46c2f94241ac958a7dd4a83f205d"
+    }
+  },
+  "hnx-orbit": {
+    "checked": "2026-12-28T16:10:59.966Z",
+    "fingerprint": "634f1a8cf0c812b8c28fdc20277195a3ad004a6d317289930c673f0813fb4a01",
+    "url": "https://zenodo.org/records/20414338",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.5281/zenodo.20414338",
+      "status": 404
+    },
+    "datacite": {
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.20414338",
+      "status": 200,
+      "license": "https://creativecommons.org/licenses/by/4.0/legalcode"
+    },
+    "doi": "10.5281/zenodo.20414338",
+    "title": "MR-Eye atlas: a large-scale atlas of the eye based on T1-weighted MR imaging"
+  },
+  "hnx-orbit-paper": {
+    "checked": "2026-12-28T15:51:14.470Z",
+    "fingerprint": "42926303c5b7b1e48cb22a2fd51771ac11429736e227d0ae0ba3c4dc3f9ebffb",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13327317/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.1371/journal.pone.0352257",
+      "status": 200
+    },
+    "doi": "10.1371/journal.pone.0352257",
+    "title": "A-eye: Automated 3D MRI segmentation and morphometric feature extraction for eye and orbit atlas construction",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=42391233&retmode=json",
+      "pmid": "42391233",
+      "title": "A-eye: Automated 3D MRI segmentation and morphometric feature extraction for eye and orbit atlas construction.",
+      "doi": "10.1371/journal.pone.0352257"
+    }
+  },
+  "hnx-orbit-t1": {
+    "checked": "2026-12-28T16:11:05.271Z",
+    "fingerprint": "64df2399b326bca7584574361930a0abe689455aebbd4fd07da792c2d7a964ee",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7342734/",
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.3174/ajnr.A6495",
+      "status": 200
+    },
+    "doi": "10.3174/ajnr.a6495",
+    "title": "MR-Eye: High-Resolution Microscopy Coil MRI for the Assessment of the Orbit and Periorbital Structures, Part 1: Technique and Anatomy",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=32241775&retmode=json",
+      "pmid": "32241775",
+      "title": "MR-Eye: High-Resolution Microscopy Coil MRI for the Assessment of the Orbit and Periorbital Structures, Part 1: Technique and Anatomy.",
+      "doi": "10.3174/ajnr.A6495"
+    }
+  },
+  "hnx-orbit-anat": {
+    "checked": "2026-12-28T16:10:23.866Z",
+    "fingerprint": "ecfac27d982e9a6ec6480c2e74f7ae0cb22b689113bc0c47b470a02b64830cad",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK539843/",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=30969665&retmode=json",
+      "pmid": "30969665",
+      "title": "Anatomy, Head and Neck, Orbit."
+    }
+  },
+  "hnx-orbit-eom": {
+    "checked": "2026-12-28T16:10:25.030Z",
+    "fingerprint": "e2a67427e68d4f27498a083a94b5dd13bd7d2037b2ab663c3fac3f8eed953f0a",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK519565/",
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=30137849&retmode=json",
+      "pmid": "30137849",
+      "title": "Anatomy, Head and Neck, Eye Extraocular Muscles."
+    }
   }
 }

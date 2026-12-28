@@ -1,0 +1,228 @@
+[
+  {
+    "id": 1,
+    "source": [
+      "skull",
+      "!face:teeth_lower",
+      "!face:teeth_upper"
+    ],
+    "axis": "z",
+    "index0": 94,
+    "viewer1": 95,
+    "anchor": [
+      62,
+      17,
+      94
+    ],
+    "n": 3318,
+    "sha256": "d2ae81a0601226959330405f4d940c6930f9aafd53e017b1db9f37391c948955"
+  },
+  {
+    "id": 2,
+    "source": [
+      "brain"
+    ],
+    "axis": "z",
+    "index0": 128,
+    "viewer1": 129,
+    "anchor": [
+      61,
+      60,
+      128
+    ],
+    "n": 7623,
+    "sha256": "b64a13c044461f0328e80b3f7305af6c5e389b2188dd42ef1d543561589cb8fc"
+  },
+  {
+    "id": 3,
+    "source": [
+      "face:mandible"
+    ],
+    "axis": "z",
+    "index0": 25,
+    "viewer1": 26,
+    "anchor": [
+      70,
+      123,
+      25
+    ],
+    "n": 645,
+    "sha256": "a5a28686a94c30e21dda3b133cb8c633ba9bff9430ce556a045d6c6571da971e"
+  },
+  {
+    "id": 4,
+    "source": [
+      "vertebrae_C1"
+    ],
+    "axis": "z",
+    "index0": 65,
+    "viewer1": 66,
+    "anchor": [
+      78,
+      63,
+      65
+    ],
+    "n": 518,
+    "sha256": "fdd3aeae49c7896ed51f4b0552e9d0fc893f2549e8cd7f0ac1d273a1ab39eae2"
+  },
+  {
+    "id": 5,
+    "source": [
+      "vertebrae_C2"
+    ],
+    "axis": "z",
+    "index0": 51,
+    "viewer1": 52,
+    "anchor": [
+      65,
+      68,
+      51
+    ],
+    "n": 417,
+    "sha256": "7ae87674b7a4f3ff7384464bd6f814d6a25a7fe335d08f991a3bfdf4dd7d8b51"
+  },
+  {
+    "id": 6,
+    "source": [
+      "air775:eye_right"
+    ],
+    "axis": "z",
+    "index0": 102,
+    "viewer1": 103,
+    "anchor": [
+      88,
+      120,
+      102
+    ],
+    "n": 172,
+    "sha256": "85a214a91e5efeef153a6f62067b8afb1f129d7c2e34d5071056daf25cde959a"
+  },
+  {
+    "id": 7,
+    "source": [
+      "air775:eye_left"
+    ],
+    "axis": "z",
+    "index0": 99,
+    "viewer1": 100,
+    "anchor": [
+      44,
+      122,
+      99
+    ],
+    "n": 163,
+    "sha256": "451fd8acdf85652e28ef37262542bf13b441abffd9f8c57ac8ac7ae66de1c5bf"
+  },
+  {
+    "id": 8,
+    "source": [
+      "face:sinus_maxillary"
+    ],
+    "axis": "z",
+    "index0": 82,
+    "viewer1": 83,
+    "anchor": [
+      50,
+      112,
+      82
+    ],
+    "n": 906,
+    "sha256": "5d3f84564f4296e2d6d5a8666beeaa86069fcb7cd3289e843178721c45f3868f"
+  },
+  {
+    "id": 9,
+    "source": [
+      "face:sinus_frontal"
+    ],
+    "axis": "z",
+    "index0": 110,
+    "viewer1": 111,
+    "anchor": [
+      59,
+      133,
+      110
+    ],
+    "n": 294,
+    "sha256": "e17a8df8087282e8b5f902b15e5e2f34d90e09ccb9e6015eec6615c098852d88"
+  },
+  {
+    "id": 10,
+    "source": [
+      "air775:nasal_cavity_right"
+    ],
+    "axis": "z",
+    "index0": 73,
+    "viewer1": 74,
+    "anchor": [
+      71,
+      139,
+      73
+    ],
+    "n": 187,
+    "sha256": "6510b6244e3b0096779feedf237366ea7b5c637282a76bf569e9cf05f0dbd752"
+  },
+  {
+    "id": 11,
+    "source": [
+      "air775:nasal_cavity_left"
+    ],
+    "axis": "z",
+    "index0": 81,
+    "viewer1": 82,
+    "anchor": [
+      61,
+      93,
+      81
+    ],
+    "n": 157,
+    "sha256": "7d528c6fa7c51548c7c8a390170cb1f7f7acf9b89b512a59a181bed83a3e74ee"
+  },
+  {
+    "id": 12,
+    "source": [
+      "air775:nasopharynx"
+    ],
+    "axis": "z",
+    "index0": 74,
+    "viewer1": 75,
+    "anchor": [
+      66,
+      87,
+      74
+    ],
+    "n": 188,
+    "sha256": "178b9724992d9640e214640ff4604e4663ed272a100dfdc87e83411858064aa1"
+  },
+  {
+    "id": 13,
+    "source": [
+      "vessels:internal_carotid_artery_right"
+    ],
+    "axis": "z",
+    "index0": 26,
+    "viewer1": 27,
+    "anchor": [
+      89,
+      74,
+      26
+    ],
+    "n": 11,
+    "sha256": "e395f2ddaf49afc6e978d3d16a270615bddeb9a17b47acede00b52fc670e3f27"
+  },
+  {
+    "id": 14,
+    "source": [
+      "vessels:internal_carotid_artery_left"
+    ],
+    "axis": "z",
+    "index0": 24,
+    "viewer1": 25,
+    "anchor": [
+      43,
+      73,
+      24
+    ],
+    "n": 15,
+    "sha256": "8fd59e1f52834c746056eb486cacabe4603889b3d62587e29026abf692df2807"
+  }
+]

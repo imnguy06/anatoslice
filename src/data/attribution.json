@@ -265,5 +265,102 @@
       "ta2",
       "scipy"
     ]
+  },
+  {
+    "id": "sinonasal",
+    "sourceId": "ts2",
+    "study": "s1107",
+    "author": "Wasserthal, J.",
+    "source": "https://zenodo.org/records/10047292",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "accessed": "2026-12-27",
+    "changes": {
+      "vi": "CT s1107, một lưới RAS+ 1,5 mm từ đỉnh sọ đến cổ trên. Tạo đầu tệp mới, cắt vùng và lọc thành phần. Giữ nhãn não, C1, C2 từ v2.0.1. Tạo thêm nhãn trên chính CT này bằng mô hình 115, 775 và 776. Nhãn sọ có đối chiếu chéo ở tầng răng. Lưới, ảnh xem trước, mặt cắt và DRR đều từ ca này, không ghép ca.",
+      "en": "One s1107 CT, 1.5 mm RAS+ from vertex through upper neck. Fresh headers, crop and component filtering. Brain, C1 and C2 from v2.0.1. Additional masks predicted on this CT with 115, 775 and 776. Skull consensus at dental levels. Mesh, preview, sections and DRRs come from the same study."
+    },
+    "derivativeLicense": "CC BY 4.0",
+    "referenceId": [
+      "ts2",
+      "ts-paper",
+      "hn-skullmodel",
+      "hn-vesselmodel",
+      "hn-tasks",
+      "hnx-nose",
+      "hnx-pharynx",
+      "hnx-omc",
+      "hnx-drain",
+      "hnx-globe",
+      "hn-skull",
+      "hn-mandible",
+      "drr",
+      "ta2",
+      "scipy",
+      "skimage"
+    ]
+  },
+  {
+    "id": "cranial-mr",
+    "sourceId": "hn-mri",
+    "study": "s0491",
+    "author": "Wasserthal, J.; Akinci D'Antonoli, T.",
+    "source": "https://zenodo.org/records/22688334",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "accessed": "2026-12-28",
+    "changes": {
+      "vi": "MRI s0491, v3.0.0, meta.csv: mri head, GR+IR, TR 1800 ms, TE 2,43 ms. Cổ trên nằm một phần trong trường ảnh. Tạo đầu tệp mới, đưa ảnh và nhãn về RAS+ 1 mm. Dùng tủy và đĩa gốc; phân đoạn não bằng SynthSeg 1.0 và mô-đun vỏ S3 2.0 trên chính s0491, giới hạn trong nhãn não gốc. Không có nhãn dây sọ, mạch, xương hay khí. Không ghép với CT.",
+      "en": "s0491, v3.0.0, meta.csv: mri head, GR+IR, TR 1800 ms and TE 2.43 ms. Only part of the upper neck is included. Fresh headers, image and labels resampled to RAS+ 1 mm. Native cord and disc. Brain segmented on s0491 with SynthSeg 1.0 and S3 2.0, confined to the native brain mask. No cranial nerve, vessel, bone or air masks. Not registered to CT."
+    },
+    "derivativeLicense": "CC BY 4.0",
+    "referenceId": [
+      "hn-mri",
+      "hn-mrpaper",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hnx-parc",
+      "hnx-lobes",
+      "hnx-cn",
+      "hnx-cn-mr",
+      "hnx-cn-book",
+      "hnx-olf",
+      "hnx-iv",
+      "hnx-lower",
+      "hn-cortex",
+      "hn-stem",
+      "hn-cord",
+      "ta2",
+      "scipy",
+      "skimage"
+    ]
+  },
+  {
+    "id": "orbit-mr",
+    "sourceId": "hnx-orbit",
+    "study": "MR-Eye-v3",
+    "author": "Barranco Hernandez, J.; Luyken, A. K.; Stachs, P.; Esteban, O.; Aleman-Gomez, Y.; Streckenbach, F.; Stachs, O.; Langner, S.; Franceschiello, B.; Bach Cuadra, M.",
+    "source": "https://zenodo.org/records/20414338",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "accessed": "2026-12-28",
+    "changes": {
+      "vi": "Atlas T1 trung bình của ổ mắt phải, không phải ảnh một người. Không đồng bộ với MRI não hay CT. Chỉ dùng bản v3, ảnh kết hợp và phân đoạn thủ công gốc, không dùng mô hình. Hiệu chỉnh độ nghiêng RAS+ 1 mm, thu gọn vùng, nhân tín hiệu với 1.000 rồi làm tròn, thay đầu tệp, lấy mẫu lại nhãn theo láng giềng gần nhất và dựng lưới. Không chuyển nhãn sang ca khác.",
+      "en": "Averaged T1 atlas of the right orbit, not an individual scan. Not linked to brain MRI or CT. Version 3 combined template and its manual segmentation only. No model. Rectified to 1 mm RAS+, cropped, intensity multiplied by 1,000 and rounded, new headers, nearest-neighbour labels and meshes. No cross-study transfer."
+    },
+    "derivativeLicense": "CC BY 4.0",
+    "referenceId": [
+      "hnx-orbit",
+      "hnx-orbit-paper",
+      "hnx-orbit-t1",
+      "hnx-orbit-anat",
+      "hnx-orbit-eom",
+      "hnx-eye",
+      "hnx-globe",
+      "hnx-cn",
+      "hnx-cn-book",
+      "ta2",
+      "scipy",
+      "skimage"
+    ]
   }
 ]

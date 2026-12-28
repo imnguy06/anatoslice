@@ -1,0 +1,470 @@
+{
+  "id": "sinonasal",
+  "study": "s1107",
+  "convention": "RAS",
+  "sourceShape": [
+    229,
+    229,
+    253
+  ],
+  "crop": [
+    [
+      53,
+      182
+    ],
+    [
+      68,
+      219
+    ],
+    [
+      72,
+      251
+    ]
+  ],
+  "dims": [
+    129,
+    151,
+    179
+  ],
+  "spacing": [
+    1.5,
+    1.5,
+    1.5
+  ],
+  "objects": [
+    {
+      "id": 1,
+      "point": [
+        62,
+        17,
+        94
+      ],
+      "bbox": [
+        [
+          14,
+          112
+        ],
+        [
+          7,
+          139
+        ],
+        [
+          55,
+          174
+        ]
+      ],
+      "voxels": 256893,
+      "faces": 77732,
+      "rawFaces": 259108,
+      "sources": [
+        "skull",
+        "!face:teeth_lower",
+        "!face:teeth_upper"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 2,
+      "point": [
+        61,
+        60,
+        128
+      ],
+      "bbox": [
+        [
+          19,
+          106
+        ],
+        [
+          15,
+          128
+        ],
+        [
+          74,
+          166
+        ]
+      ],
+      "voxels": 418392,
+      "faces": 27194,
+      "rawFaces": 90652,
+      "sources": [
+        "brain"
+      ],
+      "overlap": 6457
+    },
+    {
+      "id": 3,
+      "point": [
+        70,
+        123,
+        25
+      ],
+      "bbox": [
+        [
+          22,
+          108
+        ],
+        [
+          68,
+          131
+        ],
+        [
+          19,
+          88
+        ]
+      ],
+      "voxels": 32483,
+      "faces": 10736,
+      "rawFaces": 35790,
+      "sources": [
+        "face:mandible"
+      ],
+      "overlap": 31625
+    },
+    {
+      "id": 4,
+      "point": [
+        78,
+        63,
+        65
+      ],
+      "bbox": [
+        [
+          37,
+          91
+        ],
+        [
+          42,
+          74
+        ],
+        [
+          58,
+          75
+        ]
+      ],
+      "voxels": 5299,
+      "faces": 2656,
+      "rawFaces": 8858,
+      "sources": [
+        "vertebrae_C1"
+      ],
+      "overlap": 827
+    },
+    {
+      "id": 5,
+      "point": [
+        65,
+        68,
+        51
+      ],
+      "bbox": [
+        [
+          47,
+          85
+        ],
+        [
+          36,
+          74
+        ],
+        [
+          39,
+          72
+        ]
+      ],
+      "voxels": 6545,
+      "faces": 2816,
+      "rawFaces": 9392,
+      "sources": [
+        "vertebrae_C2"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 6,
+      "point": [
+        88,
+        120,
+        102
+      ],
+      "bbox": [
+        [
+          79,
+          95
+        ],
+        [
+          114,
+          128
+        ],
+        [
+          92,
+          109
+        ]
+      ],
+      "voxels": 2092,
+      "faces": 750,
+      "rawFaces": 2504,
+      "sources": [
+        "air775:eye_right"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 7,
+      "point": [
+        44,
+        122,
+        99
+      ],
+      "bbox": [
+        [
+          38,
+          52
+        ],
+        [
+          116,
+          129
+        ],
+        [
+          91,
+          107
+        ]
+      ],
+      "voxels": 1854,
+      "faces": 672,
+      "rawFaces": 2240,
+      "sources": [
+        "air775:eye_left"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 8,
+      "point": [
+        50,
+        112,
+        82
+      ],
+      "bbox": [
+        [
+          35,
+          96
+        ],
+        [
+          98,
+          130
+        ],
+        [
+          62,
+          94
+        ]
+      ],
+      "voxels": 17933,
+      "faces": 4410,
+      "rawFaces": 14704,
+      "sources": [
+        "face:sinus_maxillary"
+      ],
+      "overlap": 419
+    },
+    {
+      "id": 9,
+      "point": [
+        59,
+        133,
+        110
+      ],
+      "bbox": [
+        [
+          44,
+          90
+        ],
+        [
+          123,
+          138
+        ],
+        [
+          105,
+          121
+        ]
+      ],
+      "voxels": 3391,
+      "faces": 1682,
+      "rawFaces": 5608,
+      "sources": [
+        "face:sinus_frontal"
+      ],
+      "overlap": 431
+    },
+    {
+      "id": 10,
+      "point": [
+        71,
+        139,
+        73
+      ],
+      "bbox": [
+        [
+          66,
+          78
+        ],
+        [
+          88,
+          144
+        ],
+        [
+          68,
+          102
+        ]
+      ],
+      "voxels": 4145,
+      "faces": 3882,
+      "rawFaces": 12944,
+      "sources": [
+        "air775:nasal_cavity_right"
+      ],
+      "overlap": 90
+    },
+    {
+      "id": 11,
+      "point": [
+        61,
+        93,
+        81
+      ],
+      "bbox": [
+        [
+          57,
+          67
+        ],
+        [
+          89,
+          144
+        ],
+        [
+          67,
+          102
+        ]
+      ],
+      "voxels": 3565,
+      "faces": 4006,
+      "rawFaces": 13354,
+      "sources": [
+        "air775:nasal_cavity_left"
+      ],
+      "overlap": 64
+    },
+    {
+      "id": 12,
+      "point": [
+        66,
+        87,
+        74
+      ],
+      "bbox": [
+        [
+          56,
+          76
+        ],
+        [
+          77,
+          92
+        ],
+        [
+          69,
+          82
+        ]
+      ],
+      "voxels": 1838,
+      "faces": 728,
+      "rawFaces": 2428,
+      "sources": [
+        "air775:nasopharynx"
+      ],
+      "overlap": 0
+    },
+    {
+      "id": 13,
+      "point": [
+        89,
+        74,
+        26
+      ],
+      "bbox": [
+        [
+          82,
+          91
+        ],
+        [
+          67,
+          76
+        ],
+        [
+          23,
+          81
+        ]
+      ],
+      "voxels": 399,
+      "faces": 458,
+      "rawFaces": 1528,
+      "sources": [
+        "vessels:internal_carotid_artery_right"
+      ],
+      "overlap": 40
+    },
+    {
+      "id": 14,
+      "point": [
+        43,
+        73,
+        24
+      ],
+      "bbox": [
+        [
+          41,
+          48
+        ],
+        [
+          67,
+          75
+        ],
+        [
+          22,
+          80
+        ]
+      ],
+      "voxels": 441,
+      "faces": 492,
+      "rawFaces": 1640,
+      "sources": [
+        "vessels:internal_carotid_artery_left"
+      ],
+      "overlap": 38
+    }
+  ],
+  "labels": {
+    "url": "volumes/sinonasal/labels.106b19ecef.nii.gz",
+    "sha256": "106b19ecef7eea47c60cd3c32fa5be9ab17af0d23dddbbb79fe2b9040a9c2fdc",
+    "bytes": 132916,
+    "rawBytes": 3487093,
+    "rawSha256": "f69d2db169ea9467ef02d2fc0bac8c046329ce19de1d6931b9fcb65c5ff362ab"
+  },
+  "ct": {
+    "url": "volumes/sinonasal/ct.9c9fb79806.nii.gz",
+    "sha256": "9c9fb79806bc3a2da51a351807c56d96a52ef600aa41eead6512185491c149ed",
+    "bytes": 4980662,
+    "rawBytes": 6973834,
+    "rawSha256": "b2b1fccc95cc57b18d04c5dc98339640c12e0f9ff49030d0f6083d05827df27b"
+  },
+  "preview": {
+    "url": "volumes/sinonasal/preview.fd70295fe0.nii.gz",
+    "sha256": "fd70295fe05ae0c923d9559d4868b34e69fde551aebe857cde023a1ca198335d",
+    "bytes": 643536,
+    "rawBytes": 889552,
+    "rawSha256": "4df6182afef95b3c258bbb78af20cb518d76da61037970634f9841615cd064d3"
+  },
+  "model": {
+    "url": "models/sinonasal/mesh.d832baedbc.glb",
+    "sha256": "d832baedbcf5c8e5afe04b449657ad8c795cace55896566aa4a39e304c64ea34",
+    "bytes": 904240
+  }
+}

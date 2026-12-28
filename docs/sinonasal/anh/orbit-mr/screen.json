@@ -1,0 +1,13 @@
+{
+  "manifestSha256": "5651d46f1afd1ad634ffc70d693dae38b438bf8e6abd7a50739e741e7fde76fd",
+  "startedUTC": "2026-12-28T15:49:18.570864+00:00",
+  "completedUTC": "2026-12-28T15:49:19.371173+00:00",
+  "control": true,
+  "study": "MR-Eye-v3",
+  "record": {
+    "file": "volumes/orbit-mr/scan.599a38cd25.nii.gz",
+    "planes": 55,
+    "sha256": "599a38cd2592b75c36896b0174f4de70b5331b2913fa11763fd0f0ede3db1c7c",
+    "flagged": []
+  }
+}

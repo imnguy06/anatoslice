@@ -1,0 +1,347 @@
+{
+  "id": "sinonasal",
+  "name": {
+    "vi": "Đầu, mũi và xoang",
+    "en": "Head, nose and sinuses"
+  },
+  "modality": "CT",
+  "manifest": "volumes/sinonasal/manifest.json",
+  "initialLabel": 8,
+  "initialPoint": [
+    50,
+    112,
+    82
+  ],
+  "defaultPreset": "bone",
+  "referenceId": [
+    "ts2",
+    "ts-paper",
+    "hn-skullmodel",
+    "hn-vesselmodel",
+    "hn-tasks",
+    "hnx-nose",
+    "hnx-pharynx",
+    "hnx-omc",
+    "hnx-drain",
+    "hnx-globe",
+    "hn-skull",
+    "hn-mandible",
+    "drr",
+    "ta2"
+  ],
+  "groups": [
+    {
+      "id": "nerve",
+      "vi": "Não",
+      "en": "Brain",
+      "opacity": 0.53
+    },
+    {
+      "id": "cranial",
+      "vi": "Xương sọ-mặt, ổ mắt và C1–C2",
+      "en": "Craniofacial bones, orbits and C1–C2",
+      "opacity": 0.42
+    },
+    {
+      "id": "sinus",
+      "vi": "Hốc mũi, họng mũi và xoang",
+      "en": "Nose, nasopharynx and sinuses",
+      "opacity": 0.94
+    },
+    {
+      "id": "vessels",
+      "vi": "Mạch máu",
+      "en": "Vessels",
+      "opacity": 1
+    }
+  ],
+  "planes": [
+    {
+      "id": "omc",
+      "anchor": 8,
+      "point": [
+        55,
+        117,
+        84
+      ],
+      "vi": "Trán · vùng phức hợp lỗ thông xoang",
+      "en": "Coronal · ostiomeatal region",
+      "axis": "coronal",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "bone",
+      "referenceId": [
+        "hnx-omc",
+        "hnx-drain",
+        "hn-sinuses",
+        "wl-other",
+        "ts2",
+        "ta2"
+      ],
+      "approximate": true
+    },
+    {
+      "id": "ethmoid-sphenoid",
+      "anchor": 11,
+      "point": [
+        66,
+        114,
+        94
+      ],
+      "vi": "Ngang · sàng và bướm",
+      "en": "Axial · ethmoid and sphenoid",
+      "axis": "axial",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "bone",
+      "referenceId": [
+        "hnx-nose",
+        "hn-sinuses",
+        "wl-other",
+        "ts2",
+        "ta2"
+      ],
+      "approximate": true
+    },
+    {
+      "id": "septum",
+      "anchor": 12,
+      "point": [
+        67,
+        88,
+        75
+      ],
+      "vi": "Dọc · vùng vách ngăn",
+      "en": "Sagittal · septal region",
+      "axis": "sagittal",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "bone",
+      "referenceId": [
+        "hnx-nose",
+        "hnx-pharynx",
+        "wl-other",
+        "ts2",
+        "ta2"
+      ],
+      "approximate": true
+    },
+    {
+      "id": "turbinates",
+      "anchor": 11,
+      "point": [
+        63,
+        115,
+        80
+      ],
+      "vi": "Dọc · vùng cuốn mũi",
+      "en": "Sagittal · turbinate region",
+      "axis": "sagittal",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "bone",
+      "referenceId": [
+        "hnx-nose",
+        "hn-sinuses",
+        "wl-other",
+        "ts2",
+        "ta2"
+      ],
+      "approximate": true
+    },
+    {
+      "id": "skullbase",
+      "anchor": 1,
+      "point": [
+        88,
+        104,
+        99
+      ],
+      "vi": "Nền sọ và ổ mắt",
+      "en": "Skull base and orbits",
+      "axis": "axial",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "bone",
+      "referenceId": [
+        "hn-skull",
+        "hnx-globe",
+        "hn-ct",
+        "wl-other",
+        "ts2",
+        "ta2"
+      ]
+    },
+    {
+      "id": "frontal",
+      "anchor": 9,
+      "point": [
+        59,
+        133,
+        110
+      ],
+      "vi": "Xoang trán",
+      "en": "Frontal sinus",
+      "axis": "axial",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "bone",
+      "referenceId": [
+        "hn-sinuses",
+        "hnx-drain",
+        "wl-other",
+        "ts2",
+        "ta2"
+      ]
+    },
+    {
+      "id": "choanae",
+      "anchor": 12,
+      "point": [
+        66,
+        87,
+        74
+      ],
+      "vi": "Cửa mũi sau và họng mũi",
+      "en": "Choanae and nasopharynx",
+      "axis": "axial",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "soft",
+      "referenceId": [
+        "hnx-pharynx",
+        "hnx-nose",
+        "wl-other",
+        "ts2",
+        "ta2"
+      ]
+    },
+    {
+      "id": "brain",
+      "anchor": 2,
+      "point": [
+        61,
+        60,
+        128
+      ],
+      "vi": "Não trong hộp sọ",
+      "en": "Brain within skull",
+      "axis": "axial",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "soft",
+      "referenceId": [
+        "hn-cortex",
+        "hn-ct",
+        "wl-other",
+        "ts2",
+        "ta2"
+      ]
+    },
+    {
+      "id": "atlas",
+      "anchor": 4,
+      "point": [
+        72,
+        64,
+        65
+      ],
+      "vi": "Vòng C1 và C2",
+      "en": "Atlas and axis",
+      "axis": "axial",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "bone",
+      "referenceId": [
+        "hn-cspine",
+        "hn-joint",
+        "wl-other",
+        "ts2",
+        "ta2"
+      ]
+    },
+    {
+      "id": "carotid",
+      "anchor": 13,
+      "point": [
+        88,
+        71,
+        44
+      ],
+      "vi": "Cảnh trong hai bên",
+      "en": "Both internal carotids",
+      "axis": "axial",
+      "tilt": [
+        0,
+        0
+      ],
+      "preset": "soft",
+      "referenceId": [
+        "hn-carotid",
+        "hn-vesselmodel",
+        "wl-other",
+        "ts2",
+        "ta2"
+      ]
+    }
+  ],
+  "projectionViews": [
+    {
+      "angle": 0,
+      "labels": [
+        1,
+        3
+      ],
+      "practice": [
+        1,
+        3
+      ]
+    },
+    {
+      "angle": 90,
+      "labels": [
+        1,
+        3
+      ],
+      "practice": [
+        1,
+        3
+      ]
+    }
+  ],
+  "landmarks": [],
+  "visualSamples": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ]
+}

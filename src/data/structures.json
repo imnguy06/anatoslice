@@ -17445,5 +17445,4402 @@
         ]
       }
     }
+  },
+  {
+    "id": 1,
+    "dataset": "sinonasal",
+    "vi": "Xương sọ",
+    "en": "Bones of the skull",
+    "latin": "Ossa cranii",
+    "ta": 503,
+    "part": 2,
+    "group": "cranial",
+    "color": "#d6c7ad",
+    "description": {
+      "vi": "Sọ tạo khung xương bảo vệ não. Vùng thái dương có điểm tiếp giáp giữa xương trán, đỉnh, thái dương và bướm. Cấp máu: Hệ cảnh ngoài là nguồn chính cho xương sọ và màng não. Thần kinh: Cảm giác nông vùng sọ: các nhánh dây V ở phía trước, các dây chẩm ở phía sau.",
+      "en": "The skull forms a protective bony enclosure around the brain. The frontal, parietal, temporal and sphenoid bones meet at the pterion. Supply: The external carotid system is the main supply to the skull bones and meninges. Nerves: Superficial sensation: trigeminal branches anteriorly and occipital nerves posteriorly."
+    },
+    "clinical": {
+      "vi": "Dùng cửa sổ xương. Nền sọ và thành hốc mắt có trong trường chụp nhưng chưa có nhãn riêng. Viền sọ gộp không phân định từng xương. Ở tầng răng, chỉ giữ phần được hai mặt nạ sọ cùng nhận diện. Không dùng viền này để suy ra dây thần kinh sọ, tuyến yên, ống tai trong hoặc phức hợp lỗ thông xoang. Mặt nạ tạo thêm từ CT này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Use the bone window. The skull base and orbital walls are in view but not labelled separately. The combined skull mask does not divide individual bones. At dental levels both skull masks must agree. Do not infer cranial nerves, pituitary, internal acoustic canals or the ostiomeatal complex from this contour. Mask generated on this CT, not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin edges may be inaccurate."
+    },
+    "referenceId": [
+      "hn-skull",
+      "ta2",
+      "hnx-globe",
+      "ts2",
+      "wl-other",
+      "hn-ct",
+      "hn-flow",
+      "hn-skullmodel",
+      "ts-paper",
+      "hn-tasks",
+      "scipy"
+    ],
+    "labelId": 1,
+    "hierarchy": {
+      "system": "cranial",
+      "organ": {
+        "id": "cranial",
+        "vi": "Xương sọ-mặt, ổ mắt và C1–C2",
+        "en": "Craniofacial bones, orbits and C1–C2"
+      },
+      "part": {
+        "vi": "Xương sọ",
+        "en": "Bones of the skull"
+      }
+    },
+    "category": "bone",
+    "modalities": [
+      "CT"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "ts2",
+      "tool": "AnatoSlice sinonasal · TotalSegmentator 115 (v2.5.0-weights) · CPU, fold 0 · Apache-2.0 · skull v2.0.1 ∩ 115 at dental levels",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "coverage": "grouped",
+      "mask": [
+        "skull",
+        "!face:teeth_lower",
+        "!face:teeth_upper"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice sinonasal",
+      "weightsLicense": "Apache-2.0"
+    },
+    "referenceIds": [
+      "hn-skull",
+      "ta2",
+      "hnx-globe",
+      "ts2",
+      "wl-other",
+      "hn-ct",
+      "hn-flow",
+      "hn-skullmodel",
+      "ts-paper",
+      "hn-tasks",
+      "scipy"
+    ]
+  },
+  {
+    "id": 2,
+    "dataset": "sinonasal",
+    "vi": "Não",
+    "en": "Brain",
+    "latin": "Encephalon",
+    "ta": 5415,
+    "part": 5,
+    "group": "nerve",
+    "color": "#cb9e98",
+    "description": {
+      "vi": "Não gồm đại não, tiểu não và thân não. Khe dọc ngăn hai bán cầu đại não. Thể chai nối hai bán cầu. Cấp máu: Động mạch cảnh trong và động mạch đốt sống là hai đường cấp máu chính. Đường dẫn truyền: Các bó hướng tâm và ly tâm đi qua thân não.",
+      "en": "The brain includes the cerebrum, cerebellum and brainstem. The longitudinal fissure separates the cerebral hemispheres; the corpus callosum connects them. Supply: The internal carotid and vertebral arteries are the two main sources. Pathways: Afferent and efferent pathways pass through the brainstem."
+    },
+    "clinical": {
+      "vi": "CT này nhiều nhiễu ở vùng não. Dùng cửa sổ mô mềm để định hướng. Nhãn não gộp có thể chứa cả khoang dịch, không chia thùy hay nhân. Không dùng viền này để suy ra dây thần kinh sọ, tuyến yên, ống tai trong hoặc phức hợp lỗ thông xoang. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "This brain CT is noisy. Orient yourself on the soft-tissue window. The aggregate brain mask may include CSF spaces and does not separate lobes or nuclei. Do not infer cranial nerves, pituitary, internal acoustic canals or the ostiomeatal complex from this contour. Automatic label, not confirmed by an expert. Small structures and thin edges may be inaccurate."
+    },
+    "referenceId": [
+      "hn-cortex",
+      "hn-stem",
+      "ta2",
+      "ts2",
+      "hn-ct",
+      "wl-other",
+      "mr-signal",
+      "ts-paper"
+    ],
+    "labelId": 2,
+    "hierarchy": {
+      "system": "nerve",
+      "organ": {
+        "id": "nerve",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Não",
+        "en": "Brain"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "CT"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "ts2",
+      "tool": "TotalSegmentator CT v2.0.1 · s1107",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "coverage": "grouped",
+      "mask": [
+        "brain"
+      ]
+    },
+    "referenceIds": [
+      "hn-cortex",
+      "hn-stem",
+      "ta2",
+      "ts2",
+      "hn-ct",
+      "wl-other",
+      "mr-signal",
+      "ts-paper"
+    ]
+  },
+  {
+    "id": 3,
+    "dataset": "sinonasal",
+    "vi": "Xương hàm dưới",
+    "en": "Mandible",
+    "latin": "Mandibula",
+    "ta": 835,
+    "part": 2,
+    "group": "cranial",
+    "color": "#e6bd8f",
+    "description": {
+      "vi": "Thân xương hàm dưới có hình chữ U. Góc hàm nằm ở chỗ thân tiếp nối ngành hàm. Cấp máu: Động mạch huyệt răng dưới góp phần cấp máu cho ngành hàm. Thần kinh: Thần kinh huyệt răng dưới đi vào lỗ hàm dưới và chạy trong ống hàm dưới.",
+      "en": "The mandibular body is U-shaped. The angle lies where the body meets the ramus. Supply: The inferior alveolar artery contributes to the blood supply of the ramus. Nerves: The inferior alveolar nerve enters the mandibular foramen and runs in the mandibular canal."
+    },
+    "clinical": {
+      "vi": "Theo bờ xương từ cằm về hai góc hàm trên CT. Nhiễu ở răng có thể làm bờ khó đọc. Nhãn không chỉ từng răng. Mặt nạ tạo thêm từ CT này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "On CT, trace the cortex from the chin to both angles. Dental streaks may obscure margins. This is not an individual tooth mask. Mask generated on this CT, not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin edges may be inaccurate."
+    },
+    "referenceId": [
+      "hn-mandible",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-ct",
+      "hn-flow",
+      "ts-paper",
+      "hn-tasks",
+      "hn-skullmodel",
+      "scipy"
+    ],
+    "labelId": 3,
+    "hierarchy": {
+      "system": "cranial",
+      "organ": {
+        "id": "cranial",
+        "vi": "Xương sọ-mặt, ổ mắt và C1–C2",
+        "en": "Craniofacial bones, orbits and C1–C2"
+      },
+      "part": {
+        "vi": "Xương hàm dưới",
+        "en": "Mandible"
+      }
+    },
+    "category": "bone",
+    "modalities": [
+      "CT"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "ts2",
+      "tool": "AnatoSlice sinonasal · TotalSegmentator 115 (v2.5.0-weights) · CPU, fold 0 · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "mask": [
+        "face:mandible"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice sinonasal",
+      "weightsLicense": "Apache-2.0"
+    },
+    "referenceIds": [
+      "hn-mandible",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-ct",
+      "hn-flow",
+      "ts-paper",
+      "hn-tasks",
+      "hn-skullmodel",
+      "scipy"
+    ]
+  },
+  {
+    "id": 4,
+    "dataset": "sinonasal",
+    "vi": "Đốt đội C1",
+    "en": "Atlas C1",
+    "latin": "Atlas",
+    "ta": 1038,
+    "part": 2,
+    "group": "cranial",
+    "color": "#e7d4b5",
+    "description": {
+      "vi": "C1 là đốt đội, nằm ngay dưới nền sọ. Vòng C1 không có thân đốt. Cung trước liên quan mỏm răng C2. Cấp máu: Vùng khớp đội trục: các nhánh động mạch cổ sâu, chẩm và đốt sống. Đây không phải bản đồ riêng cung C1. Thần kinh: Khớp đội trục chủ yếu nhận các nhánh thần kinh sống C2.",
+      "en": "C1, the atlas, lies just below the skull base. C1 is a ring without a body. Its anterior arch articulates with the dens of C2. Supply: The atlantoaxial joint receives deep cervical, occipital and vertebral branches. This is not a map of the C1 arch alone. Nerves: The atlantoaxial joint is supplied mainly by branches of C2."
+    },
+    "clinical": {
+      "vi": "Trên CT ngang, đối chiếu hai khối bên C1 với mỏm răng C2. Không lấy khoảng trống giữa hai viền làm số đo. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "On axial CT, compare the C1 lateral masses with the C2 dens. Do not measure the space between masks. Automatic label, not confirmed by an expert. Small structures and thin edges may be inaccurate."
+    },
+    "referenceId": [
+      "hn-cspine",
+      "hn-joint",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-ct",
+      "hn-flow",
+      "ts-paper"
+    ],
+    "labelId": 4,
+    "hierarchy": {
+      "system": "cranial",
+      "organ": {
+        "id": "cranial",
+        "vi": "Xương sọ-mặt, ổ mắt và C1–C2",
+        "en": "Craniofacial bones, orbits and C1–C2"
+      },
+      "part": {
+        "vi": "Đốt đội C1",
+        "en": "Atlas C1"
+      }
+    },
+    "category": "bone",
+    "modalities": [
+      "CT"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "ts2",
+      "tool": "TotalSegmentator CT v2.0.1 · s1107",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "mask": [
+        "vertebrae_C1"
+      ]
+    },
+    "referenceIds": [
+      "hn-cspine",
+      "hn-joint",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-ct",
+      "hn-flow",
+      "ts-paper"
+    ]
+  },
+  {
+    "id": 5,
+    "dataset": "sinonasal",
+    "vi": "Đốt trục C2",
+    "en": "Axis C2",
+    "latin": "Axis",
+    "ta": 1050,
+    "part": 2,
+    "group": "cranial",
+    "color": "#cfb28e",
+    "description": {
+      "vi": "C2 là đốt trục, nằm ngay dưới C1. Mỏm răng hướng lên trong vòng C1. Cấp máu: Các nhánh rễ cổ của động mạch đốt sống góp phần cấp máu cho thân đốt. Thần kinh: Khớp đội trục chủ yếu nhận các nhánh thần kinh sống C2.",
+      "en": "C2, the axis, is just below the atlas. The dens projects upwards into the C1 ring. Supply: Cervical radicular branches of the vertebral arteries contribute to the blood supply of the vertebral bodies. Nerves: The atlantoaxial joint is supplied mainly by branches of C2."
+    },
+    "clinical": {
+      "vi": "Lần mỏm răng xuống thân C2 trên các lát CT liên tiếp. Viền thể hiện cả đốt trục, không phải nhãn mỏm răng riêng. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Follow the dens inferiorly into C2 on successive CT sections. The mask represents the axis, not a separate dens. Automatic label, not confirmed by an expert. Small structures and thin edges may be inaccurate."
+    },
+    "referenceId": [
+      "hn-cspine",
+      "hn-joint",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-ct",
+      "hn-flow",
+      "ts-paper"
+    ],
+    "labelId": 5,
+    "hierarchy": {
+      "system": "cranial",
+      "organ": {
+        "id": "cranial",
+        "vi": "Xương sọ-mặt, ổ mắt và C1–C2",
+        "en": "Craniofacial bones, orbits and C1–C2"
+      },
+      "part": {
+        "vi": "Đốt trục C2",
+        "en": "Axis C2"
+      }
+    },
+    "category": "bone",
+    "modalities": [
+      "CT"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "ts2",
+      "tool": "TotalSegmentator CT v2.0.1 · s1107",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "mask": [
+        "vertebrae_C2"
+      ]
+    },
+    "referenceIds": [
+      "hn-cspine",
+      "hn-joint",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-ct",
+      "hn-flow",
+      "ts-paper"
+    ]
+  },
+  {
+    "id": 6,
+    "dataset": "sinonasal",
+    "vi": "Nhãn cầu phải",
+    "en": "Right globe",
+    "latin": "Bulbus oculi dexter",
+    "ta": 6735,
+    "part": 5,
+    "group": "cranial",
+    "color": "#c2827b",
+    "description": {
+      "vi": "Nhãn cầu nằm trong hốc mắt. Võng mạc là lớp trong cùng. Các nhánh động mạch mắt cấp máu cho nhãn cầu. Dây thị giác (II) dẫn truyền tín hiệu từ võng mạc về não.",
+      "en": "The globe lies within the orbit. The retina is the innermost coat. Branches of the ophthalmic artery supply the eye. The optic nerve (II) conveys retinal signals to the brain."
+    },
+    "clinical": {
+      "vi": "Xem CT mô mềm. Mặt trước nhãn cầu bị mờ ở ca này. Nhãn chỉ đánh dấu phần nhãn cầu nhận diện được, không phải hốc mắt hay dây II. Thành hốc mắt chưa có nhãn riêng. Mặt nạ tạo thêm từ CT này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Use the CT soft-tissue window. The anterior globe is blurred in this case. The mask covers the identifiable globe, not the orbit or CN II. No separate orbital wall mask. Mask generated on this CT, not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin edges may be inaccurate."
+    },
+    "referenceId": [
+      "hnx-eye",
+      "hnx-globe",
+      "ts2",
+      "hn-tasks",
+      "hn-vesselmodel",
+      "wl-other",
+      "ts-paper",
+      "scipy",
+      "ta2"
+    ],
+    "labelId": 6,
+    "hierarchy": {
+      "system": "cranial",
+      "organ": {
+        "id": "cranial",
+        "vi": "Xương sọ-mặt, ổ mắt và C1–C2",
+        "en": "Craniofacial bones, orbits and C1–C2"
+      },
+      "part": {
+        "vi": "Nhãn cầu phải",
+        "en": "Right globe"
+      }
+    },
+    "category": "solid",
+    "modalities": [
+      "CT"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "ts2",
+      "tool": "AnatoSlice sinonasal · TotalSegmentator 775 (v2.3.0-weights) · CPU, fold 0 · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "coverage": "partial",
+      "mask": [
+        "air775:eye_right"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice sinonasal",
+      "weightsLicense": "Apache-2.0"
+    },
+    "referenceIds": [
+      "hnx-eye",
+      "hnx-globe",
+      "ts2",
+      "hn-tasks",
+      "hn-vesselmodel",
+      "wl-other",
+      "ts-paper",
+      "scipy",
+      "ta2"
+    ]
+  },
+  {
+    "id": 7,
+    "dataset": "sinonasal",
+    "vi": "Nhãn cầu trái",
+    "en": "Left globe",
+    "latin": "Bulbus oculi sinister",
+    "ta": 6735,
+    "part": 5,
+    "group": "cranial",
+    "color": "#a87857",
+    "description": {
+      "vi": "Nhãn cầu nằm trong hốc mắt. Võng mạc là lớp trong cùng. Các nhánh động mạch mắt cấp máu cho nhãn cầu. Dây thị giác (II) dẫn truyền tín hiệu từ võng mạc về não.",
+      "en": "The globe lies within the orbit. The retina is the innermost coat. Branches of the ophthalmic artery supply the eye. The optic nerve (II) conveys retinal signals to the brain."
+    },
+    "clinical": {
+      "vi": "Xem CT mô mềm. Mặt trước nhãn cầu bị mờ ở ca này. Nhãn chỉ đánh dấu phần nhãn cầu nhận diện được, không phải hốc mắt hay dây II. Thành hốc mắt chưa có nhãn riêng. Mặt nạ tạo thêm từ CT này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Use the CT soft-tissue window. The anterior globe is blurred in this case. The mask covers the identifiable globe, not the orbit or CN II. No separate orbital wall mask. Mask generated on this CT, not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin edges may be inaccurate."
+    },
+    "referenceId": [
+      "hnx-eye",
+      "hnx-globe",
+      "ts2",
+      "hn-tasks",
+      "hn-vesselmodel",
+      "wl-other",
+      "ts-paper",
+      "scipy",
+      "ta2"
+    ],
+    "labelId": 7,
+    "hierarchy": {
+      "system": "cranial",
+      "organ": {
+        "id": "cranial",
+        "vi": "Xương sọ-mặt, ổ mắt và C1–C2",
+        "en": "Craniofacial bones, orbits and C1–C2"
+      },
+      "part": {
+        "vi": "Nhãn cầu trái",
+        "en": "Left globe"
+      }
+    },
+    "category": "solid",
+    "modalities": [
+      "CT"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "ts2",
+      "tool": "AnatoSlice sinonasal · TotalSegmentator 775 (v2.3.0-weights) · CPU, fold 0 · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "coverage": "partial",
+      "mask": [
+        "air775:eye_left"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice sinonasal",
+      "weightsLicense": "Apache-2.0"
+    },
+    "referenceIds": [
+      "hnx-eye",
+      "hnx-globe",
+      "ts2",
+      "hn-tasks",
+      "hn-vesselmodel",
+      "wl-other",
+      "ts-paper",
+      "scipy",
+      "ta2"
+    ]
+  },
+  {
+    "id": 8,
+    "dataset": "sinonasal",
+    "vi": "Xoang hàm trên",
+    "en": "Maxillary sinus",
+    "latin": "Sinus maxillaris",
+    "ta": 3177,
+    "part": 3,
+    "group": "sinus",
+    "color": "#78aeca",
+    "description": {
+      "vi": "Xoang nằm trong xương hàm trên, ở dưới ổ mắt. Trần xoang là sàn ổ mắt. Thành trong ngăn xoang với hốc mũi. Cấp máu: Các nhánh dưới ổ mắt và huyệt răng trên sau của động mạch hàm tham gia cấp máu. Thần kinh: Các nhánh huyệt răng trên và dưới ổ mắt thuộc V2.",
+      "en": "The sinus lies within the maxilla below the orbit. The roof forms the orbital floor. The medial wall separates the sinus from the nasal cavity. Supply: The infraorbital and posterior superior alveolar branches of the maxillary artery contribute. Nerves: Superior alveolar and infraorbital branches of V2."
+    },
+    "clinical": {
+      "vi": "Trên CT trán, nhìn từ thành trong xoang về ngách giữa, dưới cuốn mũi giữa. Dịch đi từ lỗ thông xoang hàm vào phễu sàng, qua khe bán nguyệt tới ngách giữa. Mỏm móc là lá xương mỏng tạo bờ dưới khe, bóng sàng tạo bờ trên. Cả hai xoang hàm dùng chung một màu. Phức hợp lỗ thông xoang và từng thành phần vừa nêu: chưa có nhãn. Không dùng viền này để suy ra dây thần kinh sọ, tuyến yên, ống tai trong hoặc phức hợp lỗ thông xoang. Mặt nạ tạo thêm từ CT này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "On coronal CT look from the medial sinus wall toward the middle meatus beneath the middle turbinate. Drainage passes through the maxillary ostium, ethmoid infundibulum and semilunar hiatus into the middle meatus. The thin uncinate process makes the lower margin of the hiatus, the bulla the upper. Both maxillary sinuses share one colour. The ostiomeatal complex and its individual components have no masks. Do not infer cranial nerves, pituitary, internal acoustic canals or the ostiomeatal complex from this contour. Mask generated on this CT, not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin edges may be inaccurate."
+    },
+    "referenceId": [
+      "hn-sinuses",
+      "ta2",
+      "hnx-omc",
+      "hnx-drain",
+      "hnx-nose",
+      "ts2",
+      "wl-other",
+      "hn-sinus-mr",
+      "ts-paper",
+      "hn-tasks",
+      "hn-skullmodel",
+      "scipy"
+    ],
+    "labelId": 8,
+    "hierarchy": {
+      "system": "sinus",
+      "organ": {
+        "id": "sinus",
+        "vi": "Hốc mũi, họng mũi và xoang",
+        "en": "Nose, nasopharynx and sinuses"
+      },
+      "part": {
+        "vi": "Xoang hàm trên",
+        "en": "Maxillary sinus"
+      }
+    },
+    "category": "other",
+    "modalities": [
+      "CT"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "ts2",
+      "tool": "AnatoSlice sinonasal · TotalSegmentator 115 (v2.5.0-weights) · CPU, fold 0 · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "coverage": "grouped",
+      "mask": [
+        "face:sinus_maxillary"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice sinonasal",
+      "weightsLicense": "Apache-2.0"
+    },
+    "referenceIds": [
+      "hn-sinuses",
+      "ta2",
+      "hnx-omc",
+      "hnx-drain",
+      "hnx-nose",
+      "ts2",
+      "wl-other",
+      "hn-sinus-mr",
+      "ts-paper",
+      "hn-tasks",
+      "hn-skullmodel",
+      "scipy"
+    ]
+  },
+  {
+    "id": 9,
+    "dataset": "sinonasal",
+    "vi": "Xoang trán",
+    "en": "Frontal sinus",
+    "latin": "Sinus frontalis",
+    "ta": 3179,
+    "part": 3,
+    "group": "sinus",
+    "color": "#6bb9b4",
+    "description": {
+      "vi": "Khoang khí nằm trong xương trán, trên ổ mắt. Đường dẫn lưu hướng xuống ngách trán. Cấp máu: Động mạch trên ổ mắt và trên ròng rọc. Thần kinh: Thần kinh trên ổ mắt và trên ròng rọc, thuộc V1.",
+      "en": "An air space in the frontal bone, above the orbit. The drainage path leads down into the frontal recess. Supply: Supraorbital and supratrochlear arteries. Nerves: Supraorbital and supratrochlear nerves from V1."
+    },
+    "clinical": {
+      "vi": "Theo sàn xoang trên CT dọc và trán. Xoang trán đổ qua lỗ xoang vào ngách trán rồi tới ngách giữa. Đường này có thể qua phễu sàng, tùy chỗ bám trên của mỏm móc. Chỉ lòng xoang được tô chung hai bên. Lỗ và ngách trán: chưa có nhãn. Mặt nạ tạo thêm từ CT này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Follow the sinus floor on sagittal and coronal CT. Frontal drainage goes through the frontal ostium and recess to the middle meatus, sometimes via the ethmoid infundibulum depending on the upper uncinate attachment. The frontal sinus mask groups both sides. The ostium and recess are unlabelled. Mask generated on this CT, not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin edges may be inaccurate."
+    },
+    "referenceId": [
+      "hn-sinuses",
+      "ta2",
+      "hnx-drain",
+      "hnx-omc",
+      "ts2",
+      "wl-other",
+      "hn-sinus-mr",
+      "ts-paper",
+      "hn-tasks",
+      "hn-skullmodel",
+      "scipy"
+    ],
+    "labelId": 9,
+    "hierarchy": {
+      "system": "sinus",
+      "organ": {
+        "id": "sinus",
+        "vi": "Hốc mũi, họng mũi và xoang",
+        "en": "Nose, nasopharynx and sinuses"
+      },
+      "part": {
+        "vi": "Xoang trán",
+        "en": "Frontal sinus"
+      }
+    },
+    "category": "other",
+    "modalities": [
+      "CT"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "ts2",
+      "tool": "AnatoSlice sinonasal · TotalSegmentator 115 (v2.5.0-weights) · CPU, fold 0 · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "coverage": "grouped",
+      "mask": [
+        "face:sinus_frontal"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice sinonasal",
+      "weightsLicense": "Apache-2.0"
+    },
+    "referenceIds": [
+      "hn-sinuses",
+      "ta2",
+      "hnx-drain",
+      "hnx-omc",
+      "ts2",
+      "wl-other",
+      "hn-sinus-mr",
+      "ts-paper",
+      "hn-tasks",
+      "hn-skullmodel",
+      "scipy"
+    ]
+  },
+  {
+    "id": 10,
+    "dataset": "sinonasal",
+    "vi": "Hốc mũi phải",
+    "en": "Right nasal cavity",
+    "latin": "Cavitas nasi dextra",
+    "ta": 3165,
+    "part": 3,
+    "group": "sinus",
+    "color": "#d1943d",
+    "description": {
+      "vi": "Vách ngăn chia hai hốc mũi. Phía trước có sụn vách ngăn, phía sau có mảnh thẳng đứng xương sàng ở trên và xương lá mía ở dưới. Ở thành ngoài, cuốn mũi trên và giữa thuộc xương sàng, cuốn dưới là xương riêng. Dưới mỗi cuốn là ngách cùng tên. Động mạch bướm khẩu cái góp phần cấp máu. Cảm giác chung do các nhánh V1 và V2.",
+      "en": "The septum separates the nasal cavities. Septal cartilage lies anteriorly; posteriorly the perpendicular ethmoid plate is superior to the vomer. On the lateral wall, the superior and middle conchae belong to the ethmoid. The inferior concha is a separate bone. Each overlies its own meatus. The sphenopalatine artery contributes to the blood supply. V1 and V2 branches carry general sensation."
+    },
+    "clinical": {
+      "vi": "CT xương: đối chiếu lát dọc gần đường giữa với lát lệch sang bên. Viền là vùng hốc mũi, không phải viền của cuốn mũi. Vách ngăn, cuốn mũi trên, giữa, dưới và các ngách: chưa có nhãn. Phức hợp lỗ thông xoang nằm ở thành ngoài hốc mũi. Đây là vùng dẫn lưu, không phải một khối. Xem mục Xoang hàm trên để theo đường đi. Mặt nạ tạo thêm từ CT này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "CT bone window: compare the midline and off-midline sagittal sections. The contour belongs to the nasal region, not a turbinate. No masks for the septum, superior, middle or inferior turbinates or meatuses. The ostiomeatal complex on the lateral nasal wall is a drainage region, not a single mass. See the maxillary sinus entry for its course. Mask generated on this CT, not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin edges may be inaccurate."
+    },
+    "referenceId": [
+      "hnx-nose",
+      "hn-sinuses",
+      "hnx-omc",
+      "hnx-drain",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-vesselmodel",
+      "hn-tasks",
+      "ts-paper",
+      "scipy"
+    ],
+    "labelId": 10,
+    "hierarchy": {
+      "system": "sinus",
+      "organ": {
+        "id": "sinus",
+        "vi": "Hốc mũi, họng mũi và xoang",
+        "en": "Nose, nasopharynx and sinuses"
+      },
+      "part": {
+        "vi": "Hốc mũi phải",
+        "en": "Right nasal cavity"
+      }
+    },
+    "category": "other",
+    "modalities": [
+      "CT"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "ts2",
+      "tool": "AnatoSlice sinonasal · TotalSegmentator 775 (v2.3.0-weights) · CPU, fold 0 · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "mask": [
+        "air775:nasal_cavity_right"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice sinonasal",
+      "weightsLicense": "Apache-2.0"
+    },
+    "referenceIds": [
+      "hnx-nose",
+      "hn-sinuses",
+      "hnx-omc",
+      "hnx-drain",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-vesselmodel",
+      "hn-tasks",
+      "ts-paper",
+      "scipy"
+    ]
+  },
+  {
+    "id": 11,
+    "dataset": "sinonasal",
+    "vi": "Hốc mũi trái",
+    "en": "Left nasal cavity",
+    "latin": "Cavitas nasi sinistra",
+    "ta": 3165,
+    "part": 3,
+    "group": "sinus",
+    "color": "#5eb7c2",
+    "description": {
+      "vi": "Vách ngăn chia hai hốc mũi. Phía trước có sụn vách ngăn, phía sau có mảnh thẳng đứng xương sàng ở trên và xương lá mía ở dưới. Ở thành ngoài, cuốn mũi trên và giữa thuộc xương sàng, cuốn dưới là xương riêng. Dưới mỗi cuốn là ngách cùng tên. Động mạch bướm khẩu cái góp phần cấp máu. Cảm giác chung do các nhánh V1 và V2.",
+      "en": "The septum separates the nasal cavities. Septal cartilage lies anteriorly; posteriorly the perpendicular ethmoid plate is superior to the vomer. On the lateral wall, the superior and middle conchae belong to the ethmoid. The inferior concha is a separate bone. Each overlies its own meatus. The sphenopalatine artery contributes to the blood supply. V1 and V2 branches carry general sensation."
+    },
+    "clinical": {
+      "vi": "Xoang sàng và xoang bướm: chưa có nhãn. Tế bào sàng trước dẫn lưu qua phễu sàng vào ngách giữa, nhóm giữa mở ở vùng bóng sàng, nhóm sau vào ngách trên. Xoang bướm nằm phía sau, đổ vào ngách bướm-sàng ở trên cuốn mũi trên. CT xương: đối chiếu lát dọc gần đường giữa với lát lệch sang bên. Viền là vùng hốc mũi, không phải viền của cuốn mũi. Vách ngăn, cuốn mũi trên, giữa, dưới và các ngách: chưa có nhãn. Mặt nạ tạo thêm từ CT này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Ethmoid and sphenoid sinuses: no masks. Anterior ethmoid cells drain via the infundibulum to the middle meatus, middle cells around the bulla and posterior cells to the superior meatus. The sphenoid sinus lies posteriorly and drains into the sphenoethmoidal recess above the superior turbinate. CT bone window: compare the midline and off-midline sagittal sections. The contour belongs to the nasal region, not a turbinate. No masks for the septum, superior, middle or inferior turbinates or meatuses. Mask generated on this CT, not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin edges may be inaccurate."
+    },
+    "referenceId": [
+      "hnx-nose",
+      "hn-sinuses",
+      "hnx-omc",
+      "hnx-drain",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-vesselmodel",
+      "hn-tasks",
+      "ts-paper",
+      "scipy"
+    ],
+    "labelId": 11,
+    "hierarchy": {
+      "system": "sinus",
+      "organ": {
+        "id": "sinus",
+        "vi": "Hốc mũi, họng mũi và xoang",
+        "en": "Nose, nasopharynx and sinuses"
+      },
+      "part": {
+        "vi": "Hốc mũi trái",
+        "en": "Left nasal cavity"
+      }
+    },
+    "category": "other",
+    "modalities": [
+      "CT"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "ts2",
+      "tool": "AnatoSlice sinonasal · TotalSegmentator 775 (v2.3.0-weights) · CPU, fold 0 · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "mask": [
+        "air775:nasal_cavity_left"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice sinonasal",
+      "weightsLicense": "Apache-2.0"
+    },
+    "referenceIds": [
+      "hnx-nose",
+      "hn-sinuses",
+      "hnx-omc",
+      "hnx-drain",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-vesselmodel",
+      "hn-tasks",
+      "ts-paper",
+      "scipy"
+    ]
+  },
+  {
+    "id": 12,
+    "dataset": "sinonasal",
+    "vi": "Họng mũi (tỵ hầu)",
+    "en": "Nasopharynx",
+    "latin": "Pars nasalis pharyngis",
+    "ta": 2862,
+    "part": 3,
+    "group": "sinus",
+    "color": "#b77599",
+    "description": {
+      "vi": "Họng mũi nằm sau cửa mũi sau, từ nền sọ đến khẩu cái mềm. Các nhánh của động mạch hầu lên góp phần cấp máu. Cảm giác ở phía trước lỗ vòi tai do V2, ở phía sau do IX.",
+      "en": "The nasopharynx lies behind the choanae between the skull base and soft palate. Ascending pharyngeal branches contribute to its blood supply. Sensation anterior to the auditory tube opening is carried by V2, posteriorly by IX."
+    },
+    "clinical": {
+      "vi": "Trên CT, lần hai hốc mũi về phía sau đến khoang khí chung. Đối chiếu cửa sổ mô mềm với cửa sổ xương. Nhãn chỉ là vùng họng mũi phân đoạn được, không tách riêng thành hay lỗ vòi tai. Mặt nạ tạo thêm từ CT này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Trace both nasal cavities posteriorly to a common air space on CT. Compare soft-tissue and bone windows. Only the segmented nasopharyngeal region is marked, not the wall or tubal openings. Mask generated on this CT, not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin edges may be inaccurate."
+    },
+    "referenceId": [
+      "hnx-pharynx",
+      "hnx-nose",
+      "ts2",
+      "hn-tasks",
+      "hn-vesselmodel",
+      "wl-other",
+      "ts-paper",
+      "scipy",
+      "ta2"
+    ],
+    "labelId": 12,
+    "hierarchy": {
+      "system": "sinus",
+      "organ": {
+        "id": "sinus",
+        "vi": "Hốc mũi, họng mũi và xoang",
+        "en": "Nose, nasopharynx and sinuses"
+      },
+      "part": {
+        "vi": "Họng mũi (tỵ hầu)",
+        "en": "Nasopharynx"
+      }
+    },
+    "category": "other",
+    "modalities": [
+      "CT"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "ts2",
+      "tool": "AnatoSlice sinonasal · TotalSegmentator 775 (v2.3.0-weights) · CPU, fold 0 · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "coverage": "partial",
+      "mask": [
+        "air775:nasopharynx"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice sinonasal",
+      "weightsLicense": "Apache-2.0"
+    },
+    "referenceIds": [
+      "hnx-pharynx",
+      "hnx-nose",
+      "ts2",
+      "hn-tasks",
+      "hn-vesselmodel",
+      "wl-other",
+      "ts-paper",
+      "scipy",
+      "ta2"
+    ]
+  },
+  {
+    "id": 13,
+    "dataset": "sinonasal",
+    "vi": "Động mạch cảnh trong phải · một phần",
+    "en": "Right internal carotid artery · partial",
+    "latin": "Arteria carotis interna dextra",
+    "ta": 4463,
+    "part": 4,
+    "group": "vessels",
+    "color": "#db6962",
+    "description": {
+      "vi": "Trên chỗ chia đôi động mạch cảnh chung, động mạch cảnh trong tiếp tục đi trong bao cảnh. Động mạch cảnh ngoài rời bao cảnh. Cấp máu: Mạch nuôi thành động mạch cảnh đi vào áo ngoài và phần ngoài áo giữa. Thần kinh: Ở chỗ chia đôi, xoang cảnh nhận chi phối của dây IX và X. Không coi đây là chi phối của toàn thành mạch.",
+      "en": "Above the common carotid bifurcation the internal carotid continues in the sheath. The external carotid leaves the sheath. Supply: Carotid vasa vasorum supply the adventitia and outer media. Nerves: At the bifurcation, the carotid sinus receives input from cranial nerves IX and X. This is not a map of the entire vessel wall."
+    },
+    "clinical": {
+      "vi": "Mở CT mô mềm và theo đoạn sáng qua nhiều lát. Đây chỉ là đoạn cảnh trong ở cổ mà mô hình nhận diện được. Không ngoại suy đến nền sọ, không đo khẩu kính từ viền tự động. Mặt nạ tạo thêm từ CT này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "On soft-tissue CT follow the bright segment across slices. Only part of the cervical internal carotid is labelled. Do not extend it to the skull base or measure calibre from the model. Mask generated on this CT, not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin edges may be inaccurate."
+    },
+    "referenceId": [
+      "hn-carotid",
+      "hn-vasa",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-flow",
+      "mr-signal",
+      "hn-vesselmodel",
+      "ts-paper",
+      "hn-tasks",
+      "scipy"
+    ],
+    "labelId": 13,
+    "hierarchy": {
+      "system": "vessels",
+      "organ": {
+        "id": "vessels",
+        "vi": "Mạch máu",
+        "en": "Vessels"
+      },
+      "part": {
+        "vi": "Động mạch cảnh trong phải · một phần",
+        "en": "Right internal carotid artery · partial"
+      }
+    },
+    "category": "vessel",
+    "modalities": [
+      "CT"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "ts2",
+      "tool": "AnatoSlice sinonasal · TotalSegmentator 776 (v2.3.0-weights) · CPU, fold 0 · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "coverage": "partial",
+      "mask": [
+        "vessels:internal_carotid_artery_right"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice sinonasal",
+      "weightsLicense": "Apache-2.0"
+    },
+    "referenceIds": [
+      "hn-carotid",
+      "hn-vasa",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-flow",
+      "mr-signal",
+      "hn-vesselmodel",
+      "ts-paper",
+      "hn-tasks",
+      "scipy"
+    ]
+  },
+  {
+    "id": 14,
+    "dataset": "sinonasal",
+    "vi": "Động mạch cảnh trong trái · một phần",
+    "en": "Left internal carotid artery · partial",
+    "latin": "Arteria carotis interna sinistra",
+    "ta": 4463,
+    "part": 4,
+    "group": "vessels",
+    "color": "#db6962",
+    "description": {
+      "vi": "Trên chỗ chia đôi động mạch cảnh chung, động mạch cảnh trong tiếp tục đi trong bao cảnh. Động mạch cảnh ngoài rời bao cảnh. Cấp máu: Mạch nuôi thành động mạch cảnh đi vào áo ngoài và phần ngoài áo giữa. Thần kinh: Ở chỗ chia đôi, xoang cảnh nhận chi phối của dây IX và X. Không coi đây là chi phối của toàn thành mạch.",
+      "en": "Above the common carotid bifurcation the internal carotid continues in the sheath. The external carotid leaves the sheath. Supply: Carotid vasa vasorum supply the adventitia and outer media. Nerves: At the bifurcation, the carotid sinus receives input from cranial nerves IX and X. This is not a map of the entire vessel wall."
+    },
+    "clinical": {
+      "vi": "Mở CT mô mềm và theo đoạn sáng qua nhiều lát. Đây chỉ là đoạn cảnh trong ở cổ mà mô hình nhận diện được. Không ngoại suy đến nền sọ, không đo khẩu kính từ viền tự động. Mặt nạ tạo thêm từ CT này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "On soft-tissue CT follow the bright segment across slices. Only part of the cervical internal carotid is labelled. Do not extend it to the skull base or measure calibre from the model. Mask generated on this CT, not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin edges may be inaccurate."
+    },
+    "referenceId": [
+      "hn-carotid",
+      "hn-vasa",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-flow",
+      "mr-signal",
+      "hn-vesselmodel",
+      "ts-paper",
+      "hn-tasks",
+      "scipy"
+    ],
+    "labelId": 14,
+    "hierarchy": {
+      "system": "vessels",
+      "organ": {
+        "id": "vessels",
+        "vi": "Mạch máu",
+        "en": "Vessels"
+      },
+      "part": {
+        "vi": "Động mạch cảnh trong trái · một phần",
+        "en": "Left internal carotid artery · partial"
+      }
+    },
+    "category": "vessel",
+    "modalities": [
+      "CT"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "ts2",
+      "tool": "AnatoSlice sinonasal · TotalSegmentator 776 (v2.3.0-weights) · CPU, fold 0 · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "coverage": "partial",
+      "mask": [
+        "vessels:internal_carotid_artery_left"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice sinonasal",
+      "weightsLicense": "Apache-2.0"
+    },
+    "referenceIds": [
+      "hn-carotid",
+      "hn-vasa",
+      "ta2",
+      "ts2",
+      "wl-other",
+      "hn-flow",
+      "mr-signal",
+      "hn-vesselmodel",
+      "ts-paper",
+      "hn-tasks",
+      "scipy"
+    ]
+  },
+  {
+    "id": 1,
+    "dataset": "cranial-mr",
+    "vi": "Đồi thị phải",
+    "en": "Right thalamus",
+    "latin": "Thalamus dexter",
+    "ta": 5678,
+    "part": 5,
+    "group": "brain",
+    "color": "#cca581",
+    "description": {
+      "vi": "Mặt trong của đồi thị góp phần tạo thành bên não thất III.",
+      "en": "The medial surface of the thalamus contributes to the lateral wall of the third ventricle."
+    },
+    "clinical": {
+      "vi": "Trên lát ngang, tìm khe não thất III rồi so sánh hai khối đồi thị hai bên. CT não (W/L 80/40 HU): đối chiếu hai bên và các khoang dịch ở cùng mức. So với chất trắng, chất xám thường tối hơn trên T1 và sáng hơn trên T2. Cấp máu: Các nhánh từ động mạch não sau và động mạch thông sau tham gia cấp máu. Đường dẫn truyền: Sợi đồi thị vỏ não chuyển thông tin chọn lọc đến vỏ đại não. Định vị bằng não thất III và bao trong, không chỉ bằng màu trên mô hình. Ca này có một chuỗi GR+IR (TR 1800 ms, TE 2,43 ms). Không suy tên T1, T2 hay tình trạng dùng thuốc từ tín hiệu. Vào Đọc phim để học dây I–XII. Các dây, mạch máu và xoang-mũi trên MRI này chưa có nhãn. Không suy vị trí dây sọ, tuyến yên, ống tai trong hoặc phức hợp lỗ thông xoang từ viền này. Viền do SynthSeg tạo trên chính MRI này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Find the third ventricle on an axial image and compare the thalami on either side. Brain CT (W/L 80/40 HU): compare both sides and the CSF spaces at the same level. Grey matter is usually darker than white matter on T1 and brighter on T2. Supply: Posterior cerebral and posterior communicating artery branches contribute. Pathways: Thalamocortical fibres relay selected information to the cortex. Use the third ventricle and internal capsule, not just the colour on the model. One GR+IR series (TR 1800 ms, TE 2.43 ms). Do not infer T1 or T2 weighting or contrast administration from signal. Open Checklist for cranial nerves I–XII. These nerves, vessels and sinonasal structures are unlabelled on this MRI. Do not infer cranial nerves, pituitary, internal acoustic canals or the ostiomeatal complex from this contour. SynthSeg generated this contour on this very MRI. It is not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "deep",
+      "hn-thalamus",
+      "hn-ct",
+      "wl-other",
+      "mr-signal",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-cn-book",
+      "hn-mri"
+    ],
+    "labelId": 1,
+    "hierarchy": {
+      "system": "brain",
+      "organ": {
+        "id": "brain",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Đồi thị phải",
+        "en": "Right thalamus"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "AnatoSlice s0491 · SynthSeg 1.0 · CPU · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "mask": [
+        "SynthSeg1:49"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice cranial-mr",
+      "weightsLicense": "Apache-2.0"
+    },
+    "referenceIds": [
+      "yhn",
+      "ta2",
+      "deep",
+      "hn-thalamus",
+      "hn-ct",
+      "wl-other",
+      "mr-signal",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-cn-book",
+      "hn-mri"
+    ],
+    "page": 235
+  },
+  {
+    "id": 2,
+    "dataset": "cranial-mr",
+    "vi": "Đồi thị trái",
+    "en": "Left thalamus",
+    "latin": "Thalamus sinister",
+    "ta": 5678,
+    "part": 5,
+    "group": "brain",
+    "color": "#cca581",
+    "description": {
+      "vi": "Mặt trong của đồi thị góp phần tạo thành bên não thất III.",
+      "en": "The medial surface of the thalamus contributes to the lateral wall of the third ventricle."
+    },
+    "clinical": {
+      "vi": "Trên lát ngang, tìm khe não thất III rồi so sánh hai khối đồi thị hai bên. CT não (W/L 80/40 HU): đối chiếu hai bên và các khoang dịch ở cùng mức. So với chất trắng, chất xám thường tối hơn trên T1 và sáng hơn trên T2. Cấp máu: Các nhánh từ động mạch não sau và động mạch thông sau tham gia cấp máu. Đường dẫn truyền: Sợi đồi thị vỏ não chuyển thông tin chọn lọc đến vỏ đại não. Định vị bằng não thất III và bao trong, không chỉ bằng màu trên mô hình. Ca này có một chuỗi GR+IR (TR 1800 ms, TE 2,43 ms). Không suy tên T1, T2 hay tình trạng dùng thuốc từ tín hiệu. Vào Đọc phim để học dây I–XII. Các dây, mạch máu và xoang-mũi trên MRI này chưa có nhãn. Không suy vị trí dây sọ, tuyến yên, ống tai trong hoặc phức hợp lỗ thông xoang từ viền này. Viền do SynthSeg tạo trên chính MRI này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Find the third ventricle on an axial image and compare the thalami on either side. Brain CT (W/L 80/40 HU): compare both sides and the CSF spaces at the same level. Grey matter is usually darker than white matter on T1 and brighter on T2. Supply: Posterior cerebral and posterior communicating artery branches contribute. Pathways: Thalamocortical fibres relay selected information to the cortex. Use the third ventricle and internal capsule, not just the colour on the model. One GR+IR series (TR 1800 ms, TE 2.43 ms). Do not infer T1 or T2 weighting or contrast administration from signal. Open Checklist for cranial nerves I–XII. These nerves, vessels and sinonasal structures are unlabelled on this MRI. Do not infer cranial nerves, pituitary, internal acoustic canals or the ostiomeatal complex from this contour. SynthSeg generated this contour on this very MRI. It is not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "deep",
+      "hn-thalamus",
+      "hn-ct",
+      "wl-other",
+      "mr-signal",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-cn-book",
+      "hn-mri"
+    ],
+    "labelId": 2,
+    "hierarchy": {
+      "system": "brain",
+      "organ": {
+        "id": "brain",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Đồi thị trái",
+        "en": "Left thalamus"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "AnatoSlice s0491 · SynthSeg 1.0 · CPU · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "mask": [
+        "SynthSeg1:10"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice cranial-mr",
+      "weightsLicense": "Apache-2.0"
+    },
+    "referenceIds": [
+      "yhn",
+      "ta2",
+      "deep",
+      "hn-thalamus",
+      "hn-ct",
+      "wl-other",
+      "mr-signal",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-cn-book",
+      "hn-mri"
+    ],
+    "page": 235
+  },
+  {
+    "id": 3,
+    "dataset": "cranial-mr",
+    "vi": "Nhân đuôi phải",
+    "en": "Right caudate nucleus",
+    "latin": "Nucleus caudatus dexter",
+    "ta": 5561,
+    "part": 5,
+    "group": "brain",
+    "color": "#c28679",
+    "description": {
+      "vi": "Nhân đuôi uốn cong quanh đồi thị, sát não thất bên.",
+      "en": "The caudate curves around the thalamus along the lateral ventricle."
+    },
+    "clinical": {
+      "vi": "Tìm đầu nhân đuôi trước, sau đó theo thân nhân trên các lát cao hơn. CT não (W/L 80/40 HU): đối chiếu hai bên và các khoang dịch ở cùng mức. So với chất trắng, chất xám thường tối hơn trên T1 và sáng hơn trên T2. Cấp máu: Nhóm hạch nền nhận máu chủ yếu từ các nhánh đậu vân của động mạch não giữa. Đây không phải bản đồ tưới máu riêng từng nhân. Đường dẫn truyền: Nhân đuôi nhận sợi dopamin từ phần đặc chất đen. Tìm trụ trước bao trong giữa nhân đuôi và nhân bèo sẫm. T1/T2 chỉ để tham khảo, không phải hai chuỗi của ca này. Viền do SynthSeg tạo trên chính MRI này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Identify the caudate head first and trace the body on higher slices. Brain CT (W/L 80/40 HU): compare both sides and the CSF spaces at the same level. Grey matter is usually darker than white matter on T1 and brighter on T2. Supply: The basal ganglia are mainly supplied by lenticulostriate branches of the middle cerebral artery. This is not a vascular map of each nucleus. Pathways: The caudate receives dopaminergic fibres from the substantia nigra pars compacta. Trace the anterior limb of the internal capsule between caudate and putamen. T1/T2 are references, not two sequences of this case. SynthSeg generated this contour on this very MRI. It is not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "deep",
+      "hn-basal",
+      "hn-ct",
+      "wl-other",
+      "mr-signal",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-mri"
+    ],
+    "labelId": 3,
+    "hierarchy": {
+      "system": "brain",
+      "organ": {
+        "id": "brain",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Nhân đuôi phải",
+        "en": "Right caudate nucleus"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "AnatoSlice s0491 · SynthSeg 1.0 · CPU · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "mask": [
+        "SynthSeg1:50"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice cranial-mr",
+      "weightsLicense": "Apache-2.0"
+    },
+    "referenceIds": [
+      "yhn",
+      "ta2",
+      "deep",
+      "hn-basal",
+      "hn-ct",
+      "wl-other",
+      "mr-signal",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-mri"
+    ],
+    "page": 240
+  },
+  {
+    "id": 4,
+    "dataset": "cranial-mr",
+    "vi": "Nhân đuôi trái",
+    "en": "Left caudate nucleus",
+    "latin": "Nucleus caudatus sinister",
+    "ta": 5561,
+    "part": 5,
+    "group": "brain",
+    "color": "#c28679",
+    "description": {
+      "vi": "Nhân đuôi uốn cong quanh đồi thị, sát não thất bên.",
+      "en": "The caudate curves around the thalamus along the lateral ventricle."
+    },
+    "clinical": {
+      "vi": "Tìm đầu nhân đuôi trước, sau đó theo thân nhân trên các lát cao hơn. CT não (W/L 80/40 HU): đối chiếu hai bên và các khoang dịch ở cùng mức. So với chất trắng, chất xám thường tối hơn trên T1 và sáng hơn trên T2. Cấp máu: Nhóm hạch nền nhận máu chủ yếu từ các nhánh đậu vân của động mạch não giữa. Đây không phải bản đồ tưới máu riêng từng nhân. Đường dẫn truyền: Nhân đuôi nhận sợi dopamin từ phần đặc chất đen. Tìm trụ trước bao trong giữa nhân đuôi và nhân bèo sẫm. T1/T2 chỉ để tham khảo, không phải hai chuỗi của ca này. Viền do SynthSeg tạo trên chính MRI này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Identify the caudate head first and trace the body on higher slices. Brain CT (W/L 80/40 HU): compare both sides and the CSF spaces at the same level. Grey matter is usually darker than white matter on T1 and brighter on T2. Supply: The basal ganglia are mainly supplied by lenticulostriate branches of the middle cerebral artery. This is not a vascular map of each nucleus. Pathways: The caudate receives dopaminergic fibres from the substantia nigra pars compacta. Trace the anterior limb of the internal capsule between caudate and putamen. T1/T2 are references, not two sequences of this case. SynthSeg generated this contour on this very MRI. It is not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "deep",
+      "hn-basal",
+      "hn-ct",
+      "wl-other",
+      "mr-signal",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-mri"
+    ],
+    "labelId": 4,
+    "hierarchy": {
+      "system": "brain",
+      "organ": {
+        "id": "brain",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Nhân đuôi trái",
+        "en": "Left caudate nucleus"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "AnatoSlice s0491 · SynthSeg 1.0 · CPU · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "mask": [
+        "SynthSeg1:11"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice cranial-mr",
+      "weightsLicense": "Apache-2.0"
+    },
+    "referenceIds": [
+      "yhn",
+      "ta2",
+      "deep",
+      "hn-basal",
+      "hn-ct",
+      "wl-other",
+      "mr-signal",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-mri"
+    ],
+    "page": 240
+  },
+  {
+    "id": 5,
+    "dataset": "cranial-mr",
+    "vi": "Nhân bèo sẫm phải",
+    "en": "Right putamen",
+    "latin": "Putamen dextrum",
+    "ta": 5566,
+    "part": 5,
+    "group": "brain",
+    "color": "#bf7774",
+    "description": {
+      "vi": "Nhân bèo sẫm nằm ngoài nhân cầu nhạt. Hai nhân hợp thành nhân bèo.",
+      "en": "The putamen lies lateral to the globus pallidus. Together they form the lentiform nucleus."
+    },
+    "clinical": {
+      "vi": "Quan sát phần trước bao trong giữa nhân đuôi và nhân bèo sẫm trên mặt ngang. CT não (W/L 80/40 HU): đối chiếu hai bên và các khoang dịch ở cùng mức. So với chất trắng, chất xám thường tối hơn trên T1 và sáng hơn trên T2. Cấp máu: Nhóm hạch nền nhận máu chủ yếu từ các nhánh đậu vân của động mạch não giữa. Đây không phải bản đồ tưới máu riêng từng nhân. Đường dẫn truyền: Nhân bèo sẫm nhận sợi dopamin từ phần đặc chất đen. Không gộp cả nhân bèo vào đường viền nhân bèo sẫm. T1/T2 chỉ để tham khảo, không phải hai chuỗi của ca này. Viền do SynthSeg tạo trên chính MRI này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Look for the anterior limb of the internal capsule between the caudate and putamen on axial images. Brain CT (W/L 80/40 HU): compare both sides and the CSF spaces at the same level. Grey matter is usually darker than white matter on T1 and brighter on T2. Supply: The basal ganglia are mainly supplied by lenticulostriate branches of the middle cerebral artery. This is not a vascular map of each nucleus. Pathways: The putamen receives dopaminergic fibres from the substantia nigra pars compacta. Do not mistake the whole lentiform nucleus for the putamen. T1/T2 are references, not two sequences of this case. SynthSeg generated this contour on this very MRI. It is not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "hue",
+      "ta2",
+      "deep",
+      "hn-basal",
+      "hn-ct",
+      "wl-other",
+      "mr-signal",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-mri"
+    ],
+    "labelId": 5,
+    "hierarchy": {
+      "system": "brain",
+      "organ": {
+        "id": "brain",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Nhân bèo sẫm phải",
+        "en": "Right putamen"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "AnatoSlice s0491 · SynthSeg 1.0 · CPU · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "mask": [
+        "SynthSeg1:51"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice cranial-mr",
+      "weightsLicense": "Apache-2.0"
+    },
+    "referenceIds": [
+      "hue",
+      "ta2",
+      "deep",
+      "hn-basal",
+      "hn-ct",
+      "wl-other",
+      "mr-signal",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-mri"
+    ]
+  },
+  {
+    "id": 6,
+    "dataset": "cranial-mr",
+    "vi": "Nhân bèo sẫm trái",
+    "en": "Left putamen",
+    "latin": "Putamen sinistrum",
+    "ta": 5566,
+    "part": 5,
+    "group": "brain",
+    "color": "#bf7774",
+    "description": {
+      "vi": "Nhân bèo sẫm nằm ngoài nhân cầu nhạt. Hai nhân hợp thành nhân bèo.",
+      "en": "The putamen lies lateral to the globus pallidus. Together they form the lentiform nucleus."
+    },
+    "clinical": {
+      "vi": "Quan sát phần trước bao trong giữa nhân đuôi và nhân bèo sẫm trên mặt ngang. CT não (W/L 80/40 HU): đối chiếu hai bên và các khoang dịch ở cùng mức. So với chất trắng, chất xám thường tối hơn trên T1 và sáng hơn trên T2. Cấp máu: Nhóm hạch nền nhận máu chủ yếu từ các nhánh đậu vân của động mạch não giữa. Đây không phải bản đồ tưới máu riêng từng nhân. Đường dẫn truyền: Nhân bèo sẫm nhận sợi dopamin từ phần đặc chất đen. Không gộp cả nhân bèo vào đường viền nhân bèo sẫm. T1/T2 chỉ để tham khảo, không phải hai chuỗi của ca này. Viền do SynthSeg tạo trên chính MRI này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Look for the anterior limb of the internal capsule between the caudate and putamen on axial images. Brain CT (W/L 80/40 HU): compare both sides and the CSF spaces at the same level. Grey matter is usually darker than white matter on T1 and brighter on T2. Supply: The basal ganglia are mainly supplied by lenticulostriate branches of the middle cerebral artery. This is not a vascular map of each nucleus. Pathways: The putamen receives dopaminergic fibres from the substantia nigra pars compacta. Do not mistake the whole lentiform nucleus for the putamen. T1/T2 are references, not two sequences of this case. SynthSeg generated this contour on this very MRI. It is not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "hue",
+      "ta2",
+      "deep",
+      "hn-basal",
+      "hn-ct",
+      "wl-other",
+      "mr-signal",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-mri"
+    ],
+    "labelId": 6,
+    "hierarchy": {
+      "system": "brain",
+      "organ": {
+        "id": "brain",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Nhân bèo sẫm trái",
+        "en": "Left putamen"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "AnatoSlice s0491 · SynthSeg 1.0 · CPU · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "mask": [
+        "SynthSeg1:12"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice cranial-mr",
+      "weightsLicense": "Apache-2.0"
+    },
+    "referenceIds": [
+      "hue",
+      "ta2",
+      "deep",
+      "hn-basal",
+      "hn-ct",
+      "wl-other",
+      "mr-signal",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-mri"
+    ]
+  },
+  {
+    "id": 7,
+    "dataset": "cranial-mr",
+    "vi": "Nhân cầu nhạt phải",
+    "en": "Right globus pallidus",
+    "latin": "Globus pallidus dexter",
+    "ta": 5569,
+    "part": 5,
+    "group": "brain",
+    "color": "#ddaf8f",
+    "description": {
+      "vi": "Nằm giữa nhân bèo sẫm ở ngoài và trụ sau bao trong ở trong.",
+      "en": "It lies between the putamen laterally and the posterior limb of the internal capsule medially."
+    },
+    "clinical": {
+      "vi": "Đi từ ngoài vào trong qua nhân bèo sẫm rồi tìm nhân cầu nhạt trên cùng lát. CT não (W/L 80/40 HU): đối chiếu hai bên và các khoang dịch ở cùng mức. So với nhân bèo sẫm, cầu nhạt thường tối hơn trên T2 và tương đối sáng trên T1. Cấp máu: Nhóm hạch nền nhận máu chủ yếu từ các nhánh đậu vân của động mạch não giữa. Đây không phải bản đồ tưới máu riêng từng nhân. Đường dẫn truyền: Phần trong cầu nhạt có đường chiếu ức chế đến đồi thị. Tín hiệu T2 thấp hơn nhân bèo sẫm không tự nó xác định tổn thương. T1/T2 chỉ để tham khảo, không phải hai chuỗi của ca này. Viền do SynthSeg tạo trên chính MRI này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Trace from lateral to medial through the putamen to find the globus pallidus on the same slice. Brain CT (W/L 80/40 HU): compare both sides and the CSF spaces at the same level. Compared with putamen, the pallidum is typically darker on T2 and relatively bright on T1. Supply: The basal ganglia are mainly supplied by lenticulostriate branches of the middle cerebral artery. This is not a vascular map of each nucleus. Pathways: The internal pallidum sends inhibitory projections to the thalamus. Lower T2 signal than putamen alone does not define a lesion. T1/T2 are references, not two sequences of this case. SynthSeg generated this contour on this very MRI. It is not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "hue",
+      "ta2",
+      "deep",
+      "hn-basal",
+      "hn-ct",
+      "wl-other",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-mri"
+    ],
+    "labelId": 7,
+    "hierarchy": {
+      "system": "brain",
+      "organ": {
+        "id": "brain",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Nhân cầu nhạt phải",
+        "en": "Right globus pallidus"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "AnatoSlice s0491 · SynthSeg 1.0 · CPU · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "mask": [
+        "SynthSeg1:52"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice cranial-mr",
+      "weightsLicense": "Apache-2.0"
+    },
+    "referenceIds": [
+      "hue",
+      "ta2",
+      "deep",
+      "hn-basal",
+      "hn-ct",
+      "wl-other",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-mri"
+    ]
+  },
+  {
+    "id": 8,
+    "dataset": "cranial-mr",
+    "vi": "Nhân cầu nhạt trái",
+    "en": "Left globus pallidus",
+    "latin": "Globus pallidus sinister",
+    "ta": 5569,
+    "part": 5,
+    "group": "brain",
+    "color": "#ddaf8f",
+    "description": {
+      "vi": "Nằm giữa nhân bèo sẫm ở ngoài và trụ sau bao trong ở trong.",
+      "en": "It lies between the putamen laterally and the posterior limb of the internal capsule medially."
+    },
+    "clinical": {
+      "vi": "Đi từ ngoài vào trong qua nhân bèo sẫm rồi tìm nhân cầu nhạt trên cùng lát. CT não (W/L 80/40 HU): đối chiếu hai bên và các khoang dịch ở cùng mức. So với nhân bèo sẫm, cầu nhạt thường tối hơn trên T2 và tương đối sáng trên T1. Cấp máu: Nhóm hạch nền nhận máu chủ yếu từ các nhánh đậu vân của động mạch não giữa. Đây không phải bản đồ tưới máu riêng từng nhân. Đường dẫn truyền: Phần trong cầu nhạt có đường chiếu ức chế đến đồi thị. Tín hiệu T2 thấp hơn nhân bèo sẫm không tự nó xác định tổn thương. T1/T2 chỉ để tham khảo, không phải hai chuỗi của ca này. Viền do SynthSeg tạo trên chính MRI này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Trace from lateral to medial through the putamen to find the globus pallidus on the same slice. Brain CT (W/L 80/40 HU): compare both sides and the CSF spaces at the same level. Compared with putamen, the pallidum is typically darker on T2 and relatively bright on T1. Supply: The basal ganglia are mainly supplied by lenticulostriate branches of the middle cerebral artery. This is not a vascular map of each nucleus. Pathways: The internal pallidum sends inhibitory projections to the thalamus. Lower T2 signal than putamen alone does not define a lesion. T1/T2 are references, not two sequences of this case. SynthSeg generated this contour on this very MRI. It is not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "hue",
+      "ta2",
+      "deep",
+      "hn-basal",
+      "hn-ct",
+      "wl-other",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-mri"
+    ],
+    "labelId": 8,
+    "hierarchy": {
+      "system": "brain",
+      "organ": {
+        "id": "brain",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Nhân cầu nhạt trái",
+        "en": "Left globus pallidus"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "AnatoSlice s0491 · SynthSeg 1.0 · CPU · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "mask": [
+        "SynthSeg1:13"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice cranial-mr",
+      "weightsLicense": "Apache-2.0"
+    },
+    "referenceIds": [
+      "hue",
+      "ta2",
+      "deep",
+      "hn-basal",
+      "hn-ct",
+      "wl-other",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-mri"
+    ]
+  },
+  {
+    "id": 9,
+    "dataset": "cranial-mr",
+    "vi": "Hải mã phải",
+    "en": "Right hippocampus",
+    "latin": "Hippocampus dexter",
+    "ta": 5518,
+    "part": 5,
+    "group": "brain",
+    "color": "#d0929c",
+    "description": {
+      "vi": "Hải mã nằm ở mặt trong thùy thái dương và tạo một phần sàn sừng thái dương não thất bên.",
+      "en": "The hippocampus lies in the medial temporal lobe and forms part of the floor of the temporal horn."
+    },
+    "clinical": {
+      "vi": "Trên mặt trán, theo hải mã ra sau từ vị trí ngay dưới và sau thể hạnh nhân. Ranh giới với mô kế cận không rõ trên mọi lát. Không đọc viền như phân khu vi thể. Đối chiếu lý thuyết: chất xám thường tối hơn chất trắng trên T1, sáng hơn trên T2. CT não: W/L 80/40 HU. Viền do SynthSeg tạo trên chính MRI này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "On coronal images, follow the hippocampus posteriorly from just below and behind the amygdala. The boundary is not distinct on every slice. This is not a map of microscopic subdivisions. Reference only: gray matter is generally darker than white matter on T1 and brighter on T2. Brain CT: W/L 80/40 HU. SynthSeg generated this contour on this very MRI. It is not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "temporal",
+      "ta2",
+      "hippocampus-vi",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "hn-mri"
+    ],
+    "labelId": 9,
+    "hierarchy": {
+      "system": "brain",
+      "organ": {
+        "id": "brain",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Hải mã phải",
+        "en": "Right hippocampus"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "AnatoSlice s0491 · SynthSeg 1.0 · CPU · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "mask": [
+        "SynthSeg1:53"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice cranial-mr",
+      "weightsLicense": "Apache-2.0"
+    },
+    "referenceIds": [
+      "temporal",
+      "ta2",
+      "hippocampus-vi",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "hn-mri"
+    ]
+  },
+  {
+    "id": 10,
+    "dataset": "cranial-mr",
+    "vi": "Hải mã trái",
+    "en": "Left hippocampus",
+    "latin": "Hippocampus sinister",
+    "ta": 5518,
+    "part": 5,
+    "group": "brain",
+    "color": "#d0929c",
+    "description": {
+      "vi": "Hải mã nằm ở mặt trong thùy thái dương và tạo một phần sàn sừng thái dương não thất bên.",
+      "en": "The hippocampus lies in the medial temporal lobe and forms part of the floor of the temporal horn."
+    },
+    "clinical": {
+      "vi": "Trên mặt trán, theo hải mã ra sau từ vị trí ngay dưới và sau thể hạnh nhân. Ranh giới với mô kế cận không rõ trên mọi lát. Không đọc viền như phân khu vi thể. Đối chiếu lý thuyết: chất xám thường tối hơn chất trắng trên T1, sáng hơn trên T2. CT não: W/L 80/40 HU. Viền do SynthSeg tạo trên chính MRI này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "On coronal images, follow the hippocampus posteriorly from just below and behind the amygdala. The boundary is not distinct on every slice. This is not a map of microscopic subdivisions. Reference only: gray matter is generally darker than white matter on T1 and brighter on T2. Brain CT: W/L 80/40 HU. SynthSeg generated this contour on this very MRI. It is not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "temporal",
+      "ta2",
+      "hippocampus-vi",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "hn-mri"
+    ],
+    "labelId": 10,
+    "hierarchy": {
+      "system": "brain",
+      "organ": {
+        "id": "brain",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Hải mã trái",
+        "en": "Left hippocampus"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "AnatoSlice s0491 · SynthSeg 1.0 · CPU · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "mask": [
+        "SynthSeg1:17"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice cranial-mr",
+      "weightsLicense": "Apache-2.0"
+    },
+    "referenceIds": [
+      "temporal",
+      "ta2",
+      "hippocampus-vi",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "hn-mri"
+    ]
+  },
+  {
+    "id": 11,
+    "dataset": "cranial-mr",
+    "vi": "Thể hạnh nhân phải",
+    "en": "Right amygdala",
+    "latin": "Corpus amygdaloideum dextrum",
+    "ta": 5549,
+    "part": 5,
+    "group": "brain",
+    "color": "#b57487",
+    "description": {
+      "vi": "Thể hạnh nhân nằm ở phía trước và trên đầu hải mã.",
+      "en": "The amygdala lies anterior and superior to the hippocampal head."
+    },
+    "clinical": {
+      "vi": "Cuộn từ trước ra sau trên mặt trán để so vị trí với đầu hải mã. Ranh giới với mô kế cận không rõ trên mọi lát. Không đọc viền như phân khu vi thể. Đối chiếu lý thuyết: chất xám thường tối hơn chất trắng trên T1, sáng hơn trên T2. CT não: W/L 80/40 HU. Viền do SynthSeg tạo trên chính MRI này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Scroll from anterior to posterior on coronal images to compare it with the hippocampal head. The boundary is not distinct on every slice. This is not a map of microscopic subdivisions. Reference only: gray matter is generally darker than white matter on T1 and brighter on T2. Brain CT: W/L 80/40 HU. SynthSeg generated this contour on this very MRI. It is not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "temporal",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "hn-mri"
+    ],
+    "labelId": 11,
+    "hierarchy": {
+      "system": "brain",
+      "organ": {
+        "id": "brain",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Thể hạnh nhân phải",
+        "en": "Right amygdala"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "AnatoSlice s0491 · SynthSeg 1.0 · CPU · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "mask": [
+        "SynthSeg1:54"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice cranial-mr",
+      "weightsLicense": "Apache-2.0"
+    },
+    "referenceIds": [
+      "yhn",
+      "ta2",
+      "temporal",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "hn-mri"
+    ],
+    "page": 240
+  },
+  {
+    "id": 12,
+    "dataset": "cranial-mr",
+    "vi": "Thể hạnh nhân trái",
+    "en": "Left amygdala",
+    "latin": "Corpus amygdaloideum sinistrum",
+    "ta": 5549,
+    "part": 5,
+    "group": "brain",
+    "color": "#b57487",
+    "description": {
+      "vi": "Thể hạnh nhân nằm ở phía trước và trên đầu hải mã.",
+      "en": "The amygdala lies anterior and superior to the hippocampal head."
+    },
+    "clinical": {
+      "vi": "Cuộn từ trước ra sau trên mặt trán để so vị trí với đầu hải mã. Ranh giới với mô kế cận không rõ trên mọi lát. Không đọc viền như phân khu vi thể. Đối chiếu lý thuyết: chất xám thường tối hơn chất trắng trên T1, sáng hơn trên T2. CT não: W/L 80/40 HU. Viền do SynthSeg tạo trên chính MRI này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Scroll from anterior to posterior on coronal images to compare it with the hippocampal head. The boundary is not distinct on every slice. This is not a map of microscopic subdivisions. Reference only: gray matter is generally darker than white matter on T1 and brighter on T2. Brain CT: W/L 80/40 HU. SynthSeg generated this contour on this very MRI. It is not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "temporal",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "hn-mri"
+    ],
+    "labelId": 12,
+    "hierarchy": {
+      "system": "brain",
+      "organ": {
+        "id": "brain",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Thể hạnh nhân trái",
+        "en": "Left amygdala"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "AnatoSlice s0491 · SynthSeg 1.0 · CPU · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "mask": [
+        "SynthSeg1:18"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice cranial-mr",
+      "weightsLicense": "Apache-2.0"
+    },
+    "referenceIds": [
+      "yhn",
+      "ta2",
+      "temporal",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "hn-mri"
+    ],
+    "page": 240
+  },
+  {
+    "id": 13,
+    "dataset": "cranial-mr",
+    "vi": "Não thất bên phải",
+    "en": "Right lateral ventricle",
+    "latin": "Ventriculus lateralis dexter",
+    "ta": 5639,
+    "part": 5,
+    "group": "brain",
+    "color": "#8da9be",
+    "description": {
+      "vi": "Mỗi bán cầu đại não có một não thất bên. Nhãn này gộp cả phần sừng dưới.",
+      "en": "There is one lateral ventricle in each cerebral hemisphere. This label includes its inferior horn."
+    },
+    "clinical": {
+      "vi": "So hai não thất bên qua nhiều lát. Hai mã nguồn cho thân và sừng dưới được gộp theo từng bên. Đối chiếu lý thuyết: dịch não tủy thường tối trên T1 và sáng trên T2. Trên CT não (W/L 80/40 HU), dịch giảm đậm độ so với nhu mô. Cấp máu: Đám rối mạch mạc: động mạch mạch mạc trước và sau. Theo từng sừng qua nhiều lát, không xem chúng là những não thất riêng. Ca này có một chuỗi GR+IR (TR 1800 ms, TE 2,43 ms). Không suy tên T1, T2 hay tình trạng dùng thuốc từ tín hiệu. Viền do SynthSeg tạo trên chính MRI này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Compare lateral ventricles over adjacent sections. The main and inferior horn codes are combined per side. Reference only: CSF is generally dark on T1 and bright on T2. On brain CT (W/L 80/40 HU), it is less dense than parenchyma. Supply: Choroid plexus: anterior and posterior choroidal arteries. Follow the horns over several sections rather than treating them as separate ventricles. One GR+IR series (TR 1800 ms, TE 2.43 ms). Do not infer T1 or T2 weighting or contrast administration from signal. SynthSeg generated this contour on this very MRI. It is not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "mr-signal",
+      "hn-ventricles",
+      "hn-ct",
+      "wl-other",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-mri"
+    ],
+    "labelId": 13,
+    "hierarchy": {
+      "system": "brain",
+      "organ": {
+        "id": "brain",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Não thất bên phải",
+        "en": "Right lateral ventricle"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "AnatoSlice s0491 · SynthSeg 1.0 · CPU · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "coverage": "grouped",
+      "mask": [
+        "SynthSeg1:43",
+        "SynthSeg1:44"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice cranial-mr",
+      "weightsLicense": "Apache-2.0"
+    },
+    "referenceIds": [
+      "yhn",
+      "ta2",
+      "mr-signal",
+      "hn-ventricles",
+      "hn-ct",
+      "wl-other",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-mri"
+    ],
+    "page": 239
+  },
+  {
+    "id": 14,
+    "dataset": "cranial-mr",
+    "vi": "Não thất bên trái",
+    "en": "Left lateral ventricle",
+    "latin": "Ventriculus lateralis sinister",
+    "ta": 5639,
+    "part": 5,
+    "group": "brain",
+    "color": "#8da9be",
+    "description": {
+      "vi": "Mỗi bán cầu đại não có một não thất bên. Nhãn này gộp cả phần sừng dưới.",
+      "en": "There is one lateral ventricle in each cerebral hemisphere. This label includes its inferior horn."
+    },
+    "clinical": {
+      "vi": "So hai não thất bên qua nhiều lát. Hai mã nguồn cho thân và sừng dưới được gộp theo từng bên. Đối chiếu lý thuyết: dịch não tủy thường tối trên T1 và sáng trên T2. Trên CT não (W/L 80/40 HU), dịch giảm đậm độ so với nhu mô. Cấp máu: Đám rối mạch mạc: động mạch mạch mạc trước và sau. Theo từng sừng qua nhiều lát, không xem chúng là những não thất riêng. Ca này có một chuỗi GR+IR (TR 1800 ms, TE 2,43 ms). Không suy tên T1, T2 hay tình trạng dùng thuốc từ tín hiệu. Viền do SynthSeg tạo trên chính MRI này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Compare lateral ventricles over adjacent sections. The main and inferior horn codes are combined per side. Reference only: CSF is generally dark on T1 and bright on T2. On brain CT (W/L 80/40 HU), it is less dense than parenchyma. Supply: Choroid plexus: anterior and posterior choroidal arteries. Follow the horns over several sections rather than treating them as separate ventricles. One GR+IR series (TR 1800 ms, TE 2.43 ms). Do not infer T1 or T2 weighting or contrast administration from signal. SynthSeg generated this contour on this very MRI. It is not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "mr-signal",
+      "hn-ventricles",
+      "hn-ct",
+      "wl-other",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-mri"
+    ],
+    "labelId": 14,
+    "hierarchy": {
+      "system": "brain",
+      "organ": {
+        "id": "brain",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Não thất bên trái",
+        "en": "Left lateral ventricle"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "AnatoSlice s0491 · SynthSeg 1.0 · CPU · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "coverage": "grouped",
+      "mask": [
+        "SynthSeg1:4",
+        "SynthSeg1:5"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice cranial-mr",
+      "weightsLicense": "Apache-2.0"
+    },
+    "referenceIds": [
+      "yhn",
+      "ta2",
+      "mr-signal",
+      "hn-ventricles",
+      "hn-ct",
+      "wl-other",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-mri"
+    ],
+    "page": 239
+  },
+  {
+    "id": 15,
+    "dataset": "cranial-mr",
+    "vi": "Não thất III",
+    "en": "Third ventricle",
+    "latin": "Ventriculus tertius",
+    "ta": 5769,
+    "part": 5,
+    "group": "brain",
+    "color": "#8da9be",
+    "description": {
+      "vi": "Khoang ở đường giữa, có một phần thành bên do đồi thị tạo nên.",
+      "en": "A midline cavity with part of its lateral wall formed by the thalamus."
+    },
+    "clinical": {
+      "vi": "Tìm khe dịch giữa hai đồi thị. Bề rộng viền nhỏ dễ thay đổi qua từng lát. Đối chiếu lý thuyết: dịch não tủy thường tối trên T1 và sáng trên T2. Trên CT não (W/L 80/40 HU), dịch giảm đậm độ so với nhu mô. Cấp máu: Đám rối mạch mạc: các động mạch mạch mạc sau. Lòng có thể chỉ là một khe mảnh. Kiểm tra lát kế cận trước khi xác định bờ. Ca này có một chuỗi GR+IR (TR 1800 ms, TE 2,43 ms). Không suy tên T1, T2 hay tình trạng dùng thuốc từ tín hiệu. Viền do SynthSeg tạo trên chính MRI này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Look for the CSF slit between the thalami. Thin contours may change across sections. Reference only: CSF is generally dark on T1 and bright on T2. On brain CT (W/L 80/40 HU), it is less dense than parenchyma. Supply: Choroid plexus: posterior choroidal arteries. Its lumen can be a narrow slit. Check adjacent sections before tracing it. One GR+IR series (TR 1800 ms, TE 2.43 ms). Do not infer T1 or T2 weighting or contrast administration from signal. SynthSeg generated this contour on this very MRI. It is not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "mr-signal",
+      "hn-ventricles",
+      "hn-ct",
+      "wl-other",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-mri"
+    ],
+    "labelId": 15,
+    "hierarchy": {
+      "system": "brain",
+      "organ": {
+        "id": "brain",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Não thất III",
+        "en": "Third ventricle"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "AnatoSlice s0491 · SynthSeg 1.0 · CPU · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "mask": [
+        "SynthSeg1:14"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice cranial-mr",
+      "weightsLicense": "Apache-2.0"
+    },
+    "referenceIds": [
+      "yhn",
+      "ta2",
+      "mr-signal",
+      "hn-ventricles",
+      "hn-ct",
+      "wl-other",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-mri"
+    ],
+    "page": 235
+  },
+  {
+    "id": 16,
+    "dataset": "cranial-mr",
+    "vi": "Não thất IV",
+    "en": "Fourth ventricle",
+    "latin": "Ventriculus quartus",
+    "ta": 5966,
+    "part": 5,
+    "group": "brain",
+    "color": "#8da9be",
+    "description": {
+      "vi": "Tiểu não, cầu não và hành não bao quanh não thất IV.",
+      "en": "The cerebellum, pons and medulla surround the fourth ventricle."
+    },
+    "clinical": {
+      "vi": "Tìm khoang dịch sau cầu não và trước tiểu não trên lát dọc giữa. Đừng nhầm viền dịch với đường đi của dây VI–VIII. Đối chiếu lý thuyết: dịch não tủy thường tối trên T1 và sáng trên T2. Trên CT não (W/L 80/40 HU), dịch giảm đậm độ so với nhu mô. Cấp máu: Đám rối mạch mạc: động mạch tiểu não trước dưới và sau dưới. Xem thêm mặt dọc để không lẫn khoang dịch với mô tiểu não phía sau. Ca này có một chuỗi GR+IR (TR 1800 ms, TE 2,43 ms). Không suy tên T1, T2 hay tình trạng dùng thuốc từ tín hiệu. Viền do SynthSeg tạo trên chính MRI này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Find CSF behind the pons and anterior to the cerebellum on the midsagittal view. This is not a contour of nerves VI–VIII. Reference only: CSF is generally dark on T1 and bright on T2. On brain CT (W/L 80/40 HU), it is less dense than parenchyma. Supply: Choroid plexus: anterior and posterior inferior cerebellar arteries. Check sagittally to separate CSF from the adjacent cerebellum. One GR+IR series (TR 1800 ms, TE 2.43 ms). Do not infer T1 or T2 weighting or contrast administration from signal. SynthSeg generated this contour on this very MRI. It is not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "mr-signal",
+      "hn-ventricles",
+      "hn-ct",
+      "wl-other",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-cn",
+      "hn-mri"
+    ],
+    "labelId": 16,
+    "hierarchy": {
+      "system": "brain",
+      "organ": {
+        "id": "brain",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Não thất IV",
+        "en": "Fourth ventricle"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "AnatoSlice s0491 · SynthSeg 1.0 · CPU · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "mask": [
+        "SynthSeg1:15"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice cranial-mr",
+      "weightsLicense": "Apache-2.0"
+    },
+    "referenceIds": [
+      "yhn",
+      "ta2",
+      "mr-signal",
+      "hn-ventricles",
+      "hn-ct",
+      "wl-other",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-cn",
+      "hn-mri"
+    ],
+    "page": 240
+  },
+  {
+    "id": 17,
+    "dataset": "cranial-mr",
+    "vi": "Thân não",
+    "en": "Brainstem",
+    "latin": "Truncus encephali",
+    "ta": 5856,
+    "part": 5,
+    "group": "brain",
+    "color": "#d1a689",
+    "description": {
+      "vi": "Thân não gồm trung não, cầu não và hành não. Hành não liên tiếp với tủy sống.",
+      "en": "The midbrain, pons and medulla form the brainstem. The medulla continues as the spinal cord."
+    },
+    "clinical": {
+      "vi": "CT não (W/L 80/40 HU): đối chiếu hai bên và các khoang dịch ở cùng mức. Ở mặt dọc, so bờ sau cầu não với dịch não thất IV tối trên T1, sáng trên T2. Cấp máu: Cầu não nhận phần lớn máu từ các nhánh động mạch nền. Hành não còn nhận các nhánh đốt sống. Đường dẫn truyền: Bó vỏ tủy là một đường vận động đi qua thân não. Nhãn gộp không xác định riêng nhân hay đường đi của các dây thần kinh sọ. Ca này có một chuỗi GR+IR (TR 1800 ms, TE 2,43 ms). Không suy tên T1, T2 hay tình trạng dùng thuốc từ tín hiệu. Vào Đọc phim để học dây I–XII. Các dây, mạch máu và xoang-mũi trên MRI này chưa có nhãn. Không suy vị trí dây sọ, tuyến yên, ống tai trong hoặc phức hợp lỗ thông xoang từ viền này. Viền do SynthSeg tạo trên chính MRI này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Brain CT (W/L 80/40 HU): compare both sides and the CSF spaces at the same level. On sagittal views compare the posterior pons with fourth ventricular CSF, dark on T1 and bright on T2. Supply: The basilar artery supplies most of the pons. Vertebral branches also supply the medulla. Pathways: The corticospinal tract is a motor pathway through the brainstem. The grouped mask does not resolve cranial nerve nuclei or individual nerves. One GR+IR series (TR 1800 ms, TE 2.43 ms). Do not infer T1 or T2 weighting or contrast administration from signal. Open Checklist for cranial nerves I–XII. These nerves, vessels and sinonasal structures are unlabelled on this MRI. Do not infer cranial nerves, pituitary, internal acoustic canals or the ostiomeatal complex from this contour. SynthSeg generated this contour on this very MRI. It is not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "deep",
+      "hn-stem",
+      "hn-ct",
+      "wl-other",
+      "mr-signal",
+      "hn-ventricles",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-cn",
+      "hnx-cn-mr",
+      "hnx-cn-book",
+      "hn-mri"
+    ],
+    "labelId": 17,
+    "hierarchy": {
+      "system": "brain",
+      "organ": {
+        "id": "brain",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Thân não",
+        "en": "Brainstem"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "AnatoSlice s0491 · SynthSeg 1.0 · CPU · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "coverage": "grouped",
+      "mask": [
+        "SynthSeg1:16"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice cranial-mr",
+      "weightsLicense": "Apache-2.0"
+    },
+    "referenceIds": [
+      "yhn",
+      "ta2",
+      "deep",
+      "hn-stem",
+      "hn-ct",
+      "wl-other",
+      "mr-signal",
+      "hn-ventricles",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-cn",
+      "hnx-cn-mr",
+      "hnx-cn-book",
+      "hn-mri"
+    ],
+    "page": 232
+  },
+  {
+    "id": 18,
+    "dataset": "cranial-mr",
+    "vi": "Vỏ tiểu não",
+    "en": "Cerebellar cortex",
+    "latin": "Cortex cerebelli",
+    "ta": 5834,
+    "part": 5,
+    "group": "brain",
+    "color": "#bd8e81",
+    "description": {
+      "vi": "Dải chất xám gấp nếp bọc ngoài các nhánh chất trắng của tiểu não. Hai bên dùng chung một nhãn.",
+      "en": "A folded mantle of gray matter around branching cerebellar white matter. One mask covers both sides."
+    },
+    "clinical": {
+      "vi": "So trên lát dọc và ngang. Không suy ranh giới các nhân sâu hoặc từng lá từ mặt nạ vỏ. Đối chiếu lý thuyết: chất xám thường tối hơn chất trắng trên T1, sáng hơn trên T2. CT não: W/L 80/40 HU. Cấp máu: Ba nguồn chính: động mạch tiểu não trên, trước dưới và sau dưới. Đường dẫn truyền: Sợi rêu và sợi leo là hai đường vào chính của vỏ tiểu não. Viền do SynthSeg tạo trên chính MRI này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Compare sagittal and axial slices. Do not infer individual folia or deep nuclei from this cortical mask. Reference only: gray matter is generally darker than white matter on T1 and brighter on T2. Brain CT: W/L 80/40 HU. Supply: Main supply: superior, anterior inferior and posterior inferior cerebellar arteries. Pathways: Mossy and climbing fibres are the main inputs to the cerebellar cortex. SynthSeg generated this contour on this very MRI. It is not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "hn-cerebellum",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "ta2",
+      "hn-mri"
+    ],
+    "labelId": 18,
+    "hierarchy": {
+      "system": "brain",
+      "organ": {
+        "id": "brain",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Vỏ tiểu não",
+        "en": "Cerebellar cortex"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "AnatoSlice s0491 · SynthSeg 1.0 · CPU · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "coverage": "grouped",
+      "mask": [
+        "SynthSeg1:8",
+        "SynthSeg1:47"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice cranial-mr",
+      "weightsLicense": "Apache-2.0"
+    },
+    "referenceIds": [
+      "hn-cerebellum",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "ta2",
+      "hn-mri"
+    ]
+  },
+  {
+    "id": 19,
+    "dataset": "cranial-mr",
+    "vi": "Chất trắng tiểu não",
+    "en": "Cerebellar white matter",
+    "latin": "Substantia alba cerebelli",
+    "ta": 5841,
+    "part": 5,
+    "group": "brain",
+    "color": "#e1c6ab",
+    "description": {
+      "vi": "Từ phần trung tâm, các lá chất trắng tỏa ra dưới lớp vỏ tiểu não.",
+      "en": "White matter branches from the central core beneath the cerebellar cortex."
+    },
+    "clinical": {
+      "vi": "Theo các nhánh chất trắng từ phần trung tâm. Mặt nạ không tách các nhân sâu, có thể dính một phần cuống tiểu não. Đối chiếu lý thuyết: chất xám thường tối hơn chất trắng trên T1, sáng hơn trên T2. CT não: W/L 80/40 HU. Cấp máu: Ba nguồn chính: động mạch tiểu não trên, trước dưới và sau dưới. Đường dẫn truyền: Sợi rêu và sợi leo là hai đường vào chính của vỏ tiểu não. Viền do SynthSeg tạo trên chính MRI này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Trace white matter branches from the core. The mask does not separate deep nuclei and may include parts of the peduncles. Reference only: gray matter is generally darker than white matter on T1 and brighter on T2. Brain CT: W/L 80/40 HU. Supply: Main supply: superior, anterior inferior and posterior inferior cerebellar arteries. Pathways: Mossy and climbing fibres are the main inputs to the cerebellar cortex. SynthSeg generated this contour on this very MRI. It is not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "yhn",
+      "ta2",
+      "mr-signal",
+      "hn-cerebellum",
+      "hn-ct",
+      "wl-other",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-mri"
+    ],
+    "labelId": 19,
+    "hierarchy": {
+      "system": "brain",
+      "organ": {
+        "id": "brain",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Chất trắng tiểu não",
+        "en": "Cerebellar white matter"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "AnatoSlice s0491 · SynthSeg 1.0 · CPU · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "coverage": "grouped",
+      "mask": [
+        "SynthSeg1:7",
+        "SynthSeg1:46"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice cranial-mr",
+      "weightsLicense": "Apache-2.0"
+    },
+    "referenceIds": [
+      "yhn",
+      "ta2",
+      "mr-signal",
+      "hn-cerebellum",
+      "hn-ct",
+      "wl-other",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-mri"
+    ],
+    "page": 241
+  },
+  {
+    "id": 20,
+    "dataset": "cranial-mr",
+    "vi": "Tủy cổ trên",
+    "en": "Upper cervical cord",
+    "latin": "Medulla spinalis",
+    "ta": 6049,
+    "part": 5,
+    "group": "neck",
+    "color": "#e4b96f",
+    "description": {
+      "vi": "Tủy sống nằm trong ống sống. Các màng tủy bao quanh tủy. Cấp máu: Một động mạch tủy trước và hai động mạch tủy sau chạy dọc tủy. Đường dẫn truyền: Các bó sợi đi lên và đi xuống trong chất trắng tủy sống.",
+      "en": "The spinal cord lies in the vertebral canal. The meninges surround the cord. Supply: One anterior and two posterior spinal arteries run longitudinally. Pathways: Ascending and descending tracts run in the white matter of the cord."
+    },
+    "clinical": {
+      "vi": "Ở mặt dọc, lần từ hành não xuống trong ống sống. Chỉ một phần tủy cổ nằm trong ảnh. Đừng suy từng rễ hoặc dây XI từ viền tủy. MRI T2 chuyên biệt giúp đối chiếu tủy với dịch não tủy sáng. Ca này có một chuỗi GR+IR (TR 1800 ms, TE 2,43 ms). Không suy tên T1, T2 hay tình trạng dùng thuốc từ tín hiệu. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "On sagittal images trace the cord down from the medulla. Only part of the cervical cord is included. Do not infer roots or CN XI. Dedicated T2 imaging helps compare the cord to bright CSF. One GR+IR series (TR 1800 ms, TE 2.43 ms). Do not infer T1 or T2 weighting or contrast administration from signal. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "hn-cord",
+      "ta2",
+      "hn-mri",
+      "wl-other",
+      "hn-spine-mr",
+      "hn-disc-mr",
+      "mr-signal",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-cn"
+    ],
+    "labelId": 20,
+    "hierarchy": {
+      "system": "neck",
+      "organ": {
+        "id": "neck",
+        "vi": "Mô mềm cổ trên",
+        "en": "Upper neck soft tissues"
+      },
+      "part": {
+        "vi": "Tủy cổ trên",
+        "en": "Upper cervical cord"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "TotalSegmentator MRI v3.0.0 · s0491",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "coverage": "partial",
+      "mask": [
+        "spinal_cord"
+      ]
+    },
+    "referenceIds": [
+      "hn-cord",
+      "ta2",
+      "hn-mri",
+      "wl-other",
+      "hn-spine-mr",
+      "hn-disc-mr",
+      "mr-signal",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-cn"
+    ]
+  },
+  {
+    "id": 21,
+    "dataset": "cranial-mr",
+    "vi": "Đĩa đệm cổ trong trường chụp",
+    "en": "Cervical disc in field of view",
+    "latin": "Discus intervertebralis",
+    "ta": 1684,
+    "part": 2,
+    "group": "neck",
+    "color": "#8cb8c2",
+    "description": {
+      "vi": "Đĩa đệm nằm giữa các thân đốt liền kề. Vòng sợi bao quanh nhân nhầy. Không có đĩa đệm giữa C1 và C2. Cấp máu: Trung tâm vô mạch nhận chất dinh dưỡng bằng khuếch tán. Thần kinh: Thần kinh xoang đốt sống chi phối phần sau đĩa.",
+      "en": "Discs lie between adjacent vertebral bodies. The annulus surrounds the nucleus pulposus. There is no intervertebral disc at C1–C2. Supply: The avascular centre receives nutrients by diffusion. Nerves: Sinuvertebral nerves supply the posterior disc."
+    },
+    "clinical": {
+      "vi": "Nhãn nằm gần mép dưới trường chụp, chỉ gồm phần đĩa phân biệt được. So mặt dọc và ngang, không tự gán tầng đốt. Tín hiệu đĩa trên T2 phụ thuộc độ ngậm nước. Ca này có một chuỗi GR+IR (TR 1800 ms, TE 2,43 ms). Không suy tên T1, T2 hay tình trạng dùng thuốc từ tín hiệu. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Near the lower image edge only part of a disc is segmented. Compare sagittal and axial views without assigning a vertebral level. Disc T2 signal depends on hydration. One GR+IR series (TR 1800 ms, TE 2.43 ms). Do not infer T1 or T2 weighting or contrast administration from signal. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "hn-disc",
+      "ta2",
+      "hn-mri",
+      "wl-other",
+      "hn-disc-mr",
+      "hn-marrow",
+      "hn-mrpaper",
+      "scipy",
+      "hn-spine-mr"
+    ],
+    "labelId": 21,
+    "hierarchy": {
+      "system": "neck",
+      "organ": {
+        "id": "neck",
+        "vi": "Mô mềm cổ trên",
+        "en": "Upper neck soft tissues"
+      },
+      "part": {
+        "vi": "Đĩa đệm cổ trong trường chụp",
+        "en": "Cervical disc in field of view"
+      }
+    },
+    "category": "msk",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "TotalSegmentator MRI v3.0.0 · s0491",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "coverage": "partial",
+      "mask": [
+        "intervertebral_discs"
+      ]
+    },
+    "referenceIds": [
+      "hn-disc",
+      "ta2",
+      "hn-mri",
+      "wl-other",
+      "hn-disc-mr",
+      "hn-marrow",
+      "hn-mrpaper",
+      "scipy",
+      "hn-spine-mr"
+    ]
+  },
+  {
+    "id": 22,
+    "dataset": "cranial-mr",
+    "vi": "Chất trắng đại não",
+    "en": "Cerebral white matter",
+    "latin": "Substantia alba telencephali",
+    "ta": 5573,
+    "part": 5,
+    "group": "brain",
+    "color": "#d8bc9a",
+    "description": {
+      "vi": "Chất trắng nằm dưới vỏ bán cầu, chứa các sợi trục kết nối nhiều vùng. Nhãn gộp hai bên.",
+      "en": "White matter lies beneath the hemispheric cortex and carries axons connecting different regions. Both sides are grouped."
+    },
+    "clinical": {
+      "vi": "So dải chất trắng với vỏ và não thất bên. Viền không mô tả riêng từng bó sợi. Đối chiếu lý thuyết: chất xám thường tối hơn chất trắng trên T1, sáng hơn trên T2. CT não: W/L 80/40 HU. Các động mạch não trước, giữa và sau lần lượt cấp máu chủ yếu cho mặt trước trong, mặt ngoài và mặt sau dưới của bán cầu. Đây không phải bản đồ tưới máu. Viền do SynthSeg tạo trên chính MRI này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Compare white matter with the cortical ribbon and lateral ventricles. No individual tracts are mapped. Reference only: gray matter is generally darker than white matter on T1 and brighter on T2. Brain CT: W/L 80/40 HU. Anterior, middle and posterior cerebral arteries mainly supply the anteromedial, lateral and posteroinferior hemisphere, respectively. This is not a perfusion map. SynthSeg generated this contour on this very MRI. It is not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "hn-cortex",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "ta2",
+      "hn-mri"
+    ],
+    "labelId": 22,
+    "hierarchy": {
+      "system": "brain",
+      "organ": {
+        "id": "brain",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Chất trắng đại não",
+        "en": "Cerebral white matter"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "AnatoSlice s0491 · SynthSeg 1.0 · CPU · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "coverage": "grouped",
+      "mask": [
+        "SynthSeg1:2",
+        "SynthSeg1:41"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice cranial-mr",
+      "weightsLicense": "Apache-2.0"
+    },
+    "referenceIds": [
+      "hn-cortex",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "ta2",
+      "hn-mri"
+    ]
+  },
+  {
+    "id": 23,
+    "dataset": "cranial-mr",
+    "vi": "Vỏ thùy trán phải",
+    "en": "Right frontal cortex",
+    "latin": "Lobus frontalis dexter (cortex)",
+    "ta": 5445,
+    "part": 5,
+    "group": "brain",
+    "color": "#c28a76",
+    "description": {
+      "vi": "Phía trước rãnh trung tâm và phía trên rãnh bên. Hồi trước trung tâm chứa vỏ vận động nguyên phát. Các động mạch não trước, giữa và sau lần lượt cấp máu chủ yếu cho mặt trước trong, mặt ngoài và mặt sau dưới của bán cầu. Đây không phải bản đồ tưới máu.",
+      "en": "Anterior to the central sulcus and above the lateral sulcus. The precentral gyrus contains primary motor cortex. Anterior, middle and posterior cerebral arteries mainly supply the anteromedial, lateral and posteroinferior hemisphere, respectively. This is not a perfusion map."
+    },
+    "clinical": {
+      "vi": "Theo rãnh trung tâm từ phía trên rồi nhìn dải vỏ ở phía trước rãnh. Chỉ tô dải vỏ phân đoạn được, không tô toàn bộ thùy hay chất trắng bên dưới. Đường phân vùng tự động có thể cắt qua rãnh. Đối chiếu lý thuyết: chất xám thường tối hơn chất trắng trên T1, sáng hơn trên T2. CT não: W/L 80/40 HU. Viền do SynthSeg tạo trên chính MRI này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Trace the central sulcus from above and inspect the cortex anterior to it. Only the segmented cortical ribbon is marked, not a whole lobe or the underlying white matter. Automatic partitions can cross sulci. Reference only: gray matter is generally darker than white matter on T1 and brighter on T2. Brain CT: W/L 80/40 HU. SynthSeg generated this contour on this very MRI. It is not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "hn-cortex",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ],
+    "labelId": 23,
+    "hierarchy": {
+      "system": "brain",
+      "organ": {
+        "id": "brain",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Vỏ thùy trán phải",
+        "en": "Right frontal cortex"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "AnatoSlice s0491 · SynthSeg 1.0 + 2.0 S3 (ONNX) · CPU · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "coverage": "grouped",
+      "mask": [
+        "SynthSeg2:S3:2003",
+        "SynthSeg2:S3:2012",
+        "SynthSeg2:S3:2014",
+        "SynthSeg2:S3:2017",
+        "SynthSeg2:S3:2018",
+        "SynthSeg2:S3:2019",
+        "SynthSeg2:S3:2020",
+        "SynthSeg2:S3:2024",
+        "SynthSeg2:S3:2027",
+        "SynthSeg2:S3:2028",
+        "SynthSeg2:S3:2032"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice cranial-mr",
+      "weightsLicense": "Apache-2.0",
+      "parcellation": "SynthSeg 2.0 S3",
+      "scope": "cortical ribbon only"
+    },
+    "referenceIds": [
+      "hn-cortex",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ]
+  },
+  {
+    "id": 24,
+    "dataset": "cranial-mr",
+    "vi": "Vỏ thùy trán trái",
+    "en": "Left frontal cortex",
+    "latin": "Lobus frontalis sinister (cortex)",
+    "ta": 5445,
+    "part": 5,
+    "group": "brain",
+    "color": "#c28a76",
+    "description": {
+      "vi": "Phía trước rãnh trung tâm và phía trên rãnh bên. Hồi trước trung tâm chứa vỏ vận động nguyên phát. Các động mạch não trước, giữa và sau lần lượt cấp máu chủ yếu cho mặt trước trong, mặt ngoài và mặt sau dưới của bán cầu. Đây không phải bản đồ tưới máu.",
+      "en": "Anterior to the central sulcus and above the lateral sulcus. The precentral gyrus contains primary motor cortex. Anterior, middle and posterior cerebral arteries mainly supply the anteromedial, lateral and posteroinferior hemisphere, respectively. This is not a perfusion map."
+    },
+    "clinical": {
+      "vi": "Theo rãnh trung tâm từ phía trên rồi nhìn dải vỏ ở phía trước rãnh. Chỉ tô dải vỏ phân đoạn được, không tô toàn bộ thùy hay chất trắng bên dưới. Đường phân vùng tự động có thể cắt qua rãnh. Đối chiếu lý thuyết: chất xám thường tối hơn chất trắng trên T1, sáng hơn trên T2. CT não: W/L 80/40 HU. Viền do SynthSeg tạo trên chính MRI này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Trace the central sulcus from above and inspect the cortex anterior to it. Only the segmented cortical ribbon is marked, not a whole lobe or the underlying white matter. Automatic partitions can cross sulci. Reference only: gray matter is generally darker than white matter on T1 and brighter on T2. Brain CT: W/L 80/40 HU. SynthSeg generated this contour on this very MRI. It is not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "hn-cortex",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ],
+    "labelId": 24,
+    "hierarchy": {
+      "system": "brain",
+      "organ": {
+        "id": "brain",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Vỏ thùy trán trái",
+        "en": "Left frontal cortex"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "AnatoSlice s0491 · SynthSeg 1.0 + 2.0 S3 (ONNX) · CPU · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "coverage": "grouped",
+      "mask": [
+        "SynthSeg2:S3:1003",
+        "SynthSeg2:S3:1012",
+        "SynthSeg2:S3:1014",
+        "SynthSeg2:S3:1017",
+        "SynthSeg2:S3:1018",
+        "SynthSeg2:S3:1019",
+        "SynthSeg2:S3:1020",
+        "SynthSeg2:S3:1024",
+        "SynthSeg2:S3:1027",
+        "SynthSeg2:S3:1028",
+        "SynthSeg2:S3:1032"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice cranial-mr",
+      "weightsLicense": "Apache-2.0",
+      "parcellation": "SynthSeg 2.0 S3",
+      "scope": "cortical ribbon only"
+    },
+    "referenceIds": [
+      "hn-cortex",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ]
+  },
+  {
+    "id": 25,
+    "dataset": "cranial-mr",
+    "vi": "Vỏ thùy đỉnh phải",
+    "en": "Right parietal cortex",
+    "latin": "Lobus parietalis dexter (cortex)",
+    "ta": 5467,
+    "part": 5,
+    "group": "brain",
+    "color": "#c2a362",
+    "description": {
+      "vi": "Nằm sau rãnh trung tâm, trước rãnh đỉnh chẩm. Hồi sau trung tâm chứa vỏ cảm giác thân thể nguyên phát. Các động mạch não trước, giữa và sau lần lượt cấp máu chủ yếu cho mặt trước trong, mặt ngoài và mặt sau dưới của bán cầu. Đây không phải bản đồ tưới máu.",
+      "en": "Behind the central sulcus and in front of the parieto-occipital sulcus. The postcentral gyrus contains primary somatosensory cortex. Anterior, middle and posterior cerebral arteries mainly supply the anteromedial, lateral and posteroinferior hemisphere, respectively. This is not a perfusion map."
+    },
+    "clinical": {
+      "vi": "So dải vỏ sau rãnh trung tâm với thùy trán phía trước. Chỉ tô dải vỏ phân đoạn được, không tô toàn bộ thùy hay chất trắng bên dưới. Đường phân vùng tự động có thể cắt qua rãnh. Đối chiếu lý thuyết: chất xám thường tối hơn chất trắng trên T1, sáng hơn trên T2. CT não: W/L 80/40 HU. Viền do SynthSeg tạo trên chính MRI này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Compare the ribbon behind the central sulcus with the frontal lobe in front. Only the segmented cortical ribbon is marked, not a whole lobe or the underlying white matter. Automatic partitions can cross sulci. Reference only: gray matter is generally darker than white matter on T1 and brighter on T2. Brain CT: W/L 80/40 HU. SynthSeg generated this contour on this very MRI. It is not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "hn-cortex",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ],
+    "labelId": 25,
+    "hierarchy": {
+      "system": "brain",
+      "organ": {
+        "id": "brain",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Vỏ thùy đỉnh phải",
+        "en": "Right parietal cortex"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "AnatoSlice s0491 · SynthSeg 1.0 + 2.0 S3 (ONNX) · CPU · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "coverage": "grouped",
+      "mask": [
+        "SynthSeg2:S3:2008",
+        "SynthSeg2:S3:2022",
+        "SynthSeg2:S3:2025",
+        "SynthSeg2:S3:2029",
+        "SynthSeg2:S3:2031"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice cranial-mr",
+      "weightsLicense": "Apache-2.0",
+      "parcellation": "SynthSeg 2.0 S3",
+      "scope": "cortical ribbon only"
+    },
+    "referenceIds": [
+      "hn-cortex",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ]
+  },
+  {
+    "id": 26,
+    "dataset": "cranial-mr",
+    "vi": "Vỏ thùy đỉnh trái",
+    "en": "Left parietal cortex",
+    "latin": "Lobus parietalis sinister (cortex)",
+    "ta": 5467,
+    "part": 5,
+    "group": "brain",
+    "color": "#c2a362",
+    "description": {
+      "vi": "Nằm sau rãnh trung tâm, trước rãnh đỉnh chẩm. Hồi sau trung tâm chứa vỏ cảm giác thân thể nguyên phát. Các động mạch não trước, giữa và sau lần lượt cấp máu chủ yếu cho mặt trước trong, mặt ngoài và mặt sau dưới của bán cầu. Đây không phải bản đồ tưới máu.",
+      "en": "Behind the central sulcus and in front of the parieto-occipital sulcus. The postcentral gyrus contains primary somatosensory cortex. Anterior, middle and posterior cerebral arteries mainly supply the anteromedial, lateral and posteroinferior hemisphere, respectively. This is not a perfusion map."
+    },
+    "clinical": {
+      "vi": "So dải vỏ sau rãnh trung tâm với thùy trán phía trước. Chỉ tô dải vỏ phân đoạn được, không tô toàn bộ thùy hay chất trắng bên dưới. Đường phân vùng tự động có thể cắt qua rãnh. Đối chiếu lý thuyết: chất xám thường tối hơn chất trắng trên T1, sáng hơn trên T2. CT não: W/L 80/40 HU. Viền do SynthSeg tạo trên chính MRI này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Compare the ribbon behind the central sulcus with the frontal lobe in front. Only the segmented cortical ribbon is marked, not a whole lobe or the underlying white matter. Automatic partitions can cross sulci. Reference only: gray matter is generally darker than white matter on T1 and brighter on T2. Brain CT: W/L 80/40 HU. SynthSeg generated this contour on this very MRI. It is not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "hn-cortex",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ],
+    "labelId": 26,
+    "hierarchy": {
+      "system": "brain",
+      "organ": {
+        "id": "brain",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Vỏ thùy đỉnh trái",
+        "en": "Left parietal cortex"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "AnatoSlice s0491 · SynthSeg 1.0 + 2.0 S3 (ONNX) · CPU · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "coverage": "grouped",
+      "mask": [
+        "SynthSeg2:S3:1008",
+        "SynthSeg2:S3:1022",
+        "SynthSeg2:S3:1025",
+        "SynthSeg2:S3:1029",
+        "SynthSeg2:S3:1031"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice cranial-mr",
+      "weightsLicense": "Apache-2.0",
+      "parcellation": "SynthSeg 2.0 S3",
+      "scope": "cortical ribbon only"
+    },
+    "referenceIds": [
+      "hn-cortex",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ]
+  },
+  {
+    "id": 27,
+    "dataset": "cranial-mr",
+    "vi": "Vỏ thùy thái dương phải",
+    "en": "Right temporal cortex",
+    "latin": "Lobus temporalis dexter (cortex)",
+    "ta": 5488,
+    "part": 5,
+    "group": "brain",
+    "color": "#a881a8",
+    "description": {
+      "vi": "Dưới rãnh bên, tiếp giáp các thùy trán và đỉnh qua rãnh này. Hồi thái dương trên liên quan thính giác. Các động mạch não trước, giữa và sau lần lượt cấp máu chủ yếu cho mặt trước trong, mặt ngoài và mặt sau dưới của bán cầu. Đây không phải bản đồ tưới máu.",
+      "en": "Below the lateral sulcus, which separates this lobe from the frontal and parietal lobes. The superior temporal gyrus is involved in hearing. Anterior, middle and posterior cerebral arteries mainly supply the anteromedial, lateral and posteroinferior hemisphere, respectively. This is not a perfusion map."
+    },
+    "clinical": {
+      "vi": "Dùng mặt trán để tách phần vỏ ở ngoài khỏi hải mã ở trong. Chỉ tô dải vỏ phân đoạn được, không tô toàn bộ thùy hay chất trắng bên dưới. Đường phân vùng tự động có thể cắt qua rãnh. Đối chiếu lý thuyết: chất xám thường tối hơn chất trắng trên T1, sáng hơn trên T2. CT não: W/L 80/40 HU. Viền do SynthSeg tạo trên chính MRI này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "On coronal images separate the lateral cortex from the medial hippocampus. Only the segmented cortical ribbon is marked, not a whole lobe or the underlying white matter. Automatic partitions can cross sulci. Reference only: gray matter is generally darker than white matter on T1 and brighter on T2. Brain CT: W/L 80/40 HU. SynthSeg generated this contour on this very MRI. It is not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "hn-cortex",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ],
+    "labelId": 27,
+    "hierarchy": {
+      "system": "brain",
+      "organ": {
+        "id": "brain",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Vỏ thùy thái dương phải",
+        "en": "Right temporal cortex"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "AnatoSlice s0491 · SynthSeg 1.0 + 2.0 S3 (ONNX) · CPU · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "coverage": "grouped",
+      "mask": [
+        "SynthSeg2:S3:2001",
+        "SynthSeg2:S3:2006",
+        "SynthSeg2:S3:2007",
+        "SynthSeg2:S3:2009",
+        "SynthSeg2:S3:2015",
+        "SynthSeg2:S3:2016",
+        "SynthSeg2:S3:2030",
+        "SynthSeg2:S3:2033",
+        "SynthSeg2:S3:2034"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice cranial-mr",
+      "weightsLicense": "Apache-2.0",
+      "parcellation": "SynthSeg 2.0 S3",
+      "scope": "cortical ribbon only"
+    },
+    "referenceIds": [
+      "hn-cortex",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ]
+  },
+  {
+    "id": 28,
+    "dataset": "cranial-mr",
+    "vi": "Vỏ thùy thái dương trái",
+    "en": "Left temporal cortex",
+    "latin": "Lobus temporalis sinister (cortex)",
+    "ta": 5488,
+    "part": 5,
+    "group": "brain",
+    "color": "#a881a8",
+    "description": {
+      "vi": "Dưới rãnh bên, tiếp giáp các thùy trán và đỉnh qua rãnh này. Hồi thái dương trên liên quan thính giác. Các động mạch não trước, giữa và sau lần lượt cấp máu chủ yếu cho mặt trước trong, mặt ngoài và mặt sau dưới của bán cầu. Đây không phải bản đồ tưới máu.",
+      "en": "Below the lateral sulcus, which separates this lobe from the frontal and parietal lobes. The superior temporal gyrus is involved in hearing. Anterior, middle and posterior cerebral arteries mainly supply the anteromedial, lateral and posteroinferior hemisphere, respectively. This is not a perfusion map."
+    },
+    "clinical": {
+      "vi": "Dùng mặt trán để tách phần vỏ ở ngoài khỏi hải mã ở trong. Chỉ tô dải vỏ phân đoạn được, không tô toàn bộ thùy hay chất trắng bên dưới. Đường phân vùng tự động có thể cắt qua rãnh. Đối chiếu lý thuyết: chất xám thường tối hơn chất trắng trên T1, sáng hơn trên T2. CT não: W/L 80/40 HU. Viền do SynthSeg tạo trên chính MRI này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "On coronal images separate the lateral cortex from the medial hippocampus. Only the segmented cortical ribbon is marked, not a whole lobe or the underlying white matter. Automatic partitions can cross sulci. Reference only: gray matter is generally darker than white matter on T1 and brighter on T2. Brain CT: W/L 80/40 HU. SynthSeg generated this contour on this very MRI. It is not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "hn-cortex",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ],
+    "labelId": 28,
+    "hierarchy": {
+      "system": "brain",
+      "organ": {
+        "id": "brain",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Vỏ thùy thái dương trái",
+        "en": "Left temporal cortex"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "AnatoSlice s0491 · SynthSeg 1.0 + 2.0 S3 (ONNX) · CPU · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "coverage": "grouped",
+      "mask": [
+        "SynthSeg2:S3:1001",
+        "SynthSeg2:S3:1006",
+        "SynthSeg2:S3:1007",
+        "SynthSeg2:S3:1009",
+        "SynthSeg2:S3:1015",
+        "SynthSeg2:S3:1016",
+        "SynthSeg2:S3:1030",
+        "SynthSeg2:S3:1033",
+        "SynthSeg2:S3:1034"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice cranial-mr",
+      "weightsLicense": "Apache-2.0",
+      "parcellation": "SynthSeg 2.0 S3",
+      "scope": "cortical ribbon only"
+    },
+    "referenceIds": [
+      "hn-cortex",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ]
+  },
+  {
+    "id": 29,
+    "dataset": "cranial-mr",
+    "vi": "Vỏ thùy chẩm phải",
+    "en": "Right occipital cortex",
+    "latin": "Lobus occipitalis dexter (cortex)",
+    "ta": 5480,
+    "part": 5,
+    "group": "brain",
+    "color": "#779b91",
+    "description": {
+      "vi": "Nằm sau rãnh đỉnh chẩm ở phía sau bán cầu, tham gia xử lý thị giác. Động mạch não sau cấp máu cho thùy chẩm.",
+      "en": "Posterior to the parieto-occipital sulcus at the back of the hemisphere. Involved in visual processing and supplied by the posterior cerebral artery."
+    },
+    "clinical": {
+      "vi": "Dùng mặt dọc để so với phần vỏ đỉnh phía trước và tiểu não ở dưới. Chỉ tô dải vỏ phân đoạn được, không tô toàn bộ thùy hay chất trắng bên dưới. Đường phân vùng tự động có thể cắt qua rãnh. Đối chiếu lý thuyết: chất xám thường tối hơn chất trắng trên T1, sáng hơn trên T2. CT não: W/L 80/40 HU. Viền do SynthSeg tạo trên chính MRI này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Use a sagittal view to compare parietal cortex anteriorly and cerebellum below. Only the segmented cortical ribbon is marked, not a whole lobe or the underlying white matter. Automatic partitions can cross sulci. Reference only: gray matter is generally darker than white matter on T1 and brighter on T2. Brain CT: W/L 80/40 HU. SynthSeg generated this contour on this very MRI. It is not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "hn-cortex",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ],
+    "labelId": 29,
+    "hierarchy": {
+      "system": "brain",
+      "organ": {
+        "id": "brain",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Vỏ thùy chẩm phải",
+        "en": "Right occipital cortex"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "AnatoSlice s0491 · SynthSeg 1.0 + 2.0 S3 (ONNX) · CPU · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "coverage": "grouped",
+      "mask": [
+        "SynthSeg2:S3:2005",
+        "SynthSeg2:S3:2011",
+        "SynthSeg2:S3:2013",
+        "SynthSeg2:S3:2021"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice cranial-mr",
+      "weightsLicense": "Apache-2.0",
+      "parcellation": "SynthSeg 2.0 S3",
+      "scope": "cortical ribbon only"
+    },
+    "referenceIds": [
+      "hn-cortex",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ]
+  },
+  {
+    "id": 30,
+    "dataset": "cranial-mr",
+    "vi": "Vỏ thùy chẩm trái",
+    "en": "Left occipital cortex",
+    "latin": "Lobus occipitalis sinister (cortex)",
+    "ta": 5480,
+    "part": 5,
+    "group": "brain",
+    "color": "#779b91",
+    "description": {
+      "vi": "Nằm sau rãnh đỉnh chẩm ở phía sau bán cầu, tham gia xử lý thị giác. Động mạch não sau cấp máu cho thùy chẩm.",
+      "en": "Posterior to the parieto-occipital sulcus at the back of the hemisphere. Involved in visual processing and supplied by the posterior cerebral artery."
+    },
+    "clinical": {
+      "vi": "Dùng mặt dọc để so với phần vỏ đỉnh phía trước và tiểu não ở dưới. Chỉ tô dải vỏ phân đoạn được, không tô toàn bộ thùy hay chất trắng bên dưới. Đường phân vùng tự động có thể cắt qua rãnh. Đối chiếu lý thuyết: chất xám thường tối hơn chất trắng trên T1, sáng hơn trên T2. CT não: W/L 80/40 HU. Viền do SynthSeg tạo trên chính MRI này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Use a sagittal view to compare parietal cortex anteriorly and cerebellum below. Only the segmented cortical ribbon is marked, not a whole lobe or the underlying white matter. Automatic partitions can cross sulci. Reference only: gray matter is generally darker than white matter on T1 and brighter on T2. Brain CT: W/L 80/40 HU. SynthSeg generated this contour on this very MRI. It is not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "hn-cortex",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ],
+    "labelId": 30,
+    "hierarchy": {
+      "system": "brain",
+      "organ": {
+        "id": "brain",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Vỏ thùy chẩm trái",
+        "en": "Left occipital cortex"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "AnatoSlice s0491 · SynthSeg 1.0 + 2.0 S3 (ONNX) · CPU · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "coverage": "grouped",
+      "mask": [
+        "SynthSeg2:S3:1005",
+        "SynthSeg2:S3:1011",
+        "SynthSeg2:S3:1013",
+        "SynthSeg2:S3:1021"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice cranial-mr",
+      "weightsLicense": "Apache-2.0",
+      "parcellation": "SynthSeg 2.0 S3",
+      "scope": "cortical ribbon only"
+    },
+    "referenceIds": [
+      "hn-cortex",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ]
+  },
+  {
+    "id": 31,
+    "dataset": "cranial-mr",
+    "vi": "Vỏ thùy đảo phải",
+    "en": "Right insular cortex",
+    "latin": "Insula dextra (cortex)",
+    "ta": 5502,
+    "part": 5,
+    "group": "brain",
+    "color": "#a97478",
+    "description": {
+      "vi": "Nằm sâu ở đáy rãnh bên dưới các nắp trán, đỉnh và thái dương. Vỏ đảo tham gia xử lý vị giác và cảm giác. Nhiều nhánh cấp máu đến từ đoạn M2 động mạch não giữa.",
+      "en": "Deep in the lateral sulcus beneath the frontal, parietal and temporal opercula. It participates in taste and sensory processing. Many supplying branches arise from M2 of the middle cerebral artery."
+    },
+    "clinical": {
+      "vi": "Lần vào sâu theo rãnh bên. Không nhầm dải vỏ này với nhân bèo sẫm ở sâu hơn. Chỉ tô dải vỏ phân đoạn được, không tô toàn bộ thùy hay chất trắng bên dưới. Đường phân vùng tự động có thể cắt qua rãnh. Đối chiếu lý thuyết: chất xám thường tối hơn chất trắng trên T1, sáng hơn trên T2. CT não: W/L 80/40 HU. Viền do SynthSeg tạo trên chính MRI này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Follow the lateral sulcus inward. Do not confuse the ribbon with the more medial putamen. Only the segmented cortical ribbon is marked, not a whole lobe or the underlying white matter. Automatic partitions can cross sulci. Reference only: gray matter is generally darker than white matter on T1 and brighter on T2. Brain CT: W/L 80/40 HU. SynthSeg generated this contour on this very MRI. It is not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "hn-cortex",
+      "hn-insula",
+      "deep",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ],
+    "labelId": 31,
+    "hierarchy": {
+      "system": "brain",
+      "organ": {
+        "id": "brain",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Vỏ thùy đảo phải",
+        "en": "Right insular cortex"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "AnatoSlice s0491 · SynthSeg 1.0 + 2.0 S3 (ONNX) · CPU · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "coverage": "partial",
+      "mask": [
+        "SynthSeg2:S3:2035"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice cranial-mr",
+      "weightsLicense": "Apache-2.0",
+      "parcellation": "SynthSeg 2.0 S3",
+      "scope": "cortical ribbon only"
+    },
+    "referenceIds": [
+      "hn-cortex",
+      "hn-insula",
+      "deep",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ]
+  },
+  {
+    "id": 32,
+    "dataset": "cranial-mr",
+    "vi": "Vỏ thùy đảo trái",
+    "en": "Left insular cortex",
+    "latin": "Insula sinistra (cortex)",
+    "ta": 5502,
+    "part": 5,
+    "group": "brain",
+    "color": "#a97478",
+    "description": {
+      "vi": "Nằm sâu ở đáy rãnh bên dưới các nắp trán, đỉnh và thái dương. Vỏ đảo tham gia xử lý vị giác và cảm giác. Nhiều nhánh cấp máu đến từ đoạn M2 động mạch não giữa.",
+      "en": "Deep in the lateral sulcus beneath the frontal, parietal and temporal opercula. It participates in taste and sensory processing. Many supplying branches arise from M2 of the middle cerebral artery."
+    },
+    "clinical": {
+      "vi": "Lần vào sâu theo rãnh bên. Không nhầm dải vỏ này với nhân bèo sẫm ở sâu hơn. Chỉ tô dải vỏ phân đoạn được, không tô toàn bộ thùy hay chất trắng bên dưới. Đường phân vùng tự động có thể cắt qua rãnh. Đối chiếu lý thuyết: chất xám thường tối hơn chất trắng trên T1, sáng hơn trên T2. CT não: W/L 80/40 HU. Viền do SynthSeg tạo trên chính MRI này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "Follow the lateral sulcus inward. Do not confuse the ribbon with the more medial putamen. Only the segmented cortical ribbon is marked, not a whole lobe or the underlying white matter. Automatic partitions can cross sulci. Reference only: gray matter is generally darker than white matter on T1 and brighter on T2. Brain CT: W/L 80/40 HU. SynthSeg generated this contour on this very MRI. It is not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "hn-cortex",
+      "hn-insula",
+      "deep",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ],
+    "labelId": 32,
+    "hierarchy": {
+      "system": "brain",
+      "organ": {
+        "id": "brain",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Vỏ thùy đảo trái",
+        "en": "Left insular cortex"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "AnatoSlice s0491 · SynthSeg 1.0 + 2.0 S3 (ONNX) · CPU · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "coverage": "partial",
+      "mask": [
+        "SynthSeg2:S3:1035"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice cranial-mr",
+      "weightsLicense": "Apache-2.0",
+      "parcellation": "SynthSeg 2.0 S3",
+      "scope": "cortical ribbon only"
+    },
+    "referenceIds": [
+      "hn-cortex",
+      "hn-insula",
+      "deep",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ]
+  },
+  {
+    "id": 33,
+    "dataset": "cranial-mr",
+    "vi": "Vỏ hồi đai phải",
+    "en": "Right cingulate cortex",
+    "latin": "Gyrus cinguli dexter (cortex)",
+    "ta": 5513,
+    "part": 5,
+    "group": "brain",
+    "color": "#9c8a62",
+    "description": {
+      "vi": "Ở mặt trong bán cầu, hồi đai vòng quanh gối rồi đi trên thân thể chai đến eo hồi đai. Nhánh của động mạch não trước góp phần cấp máu.",
+      "en": "On the medial hemisphere the cingulate gyrus curves around the genu and above the body of the corpus callosum towards its isthmus. Anterior cerebral branches contribute to its supply."
+    },
+    "clinical": {
+      "vi": "Ở lát dọc cạnh đường giữa, tách dải vỏ khỏi thể chai. Viền gộp vùng đai trước, sau và eo, không đại diện toàn bộ thùy viền. Chỉ tô dải vỏ phân đoạn được, không tô toàn bộ thùy hay chất trắng bên dưới. Đường phân vùng tự động có thể cắt qua rãnh. Đối chiếu lý thuyết: chất xám thường tối hơn chất trắng trên T1, sáng hơn trên T2. CT não: W/L 80/40 HU. Viền do SynthSeg tạo trên chính MRI này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "On a parasagittal view, separate the ribbon from the corpus callosum. Anterior, posterior and isthmus parcels are grouped, not the entire limbic lobe. Only the segmented cortical ribbon is marked, not a whole lobe or the underlying white matter. Automatic partitions can cross sulci. Reference only: gray matter is generally darker than white matter on T1 and brighter on T2. Brain CT: W/L 80/40 HU. SynthSeg generated this contour on this very MRI. It is not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "hn-cortex",
+      "hnx-cingulate",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ],
+    "labelId": 33,
+    "hierarchy": {
+      "system": "brain",
+      "organ": {
+        "id": "brain",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Vỏ hồi đai phải",
+        "en": "Right cingulate cortex"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "AnatoSlice s0491 · SynthSeg 1.0 + 2.0 S3 (ONNX) · CPU · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "coverage": "grouped",
+      "mask": [
+        "SynthSeg2:S3:2002",
+        "SynthSeg2:S3:2010",
+        "SynthSeg2:S3:2023",
+        "SynthSeg2:S3:2026"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice cranial-mr",
+      "weightsLicense": "Apache-2.0",
+      "parcellation": "SynthSeg 2.0 S3",
+      "scope": "cortical ribbon only"
+    },
+    "referenceIds": [
+      "hn-cortex",
+      "hnx-cingulate",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ]
+  },
+  {
+    "id": 34,
+    "dataset": "cranial-mr",
+    "vi": "Vỏ hồi đai trái",
+    "en": "Left cingulate cortex",
+    "latin": "Gyrus cinguli sinister (cortex)",
+    "ta": 5513,
+    "part": 5,
+    "group": "brain",
+    "color": "#9c8a62",
+    "description": {
+      "vi": "Ở mặt trong bán cầu, hồi đai vòng quanh gối rồi đi trên thân thể chai đến eo hồi đai. Nhánh của động mạch não trước góp phần cấp máu.",
+      "en": "On the medial hemisphere the cingulate gyrus curves around the genu and above the body of the corpus callosum towards its isthmus. Anterior cerebral branches contribute to its supply."
+    },
+    "clinical": {
+      "vi": "Ở lát dọc cạnh đường giữa, tách dải vỏ khỏi thể chai. Viền gộp vùng đai trước, sau và eo, không đại diện toàn bộ thùy viền. Chỉ tô dải vỏ phân đoạn được, không tô toàn bộ thùy hay chất trắng bên dưới. Đường phân vùng tự động có thể cắt qua rãnh. Đối chiếu lý thuyết: chất xám thường tối hơn chất trắng trên T1, sáng hơn trên T2. CT não: W/L 80/40 HU. Viền do SynthSeg tạo trên chính MRI này, không phải nhãn gốc. Nhãn tự động, chưa được chuyên gia xác nhận. Cấu trúc nhỏ và bờ mảnh dễ sai.",
+      "en": "On a parasagittal view, separate the ribbon from the corpus callosum. Anterior, posterior and isthmus parcels are grouped, not the entire limbic lobe. Only the segmented cortical ribbon is marked, not a whole lobe or the underlying white matter. Automatic partitions can cross sulci. Reference only: gray matter is generally darker than white matter on T1 and brighter on T2. Brain CT: W/L 80/40 HU. SynthSeg generated this contour on this very MRI. It is not an original annotation. Automatic label, not confirmed by an expert. Small structures and thin margins are prone to error."
+    },
+    "referenceId": [
+      "hn-cortex",
+      "hnx-cingulate",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ],
+    "labelId": 34,
+    "hierarchy": {
+      "system": "brain",
+      "organ": {
+        "id": "brain",
+        "vi": "Não",
+        "en": "Brain"
+      },
+      "part": {
+        "vi": "Vỏ hồi đai trái",
+        "en": "Left cingulate cortex"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI GR+IR"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hn-mri",
+      "tool": "AnatoSlice s0491 · SynthSeg 1.0 + 2.0 S3 (ONNX) · CPU · Apache-2.0",
+      "method": "dataset",
+      "license": "CC BY 4.0",
+      "coverage": "grouped",
+      "mask": [
+        "SynthSeg2:S3:1002",
+        "SynthSeg2:S3:1010",
+        "SynthSeg2:S3:1023",
+        "SynthSeg2:S3:1026"
+      ],
+      "originalMask": false,
+      "generatedForPack": "AnatoSlice cranial-mr",
+      "weightsLicense": "Apache-2.0",
+      "parcellation": "SynthSeg 2.0 S3",
+      "scope": "cortical ribbon only"
+    },
+    "referenceIds": [
+      "hn-cortex",
+      "hnx-cingulate",
+      "hnx-synth",
+      "hnx-synth-code",
+      "hn-mrpaper",
+      "scipy",
+      "hnx-parc",
+      "hnx-lobes",
+      "hn-ct",
+      "mr-signal",
+      "wl-other",
+      "temporal",
+      "hn-cerebellum",
+      "ta2",
+      "hn-mri"
+    ]
+  },
+  {
+    "id": 1,
+    "dataset": "orbit-mr",
+    "vi": "Thể thủy tinh phải",
+    "en": "Right lens",
+    "latin": "Lens dextra",
+    "ta": 6798,
+    "part": 5,
+    "group": "eyeball",
+    "color": "#b48e63",
+    "description": {
+      "vi": "Ở sau mống mắt và đồng tử, trước khoang dịch kính. Các sợi dây chằng treo nối thể thủy tinh với thể mi và tham gia điều tiết.",
+      "en": "Behind the iris and pupil, anterior to the vitreous chamber. Zonular fibres attach the lens to the ciliary body and participate in accommodation."
+    },
+    "clinical": {
+      "vi": "Trên atlas T1, tìm hình nhỏ phía trước trong nhãn cầu. Xem thêm mặt dọc để tránh nhầm với bề mặt ngoài. Không có nhãn riêng cho mống mắt. Mặt nạ thủ công của MR-Eye v3. Bản lấy mẫu lại chưa được chuyên gia xác nhận. Mốc nhỏ có thể lệch ở bờ.",
+      "en": "On this T1 atlas find the small structure in the anterior globe. Cross-check sagittally to avoid mistaking the outer surface for the lens. No separate iris mask. Manual MR-Eye v3 mask. The resampled version has not been checked by an expert. Small margins are uncertain."
+    },
+    "referenceId": [
+      "hnx-eye",
+      "hnx-globe",
+      "hnx-orbit-paper",
+      "hnx-orbit-t1",
+      "hnx-orbit-anat",
+      "scipy",
+      "ta2",
+      "hnx-orbit"
+    ],
+    "labelId": 1,
+    "hierarchy": {
+      "system": "eyeball",
+      "organ": {
+        "id": "eyeball",
+        "vi": "Nhãn cầu",
+        "en": "Eyeball"
+      },
+      "part": {
+        "vi": "Thể thủy tinh phải",
+        "en": "Right lens"
+      }
+    },
+    "category": "solid",
+    "modalities": [
+      "MRI T1"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hnx-orbit",
+      "tool": "MR-Eye v3 · combined · 3_manual_seg.nii.gz",
+      "method": "manual",
+      "license": "CC BY 4.0",
+      "mask": [
+        "3_manual_seg:1_lens"
+      ],
+      "originalMask": true,
+      "check": "automatic: resampled RAS+ volume, not clinically validated"
+    },
+    "referenceIds": [
+      "hnx-eye",
+      "hnx-globe",
+      "hnx-orbit-paper",
+      "hnx-orbit-t1",
+      "hnx-orbit-anat",
+      "scipy",
+      "ta2",
+      "hnx-orbit"
+    ]
+  },
+  {
+    "id": 2,
+    "dataset": "orbit-mr",
+    "vi": "Nhãn cầu phải · trừ thể thủy tinh",
+    "en": "Right globe excluding the lens",
+    "latin": "Bulbus oculi dexter",
+    "ta": 6735,
+    "part": 5,
+    "group": "eyeball",
+    "color": "#72aab4",
+    "description": {
+      "vi": "Trong ổ mắt, phía trước đoạn dây thị giác được tô. Võng mạc ở lớp trong. Các nhánh động mạch mắt cấp máu cho nhãn cầu.",
+      "en": "In the orbit, anterior to the labelled optic nerve. The retina is an inner layer. The globe receives branches of the ophthalmic artery."
+    },
+    "clinical": {
+      "vi": "Xem cả nhãn thể thủy tinh trên mặt cắt ngang T1. Mã nhãn cầu không bao gồm mã thể thủy tinh và không phân tách các lớp thành hay dịch kính. Mặt nạ thủ công của MR-Eye v3. Bản lấy mẫu lại chưa được chuyên gia xác nhận. Mốc nhỏ có thể lệch ở bờ.",
+      "en": "Inspect the lens as well on the T1 axial view. The globe label excludes the separately labelled lens. Wall layers and vitreous are not separated. Manual MR-Eye v3 mask. The resampled version has not been checked by an expert. Small margins are uncertain."
+    },
+    "referenceId": [
+      "hnx-eye",
+      "hnx-globe",
+      "hnx-orbit-paper",
+      "hnx-orbit-t1",
+      "hnx-orbit-anat",
+      "scipy",
+      "ta2",
+      "hnx-orbit"
+    ],
+    "labelId": 2,
+    "hierarchy": {
+      "system": "eyeball",
+      "organ": {
+        "id": "eyeball",
+        "vi": "Nhãn cầu",
+        "en": "Eyeball"
+      },
+      "part": {
+        "vi": "Nhãn cầu phải · trừ thể thủy tinh",
+        "en": "Right globe excluding the lens"
+      }
+    },
+    "category": "solid",
+    "modalities": [
+      "MRI T1"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hnx-orbit",
+      "tool": "MR-Eye v3 · combined · 3_manual_seg.nii.gz",
+      "method": "manual",
+      "license": "CC BY 4.0",
+      "coverage": "partial",
+      "mask": [
+        "3_manual_seg:2_globe"
+      ],
+      "originalMask": true,
+      "check": "automatic: resampled RAS+ volume, not clinically validated"
+    },
+    "referenceIds": [
+      "hnx-eye",
+      "hnx-globe",
+      "hnx-orbit-paper",
+      "hnx-orbit-t1",
+      "hnx-orbit-anat",
+      "scipy",
+      "ta2",
+      "hnx-orbit"
+    ]
+  },
+  {
+    "id": 3,
+    "dataset": "orbit-mr",
+    "vi": "Dây thị giác phải (II) · một đoạn",
+    "en": "Right optic nerve (II), segment",
+    "latin": "Nervus opticus dexter",
+    "ta": 6183,
+    "part": 5,
+    "group": "optic",
+    "color": "#d4a146",
+    "description": {
+      "vi": "Dẫn tín hiệu thị giác từ võng mạc. Dây II đi ra sau trong ổ mắt, qua ống thị giác về giao thoa thị giác. Viền chỉ phần có nhãn sau nhãn cầu, không phải toàn bộ đường thị giác.",
+      "en": "Carries visual signals from the retina. CN II runs posteriorly through the orbit and optic canal towards the chiasm. Only the labelled portion behind the globe is shown, not the visual pathway."
+    },
+    "clinical": {
+      "vi": "Atlas T1 trung bình của ổ mắt phải, không phải ảnh một người. Không đồng bộ với MRI não hay CT. Theo dải sau nhãn cầu trên lát ngang và đối chiếu mặt trán. Để khảo sát chi tiết có thể dùng T2 xóa mỡ hoặc STIR chuyên biệt. Các chuỗi đó không nằm trong atlas. Không suy bao thần kinh, ống thị giác hay giao thoa từ viền. Mặt nạ thủ công của MR-Eye v3. Bản lấy mẫu lại chưa được chuyên gia xác nhận. Mốc nhỏ có thể lệch ở bờ.",
+      "en": "Averaged T1 atlas of the right orbit, not an individual scan. Not linked to brain MRI or CT. Follow the band behind the globe axially; cross-check on coronal sections. Dedicated fat-suppressed T2 or STIR may be used for detail, but those series are not included. Do not infer the sheath, canal or chiasm from this mask. Manual MR-Eye v3 mask. The resampled version has not been checked by an expert. Small margins are uncertain."
+    },
+    "referenceId": [
+      "hnx-cn",
+      "hnx-eye",
+      "hnx-cn-book",
+      "hnx-globe",
+      "hnx-orbit-paper",
+      "hnx-orbit-t1",
+      "hnx-orbit-anat",
+      "scipy",
+      "ta2",
+      "hnx-orbit"
+    ],
+    "labelId": 3,
+    "hierarchy": {
+      "system": "optic",
+      "organ": {
+        "id": "optic",
+        "vi": "Dây thần kinh sọ",
+        "en": "Cranial nerves"
+      },
+      "part": {
+        "vi": "Dây thị giác phải (II) · một đoạn",
+        "en": "Right optic nerve (II), segment"
+      }
+    },
+    "category": "neural",
+    "modalities": [
+      "MRI T1"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hnx-orbit",
+      "tool": "MR-Eye v3 · combined · 3_manual_seg.nii.gz",
+      "method": "manual",
+      "license": "CC BY 4.0",
+      "coverage": "partial",
+      "mask": [
+        "3_manual_seg:3_optic_nerve"
+      ],
+      "originalMask": true,
+      "check": "automatic: resampled RAS+ volume, not clinically validated"
+    },
+    "referenceIds": [
+      "hnx-cn",
+      "hnx-eye",
+      "hnx-cn-book",
+      "hnx-globe",
+      "hnx-orbit-paper",
+      "hnx-orbit-t1",
+      "hnx-orbit-anat",
+      "scipy",
+      "ta2",
+      "hnx-orbit"
+    ]
+  },
+  {
+    "id": 4,
+    "dataset": "orbit-mr",
+    "vi": "Mỡ trong nón cơ phải",
+    "en": "Right intraconal fat",
+    "latin": "Corpus adiposum orbitae (intra conum)",
+    "ta": 6819,
+    "part": 5,
+    "group": "orbital-fat",
+    "color": "#bea459",
+    "description": {
+      "vi": "Nằm trong nón tạo bởi các cơ thẳng, quanh đoạn dây thị giác ở ổ mắt. Mỡ ổ mắt đệm cho các thành phần trong ổ mắt.",
+      "en": "Within the rectus muscle cone around the orbital portion of the optic nerve. Orbital fat cushions the orbital contents."
+    },
+    "clinical": {
+      "vi": "Trên mặt trán T1, tìm mỡ sáng ở phía trong bốn cơ thẳng. Vùng này không phải một khối đặc. Không dùng bờ mỡ để suy vị trí mạch. Mặt nạ thủ công của MR-Eye v3. Bản lấy mẫu lại chưa được chuyên gia xác nhận. Mốc nhỏ có thể lệch ở bờ.",
+      "en": "On coronal T1 find the bright fat within the four recti. The compartment is not a solid mass. Do not infer vessels from fat margins. Manual MR-Eye v3 mask. The resampled version has not been checked by an expert. Small margins are uncertain."
+    },
+    "referenceId": [
+      "hnx-orbit-t1",
+      "hnx-orbit-anat",
+      "hnx-orbit-paper",
+      "scipy",
+      "ta2",
+      "hnx-orbit"
+    ],
+    "labelId": 4,
+    "hierarchy": {
+      "system": "orbital-fat",
+      "organ": {
+        "id": "orbital-fat",
+        "vi": "Mỡ ổ mắt",
+        "en": "Orbital fat"
+      },
+      "part": {
+        "vi": "Mỡ trong nón cơ phải",
+        "en": "Right intraconal fat"
+      }
+    },
+    "category": "other",
+    "modalities": [
+      "MRI T1"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hnx-orbit",
+      "tool": "MR-Eye v3 · combined · 3_manual_seg.nii.gz",
+      "method": "manual",
+      "license": "CC BY 4.0",
+      "mask": [
+        "3_manual_seg:4_intraconal_fat"
+      ],
+      "originalMask": true,
+      "check": "automatic: resampled RAS+ volume, not clinically validated"
+    },
+    "referenceIds": [
+      "hnx-orbit-t1",
+      "hnx-orbit-anat",
+      "hnx-orbit-paper",
+      "scipy",
+      "ta2",
+      "hnx-orbit"
+    ],
+    "taScope": "TA2 6819 covers orbital fat. Names in parentheses describe the MR-Eye compartment, not a separate TA number."
+  },
+  {
+    "id": 5,
+    "dataset": "orbit-mr",
+    "vi": "Mỡ ngoài nón cơ phải",
+    "en": "Right extraconal fat",
+    "latin": "Corpus adiposum orbitae (extra conum)",
+    "ta": 6819,
+    "part": 5,
+    "group": "orbital-fat",
+    "color": "#c38c71",
+    "description": {
+      "vi": "Phần mỡ ổ mắt ở ngoài nón cơ, tiếp giáp mặt ngoài các cơ vận nhãn. Nhãn không gồm toàn bộ khoang ngoài nón.",
+      "en": "Orbital fat external to the cone, adjacent to outer surfaces of the extraocular muscles. This is not the entire extraconal compartment."
+    },
+    "clinical": {
+      "vi": "Lần quanh các cơ thẳng ở mặt trán T1, rồi so với mỡ trong nón. Không đồng nhất phần sáng ngoài nón với tuyến lệ. Tuyến lệ chưa có nhãn. Mặt nạ thủ công của MR-Eye v3. Bản lấy mẫu lại chưa được chuyên gia xác nhận. Mốc nhỏ có thể lệch ở bờ.",
+      "en": "Trace the external aspects of the recti on coronal T1 and compare with intraconal fat. Do not equate bright extraconal tissue with the lacrimal gland, which is unlabelled. Manual MR-Eye v3 mask. The resampled version has not been checked by an expert. Small margins are uncertain."
+    },
+    "referenceId": [
+      "hnx-orbit-t1",
+      "hnx-orbit-anat",
+      "hnx-orbit-paper",
+      "scipy",
+      "ta2",
+      "hnx-orbit"
+    ],
+    "labelId": 5,
+    "hierarchy": {
+      "system": "orbital-fat",
+      "organ": {
+        "id": "orbital-fat",
+        "vi": "Mỡ ổ mắt",
+        "en": "Orbital fat"
+      },
+      "part": {
+        "vi": "Mỡ ngoài nón cơ phải",
+        "en": "Right extraconal fat"
+      }
+    },
+    "category": "other",
+    "modalities": [
+      "MRI T1"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hnx-orbit",
+      "tool": "MR-Eye v3 · combined · 3_manual_seg.nii.gz",
+      "method": "manual",
+      "license": "CC BY 4.0",
+      "mask": [
+        "3_manual_seg:5_extraconal_fat"
+      ],
+      "originalMask": true,
+      "check": "automatic: resampled RAS+ volume, not clinically validated"
+    },
+    "referenceIds": [
+      "hnx-orbit-t1",
+      "hnx-orbit-anat",
+      "hnx-orbit-paper",
+      "scipy",
+      "ta2",
+      "hnx-orbit"
+    ],
+    "taScope": "TA2 6819 covers orbital fat. Names in parentheses describe the MR-Eye compartment, not a separate TA number."
+  },
+  {
+    "id": 6,
+    "dataset": "orbit-mr",
+    "vi": "Cơ thẳng ngoài mắt phải",
+    "en": "Right lateral rectus",
+    "latin": "Musculus rectus lateralis bulbi oculi dextri",
+    "ta": 2045,
+    "part": 2,
+    "group": "recti",
+    "color": "#a47491",
+    "description": {
+      "vi": "Phía thái dương của nhãn cầu, giúp đưa mắt ra ngoài. Dây VI chi phối. Cơ nhận nhánh từ động mạch lệ.",
+      "en": "On the temporal side of the globe. Abducts the eye. Innervated by CN VI; receives a branch of the lacrimal artery."
+    },
+    "clinical": {
+      "vi": "Mặt trán T1: so bốn cơ thẳng quanh dây II rồi lần cơ về phía nhãn cầu. Không lấy viền cơ làm nhãn cho dây chi phối, chỗ bám hay gân riêng. Mặt nạ thủ công của MR-Eye v3. Bản lấy mẫu lại chưa được chuyên gia xác nhận. Mốc nhỏ có thể lệch ở bờ.",
+      "en": "On coronal T1 compare all four recti around CN II, then follow this muscle towards the globe. Its contour does not identify the motor nerve, insertion or individual tendon. Manual MR-Eye v3 mask. The resampled version has not been checked by an expert. Small margins are uncertain."
+    },
+    "referenceId": [
+      "hnx-orbit-anat",
+      "hnx-orbit-eom",
+      "hnx-cn-mr",
+      "hnx-orbit-t1",
+      "hnx-orbit-paper",
+      "scipy",
+      "ta2",
+      "hnx-orbit"
+    ],
+    "labelId": 6,
+    "hierarchy": {
+      "system": "recti",
+      "organ": {
+        "id": "recti",
+        "vi": "Cơ thẳng",
+        "en": "Rectus muscles"
+      },
+      "part": {
+        "vi": "Cơ thẳng ngoài mắt phải",
+        "en": "Right lateral rectus"
+      }
+    },
+    "category": "msk",
+    "modalities": [
+      "MRI T1"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hnx-orbit",
+      "tool": "MR-Eye v3 · combined · 3_manual_seg.nii.gz",
+      "method": "manual",
+      "license": "CC BY 4.0",
+      "mask": [
+        "3_manual_seg:6_lateral_rectus_muscle"
+      ],
+      "originalMask": true,
+      "check": "automatic: resampled RAS+ volume, not clinically validated"
+    },
+    "referenceIds": [
+      "hnx-orbit-anat",
+      "hnx-orbit-eom",
+      "hnx-cn-mr",
+      "hnx-orbit-t1",
+      "hnx-orbit-paper",
+      "scipy",
+      "ta2",
+      "hnx-orbit"
+    ]
+  },
+  {
+    "id": 7,
+    "dataset": "orbit-mr",
+    "vi": "Cơ thẳng trong mắt phải",
+    "en": "Right medial rectus",
+    "latin": "Musculus rectus medialis bulbi oculi dextri",
+    "ta": 2044,
+    "part": 2,
+    "group": "recti",
+    "color": "#86a979",
+    "description": {
+      "vi": "Phía mũi của nhãn cầu, giúp đưa mắt vào trong. Nhánh dưới dây III chi phối. Các nhánh cơ của động mạch mắt góp phần cấp máu nhóm cơ vận nhãn.",
+      "en": "Nasal side of the globe. Adducts the eye. Innervated by the inferior division of CN III. Muscular branches of the ophthalmic artery contribute to the supply of extraocular muscles."
+    },
+    "clinical": {
+      "vi": "Mặt trán T1: so bốn cơ thẳng quanh dây II rồi lần cơ về phía nhãn cầu. Không lấy viền cơ làm nhãn cho dây chi phối, chỗ bám hay gân riêng. Mặt nạ thủ công của MR-Eye v3. Bản lấy mẫu lại chưa được chuyên gia xác nhận. Mốc nhỏ có thể lệch ở bờ.",
+      "en": "On coronal T1 compare all four recti around CN II, then follow this muscle towards the globe. Its contour does not identify the motor nerve, insertion or individual tendon. Manual MR-Eye v3 mask. The resampled version has not been checked by an expert. Small margins are uncertain."
+    },
+    "referenceId": [
+      "hnx-orbit-anat",
+      "hnx-orbit-eom",
+      "hnx-cn-mr",
+      "hnx-orbit-t1",
+      "hnx-orbit-paper",
+      "scipy",
+      "ta2",
+      "hnx-orbit"
+    ],
+    "labelId": 7,
+    "hierarchy": {
+      "system": "recti",
+      "organ": {
+        "id": "recti",
+        "vi": "Cơ thẳng",
+        "en": "Rectus muscles"
+      },
+      "part": {
+        "vi": "Cơ thẳng trong mắt phải",
+        "en": "Right medial rectus"
+      }
+    },
+    "category": "msk",
+    "modalities": [
+      "MRI T1"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hnx-orbit",
+      "tool": "MR-Eye v3 · combined · 3_manual_seg.nii.gz",
+      "method": "manual",
+      "license": "CC BY 4.0",
+      "mask": [
+        "3_manual_seg:7_medial_rectus_muscle"
+      ],
+      "originalMask": true,
+      "check": "automatic: resampled RAS+ volume, not clinically validated"
+    },
+    "referenceIds": [
+      "hnx-orbit-anat",
+      "hnx-orbit-eom",
+      "hnx-cn-mr",
+      "hnx-orbit-t1",
+      "hnx-orbit-paper",
+      "scipy",
+      "ta2",
+      "hnx-orbit"
+    ]
+  },
+  {
+    "id": 8,
+    "dataset": "orbit-mr",
+    "vi": "Cơ thẳng dưới mắt phải",
+    "en": "Right inferior rectus",
+    "latin": "Musculus rectus inferior bulbi oculi dextri",
+    "ta": 2043,
+    "part": 2,
+    "group": "recti",
+    "color": "#ba735b",
+    "description": {
+      "vi": "Bên dưới nhãn cầu, giúp đưa mắt xuống. Nhánh dưới dây III chi phối. Các nhánh cơ của động mạch mắt góp phần cấp máu nhóm cơ vận nhãn.",
+      "en": "Below the globe. Depresses the eye. Innervated by the inferior division of CN III. Muscular branches of the ophthalmic artery contribute to the supply of extraocular muscles."
+    },
+    "clinical": {
+      "vi": "Mặt trán T1: so bốn cơ thẳng quanh dây II rồi lần cơ về phía nhãn cầu. Không lấy viền cơ làm nhãn cho dây chi phối, chỗ bám hay gân riêng. Mặt nạ thủ công của MR-Eye v3. Bản lấy mẫu lại chưa được chuyên gia xác nhận. Mốc nhỏ có thể lệch ở bờ.",
+      "en": "On coronal T1 compare all four recti around CN II, then follow this muscle towards the globe. Its contour does not identify the motor nerve, insertion or individual tendon. Manual MR-Eye v3 mask. The resampled version has not been checked by an expert. Small margins are uncertain."
+    },
+    "referenceId": [
+      "hnx-orbit-anat",
+      "hnx-orbit-eom",
+      "hnx-cn-mr",
+      "hnx-orbit-t1",
+      "hnx-orbit-paper",
+      "scipy",
+      "ta2",
+      "hnx-orbit"
+    ],
+    "labelId": 8,
+    "hierarchy": {
+      "system": "recti",
+      "organ": {
+        "id": "recti",
+        "vi": "Cơ thẳng",
+        "en": "Rectus muscles"
+      },
+      "part": {
+        "vi": "Cơ thẳng dưới mắt phải",
+        "en": "Right inferior rectus"
+      }
+    },
+    "category": "msk",
+    "modalities": [
+      "MRI T1"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hnx-orbit",
+      "tool": "MR-Eye v3 · combined · 3_manual_seg.nii.gz",
+      "method": "manual",
+      "license": "CC BY 4.0",
+      "mask": [
+        "3_manual_seg:8_inferior_rectus_muscle"
+      ],
+      "originalMask": true,
+      "check": "automatic: resampled RAS+ volume, not clinically validated"
+    },
+    "referenceIds": [
+      "hnx-orbit-anat",
+      "hnx-orbit-eom",
+      "hnx-cn-mr",
+      "hnx-orbit-t1",
+      "hnx-orbit-paper",
+      "scipy",
+      "ta2",
+      "hnx-orbit"
+    ]
+  },
+  {
+    "id": 9,
+    "dataset": "orbit-mr",
+    "vi": "Cơ thẳng trên mắt phải",
+    "en": "Right superior rectus",
+    "latin": "Musculus rectus superior bulbi oculi dextri",
+    "ta": 2042,
+    "part": 2,
+    "group": "recti",
+    "color": "#8a87b4",
+    "description": {
+      "vi": "Phía trên nhãn cầu, dưới cơ nâng mi trên. Giúp đưa mắt lên. Nhánh trên dây III chi phối. Các nhánh cơ của động mạch mắt góp phần cấp máu nhóm cơ vận nhãn.",
+      "en": "Above the globe and below levator palpebrae superioris. Elevates the eye. Innervated by the superior division of CN III. Muscular branches of the ophthalmic artery contribute to the supply of extraocular muscles."
+    },
+    "clinical": {
+      "vi": "Mặt trán T1: so bốn cơ thẳng quanh dây II rồi lần cơ về phía nhãn cầu. Không lấy viền cơ làm nhãn cho dây chi phối, chỗ bám hay gân riêng. Mặt nạ thủ công của MR-Eye v3. Bản lấy mẫu lại chưa được chuyên gia xác nhận. Mốc nhỏ có thể lệch ở bờ.",
+      "en": "On coronal T1 compare all four recti around CN II, then follow this muscle towards the globe. Its contour does not identify the motor nerve, insertion or individual tendon. Manual MR-Eye v3 mask. The resampled version has not been checked by an expert. Small margins are uncertain."
+    },
+    "referenceId": [
+      "hnx-orbit-anat",
+      "hnx-orbit-eom",
+      "hnx-cn-mr",
+      "hnx-orbit-t1",
+      "hnx-orbit-paper",
+      "scipy",
+      "ta2",
+      "hnx-orbit"
+    ],
+    "labelId": 9,
+    "hierarchy": {
+      "system": "recti",
+      "organ": {
+        "id": "recti",
+        "vi": "Cơ thẳng",
+        "en": "Rectus muscles"
+      },
+      "part": {
+        "vi": "Cơ thẳng trên mắt phải",
+        "en": "Right superior rectus"
+      }
+    },
+    "category": "msk",
+    "modalities": [
+      "MRI T1"
+    ],
+    "verification": "automatic",
+    "origin": {
+      "sourceId": "hnx-orbit",
+      "tool": "MR-Eye v3 · combined · 3_manual_seg.nii.gz",
+      "method": "manual",
+      "license": "CC BY 4.0",
+      "mask": [
+        "3_manual_seg:9_superior_rectus_muscle"
+      ],
+      "originalMask": true,
+      "check": "automatic: resampled RAS+ volume, not clinically validated"
+    },
+    "referenceIds": [
+      "hnx-orbit-anat",
+      "hnx-orbit-eom",
+      "hnx-cn-mr",
+      "hnx-orbit-t1",
+      "hnx-orbit-paper",
+      "scipy",
+      "ta2",
+      "hnx-orbit"
+    ]
   }
 ]

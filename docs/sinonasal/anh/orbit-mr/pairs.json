@@ -1,0 +1,146 @@
+[
+  {
+    "id": 1,
+    "source": [
+      "3_manual_seg:1_lens"
+    ],
+    "axis": "z",
+    "index0": 29,
+    "viewer1": 30,
+    "anchor": [
+      35,
+      65,
+      29
+    ],
+    "n": 37,
+    "sha256": "b9afbb83dbd1bf70c2be70f48d69ed65e5504eabe8df8c2858b57e424c925736"
+  },
+  {
+    "id": 2,
+    "source": [
+      "3_manual_seg:2_globe"
+    ],
+    "axis": "z",
+    "index0": 28,
+    "viewer1": 29,
+    "anchor": [
+      35,
+      55,
+      28
+    ],
+    "n": 370,
+    "sha256": "f58214ea21a85546c7d6a544ab950436ebbaeebab11798b4f8e4010a7541e332"
+  },
+  {
+    "id": 3,
+    "source": [
+      "3_manual_seg:3_optic_nerve"
+    ],
+    "axis": "z",
+    "index0": 30,
+    "viewer1": 31,
+    "anchor": [
+      30,
+      43,
+      30
+    ],
+    "n": 208,
+    "sha256": "f0369a6e1803e19b339247200bbdc748fb49efb68c3d7b888d200dd5c2e924ec"
+  },
+  {
+    "id": 4,
+    "source": [
+      "3_manual_seg:4_intraconal_fat"
+    ],
+    "axis": "z",
+    "index0": 24,
+    "viewer1": 25,
+    "anchor": [
+      34,
+      44,
+      24
+    ],
+    "n": 223,
+    "sha256": "9f39d15085c2967074df951b9dfb839a4fdcea5e435129e514beb80b82a5d919"
+  },
+  {
+    "id": 5,
+    "source": [
+      "3_manual_seg:5_extraconal_fat"
+    ],
+    "axis": "z",
+    "index0": 16,
+    "viewer1": 17,
+    "anchor": [
+      39,
+      46,
+      16
+    ],
+    "n": 277,
+    "sha256": "c6a4d310a525e3dd79d1033157cbe0eaf2f13271b7a1fa4026749c81a251e10c"
+  },
+  {
+    "id": 6,
+    "source": [
+      "3_manual_seg:6_lateral_rectus_muscle"
+    ],
+    "axis": "z",
+    "index0": 26,
+    "viewer1": 27,
+    "anchor": [
+      32,
+      30,
+      26
+    ],
+    "n": 127,
+    "sha256": "7ee7d084abdfcf63f4e8dc327b006bc060a001a2177599f308da29871fa59c26"
+  },
+  {
+    "id": 7,
+    "source": [
+      "3_manual_seg:7_medial_rectus_muscle"
+    ],
+    "axis": "z",
+    "index0": 27,
+    "viewer1": 28,
+    "anchor": [
+      21,
+      40,
+      27
+    ],
+    "n": 128,
+    "sha256": "f1614ec8386b8f200052125ad91785740b80091a4b25e298af1c98fa79873832"
+  },
+  {
+    "id": 8,
+    "source": [
+      "3_manual_seg:8_inferior_rectus_muscle"
+    ],
+    "axis": "z",
+    "index0": 21,
+    "viewer1": 22,
+    "anchor": [
+      26,
+      38,
+      21
+    ],
+    "n": 82,
+    "sha256": "b947e03ce9c88406e2f9d658c94e6f761101c310f1f0654897a0bcbcbfbca47a"
+  },
+  {
+    "id": 9,
+    "source": [
+      "3_manual_seg:9_superior_rectus_muscle"
+    ],
+    "axis": "z",
+    "index0": 39,
+    "viewer1": 40,
+    "anchor": [
+      32,
+      43,
+      39
+    ],
+    "n": 70,
+    "sha256": "623eca74b05e15904090f799c24908796b5fa1ede599dc91ec35eb6726301246"
+  }
+]

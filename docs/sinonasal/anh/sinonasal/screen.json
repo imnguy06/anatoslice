@@ -1,0 +1,16 @@
+{
+  "manifestSha256": "0a47b4d5a2b91a621e79a1d8918e5c2b9146cb9909762dfba9bef370e89849fe",
+  "startedUTC": "2026-12-28T15:15:42.749109+00:00",
+  "completedUTC": "2026-12-28T15:15:47.228660+00:00",
+  "control": true,
+  "study": "s1107",
+  "record": {
+    "file": "volumes/sinonasal/ct.9c9fb79806.nii.gz",
+    "planes": 179,
+    "sha256": "9c9fb79806bc3a2da51a351807c56d96a52ef600aa41eead6512185491c149ed",
+    "flagged": [
+      149,
+      153
+    ]
+  }
+}

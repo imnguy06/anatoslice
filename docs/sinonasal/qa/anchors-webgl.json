@@ -1,0 +1,784 @@
+{
+  "root": "http://127.0.0.1:4173/anatoslice/",
+  "chromium": "159.0.8154.6",
+  "viewport": {
+    "width": 1680,
+    "height": 990
+  },
+  "startedUTC": "2026-12-28T16:20:01.648Z",
+  "scope": "Automated Cornerstone3D (SwiftShader) browser test. Restricted to 57 records in the three additions. One anchor per dataset/ID, not all boundaries or voxels. No medical review implied.",
+  "assertions": [
+    "Manifest point belongs to this label in the packaged uint8 NIfTI mask.",
+    "Search and focus by name; complete set of IDs in the current section equals a direct voxel scan.",
+    "Unlock, hover over projected voxel: ID, Vietnamese and Latin tooltip, group and RAS display.",
+    "Click on the film: selected ID, information heading and visible 3D marker agree.",
+    "Each label reference has its own matching title in the source panel; inline citations agree with their numbers."
+  ],
+  "studies": [
+    {
+      "id": "cranial-mr",
+      "axis": "axial",
+      "mask": "volumes/cranial-mr/labels.566d3dfc73.nii.gz",
+      "rows": [
+        {
+          "labelId": 1,
+          "point": [
+            109,
+            99,
+            126
+          ],
+          "vi": "Đồi thị phải",
+          "latin": "Thalamus dexter",
+          "group": "Não · #1",
+          "labelsOnSlice": 23,
+          "references": 13
+        },
+        {
+          "labelId": 2,
+          "point": [
+            87,
+            97,
+            125
+          ],
+          "vi": "Đồi thị trái",
+          "latin": "Thalamus sinister",
+          "group": "Não · #2",
+          "labelsOnSlice": 22,
+          "references": 13
+        },
+        {
+          "labelId": 3,
+          "point": [
+            106,
+            127,
+            139
+          ],
+          "vi": "Nhân đuôi phải",
+          "latin": "Nucleus caudatus dexter",
+          "group": "Não · #3",
+          "labelsOnSlice": 15,
+          "references": 12
+        },
+        {
+          "labelId": 4,
+          "point": [
+            85,
+            125,
+            138
+          ],
+          "vi": "Nhân đuôi trái",
+          "latin": "Nucleus caudatus sinister",
+          "group": "Não · #4",
+          "labelsOnSlice": 16,
+          "references": 12
+        },
+        {
+          "labelId": 5,
+          "point": [
+            115,
+            127,
+            131
+          ],
+          "vi": "Nhân bèo sẫm phải",
+          "latin": "Putamen dextrum",
+          "group": "Não · #5",
+          "labelsOnSlice": 21,
+          "references": 12
+        },
+        {
+          "labelId": 6,
+          "point": [
+            75,
+            120,
+            130
+          ],
+          "vi": "Nhân bèo sẫm trái",
+          "latin": "Putamen sinistrum",
+          "group": "Não · #6",
+          "labelsOnSlice": 21,
+          "references": 12
+        },
+        {
+          "labelId": 7,
+          "point": [
+            112,
+            119,
+            128
+          ],
+          "vi": "Nhân cầu nhạt phải",
+          "latin": "Globus pallidus dexter",
+          "group": "Não · #7",
+          "labelsOnSlice": 23,
+          "references": 11
+        },
+        {
+          "labelId": 8,
+          "point": [
+            79,
+            113,
+            125
+          ],
+          "vi": "Nhân cầu nhạt trái",
+          "latin": "Globus pallidus sinister",
+          "group": "Não · #8",
+          "labelsOnSlice": 22,
+          "references": 11
+        },
+        {
+          "labelId": 9,
+          "point": [
+            122,
+            114,
+            105
+          ],
+          "vi": "Hải mã phải",
+          "latin": "Hippocampus dexter",
+          "group": "Não · #9",
+          "labelsOnSlice": 16,
+          "references": 11
+        },
+        {
+          "labelId": 10,
+          "point": [
+            70,
+            106,
+            106
+          ],
+          "vi": "Hải mã trái",
+          "latin": "Hippocampus sinister",
+          "group": "Não · #10",
+          "labelsOnSlice": 19,
+          "references": 11
+        },
+        {
+          "labelId": 11,
+          "point": [
+            117,
+            120,
+            112
+          ],
+          "vi": "Thể hạnh nhân phải",
+          "latin": "Corpus amygdaloideum dextrum",
+          "group": "Não · #11",
+          "labelsOnSlice": 22,
+          "references": 11
+        },
+        {
+          "labelId": 12,
+          "point": [
+            71,
+            116,
+            109
+          ],
+          "vi": "Thể hạnh nhân trái",
+          "latin": "Corpus amygdaloideum sinistrum",
+          "group": "Não · #12",
+          "labelsOnSlice": 22,
+          "references": 11
+        },
+        {
+          "labelId": 13,
+          "point": [
+            122,
+            81,
+            117
+          ],
+          "vi": "Não thất bên phải",
+          "latin": "Ventriculus lateralis dexter",
+          "group": "Não · #13",
+          "labelsOnSlice": 24,
+          "references": 11
+        },
+        {
+          "labelId": 14,
+          "point": [
+            81,
+            76,
+            121
+          ],
+          "vi": "Não thất bên trái",
+          "latin": "Ventriculus lateralis sinister",
+          "group": "Não · #14",
+          "labelsOnSlice": 22,
+          "references": 11
+        },
+        {
+          "labelId": 15,
+          "point": [
+            99,
+            96,
+            118
+          ],
+          "vi": "Não thất III",
+          "latin": "Ventriculus tertius",
+          "group": "Não · #15",
+          "labelsOnSlice": 23,
+          "references": 11
+        },
+        {
+          "labelId": 16,
+          "point": [
+            98,
+            87,
+            86
+          ],
+          "vi": "Não thất IV",
+          "latin": "Ventriculus quartus",
+          "group": "Não · #16",
+          "labelsOnSlice": 9,
+          "references": 12
+        },
+        {
+          "labelId": 17,
+          "point": [
+            97,
+            104,
+            93
+          ],
+          "vi": "Thân não",
+          "latin": "Truncus encephali",
+          "group": "Não · #17",
+          "labelsOnSlice": 9,
+          "references": 16
+        },
+        {
+          "labelId": 18,
+          "point": [
+            86,
+            85,
+            62
+          ],
+          "vi": "Vỏ tiểu não",
+          "latin": "Cortex cerebelli",
+          "group": "Não · #18",
+          "labelsOnSlice": 2,
+          "references": 10
+        },
+        {
+          "labelId": 19,
+          "point": [
+            81,
+            84,
+            80
+          ],
+          "vi": "Chất trắng tiểu não",
+          "latin": "Substantia alba cerebelli",
+          "group": "Não · #19",
+          "labelsOnSlice": 7,
+          "references": 11
+        },
+        {
+          "labelId": 20,
+          "point": [
+            97,
+            100,
+            37
+          ],
+          "vi": "Tủy cổ trên",
+          "latin": "Medulla spinalis",
+          "group": "Mô mềm cổ trên · #20",
+          "labelsOnSlice": 1,
+          "references": 10
+        },
+        {
+          "labelId": 21,
+          "point": [
+            94,
+            116,
+            13
+          ],
+          "vi": "Đĩa đệm cổ trong trường chụp",
+          "latin": "Discus intervertebralis",
+          "group": "Mô mềm cổ trên · #21",
+          "labelsOnSlice": 2,
+          "references": 9
+        },
+        {
+          "labelId": 22,
+          "point": [
+            73,
+            92,
+            145
+          ],
+          "vi": "Chất trắng đại não",
+          "latin": "Substantia alba telencephali",
+          "group": "Não · #22",
+          "labelsOnSlice": 12,
+          "references": 10
+        },
+        {
+          "labelId": 23,
+          "point": [
+            107,
+            129,
+            118
+          ],
+          "vi": "Vỏ thùy trán phải",
+          "latin": "Lobus frontalis dexter (cortex)",
+          "group": "Não · #23",
+          "labelsOnSlice": 23,
+          "references": 14
+        },
+        {
+          "labelId": 24,
+          "point": [
+            74,
+            133,
+            118
+          ],
+          "vi": "Vỏ thùy trán trái",
+          "latin": "Lobus frontalis sinister (cortex)",
+          "group": "Não · #24",
+          "labelsOnSlice": 23,
+          "references": 14
+        },
+        {
+          "labelId": 25,
+          "point": [
+            107,
+            70,
+            144
+          ],
+          "vi": "Vỏ thùy đỉnh phải",
+          "latin": "Lobus parietalis dexter (cortex)",
+          "group": "Não · #25",
+          "labelsOnSlice": 13,
+          "references": 14
+        },
+        {
+          "labelId": 26,
+          "point": [
+            63,
+            43,
+            124
+          ],
+          "vi": "Vỏ thùy đỉnh trái",
+          "latin": "Lobus parietalis sinister (cortex)",
+          "group": "Não · #26",
+          "labelsOnSlice": 22,
+          "references": 14
+        },
+        {
+          "labelId": 27,
+          "point": [
+            144,
+            85,
+            91
+          ],
+          "vi": "Vỏ thùy thái dương phải",
+          "latin": "Lobus temporalis dexter (cortex)",
+          "group": "Não · #27",
+          "labelsOnSlice": 9,
+          "references": 14
+        },
+        {
+          "labelId": 28,
+          "point": [
+            71,
+            120,
+            94
+          ],
+          "vi": "Vỏ thùy thái dương trái",
+          "latin": "Lobus temporalis sinister (cortex)",
+          "group": "Não · #28",
+          "labelsOnSlice": 9,
+          "references": 14
+        },
+        {
+          "labelId": 29,
+          "point": [
+            107,
+            60,
+            108
+          ],
+          "vi": "Vỏ thùy chẩm phải",
+          "latin": "Lobus occipitalis dexter (cortex)",
+          "group": "Não · #29",
+          "labelsOnSlice": 19,
+          "references": 14
+        },
+        {
+          "labelId": 30,
+          "point": [
+            100,
+            51,
+            100
+          ],
+          "vi": "Vỏ thùy chẩm trái",
+          "latin": "Lobus occipitalis sinister (cortex)",
+          "group": "Não · #30",
+          "labelsOnSlice": 10,
+          "references": 14
+        },
+        {
+          "labelId": 31,
+          "point": [
+            129,
+            133,
+            125
+          ],
+          "vi": "Vỏ thùy đảo phải",
+          "latin": "Insula dextra (cortex)",
+          "group": "Não · #31",
+          "labelsOnSlice": 22,
+          "references": 16
+        },
+        {
+          "labelId": 32,
+          "point": [
+            60,
+            116,
+            124
+          ],
+          "vi": "Vỏ thùy đảo trái",
+          "latin": "Insula sinistra (cortex)",
+          "group": "Não · #32",
+          "labelsOnSlice": 22,
+          "references": 16
+        },
+        {
+          "labelId": 33,
+          "point": [
+            104,
+            76,
+            127
+          ],
+          "vi": "Vỏ hồi đai phải",
+          "latin": "Gyrus cinguli dexter (cortex)",
+          "group": "Não · #33",
+          "labelsOnSlice": 24,
+          "references": 15
+        },
+        {
+          "labelId": 34,
+          "point": [
+            88,
+            147,
+            139
+          ],
+          "vi": "Vỏ hồi đai trái",
+          "latin": "Gyrus cinguli sinister (cortex)",
+          "group": "Não · #34",
+          "labelsOnSlice": 15,
+          "references": 15
+        }
+      ]
+    },
+    {
+      "id": "orbit-mr",
+      "axis": "axial",
+      "mask": "volumes/orbit-mr/labels.fbed2587e0.nii.gz",
+      "rows": [
+        {
+          "labelId": 1,
+          "point": [
+            35,
+            65,
+            29
+          ],
+          "vi": "Thể thủy tinh phải",
+          "latin": "Lens dextra",
+          "group": "Nhãn cầu · #1",
+          "labelsOnSlice": 7,
+          "references": 8
+        },
+        {
+          "labelId": 2,
+          "point": [
+            35,
+            55,
+            28
+          ],
+          "vi": "Nhãn cầu phải · trừ thể thủy tinh",
+          "latin": "Bulbus oculi dexter",
+          "group": "Nhãn cầu · #2",
+          "labelsOnSlice": 7,
+          "references": 8
+        },
+        {
+          "labelId": 3,
+          "point": [
+            30,
+            43,
+            30
+          ],
+          "vi": "Dây thị giác phải (II) · một đoạn",
+          "latin": "Nervus opticus dexter",
+          "group": "Dây thần kinh sọ · #3",
+          "labelsOnSlice": 7,
+          "references": 10
+        },
+        {
+          "labelId": 4,
+          "point": [
+            34,
+            44,
+            24
+          ],
+          "vi": "Mỡ trong nón cơ phải",
+          "latin": "Corpus adiposum orbitae (intra conum)",
+          "group": "Mỡ ổ mắt · #4",
+          "labelsOnSlice": 5,
+          "references": 6
+        },
+        {
+          "labelId": 5,
+          "point": [
+            39,
+            46,
+            16
+          ],
+          "vi": "Mỡ ngoài nón cơ phải",
+          "latin": "Corpus adiposum orbitae (extra conum)",
+          "group": "Mỡ ổ mắt · #5",
+          "labelsOnSlice": 2,
+          "references": 6
+        },
+        {
+          "labelId": 6,
+          "point": [
+            32,
+            30,
+            26
+          ],
+          "vi": "Cơ thẳng ngoài mắt phải",
+          "latin": "Musculus rectus lateralis bulbi oculi dextri",
+          "group": "Cơ thẳng · #6",
+          "labelsOnSlice": 7,
+          "references": 8
+        },
+        {
+          "labelId": 7,
+          "point": [
+            21,
+            40,
+            27
+          ],
+          "vi": "Cơ thẳng trong mắt phải",
+          "latin": "Musculus rectus medialis bulbi oculi dextri",
+          "group": "Cơ thẳng · #7",
+          "labelsOnSlice": 7,
+          "references": 8
+        },
+        {
+          "labelId": 8,
+          "point": [
+            26,
+            38,
+            21
+          ],
+          "vi": "Cơ thẳng dưới mắt phải",
+          "latin": "Musculus rectus inferior bulbi oculi dextri",
+          "group": "Cơ thẳng · #8",
+          "labelsOnSlice": 4,
+          "references": 8
+        },
+        {
+          "labelId": 9,
+          "point": [
+            32,
+            43,
+            39
+          ],
+          "vi": "Cơ thẳng trên mắt phải",
+          "latin": "Musculus rectus superior bulbi oculi dextri",
+          "group": "Cơ thẳng · #9",
+          "labelsOnSlice": 3,
+          "references": 8
+        }
+      ]
+    },
+    {
+      "id": "sinonasal",
+      "axis": "axial",
+      "mask": "volumes/sinonasal/labels.106b19ecef.nii.gz",
+      "rows": [
+        {
+          "labelId": 1,
+          "point": [
+            62,
+            17,
+            94
+          ],
+          "vi": "Xương sọ",
+          "latin": "Ossa cranii",
+          "group": "Xương sọ-mặt, ổ mắt và C1–C2 · #1",
+          "labelsOnSlice": 7,
+          "references": 11
+        },
+        {
+          "labelId": 2,
+          "point": [
+            61,
+            60,
+            128
+          ],
+          "vi": "Não",
+          "latin": "Encephalon",
+          "group": "Não · #2",
+          "labelsOnSlice": 2,
+          "references": 8
+        },
+        {
+          "labelId": 3,
+          "point": [
+            70,
+            123,
+            25
+          ],
+          "vi": "Xương hàm dưới",
+          "latin": "Mandibula",
+          "group": "Xương sọ-mặt, ổ mắt và C1–C2 · #3",
+          "labelsOnSlice": 3,
+          "references": 10
+        },
+        {
+          "labelId": 4,
+          "point": [
+            78,
+            63,
+            65
+          ],
+          "vi": "Đốt đội C1",
+          "latin": "Atlas",
+          "group": "Xương sọ-mặt, ổ mắt và C1–C2 · #4",
+          "labelsOnSlice": 7,
+          "references": 8
+        },
+        {
+          "labelId": 5,
+          "point": [
+            65,
+            68,
+            51
+          ],
+          "vi": "Đốt trục C2",
+          "latin": "Axis",
+          "group": "Xương sọ-mặt, ổ mắt và C1–C2 · #5",
+          "labelsOnSlice": 4,
+          "references": 8
+        },
+        {
+          "labelId": 6,
+          "point": [
+            88,
+            120,
+            102
+          ],
+          "vi": "Nhãn cầu phải",
+          "latin": "Bulbus oculi dexter",
+          "group": "Xương sọ-mặt, ổ mắt và C1–C2 · #6",
+          "labelsOnSlice": 6,
+          "references": 9
+        },
+        {
+          "labelId": 7,
+          "point": [
+            44,
+            122,
+            99
+          ],
+          "vi": "Nhãn cầu trái",
+          "latin": "Bulbus oculi sinister",
+          "group": "Xương sọ-mặt, ổ mắt và C1–C2 · #7",
+          "labelsOnSlice": 6,
+          "references": 9
+        },
+        {
+          "labelId": 8,
+          "point": [
+            50,
+            112,
+            82
+          ],
+          "vi": "Xoang hàm trên",
+          "latin": "Sinus maxillaris",
+          "group": "Hốc mũi, họng mũi và xoang · #8",
+          "labelsOnSlice": 7,
+          "references": 12
+        },
+        {
+          "labelId": 9,
+          "point": [
+            59,
+            133,
+            110
+          ],
+          "vi": "Xoang trán",
+          "latin": "Sinus frontalis",
+          "group": "Hốc mũi, họng mũi và xoang · #9",
+          "labelsOnSlice": 3,
+          "references": 11
+        },
+        {
+          "labelId": 10,
+          "point": [
+            71,
+            139,
+            73
+          ],
+          "vi": "Hốc mũi phải",
+          "latin": "Cavitas nasi dextra",
+          "group": "Hốc mũi, họng mũi và xoang · #10",
+          "labelsOnSlice": 9,
+          "references": 11
+        },
+        {
+          "labelId": 11,
+          "point": [
+            61,
+            93,
+            81
+          ],
+          "vi": "Hốc mũi trái",
+          "latin": "Cavitas nasi sinistra",
+          "group": "Hốc mũi, họng mũi và xoang · #11",
+          "labelsOnSlice": 8,
+          "references": 11
+        },
+        {
+          "labelId": 12,
+          "point": [
+            66,
+            87,
+            74
+          ],
+          "vi": "Họng mũi (tỵ hầu)",
+          "latin": "Pars nasalis pharyngis",
+          "group": "Hốc mũi, họng mũi và xoang · #12",
+          "labelsOnSlice": 10,
+          "references": 9
+        },
+        {
+          "labelId": 13,
+          "point": [
+            89,
+            74,
+            26
+          ],
+          "vi": "Động mạch cảnh trong phải · một phần",
+          "latin": "Arteria carotis interna dextra",
+          "group": "Mạch máu · #13",
+          "labelsOnSlice": 3,
+          "references": 11
+        },
+        {
+          "labelId": 14,
+          "point": [
+            43,
+            73,
+            24
+          ],
+          "vi": "Động mạch cảnh trong trái · một phần",
+          "latin": "Arteria carotis interna sinistra",
+          "group": "Mạch máu · #14",
+          "labelsOnSlice": 3,
+          "references": 11
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": 57,
+  "completedUTC": "2026-12-28T16:28:27.258Z"
+}
