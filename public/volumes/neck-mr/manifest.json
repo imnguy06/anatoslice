@@ -294,8 +294,8 @@
     }
   },
   "model": {
-    "url": "models/neck-mr/mesh.a9461e6d4a.glb",
-    "sha256": "a9461e6d4a84a441281c866c0dc1ec7071818bd3b58bd1770a38f196aba2edc0",
-    "bytes": 198816
+    "url": "models/neck-mr/mesh.eb3ceaaaf1.glb",
+    "sha256": "eb3ceaaaf189133f560565cdb3fd385c83d25dfc607de318943baf3c2b235732",
+    "bytes": 109048
   }
 }

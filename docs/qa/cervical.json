@@ -1,6 +1,6 @@
 {
   "code": "cervical",
-  "sha256": "3867267888f813aa3375335957b36f2b11c25b78be2b3704c6a12ad9cd3e4bc9",
+  "sha256": "234d778793f316400cba99732ec4a017e5f592e43b527523f127227096db7fba",
   "samples": 50630,
   "p95mm": 0.3251,
   "maxMm": 0.7411,

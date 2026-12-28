@@ -1,6 +1,6 @@
 {
   "code": "sinonasal",
-  "sha256": "d832baedbcf5c8e5afe04b449657ad8c795cace55896566aa4a39e304c64ea34",
+  "sha256": "c42dd9f9217c8ea758b6201320e505ffae2ed2d5e8270ddd3a66dc78c141b375",
   "samples": 206598,
   "p95mm": 0.3089,
   "maxMm": 0.7088,

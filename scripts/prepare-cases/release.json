@@ -128,12 +128,12 @@
     "abdomen": {
       "study": "s0193",
       "type": "volume",
-      "manifestSha256": "135239da0c80ecbb3d88e14ec1c9a136de1a9de3ae06acb35e921e2b560c33d9"
+      "manifestSha256": "d12094367b5ba9ee811a64449a80090d12eacf606678fb979bf0d7eb2e7eaa75"
     },
     "brain": {
       "study": "ICBM152-2009c-sym",
       "type": "volume",
-      "manifestSha256": "90b4ab2cf7bf5386c52deccdf92883343e073e93508302d92b93fb569b8d91b8"
+      "manifestSha256": "33fca628fcb8a68e747fb751795a3abd997e7cc6fa060c0b50cbbd5aa00893ad"
     },
     "pericardial": {
       "study": "4aNzm3bJxzZGwh1O",
@@ -199,7 +199,7 @@
     "cervical": {
       "study": "s0021",
       "type": "volume",
-      "manifestSha256": "7468c13410f106e15e27d8c7c25fa8fcf4b2995df41e0f57d5849e91ae916cc7"
+      "manifestSha256": "491687358915f85d9fd70f0941ca018e747b7c0028843816a032f29ad6bba3d8"
     },
     "xray/pa": {
       "study": "Commons 61738612",
@@ -209,27 +209,27 @@
     "head": {
       "study": "s0152",
       "type": "volume",
-      "manifestSha256": "5d94307d083a27c7072dfa372cff58c59e4a12e5aed56549f96e83c68d8b5774"
+      "manifestSha256": "2aa6afb42b6a77052837c0a045dcaae4d4a46df439666bfc739deceb57652f37"
     },
     "face": {
       "study": "s1107",
       "type": "volume",
-      "manifestSha256": "19bb6164b4def7dd74f546d40e582d118c28aa54045f5aefd2b7f3c47fc9b7b2"
+      "manifestSha256": "337dddaf442f127c8037a5a3968a3c8931cfd069faa82cedf6abd9ade136360e"
     },
     "neck-mr": {
       "study": "s0417",
       "type": "volume",
-      "manifestSha256": "72597c76018d37669af54e580ff1f2b1111698b59eb435e004e1cf365f11e2ac"
+      "manifestSha256": "a16e624e4daa64416e5ded05826a37c9237dcd02b5f3391d7715a5ca2e04d96a"
     },
     "sinonasal": {
       "study": "s1107",
       "type": "volume",
-      "manifestSha256": "0a47b4d5a2b91a621e79a1d8918e5c2b9146cb9909762dfba9bef370e89849fe"
+      "manifestSha256": "65a1cb9e5c205a8ce8ad3a44645565978862f470846e5842f3c65f30deca56fc"
     },
     "cranial-mr": {
       "study": "s0491",
       "type": "volume",
-      "manifestSha256": "c3749812df5c9699d83e017ebfc3401ea0346bdee3e542bcb60cf8f7d2fd9d26"
+      "manifestSha256": "d7abad4878534eb19c312d8d8d3f6273851abe0b53de7e60377deab51626ff9c"
     }
   }
 }

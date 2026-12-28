@@ -1109,8 +1109,8 @@
     }
   },
   "model": {
-    "url": "models/cranial-mr/mesh.fb28097230.glb",
-    "sha256": "fb28097230afce36e518ddb6b01b7519f2225e43b7a79df093126248312cc3d4",
-    "bytes": 3203228
+    "url": "models/cranial-mr/mesh.2064d91a04.glb",
+    "sha256": "2064d91a0499bddee14d34eb6f07e6f941e3eca8f027f874a4efd18c37d13d86",
+    "bytes": 1726180
   }
 }

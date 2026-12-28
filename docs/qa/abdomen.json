@@ -1,6 +1,6 @@
 {
   "code": "abdomen",
-  "sha256": "0719c8832b051b842a6e8cb9e7ec1d548d3e2efa39f728c0d9b1288447bafda2",
+  "sha256": "578a5a017b54cf038b5cea1c6be22be063f7e1bfc3c27707dc744931f9b4e55d",
   "samples": 456437,
   "p95mm": 0.3197,
   "maxMm": 0.8118,

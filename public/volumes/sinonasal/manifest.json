@@ -463,8 +463,8 @@
     "rawSha256": "4df6182afef95b3c258bbb78af20cb518d76da61037970634f9841615cd064d3"
   },
   "model": {
-    "url": "models/sinonasal/mesh.d832baedbc.glb",
-    "sha256": "d832baedbcf5c8e5afe04b449657ad8c795cace55896566aa4a39e304c64ea34",
-    "bytes": 904240
+    "url": "models/sinonasal/mesh.c42dd9f921.glb",
+    "sha256": "c42dd9f9217c8ea758b6201320e505ffae2ed2d5e8270ddd3a66dc78c141b375",
+    "bytes": 495960
   }
 }

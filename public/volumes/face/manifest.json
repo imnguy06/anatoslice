@@ -608,8 +608,8 @@
     "rawSha256": "df3ee3ac388e107372dfb56bf593d25f07e0906c2c8244a70a4f9ca7142778e9"
   },
   "model": {
-    "url": "models/face/mesh.0f51875b00.glb",
-    "sha256": "0f51875b00be3b51b4f30406adc79809f47ce4cd0ad7ccd10cddf1c531b056ef",
-    "bytes": 373572
+    "url": "models/face/mesh.8cf5bd1d51.glb",
+    "sha256": "8cf5bd1d51a1a653e0dd3524a3869f622b026deee3de488d4b6c6f846ccdec26",
+    "bytes": 209200
   }
 }

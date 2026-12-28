@@ -202,8 +202,8 @@
     "rawSha256": "85029045eb66a27ef14796602cc56cb4b842df1afb56934d7fe80f22c2f3b87e"
   },
   "model": {
-    "url": "models/head/mesh.bcbdb21927.glb",
-    "sha256": "bcbdb21927c23c6dcd5c76d84448d89e41efb751702de8949fcbc203c97d0860",
-    "bytes": 724476
+    "url": "models/head/mesh.aec000fac8.glb",
+    "sha256": "aec000fac85604c31c6b29b11f40383151b48b8b00cb3d2b2580c18eff01ad8b",
+    "bytes": 394748
   }
 }
